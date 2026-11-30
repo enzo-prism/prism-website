@@ -20,6 +20,7 @@ const FEATURED_FILES = [
   'public/clients/logos/manifest.json',
   'components/schema-markup.tsx',
   'components/dental-client-carousel.tsx',
+  'components/landing/dental/interview-grid.tsx',
   'app/website-design/page.tsx',
   'app/pricing/client-page.tsx',
   'app/services/page.tsx',
@@ -38,6 +39,7 @@ const FORMER_CLIENT_MARKERS = [
   'saorsa growth partners',
   'sr4 partners',
   'laguna beach dental arts',
+  'mataria dental group',
 ] as const
 
 describe('former clients stay off current-client proof surfaces', () => {
