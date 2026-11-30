@@ -19,19 +19,14 @@ import { useRouter } from 'next/navigation'
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
-  CalendarRange,
   Check,
   CircleAlert,
   CircleQuestionMark,
-  Compass,
-  Hourglass,
   LayoutTemplate,
   type LucideIcon,
   Megaphone,
   MessageSquareQuote,
   PenLine,
-  Zap,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -148,14 +143,6 @@ function normalizeFocus(
   return focus.includes(WAITLIST_FOCUS_NOT_SURE)
     ? [WAITLIST_FOCUS_NOT_SURE]
     : []
-}
-
-const TIMING_ICONS: Record<WaitlistTiming, LucideIcon> = {
-  asap: Zap,
-  '1_3_months': CalendarDays,
-  '3_6_months': CalendarRange,
-  '6_plus_months': Hourglass,
-  exploring: Compass,
 }
 
 type StoredDraft = {
@@ -422,7 +409,7 @@ export default function WaitlistForm({
   const update = useCallback(
     <K extends keyof WaitlistAnswers>(key: K, value: WaitlistAnswers[K]) => {
       markStarted()
-      setStepError(null)
+      if (key === 'start_timing') setStepError(null)
       setAnswers((current) => ({ ...current, [key]: value }))
     },
     [markStarted],
@@ -598,11 +585,11 @@ export default function WaitlistForm({
 
   const validateCurrentStep = (form: HTMLFormElement) => {
     if (stepSections.includes('timing') && !answers.start_timing) {
-      setStepError('Pick the timing that fits best')
+      setStepError('Choose a start time, or select “Just exploring.”')
       reportValidationError('start_timing')
       panelRef.current
         ?.querySelector<HTMLElement>('input[name="start_timing"]')
-        ?.focus({ preventScroll: true })
+        ?.focus()
       return false
     }
     const typed = stepSections.some(
@@ -830,14 +817,15 @@ export default function WaitlistForm({
           <fieldset
             className="min-w-0"
             aria-describedby={
-              stepError ? 'waitlist-start_timing-error' : undefined
+              stepError
+                ? 'waitlist-timing-hint waitlist-start_timing-error'
+                : 'waitlist-timing-hint'
             }
           >
             <legend className="sr-only">{sectionTitle}</legend>
             {/* Compact chips: timing shares a screen with the focus cards. */}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {WAITLIST_TIMING_OPTIONS.map((option, index) => {
-                const Icon = TIMING_ICONS[option.value]
                 const checked = answers.start_timing === option.value
                 return (
                   <label
@@ -852,22 +840,13 @@ export default function WaitlistForm({
                     <input
                       type="radio"
                       name="start_timing"
+                      required
                       value={option.value}
                       checked={checked}
                       onChange={() => update('start_timing', option.value)}
-                      className="sr-only"
-                    />
-                    <Icon
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-muted-foreground transition-colors duration-(--dur-ui) group-has-[:checked]/option:text-foreground"
-                      strokeWidth={1.75}
+                      className="size-4 shrink-0 accent-primary"
                     />
                     <span className="min-w-0 flex-1">{option.label}</span>
-                    <Check
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0 text-foreground opacity-0 transition-opacity duration-(--dur-ui) group-has-[:checked]/option:opacity-100"
-                      strokeWidth={2.5}
-                    />
                   </label>
                 )
               })}
@@ -1246,6 +1225,9 @@ export default function WaitlistForm({
   const sectionHints: Partial<Record<WaitlistSectionId, ReactNode>> = {
     timing: (
       <>
+        <span id="waitlist-timing-hint" className="font-medium text-foreground">
+          Choose one start time to continue.
+        </span>{' '}
         {CAPACITY_MESSAGE.nextIntakeLead} <WaitlistIntakeMonth />.
       </>
     ),

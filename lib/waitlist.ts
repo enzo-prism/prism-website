@@ -475,7 +475,7 @@ export function getWaitlistFocusHint({
   focus: readonly WaitlistFocusChoice[]
   isPrefilledUntouched: boolean
 }): string {
-  if (focus.length === 0) return 'Pick any that apply.'
+  if (focus.length === 0) return 'Services are optional. Choose your start time below.'
   if (focus.includes(WAITLIST_FOCUS_NOT_SURE)) {
     return 'Good call. Share a few details and we will suggest where to start.'
   }
@@ -483,11 +483,11 @@ export function getWaitlistFocusHint({
   const formatted = formatWaitlistFocusLabels(services)
   if (isPrefilledUntouched) {
     return services.length === 1
-      ? `${formatted} is selected. Add anything else, or tap Continue.`
-      : `${formatted} are selected. Adjust anytime, or tap Continue.`
+      ? `${formatted} is selected. You can change your services below.`
+      : `${formatted} are selected. You can change your services below.`
   }
   if (services.length === 1) {
-    return `${formatted} selected. Add another discipline, or tap Continue.`
+    return `${formatted} selected. You can add another service.`
   }
   if (services.length === 2) {
     return `Great mix. ${formatted} compound well under one team.`
