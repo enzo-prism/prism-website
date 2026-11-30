@@ -53,15 +53,15 @@ type InterviewGridProps = {
 }
 
 /**
- * Bento of real interview stills: the first conversation leads at double
- * size, with smaller tiles for the remaining interviews. Each tile opens the interview in a dialog, so
- * nothing loads from YouTube until a visitor presses play.
+ * Four interviews fill one desktop row or two mobile rows. An extra
+ * lead interview can span the first two columns when the roster has five.
+ * The video loads only when a visitor presses play.
  */
 export function InterviewGrid({ interviews, location }: InterviewGridProps) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {interviews.map((interview, index) => {
-        const featured = index === 0
+        const featured = interviews.length === 5 && index === 0
         return (
           <li
             key={interview.youtubeId}
