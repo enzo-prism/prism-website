@@ -140,6 +140,7 @@ describe("GET /api/markdown", () => {
       params: Promise.resolve({ path: ["aeo"] }),
     })
     expect(fetchMock.mock.calls[0][0].toString()).toBe("https://www.design-prism.com/aeo")
+    expect(fetchMock.mock.calls[0][1].cache).toBe("no-store")
     expect(response.status).toBe(200)
     expect(response.headers.get("content-type")).toContain("text/markdown")
     expect(response.headers.get("x-robots-tag")).toBe("noindex, follow")
