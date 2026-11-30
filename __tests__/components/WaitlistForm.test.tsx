@@ -204,11 +204,18 @@ describe('WaitlistForm (stepped flow)', () => {
       screen.getByRole('heading', { name: /when do you want to start\?/i }),
     ).toBeInTheDocument()
 
+    const timing = screen.getByRole('group', { name: /when do you want to start/i })
+    expect(timing).toHaveAccessibleDescription('Choose one start time to continue.')
+    const firstOption = screen.getByRole('radio', { name: 'As soon as possible' })
+    expect(firstOption).toBeRequired()
+    expect(firstOption).not.toBeChecked()
+
     fireEvent.click(continueButton())
 
     expect(
-      await screen.findByText(/pick the timing that fits best/i),
+      await screen.findByText(/choose a start time, or select/i),
     ).toBeInTheDocument()
+    expect(firstOption).toHaveFocus()
     expect(stepHeading()).toMatch(/what should prism help with\?/i)
     expect(trackEvent).toHaveBeenCalledWith(
       'waitlist_validation_error',
@@ -757,7 +764,7 @@ describe('WaitlistForm (stepped flow)', () => {
     // start window without duplicating the intake lead.
     expect(
       screen.getByText(
-        /AEO is selected\. Add anything else, or tap Continue\./i,
+        /AEO is selected\. You can change your services below\./i,
       ),
     ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: /as soon as possible/i }))
