@@ -5,53 +5,53 @@
  * complete snapshot together so homepage, offer, social, and proof pages do
  * not drift apart.
  */
-export const PROOF_METRICS_VERIFIED_AT = 'October 4, 2026'
-export const SOCIAL_PROOF_VERIFIED_AT = 'October 17, 2026'
+export const PROOF_METRICS_VERIFIED_AT = 'November 29, 2026'
+export const SOCIAL_PROOF_VERIFIED_AT = 'November 29, 2026'
 
 export const CONNECTED_CLIENT_TRAFFIC = {
-  month: 'September 2026',
-  newUsers: 5_310,
-  connectedSites: 16,
+  month: 'October 2026',
+  newUsers: 8_952,
+  connectedSites: 19,
   source: 'GA4',
   methodology:
-    'September 1-30, 2026 across 16 named case-study client sites; production apex/www only, one property per site. Sum of GA4 new users, not deduplicated people across sites. New documented cohort; not comparable with the historical 17-site snapshot.',
+    'October 1-31, 2026 across 19 current case-study sites with production data. Each site uses one GA4 property filtered to its apex and www hostnames. The sum can count the same person on multiple sites. The measured sites differ from September.',
 } as const
 
 export const SOCIAL_PROOF = {
   youtube: {
     platform: 'YouTube',
-    audience: '24.7K',
+    audience: '24.6K',
     audienceLabel: 'subscribers',
     activity: '5.8M',
     activityLabel: 'channel views',
     url: 'https://www.youtube.com/@the_design_prism',
     source:
-      'YouTube account analytics via Ayrshare: 24,700 subscribers (API-rounded); 5,807,904 channel views. Includes legacy gaming content; not agency campaign views or current reach. Channel viewCount differs from the previous YouTube Studio lifetime metric.',
+      'YouTube account analytics via Ayrshare: 24,600 subscribers (API-rounded), 5,813,695 channel views. Includes legacy gaming content; not agency campaign views or current reach. Channel viewCount differs from the previous YouTube Studio lifetime metric.',
     verifiedAt: SOCIAL_PROOF_VERIFIED_AT,
   },
   instagram: {
     platform: 'Instagram',
-    audience: '36.9K',
+    audience: '36.4K',
     audienceLabel: 'followers',
-    activity: '647',
+    activity: '668',
     activityLabel: 'posts',
     url: 'https://www.instagram.com/the_design_prism/',
-    source: 'Instagram account analytics via Ayrshare',
+    source: 'Instagram account analytics via Ayrshare: 36,413 followers and 668 posts.',
     verifiedAt: SOCIAL_PROOF_VERIFIED_AT,
   },
   tiktok: {
     platform: 'TikTok',
-    audience: '12.3K',
-    audienceAsOf: 'October 17, 2026',
+    audience: '13.7K',
+    audienceAsOf: SOCIAL_PROOF_VERIFIED_AT,
     audienceLabel: 'followers',
-    activity: '437K',
+    activity: '541K',
     activityLabel: 'likes',
     url: 'https://www.tiktok.com/@the_design_prism',
     source:
-      'TikTok account analytics via Ayrshare: 12,300 followers; 436,991 likes. Provider backfilled the account snapshot from October 17, 2026 at 17:00 UTC.',
+      'TikTok profile @the_design_prism, November 29, 2026: 13,678 followers and 541,010 likes.',
     verifiedAt: SOCIAL_PROOF_VERIFIED_AT,
   },
-  combinedAudience: '73K+',
+  combinedAudience: '74K+',
   combinedAudienceMethodology:
     'Sum of channel subscriptions and followers, including the API-rounded YouTube subscriber count; not deduplicated people.',
 } as const

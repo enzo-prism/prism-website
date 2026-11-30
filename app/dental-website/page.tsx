@@ -98,9 +98,9 @@ const designExamples = [
     href: '/case-studies/dr-christopher-wong',
   },
   {
-    label: 'Mataria Dental Group',
-    description: 'Multi-location clarity and a growth foundation',
-    href: '/case-studies/mataria-dental-group',
+    label: 'Waikiki Dental',
+    description: 'Comfort-first care and an on-site appointment request',
+    href: '/case-studies/waikiki-dental',
   },
   {
     label: 'Family First Smile Care',

@@ -69,8 +69,8 @@ describe('SEO answers', () => {
     // Case-study hosts come from lib/case-study-data, never hand-typed.
     expect(text).toContain('chriswongdds.com')
     expect(text).not.toContain('drchriswong.com')
-    expect(text).toContain('+49%')
-    expect(text).toContain('+60%')
+    expect(text).toContain('+9%')
+    expect(text).toContain('+20%')
     expect(text).toContain('Source: Google Search Console')
 
     const finalCta = document.querySelector('#final-cta-heading')

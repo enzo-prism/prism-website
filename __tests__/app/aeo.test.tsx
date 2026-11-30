@@ -177,10 +177,11 @@ describe('AeoPage sections', () => {
     render(<AeoPage />)
 
     const shift = sectionByHeadingId('aeo-shift-title')
-    const sources = within(shift).getAllByText(/^Source: /)
+    const sources = within(shift).getAllByRole('link')
     expect(sources.length).toBeGreaterThanOrEqual(3)
     for (const source of sources) {
-      expect(source.textContent).toMatch(/\b20\d{2}$/)
+      expect(source).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
+      expect(source.parentElement?.textContent).toMatch(/\b20\d{2}$/)
     }
   })
 

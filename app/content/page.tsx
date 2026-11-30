@@ -304,7 +304,7 @@ export default function ContentOsPage() {
                   id="content-proof-title"
                   eyebrow="Proof"
                   title="we run it on ourselves first."
-                  description={`${SOCIAL_PROOF.combinedAudience} followers across YouTube, Instagram, and TikTok.`}
+                  description={`${SOCIAL_PROOF.combinedAudience} followers and subscribers across YouTube, Instagram, and TikTok.`}
                 />
                 <details className="mt-4 max-w-[52ch]">
                   <summary className="cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.14em] text-subtle hover:text-muted-foreground [&::-webkit-details-marker]:hidden">

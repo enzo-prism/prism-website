@@ -35,23 +35,20 @@ const SECTIONS: AppPolicySection[] = [
     title: 'Getting in',
     content: (
       <p>
-        Prism Grow is for Design Prism clients. We send you an invitation;
-        install the app and tap Continue with Email using the address we
-        invited. We email you a 6-digit code, so there is no password. You can
-        also continue with Google or Apple. To use Apple or a different
-        account, open your invitation link on your iPhone first, or tap Enter
-        an Invitation Code in the app.
+        Create an account with an email address you control, Apple, or Google.
+        Email sign-in uses a 6-digit code. If you already have an invitation
+        from Prism, open it on your iPhone to connect the websites shared with you.
       </p>
     ),
   },
   {
     id: 'cant-find-access',
-    title: '“We couldn’t find your access”',
+    title: 'My account is ready, but I don’t see websites yet',
     content: (
       <p>
-        You signed in with an address or account we haven’t invited yet. Try
-        the address our invitation was sent to, or contact us and we’ll add the
-        one you prefer. Your invitation stays valid while you sort this out.
+        Share your business name and website from the welcome screen. Prism
+        usually connects your websites within about one business day. Return to
+        the app to check your connection status.
       </p>
     ),
   },
@@ -71,7 +68,7 @@ const SECTIONS: AppPolicySection[] = [
     title: 'Notifications',
     content: (
       <p>
-        Prism sends a few notifications a week at most: wins such as a new
+        Prism can send notifications for wins such as a new
         Google ranking, new leads from website forms, a Monday summary and a note when
         your monthly report is ready. None are sent overnight. Choose which
         ones you get in the app under Account › Notifications.
@@ -86,7 +83,7 @@ const SECTIONS: AppPolicySection[] = [
         <p>
           Visits come from Google Analytics and update about every hour. Google
           search clicks come from Google Search Console, which finalizes each
-          day’s numbers a few days later. To see your website leads, open Forms Submitted. Each submission to a
+          day’s numbers a few days later. To see your website leads, open Leads. Each submission to a
           tracked form counts once. Prism never stores what people wrote.
         </p>
         <p>

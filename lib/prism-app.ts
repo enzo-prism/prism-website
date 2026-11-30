@@ -2,14 +2,14 @@
  * Facts and copy for /app, the page for Prism Grow, Prism's iPhone app.
  *
  * Every fact here comes from the App Store listing or the app itself
- * (prism-platform: apps/ios, version 1.5). Screens are drawn in HTML from
+ * (prism-platform: apps/ios, version 1.7). Screens are drawn in HTML from
  * captures of the app's built-in demo (components/prism-app/AppScreens.tsx),
  * whose practice, Bayview Dental, is fictional. Never swap in a real client's
  * numbers or draw a feature the app does not have. Page copy stays short on
  * purpose; detail belongs in the FAQ.
  *
  * Marketing calls inquiries captured through website forms "website leads".
- * The app labels the count "Forms Submitted"; "Ask Prism" reaches a person and sends nothing on its own;
+ * The app labels the count "Leads"; "Ask Prism" reaches a person and sends nothing on its own;
  * teammates can view but not change anything.
  */
 
@@ -32,30 +32,40 @@ export const PRISM_APP_NAME = 'Prism Grow'
 /** What the icon is called on the Home Screen. The app was "Prism" before 1.5. */
 export const PRISM_APP_HOME_SCREEN_NAME = 'Prism'
 
-export const PRISM_APP_VERSION = '1.5'
+export const PRISM_APP_VERSION = '1.7'
 
 // Keep the download instructions and softwareVersion on the public release.
-// Source: prism-platform/apps/ios/AppStore/version/<version>/en-US.json.
+// Sources: US App Store listing (id6829975700) and prism-platform/apps/ios/AppStore/version/.
 export const PRISM_APP_RELEASES = [
   {
-    version: '1.5',
+    version: PRISM_APP_VERSION,
     status: 'Available on the App Store',
-    date: '2026-11-13',
-    title: 'see what changed this month.',
+    date: '2026-11-23',
+    title: 'see which forms bring in leads.',
     changes: [
-      'Your summary puts website leads alongside visits and search activity, with a link to your latest monthly report.',
-      'Share the full report as a PDF or text, including what Prism shipped and the next step you agreed on.',
+      'Open Leads to see when inquiries arrived and which forms people used. The card shows when tracking still needs verification.',
+      'Monthly reports use the same lead totals. You can choose whether a new lead alert plays a sound.',
     ],
   },
   {
     version: '1.6',
-    status: 'Submitted to Apple',
-    date: '2026-11-18',
+    status: 'Released',
+    date: '2026-11-19',
     title: 'get started before your site is connected.',
     changes: [
       'Create an account with your preferred email, Apple or Google. You can leave and come back to check your connection.',
       'When your sites are ready, one opens straight to your summary. If you have several, choose which to open first.',
       'If you delete your Prism account, you can disconnect your Apple sign-in at the same time.',
+    ],
+  },
+  {
+    version: '1.5',
+    status: 'Released',
+    date: '2026-11-13',
+    title: 'see what changed this month.',
+    changes: [
+      'Your summary puts website leads alongside visits and search activity, with a link to your latest monthly report.',
+      'Share the full report as a PDF or text, including what Prism shipped and the next step you agreed on.',
     ],
   },
 ] as const
@@ -85,7 +95,7 @@ export const PRISM_APP_TOUR: readonly PrismAppTourStep[] = [
     id: 'forms',
     label: 'Leads',
     title: 'see which forms bring in leads.',
-    body: 'See how many inquiries came through each website form, from contact requests to appointment requests. In the app, look for Forms Submitted.',
+    body: 'See how many inquiries came through each website form, from contact requests to appointment requests. In the app, open Leads.',
     takeaway: 'Your latest form came in 2 hours ago.',
   },
   {
@@ -164,15 +174,15 @@ export const PRISM_APP_STEPS = [
     body: 'Free on the App Store. On your Home Screen it’s called Prism.',
   },
   {
-    title: 'sign in with your invited email.',
-    body: 'We email you a 6-digit code, so there’s no password. Google and Apple work too.',
+    title: 'create your account.',
+    body: 'Use an email address you control, or continue with Apple or Google. Already invited? Open your invitation to connect the websites shared with you.',
   },
 ] as const
 
 /** Not a step: the way in for anyone without an invite. */
 export const PRISM_APP_DEMO_BRANCH = {
-  title: 'no invite yet? explore the demo.',
-  body: 'Tap Other Ways to Get Started, then Explore a Demo. No account needed.',
+  title: 'explore the demo.',
+  body: 'Try the demo from the welcome screen before signing in.',
 } as const
 
 /** The band for visitors who are not clients. Facts only: free, for clients. */
@@ -204,7 +214,7 @@ export const PRISM_APP_FAQ = [
   {
     question: 'How do I get access to my own numbers?',
     answer:
-      'Prism sends you an invitation. Open it on your iPhone to see your business and websites, then tap Continue with Email and enter the 6-digit code we send. Google and Apple work too, and you can type an invitation code under Other Ways to Get Started.',
+      'Create an account with your email, Apple, or Google and share your website. Prism usually connects it within about one business day. If you already have an invitation, open it on your iPhone.',
   },
   {
     question: 'What’s in the monthly report?',
@@ -234,7 +244,7 @@ export const PRISM_APP_FAQ = [
   {
     question: 'How many notifications will I get?',
     answer:
-      'A few a week at most: wins such as a new Google ranking or a record week, new leads from your website forms, a Monday summary, and a note when your monthly report is ready. None are sent overnight, and you choose which ones you get under Account › Notifications.',
+      'You can receive new lead alerts, ranking or traffic wins, a Monday summary, and a note when your monthly report is ready. None are sent overnight, and you choose which ones you get under Account › Notifications.',
   },
   {
     question: 'Can I read a lead’s message in the app?',

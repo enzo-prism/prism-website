@@ -349,17 +349,17 @@ export default function CustomEmailDentalPage() {
             <div className="mx-auto flex max-w-2xl flex-col items-center">
               <Eyebrow>Google Workspace partner perk</Eyebrow>
               <h2 id="ce-perk-title" className="text-title text-gradient mt-5 max-w-[16ch] text-balance pb-1">
-                10% off your first year of Google Workspace.
+                up to 10% off your first year of Google Workspace.
               </h2>
               <p className="text-lead mt-5 text-pretty text-muted-foreground">
                 Prism is set up with Google to pass preferred pricing to our
                 clients. When we launch your custom domain email, you can enroll
-                through our partner link and keep an extra 10% in your pocket
+                through our partner link and see the discount for your plan at checkout
                 while we handle the setup, security hardening, and training.
               </p>
               <Button asChild size="lg" variant="outline" className="mt-8">
                 <a href={GOOGLE_WORKSPACE_PARTNER_LINK} target="_blank" rel="noopener noreferrer">
-                  Activate 10% off Google Workspace
+                  Check Google Workspace pricing
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>

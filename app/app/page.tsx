@@ -188,8 +188,8 @@ export default function PrismAppPage() {
                 className="mx-auto w-[60vw] max-w-[18rem]"
               >
                 <AppPhone
-                  src="/prism-app/signin-1-5.jpg"
-                  alt="Prism Grow sign-in screen with Continue with Email, Continue with Apple, Continue with Google, and Other Ways to Get Started."
+                  src="/prism-app/signin-1-7.jpg"
+                  alt="Prism Grow 1.7 sign-in screen with email, Apple, Google, an invitation code, and an option to explore a demo."
                   sizes="(min-width: 1024px) 288px, 60vw"
                   className={appStyles.tiltPhone}
                 />

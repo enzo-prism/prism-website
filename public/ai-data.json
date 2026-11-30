@@ -66,47 +66,47 @@
   ],
   "verified_proof": {
     "connected_client_traffic": {
-      "new_users": 5310,
-      "connected_sites": 16,
-      "period": "September 2026",
+      "new_users": 8952,
+      "connected_sites": 19,
+      "period": "October 2026",
       "source": "GA4, production apex/www hostnames only",
-      "methodology": "Sum of per-property new users across the 16 named sites in docs/data-verification-2026-10-04.md; not cross-site deduplicated. New cohort, not comparable with the historical 17-site claim."
+      "methodology": "Sum of new users across the 19 measured current-client sites, using one property per site and production apex/www hostnames. Visitors can count on multiple sites. The cohort changed since September 2026."
     },
     "social": {
       "youtube": {
-        "subscribers": "24.7K",
+        "subscribers": "24.6K",
         "views": "5.8M",
-        "source": "Ayrshare YouTube account analytics, verified October 17, 2026",
+        "source": "Ayrshare YouTube account analytics, verified November 29, 2026",
         "methodology": "YouTube channel viewCount via Ayrshare, including legacy gaming content; not agency campaign views or current reach. Different measurement basis from the prior Studio lifetime total. Subscriber count is API-rounded, not exact.",
-        "subscribers_api_rounded": 24700,
-        "channel_views": 5807904,
-        "views_as_of": "2026-10-17"
+        "subscribers_api_rounded": 24600,
+        "channel_views": 5813695,
+        "views_as_of": "2026-11-29"
       },
       "instagram": {
-        "followers": "36.9K",
-        "posts": 647,
-        "source": "Ayrshare Instagram account analytics, verified October 17, 2026",
-        "followers_exact": 36884
+        "followers": "36.4K",
+        "posts": 668,
+        "source": "Ayrshare Instagram account analytics, verified November 29, 2026",
+        "followers_exact": 36413
       },
       "tiktok": {
-        "followers": "12.3K",
-        "followers_exact": 12300,
-        "followers_through": "2026-10-17",
-        "likes": "437K",
-        "source": "Ayrshare TikTok account analytics, verified October 17, 2026; provider backfilled from 2026-10-17T17:00:49.304Z.",
-        "likes_exact": 436991
+        "followers": "13.7K",
+        "followers_exact": 13678,
+        "followers_through": "2026-11-29",
+        "likes": "541K",
+        "source": "TikTok public profile @the_design_prism, verified November 29, 2026.",
+        "likes_exact": 541010
       },
-      "combined_audience": "73K+",
+      "combined_audience": "74K+",
       "combined_audience_methodology": "Sum of channel subscriptions/followers using the API-rounded YouTube subscriber count; not an exact audience count or deduplicated people.",
-      "verified_at": "2026-10-17",
-      "combined_audience_api_sum": 73884
+      "verified_at": "2026-11-29",
+      "combined_audience_api_sum": 74691
     }
   },
   "case_studies": [
     {
       "client": "Dr. Christopher B. Wong",
-      "result": "+49% Google Search impressions over the stated 90-day window, year over year",
-      "period": "Google Search Console: Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026",
+      "result": "+9% Google Search impressions over 90 days, year over year",
+      "period": "Google Search Console: Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026",
       "source": "Google Search Console",
       "url": "https://www.design-prism.com/case-studies/dr-christopher-wong"
     },
@@ -122,17 +122,21 @@
     },
     {
       "client": "Belize Kids",
-      "result": "+60% Google Search impressions over the stated 90-day window, year over year",
-      "period": "Google Search Console: Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026",
+      "result": "+20% Google Search impressions over 90 days, year over year",
+      "period": "Google Search Console: Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026",
       "source": "Google Search Console",
       "url": "https://www.design-prism.com/case-studies/belize-kids-foundation"
     }
   ],
   "proof_inventory": {
     "published_case_studies": 25,
-    "community_voices": 242,
+    "community_voices": 108,
     "case_studies_url": "https://www.design-prism.com/case-studies",
-    "wall_of_love_url": "https://www.design-prism.com/wall-of-love"
+    "wall_of_love_url": "https://www.design-prism.com/wall-of-love",
+    "current_client_case_studies": 21,
+    "community_voices_definition": "Distinct Instagram handles among the 108 comments displayed on the Wall of Love. Client notes and emoji-only replies are counted separately.",
+    "client_notes": 8,
+    "named_client_authors": 5
   },
   "waitlist_form": {
     "url": "https://www.design-prism.com/waitlist",
@@ -251,6 +255,6 @@
     "llms_full_txt": "https://www.design-prism.com/llms-full.txt",
     "markdown_copies": "Every indexable page has a markdown copy at its URL plus .md (homepage: https://www.design-prism.com/index.md; posts: /blog/<slug>.md). Requests that send Accept: text/markdown to the page URL get the same markdown."
   },
-  "updated": "2026-11-18",
-  "last_verified": "2026-10-04"
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29"
 }

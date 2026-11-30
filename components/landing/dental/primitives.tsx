@@ -204,7 +204,6 @@ export const DENTAL_SHOTS: DentalShot[] = [
   { slug: 'wine-country-root-canal', name: 'Wine Country Root Canal', location: 'Santa Rosa, CA', host: 'winecountryrootcanal.com' },
   { slug: 'grace-dental-santa-rosa', name: 'Grace Dental', location: 'Santa Rosa, CA', host: 'tingjenjidds.com' },
   { slug: 'coast-periodontics-and-laser-surgery', name: 'Coast Periodontics', location: 'San Luis Obispo, CA', host: 'coastperiodontics.com' },
-  { slug: 'mataria-dental-group', name: 'Mataria Dental Group', location: 'Torrance, CA', host: 'matariadentalgroup.com' },
   { slug: 'waikiki-dental', name: 'Waikiki Dental', location: 'Roseville, CA', host: 'waikikidental.com' },
   { slug: 'sacramento-dental-medicine', name: 'Sacramento Dental Medicine', location: 'Antelope, CA', host: 'sacramentodentalmedicine.com' },
 ]

@@ -13,7 +13,7 @@ const releaseDate = new Intl.DateTimeFormat('en-US', {
 /**
  * Release notes as a timeline. A spectrum rail fills as the list scrolls
  * through view (CSS scroll-driven, where supported; elsewhere it is simply
- * full). The released version's node is solid; one awaiting Apple pulses.
+ * full). The latest release has a filled node.
  */
 export function AppReleases() {
   return (
@@ -34,7 +34,7 @@ export function AppReleases() {
               <span
                 aria-hidden="true"
                 className={styles.timelineNode}
-                data-state={live ? 'live' : 'pending'}
+                data-state={live ? 'live' : 'previous'}
               />
               <div className={styles.timelineMeta}>
                 <p className="font-mono text-[2.75rem] font-medium leading-none tracking-[-0.04em] text-foreground">
@@ -51,7 +51,7 @@ export function AppReleases() {
               <div className={styles.timelineCard}>
                 <p
                   className={styles.timelineStatus}
-                  data-state={live ? 'live' : 'pending'}
+                  data-state={live ? 'live' : 'previous'}
                 >
                   {release.status}
                 </p>

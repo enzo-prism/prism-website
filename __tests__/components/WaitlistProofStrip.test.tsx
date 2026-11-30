@@ -67,7 +67,7 @@ describe('WaitlistProofStrip', () => {
 
     const strip = container.querySelector('[data-waitlist-proof="strip"]')
     expect(strip).toHaveTextContent(
-      `${SOCIAL_PROOF.combinedAudience} followers`,
+      `${SOCIAL_PROOF.combinedAudience} followers and subscribers`,
     )
     expect(strip).toHaveTextContent(
       `${CONNECTED_CLIENT_TRAFFIC.newUsers.toLocaleString('en-US')} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} connected client sites in ${CONNECTED_CLIENT_TRAFFIC.month}`,

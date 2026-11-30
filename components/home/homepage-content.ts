@@ -53,7 +53,7 @@ export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Verified ${PROOF_METRICS_VERIFIED_AT}. Search results from Google Search Console, latest complete 90 days vs the same window a year earlier. New users from ${CONNECTED_CLIENT_TRAFFIC.source}, summed across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} connected client sites for ${CONNECTED_CLIENT_TRAFFIC.month}. Case studies count current clients only.`,
+  note: `Verified ${PROOF_METRICS_VERIFIED_AT}. Search impressions compare ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. The portfolio count includes published case studies for current clients.`,
   stats: [
     {
       value: DR_WONG_SEARCH_METRIC.value,
@@ -75,7 +75,7 @@ export const HOMEPAGE_NUMBERS = {
     },
     {
       value: `${CURRENT_CASE_STUDIES.length}`,
-      label: 'Live client sites',
+      label: 'Client stories',
       source: 'Prism case studies',
       href: '/case-studies',
     },
@@ -121,10 +121,10 @@ export type HomepageStory = {
 export const HOMEPAGE_CASE_STUDIES = {
   eyebrow: 'the work',
   title: 'every business has an impossible.',
-  description: `Three of our ${CURRENT_CASE_STUDIES.length} live client sites.`,
+  description: `Three of our ${CURRENT_CASE_STUDIES.length} client stories.`,
   /** The link under the deck to every live site. */
   allWork: {
-    label: `See all ${CURRENT_CASE_STUDIES.length} live sites`,
+    label: `See all ${CURRENT_CASE_STUDIES.length} case studies`,
     href: '/case-studies',
   },
   /** The line above the mid-page waitlist invitation after the deck. */

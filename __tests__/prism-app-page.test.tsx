@@ -52,7 +52,7 @@ describe('Prism iPhone app page', () => {
   it('connects the Leads tour tab to the form count clients see in the app', () => {
     const leadStep = PRISM_APP_TOUR.find((step) => step.label === 'Leads')
     expect(leadStep?.id).toBe('forms')
-    expect(leadStep?.body).toContain('Forms Submitted')
+    expect(leadStep?.body).toContain('Leads')
     expect(PRISM_APP_DESCRIPTION).toContain('leads from website forms')
   })
 
@@ -71,7 +71,7 @@ describe('Prism iPhone app page', () => {
   })
 
   it('ships the assets the page draws with', () => {
-    for (const file of ['app-icon.png', 'app-store-qr.svg', 'signin-1-5.jpg', 'og.jpg']) {
+    for (const file of ['app-icon.png', 'app-store-qr.svg', 'signin-1-7.jpg', 'og.jpg']) {
       expect(existsSync(join(process.cwd(), 'public', 'prism-app', file))).toBe(
         true,
       )

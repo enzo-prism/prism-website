@@ -9,6 +9,8 @@ import {
   SOCIAL_PROOF,
 } from '@/lib/proof-metrics'
 import { CASE_STUDIES } from '@/lib/case-study-data'
+import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
+import { communityComments, clientNotes, clientNoteAuthorCount } from '@/components/wall-of-love/wall-of-love-feed'
 
 const normalizeVoice = (author: string, text: string) =>
   `${author.replace(/^@+/, '').trim()}\u0000${text}`
@@ -37,7 +39,7 @@ describe('public content data freshness', () => {
     )
   })
 
-  it('keeps the Wall of Love count tied to unique source voices', () => {
+  it('keeps raw Wall of Love entries unique by author and text', () => {
     const voices = [
       ...quotesData.map((quote) => normalizeVoice(quote.client, quote.text)),
       ...takeawaysData.map((takeaway) =>
@@ -50,12 +52,12 @@ describe('public content data freshness', () => {
   })
 
   it('keeps the shared social snapshot aligned with the live profiles', () => {
-    expect(PROOF_METRICS_VERIFIED_AT).toBe('October 4, 2026')
-    expect(SOCIAL_PROOF_VERIFIED_AT).toBe('October 17, 2026')
-    expect(SOCIAL_PROOF.instagram.audience).toBe('36.9K')
-    expect(SOCIAL_PROOF.tiktok.audience).toBe('12.3K')
-    expect(SOCIAL_PROOF.youtube.audience).toBe('24.7K')
-    expect(SOCIAL_PROOF.combinedAudience).toBe('73K+')
+    expect(PROOF_METRICS_VERIFIED_AT).toBe('November 29, 2026')
+    expect(SOCIAL_PROOF_VERIFIED_AT).toBe('November 29, 2026')
+    expect(SOCIAL_PROOF.instagram.audience).toBe('36.4K')
+    expect(SOCIAL_PROOF.tiktok.audience).toBe('13.7K')
+    expect(SOCIAL_PROOF.youtube.audience).toBe('24.6K')
+    expect(SOCIAL_PROOF.combinedAudience).toBe('74K+')
   })
 
   it('keeps the machine-readable proof snapshot synchronized', () => {
@@ -63,8 +65,8 @@ describe('public content data freshness', () => {
       fs.readFileSync(path.join(process.cwd(), 'public/ai-data.json'), 'utf8'),
     )
 
-    expect(publicData.last_verified).toBe('2026-10-04')
-    expect(publicData.verified_proof.social.verified_at).toBe('2026-10-17')
+    expect(publicData.last_verified).toBe('2026-11-29')
+    expect(publicData.verified_proof.social.verified_at).toBe('2026-11-29')
     const social = publicData.verified_proof.social
     expect(social.youtube.subscribers).toBe(SOCIAL_PROOF.youtube.audience)
     expect(social.youtube.views).toBe(SOCIAL_PROOF.youtube.activity)
@@ -83,7 +85,14 @@ describe('public content data freshness', () => {
     expect(publicData.verified_proof.social.combined_audience).toBe(
       SOCIAL_PROOF.combinedAudience,
     )
-    expect(publicData.proof_inventory.community_voices).toBe(242)
+    expect(publicData.proof_inventory.community_voices).toBe(
+      new Set(communityComments.map(({ handle }) => handle.toLowerCase())).size,
+    )
+    expect(publicData.proof_inventory.client_notes).toBe(clientNotes.length)
+    expect(publicData.proof_inventory.named_client_authors).toBe(clientNoteAuthorCount)
+    expect(publicData.proof_inventory.current_client_case_studies).toBe(
+      CASE_STUDIES.filter((study) => !(FORMER_CLIENT_SLUGS as readonly string[]).includes(study.slug)).length,
+    )
     expect(publicData.proof_inventory.published_case_studies).toBe(
       CASE_STUDIES.length,
     )

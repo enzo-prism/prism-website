@@ -212,7 +212,7 @@ export function AppBento() {
           <TileLabel icon={Bell}>Notifications</TileLabel>
           <TileCopy
             title="know when an inquiry arrives."
-            body="A few a week at most: new leads, wins like a new Google ranking, a Monday summary, and your monthly report. None arrive overnight."
+            body="Choose alerts for new leads, wins like a new Google ranking, a Monday summary, and your monthly report. None arrive overnight."
           />
           <AppArm aria-hidden className={cn(styles.bentoAlertStack, 'pt-8')}>
             {ALERTS.map(({ icon: Icon, tone, title, time, body }, index) => (

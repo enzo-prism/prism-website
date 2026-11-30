@@ -18,7 +18,7 @@ import { SpotlightCard } from "@/components/prism/spotlight-card"
 import { ServiceSchema } from "@/components/schema-markup"
 import ScrollToTop from "@/components/scroll-to-top"
 import { Card } from "@/components/ui/card"
-import { CASE_STUDIES } from "@/lib/case-study-data"
+import { CURRENT_CASE_STUDIES } from "@/components/case-studies/work-index"
 import { buildRouteMetadata } from "@/lib/seo/metadata"
 import { WAITLIST_CTA, WAITLIST_FOCUS_HREFS } from "@/lib/waitlist"
 
@@ -178,15 +178,15 @@ const faqItems = [
 ]
 
 function getDentalCaseStudies() {
-  const prioritySlugs = ["dr-christopher-wong", "mataria-dental-group", "exquisite-dentistry", "wine-country-root-canal"]
+  const prioritySlugs = ["dr-christopher-wong", "waikiki-dental", "exquisite-dentistry", "wine-country-root-canal"]
 
   const priority = prioritySlugs
-    .map((slug) => CASE_STUDIES.find((study) => study.slug === slug))
-    .filter((study): study is (typeof CASE_STUDIES)[number] => Boolean(study))
+    .map((slug) => CURRENT_CASE_STUDIES.find((study) => study.slug === slug))
+    .filter((study): study is (typeof CURRENT_CASE_STUDIES)[number] => Boolean(study))
 
-  const fallback = CASE_STUDIES.filter((study) => study.segments.includes("dental")).slice(0, 4)
+  const fallback = CURRENT_CASE_STUDIES.filter((study) => study.segments.includes("dental")).slice(0, 4)
 
-  const unique = new Map<string, (typeof CASE_STUDIES)[number]>()
+  const unique = new Map<string, (typeof CURRENT_CASE_STUDIES)[number]>()
   for (const study of [...priority, ...fallback]) unique.set(study.slug, study)
 
   return Array.from(unique.values()).slice(0, 4)

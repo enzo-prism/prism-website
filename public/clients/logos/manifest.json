@@ -247,19 +247,6 @@
     "notes": "Dental Strategies lockup (gold/navy tooth-and-arrow mark, wordmark, \"Excellence, Integrity, Purpose\"), cropped from the site OG image (also its JSON-LD logo) and keyed to white. Vectorized."
   },
   {
-    "slug": "mataria-dental-group",
-    "name": "Mataria Dental Group",
-    "file": "/clients/logos/mataria-dental-group.png",
-    "format": "png",
-    "width": 179,
-    "height": 160,
-    "aspect": 1.12,
-    "kind": "lockup",
-    "source": "https://cdn.prod.website-files.com/64ff25181db50001b3ac9d15/64ff64115d791e6cc5aa6a25_LG_Mataria_7_Branco.png",
-    "quality": "ok",
-    "notes": "MDG monogram with wireframe implant + \"Mataria Dental Group\" from the white (\"Branco\") logo PNG. The thin wireframe softens at small sizes, so it stays PNG."
-  },
-  {
     "slug": "waikiki-dental",
     "name": "Waikiki Dental",
     "file": "/clients/logos/waikiki-dental.png",
