@@ -51,11 +51,13 @@ export function ClientLogo({
   const nameClass =
     'whitespace-nowrap text-[15px] font-medium leading-none tracking-[-0.025em]'
 
+  const heightStyle = maxHeight === 56 ? undefined : { height: maxHeight }
+
   if (!logo.file) {
     return (
       <span
-        className={cn('inline-flex shrink-0 items-center', nameClass, className)}
-        style={{ height: maxHeight }}
+        className={cn('prism-logo-item', nameClass, className)}
+        style={heightStyle}
       >
         {logo.name}
       </span>
@@ -71,8 +73,8 @@ export function ClientLogo({
     <span
       role="img"
       aria-label={logo.name}
-      className={cn('inline-flex shrink-0 items-center gap-2.5', className)}
-      style={{ height: maxHeight }}
+      className={cn('prism-logo-item', className)}
+      style={heightStyle}
     >
       {logo.withName ? (
         <span aria-hidden="true" className={cn('order-2', nameClass)}>
@@ -81,13 +83,12 @@ export function ClientLogo({
       ) : null}
       <span
         aria-hidden="true"
-        className="block bg-current"
+        className="prism-logo-mask"
         style={
           {
             width: box.width,
             height: box.height,
-            WebkitMask: `url("${logo.file}") center / contain no-repeat`,
-            mask: `url("${logo.file}") center / contain no-repeat`,
+            '--logo-mask': `url("${logo.file}")`,
           } as CSSProperties
         }
       />

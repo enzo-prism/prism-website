@@ -39,12 +39,59 @@ function buildSitemapEntry(route: StaticRouteInput): MetadataRoute.Sitemap[numbe
   return entry
 }
 
+// Truthful last-modified dates for static indexable routes (updated on real
+// content/markup releases; never generated from `new Date()` per request).
+const STATIC_ROUTE_LASTMOD: Record<string, string> = {
+  "/": "2026-11-30",
+  "/about": "2026-11-25",
+  "/pricing": "2026-11-25",
+  "/waitlist": "2026-11-30",
+  "/faq": "2026-11-25",
+  "/services": "2026-11-25",
+  "/website-design": "2026-11-30",
+  "/content": "2026-11-30",
+  "/ads": "2026-11-30",
+  "/aeo": "2026-11-30",
+  "/app": "2026-11-29",
+  "/chatgpt-ads": "2026-11-25",
+  "/local-listings": "2026-11-25",
+  "/seo": "2026-11-25",
+  "/seo/audit": "2026-11-25",
+  "/proof": "2026-11-30",
+  "/wall-of-love": "2026-11-25",
+  "/case-studies": "2026-11-29",
+  "/blog": "2026-11-30",
+  "/privacy-policy": "2026-11-09",
+  "/terms-of-service": "2026-11-09",
+  "/why-dental-practices-love-prism": "2026-11-30",
+  "/why-consulting-companies-love-prism": "2026-11-25",
+  "/why-local-shop-owners-love-prism": "2026-11-29",
+  "/why-nonprofits-love-prism": "2026-11-25",
+  "/why-online-community-founders-love-prism": "2026-11-25",
+  "/dental-website": "2026-11-29",
+  "/dental-practice-seo-expert": "2026-11-25",
+  "/custom-email-for-dental-practices": "2026-11-29",
+  "/dental-photography": "2026-11-25",
+  "/dental-photography/before-after": "2026-11-25",
+  "/dental-photography/office-team": "2026-11-25",
+  "/google/dental-ads": "2026-11-25",
+  "/google/dental-patient-forms": "2026-11-25",
+  "/facebook-ads-for-dentists": "2026-11-29",
+  "/tiktok-ads-for-dentists": "2026-11-29",
+  "/ai-agents/dental": "2026-11-25",
+  "/local-seo-agency": "2026-11-25",
+}
+
 function segmentRoutes(base: string): StaticRouteInput[] {
-  return INDEXABLE_STATIC_ROUTES.map((route) => ({
-    url: route === "/" ? base : `${base}${route}`,
-    changeFrequency: route === "/pricing" ? "weekly" : "monthly",
-    priority: 0.75,
-  }))
+  return INDEXABLE_STATIC_ROUTES.map((route) => {
+    const mod = STATIC_ROUTE_LASTMOD[route]
+    return {
+      url: route === "/" ? base : `${base}${route}`,
+      changeFrequency: route === "/pricing" ? "weekly" : "monthly",
+      priority: 0.75,
+      lastModified: mod ? new Date(`${mod}T00:00:00.000Z`) : undefined,
+    }
+  })
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -53,12 +100,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Case study detail pages
   for (const study of CASE_STUDIES) {
     const lastMod =
-      study.structured?.dateModified || study.structured?.datePublished
+      study.structured?.dateModified ||
+      study.structured?.datePublished ||
+      "2026-11-25"
     routes.push({
       url: `${baseOrigin}/case-studies/${study.slug}`,
       changeFrequency: "monthly",
       priority: 0.7,
-      lastModified: lastMod ? new Date(lastMod) : undefined,
+      lastModified: new Date(
+        lastMod.includes("T") ? lastMod : `${lastMod}T00:00:00.000Z`,
+      ),
     })
   }
 

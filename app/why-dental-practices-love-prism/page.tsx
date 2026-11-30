@@ -623,6 +623,9 @@ export default function DentalPracticesPage() {
           title="start with the patient action."
           links={[
             { label: "Dental Google Ads", href: "/google/dental-ads" },
+            { label: "Dental photography", href: "/dental-photography" },
+            { label: "AI phone agents for dentists", href: "/ai-agents/dental" },
+            { label: "Choosing a dental SEO consultant", href: "/blog/how-to-choose-seo-consultant-for-dentists" },
             { label: "Dr. Wong’s practice transition", href: "/case-studies/dr-christopher-wong" },
           ]}
         />

@@ -697,6 +697,8 @@ export default function AdsPage() {
           links={[
             { label: "Missing inquiries guide", href: "/blog/website-traffic-no-inquiries" },
             { label: "Dental Google Ads worksheet", href: "/google/dental-ads" },
+            { label: "ChatGPT Ads strategy", href: "/chatgpt-ads" },
+            { label: "Google Ads acquisition playbook", href: "/blog/google-ads-ai-smb-acquisition-playbook" },
             { label: "Google Ads destination fix", href: "/blog/google-ads-destination-not-working" },
           ]}
         />

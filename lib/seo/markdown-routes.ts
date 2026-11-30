@@ -1,4 +1,9 @@
-import { isRouteIndexable } from "@/lib/seo/search-visibility"
+import {
+  LLMS_MACHINE_READABLE_PATHS,
+  NOINDEX_PREFIXES,
+  NOINDEX_ROUTES,
+  isRouteIndexable,
+} from "@/lib/seo/search-visibility"
 
 /**
  * Markdown copies of Prism's pages, for AI agents and answer engines.
@@ -57,6 +62,64 @@ export function markdownRewritePath(target: MarkdownTarget): string {
   return target.kind === "blog"
     ? `/api/blog/${target.slug}/markdown`
     : `/api/markdown${target.path === "/" ? "" : target.path}`
+}
+
+const NOINDEX_ROUTE_SET = new Set<string>(NOINDEX_ROUTES)
+const MACHINE_READABLE_SET = new Set<string>([
+  ...LLMS_MACHINE_READABLE_PATHS,
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/blog/feed.xml",
+])
+
+/**
+ * True when a request asking for `Accept: text/markdown` did not match an
+ * indexable markdown route and is not a known noindex/API/static file path,
+ * so it should be checked for redirects or answered with a Markdown 404.
+ */
+export function shouldUseMarkdownFallback(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, "") || "/"
+  if (clean.startsWith("/api/") || clean === "/api") return false
+  if (clean.startsWith("/_next/")) return false
+  if (MACHINE_READABLE_SET.has(clean)) return false
+  if (NOINDEX_ROUTE_SET.has(clean)) return false
+  if (
+    NOINDEX_PREFIXES.some(
+      (prefix) => clean === prefix || clean.startsWith(`${prefix}/`),
+    )
+  ) {
+    return false
+  }
+  return true
+}
+
+/** Agent-friendly HTTP 404 response formatted in Markdown. */
+export function markdownNotFoundResponse(pathname: string): Response {
+  const safePath = pathname.startsWith("/") ? pathname : `/${pathname}`
+  const body = [
+    "# 404: Page not found",
+    "",
+    `The requested path \`${safePath}\` does not exist on Prism (https://www.design-prism.com).`,
+    "",
+    "Use these canonical starting points instead:",
+    "",
+    "- [Homepage](https://www.design-prism.com/)",
+    "- [Reading guide for AI assistants and agents (llms.txt)](https://www.design-prism.com/llms.txt)",
+    "- [Company facts snapshot (ai-data.json)](https://www.design-prism.com/ai-data.json)",
+    "- [Full sitemap](https://www.design-prism.com/sitemap.xml)",
+    "",
+  ].join("\n")
+
+  return new Response(body, {
+    status: 404,
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "X-Robots-Tag": "noindex, follow",
+      Vary: "Accept",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+    },
+  })
 }
 
 /**

@@ -113,6 +113,45 @@ const CALLOUT_STYLES = {
 export const MDXComponents = {
   // Typography components
   a: MDXAnchor,
+  table: ({ className, children, ...props }: React.TableHTMLAttributes<HTMLTableElement>) => (
+    <div className="my-8 overflow-x-auto rounded-2xl border border-white/[0.08] bg-card">
+      <table
+        {...props}
+        className={cn("my-0! w-full border-collapse text-left text-[14.5px] leading-6", className)}
+      >
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ className, children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <thead
+      {...props}
+      className={cn("border-b border-white/[0.08] bg-white/[0.03] text-foreground", className)}
+    >
+      {children}
+    </thead>
+  ),
+  tbody: ({ className, children, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <tbody {...props} className={cn("divide-y divide-white/[0.06]", className)}>
+      {children}
+    </tbody>
+  ),
+  th: ({ className, children, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+    <th
+      {...props}
+      className={cn("px-4 py-3 text-left font-medium text-foreground", className)}
+    >
+      {children}
+    </th>
+  ),
+  td: ({ className, children, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+    <td
+      {...props}
+      className={cn("px-4 py-3 align-top text-muted-foreground", className)}
+    >
+      {children}
+    </td>
+  ),
   Lead: ({ children, className }: { children: ReactNode; className?: string }) => (
     <p className={cn("text-[1.2em] leading-[1.6] tracking-[-0.015em] text-foreground", className)}>
       {children}

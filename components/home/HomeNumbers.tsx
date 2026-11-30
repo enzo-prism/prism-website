@@ -40,7 +40,7 @@ export default function HomeNumbers() {
               <Link
                 data-home-stat=""
                 href={stat.href}
-                className="group/stat relative flex h-full flex-col gap-4 p-5 transition-colors hover:bg-white/[0.025] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:p-8"
+                className="group/stat prism-stat-link"
               >
                 <HomeCountUp
                   value={stat.value}

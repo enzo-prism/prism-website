@@ -118,7 +118,10 @@ export async function renderPost(slug: string, options?: RenderPostOptions) {
   }
 
   try {
-    const { default: rehypeSlug } = await import("rehype-slug")
+    const [{ default: rehypeSlug }, { default: remarkGfm }] = await Promise.all([
+      import("rehype-slug"),
+      import("remark-gfm"),
+    ])
     // Use MDXRemote for secure rendering
     return (
       <MDXRemote 
@@ -132,7 +135,7 @@ export async function renderPost(slug: string, options?: RenderPostOptions) {
           // default (true) to keep eval/Function/require-style code out.
           blockJS: false,
           mdxOptions: {
-            remarkPlugins: [],
+            remarkPlugins: [remarkGfm],
             rehypePlugins: [rehypeSlug],
             development: process.env.NODE_ENV === 'development',
             // More forgiving JSX parsing

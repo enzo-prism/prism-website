@@ -2,7 +2,10 @@ import type { NextRequest } from "next/server"
 
 import { canonicalUrl } from "@/lib/canonical"
 import { htmlPageToMarkdown } from "@/lib/html-to-markdown"
-import { isMarkdownPagePath } from "@/lib/seo/markdown-routes"
+import {
+  isMarkdownPagePath,
+  markdownNotFoundResponse,
+} from "@/lib/seo/markdown-routes"
 
 /**
  * Markdown copy of an indexable page: `/api/markdown/<path>` (the homepage
@@ -20,7 +23,7 @@ export async function GET(
   const { path: segments } = await params
   const pagePath = segments?.length ? `/${segments.join("/")}` : "/"
   if (!isMarkdownPagePath(pagePath)) {
-    return new Response("No markdown copy for this path", { status: 404 })
+    return markdownNotFoundResponse(pagePath)
   }
 
   const pageUrl = new URL(pagePath, request.nextUrl.origin)
@@ -32,8 +35,11 @@ export async function GET(
       cache: "no-store",
     })
     if (!response.ok) {
+      if (response.status === 404) {
+        return markdownNotFoundResponse(pagePath)
+      }
       return new Response(`Page returned ${response.status}`, {
-        status: response.status === 404 ? 404 : 502,
+        status: 502,
       })
     }
     html = await response.text()
@@ -49,7 +55,10 @@ export async function GET(
       // A copy for agents: keep it out of search, credit the HTML page.
       "X-Robots-Tag": "noindex, follow",
       Link: `<${canonical}>; rel="canonical"`,
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      Vary: "Accept",
+      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      "CDN-Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Vercel-CDN-Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },
   })
 }

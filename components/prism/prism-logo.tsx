@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
  * on-site mark (header, footer, closing CTA, intake pass, blog, about).
  */
 const MARK_SRC = '/brand/prism-mark.png'
-const MARK_WIDTH = 360
-const MARK_HEIGHT = 314
+const MARK_WIDTH = 64
+const MARK_HEIGHT = 56
 
 type PrismMarkProps = {
   className?: string
@@ -40,7 +40,6 @@ export function PrismMark({ className, title, priority = false }: PrismMarkProps
         width={MARK_WIDTH}
         height={MARK_HEIGHT}
         priority={priority}
-        sizes="64px"
         draggable={false}
         className="pointer-events-none block h-auto w-[72%] select-none"
       />

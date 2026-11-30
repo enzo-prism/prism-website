@@ -391,6 +391,8 @@ export default function ContentOsPage() {
           title="five launch films for Mach 1."
           links={[
             { label: "See the Mach 1 launch", href: "/case-studies/mach-1" },
+            { label: "Content that converts", href: "/blog/content-that-converts-give-away-secrets-sell-implementation" },
+            { label: "One video to SEO flywheel", href: "/blog/from-one-video-to-seo-flywheel" },
             { label: "Discuss your content", href: "/waitlist?focus=content" },
           ]}
         />

@@ -1,5 +1,6 @@
 import { canonicalUrl } from '@/lib/canonical'
 import { getPost, getPostMarkdownSource } from '@/lib/mdx-data'
+import { markdownNotFoundResponse } from '@/lib/seo/markdown-routes'
 
 export const revalidate = 3600
 
@@ -14,7 +15,7 @@ export async function GET(
   ])
 
   if (!post || !markdownSource) {
-    return new Response('Blog post not found', { status: 404 })
+    return markdownNotFoundResponse(`/blog/${slug}`)
   }
 
   return new Response(markdownSource, {
@@ -24,7 +25,10 @@ export async function GET(
       // Keep source copies readable without competing with the HTML article.
       'X-Robots-Tag': 'noindex, follow',
       Link: `<${canonicalUrl(post.frontmatter.canonical || `/blog/${slug}`)}>; rel="canonical"`,
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      Vary: 'Accept',
+      'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+      'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Vercel-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
     },
   })
 }

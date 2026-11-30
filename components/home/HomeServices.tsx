@@ -52,17 +52,11 @@ export default function HomeServices() {
               style={
                 { '--band': PRISM_SERVICE_BANDS[service.id] } as CSSProperties
               }
-              className="group/row relative isolate overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[border-color,scale] duration-(--dur-ui) ease-(--ease-out) focus-within:border-white/[0.16] hover:border-white/[0.16] active:scale-[0.99] motion-reduce:active:scale-100"
+              className="group/row prism-service-row"
             >
               {/* The band's tint, strongest at the edge it comes from. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_oklch,var(--band)_13%,transparent),transparent_62%)] opacity-70 transition-opacity duration-(--dur-ui) ease-(--ease-out) group-hover/row:opacity-100"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-4 left-0 w-[3px] origin-center scale-y-[0.72] rounded-r-full bg-(--band) shadow-[0_0_18px_color-mix(in_oklch,var(--band)_55%,transparent)] transition-transform duration-(--dur-sheet) ease-(--ease-drawer) group-hover/row:scale-y-100 motion-reduce:transition-none"
-              />
+              <span aria-hidden="true" className="prism-service-tint" />
+              <span aria-hidden="true" className="prism-service-bar" />
 
               <div className="grid gap-x-8 gap-y-2 px-5 py-5 sm:px-7 sm:py-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_auto] md:items-center">
                 <div className="flex items-center gap-3.5">
@@ -100,10 +94,7 @@ export default function HomeServices() {
                   </p>
                 </div>
 
-                <span
-                  aria-hidden="true"
-                  className="hidden size-11 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-muted-foreground transition-[background-color,border-color,color] duration-(--dur-ui) ease-(--ease-out) group-hover/row:border-white/20 group-hover/row:bg-white/[0.07] group-hover/row:text-foreground md:grid"
-                >
+                <span aria-hidden="true" className="prism-service-arrow">
                   <ArrowUpRight className="size-[18px] transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5" />
                 </span>
               </div>

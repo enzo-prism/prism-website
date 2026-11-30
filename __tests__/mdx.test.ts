@@ -3,6 +3,10 @@ jest.mock('rehype-slug', () => ({
   __esModule: true,
   default: () => (tree: unknown) => tree,
 }), { virtual: true })
+jest.mock('remark-gfm', () => ({
+  __esModule: true,
+  default: () => (tree: unknown) => tree,
+}), { virtual: true })
 
 import BlogPostPage, { generateMetadata } from '../app/blog/[slug]/page'
 import { renderPost } from '../lib/mdx'

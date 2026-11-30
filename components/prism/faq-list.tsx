@@ -37,7 +37,7 @@ export function FaqList({ items, name, defaultOpen, className }: FaqListProps) {
           open={index === defaultOpen ? true : undefined}
           className="prism-faq group/faq border-b border-white/[0.08]"
         >
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-left text-[17px] font-medium tracking-[-0.01em] text-foreground transition-colors hover:text-foreground/85 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+          <summary className="prism-faq-summary">
             {item.question}
             <ChevronDown
               aria-hidden="true"

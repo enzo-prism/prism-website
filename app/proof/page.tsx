@@ -386,8 +386,8 @@ export default function ProofPage() {
                       </li>
                     ))}
                   </ol>
-                  <TextLink href="/prism-flywheel" className="mt-4">
-                    Explore the Prism Flywheel
+                  <TextLink href="/blog/prism-flywheel-skyrocket-brick-and-mortar-growth" className="mt-4">
+                    Read the Prism Flywheel guide
                   </TextLink>
                 </Card>
               </div>

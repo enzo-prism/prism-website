@@ -505,6 +505,8 @@ export default function WebsiteDesignPage() {
           links={[
             { label: "Olympic Bootworks walkthrough", href: "/case-studies/olympic-bootworks#walkthrough" },
             { label: "Canary Cove estate", href: "/case-studies/canary-cove" },
+            { label: "AI-powered SEO flywheel", href: "/blog/turning-your-website-into-an-ai-powered-seo-flywheel" },
+            { label: "Lovable AI review for owners", href: "/blog/lovable-ai-review-business-owners" },
           ]}
         />
         <ServiceSiblings current="website" />

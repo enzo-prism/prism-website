@@ -71,8 +71,18 @@ describe("markdown copy routes", () => {
     ).toBe("https://www.design-prism.com/api/markdown/aeo")
     expect(rewriteOf(proxy(requestFor("https://www.design-prism.com/aeo", "text/html")))).toBeNull()
     expect(
+      proxy(requestFor("https://www.design-prism.com/aeo", "text/html")).headers.get("vary"),
+    ).toContain("Accept")
+    expect(
       rewriteOf(proxy(requestFor("https://www.design-prism.com/refer", "text/markdown"))),
     ).toBeNull()
+    expect(
+      rewriteOf(proxy(requestFor("https://www.design-prism.com/does-not-exist", "text/markdown"))),
+    ).toBe("https://www.design-prism.com/api/markdown-fallback/does-not-exist")
+    const missingMd = proxy(requestFor("https://www.design-prism.com/does-not-exist.md"))
+    expect(missingMd.status).toBe(404)
+    expect(missingMd.headers.get("content-type")).toContain("text/markdown")
+    expect(missingMd.headers.get("vary")).toBe("Accept")
   })
 
   it("advertises the copy on indexable routes only", () => {
@@ -124,6 +134,26 @@ describe("htmlPageToMarkdown", () => {
   it("decodes entities", () => {
     expect(decodeEntities("a &amp; b &#39;c&#x27; &nbsp;")).toBe("a & b 'c'  ")
   })
+
+  it("preserves data-table sr-only headers/statuses, drops empty bullets, and separates adjacent links", () => {
+    const rich = `<!doctype html><html><head><title>AEO | Prism</title></head><body><main>
+      <a href="/waitlist"><span>Fully booked</span><span>Waitlist open</span></a><a href="#work">See the work</a>
+      <ul><li><img src="/x.png" alt=""/></li><li>Valid item</li></ul>
+      <span role="img" aria-label="Exquisite Dentistry"><span aria-hidden="true"></span></span>
+      <table>
+        <caption class="sr-only">Example question map</caption>
+        <thead><tr><th><span class="sr-only">Question</span></th><th><span class="sr-only">ChatGPT</span></th><th><span class="sr-only">Perplexity</span></th></tr></thead>
+        <tbody><tr><th>dentist open saturday</th><td><span aria-hidden="true">●</span><span class="sr-only">Cited</span></td><td><span aria-hidden="true">○</span><span class="sr-only">Not yet</span></td></tr></tbody>
+      </table>
+    </main></body></html>`
+    const out = htmlPageToMarkdown({ html: rich, url: "https://www.design-prism.com/aeo" })
+    expect(out).toContain("[Fully booked Waitlist open](https://www.design-prism.com/waitlist) [See the work](https://www.design-prism.com/aeo#work)")
+    expect(out).not.toMatch(/^\s*-\s*$/m)
+    expect(out).toContain("- Valid item")
+    expect(out).toContain("Exquisite Dentistry")
+    expect(out).toContain("| Question | ChatGPT | Perplexity |")
+    expect(out).toContain("| dentist open saturday | Cited | Not yet |")
+  })
 })
 
 describe("GET /api/markdown", () => {
@@ -144,6 +174,7 @@ describe("GET /api/markdown", () => {
     expect(response.status).toBe(200)
     expect(response.headers.get("content-type")).toContain("text/markdown")
     expect(response.headers.get("x-robots-tag")).toBe("noindex, follow")
+    expect(response.headers.get("vary")).toBe("Accept")
     expect(response.headers.get("link")).toBe('<https://www.design-prism.com/aeo>; rel="canonical"')
     expect(await response.text()).toContain("[crawler access]")
   })

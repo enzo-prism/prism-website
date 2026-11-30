@@ -134,6 +134,7 @@
     "react-resizable-panels": "latest",
     "recharts": "latest",
     "rehype-slug": "latest",
+    "remark-gfm": "^4.0.1",
     "remark-mdx": "latest",
     "remark-parse": "latest",
     "server-only": "latest",

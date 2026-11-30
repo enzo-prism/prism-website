@@ -909,6 +909,9 @@ export default function AeoPage() {
           links={[
             { label: "Olympic Bootworks walkthrough", href: "/case-studies/olympic-bootworks#walkthrough" },
             { label: "Organic SEO services", href: "/seo" },
+            { label: "ChatGPT Ads strategy", href: "/chatgpt-ads" },
+            { label: "AI phone agents for dentists", href: "/ai-agents/dental" },
+            { label: "Agentic commerce guide", href: "/blog/ai-agents-agentic-commerce-local-business" },
           ]}
         />
         <ServiceSiblings current="aeo" />

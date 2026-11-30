@@ -19,6 +19,22 @@ describe('GlobalSchemaGraph', () => {
     expect(organization.name).toBe('Prism')
     expect(organization.url).toBe('https://www.design-prism.com')
     expect(organization.logo).toContain('prism-logo.jpeg')
+    expect(organization.address).toEqual(
+      expect.objectContaining({
+        '@type': 'PostalAddress',
+        addressRegion: 'CA',
+        addressCountry: 'US',
+      }),
+    )
+    expect(organization.contactPoint).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          email: 'support@design-prism.com',
+        }),
+      ]),
+    )
     expect(organization.sameAs).toEqual(
       expect.arrayContaining([
         'https://www.instagram.com/the_design_prism/',

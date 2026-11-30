@@ -266,11 +266,35 @@ export function GlobalSchemaGraph() {
     ],
     url: 'https://www.design-prism.com',
     logo: 'https://www.design-prism.com/prism-logo.jpeg',
+    email: 'support@design-prism.com',
+    areaServed: ['United States', 'Canada', 'Global'],
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: 'CA',
+      addressCountry: 'US',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'support@design-prism.com',
+        url: 'https://www.design-prism.com/waitlist',
+        availableLanguage: ['English'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@design-prism.com',
+        url: 'https://www.design-prism.com/faq',
+        availableLanguage: ['English'],
+      },
+    ],
     sameAs: [
       'https://www.instagram.com/the_design_prism/',
       'https://www.youtube.com/@the_design_prism',
       'https://www.tiktok.com/@the_design_prism',
       'https://www.linkedin.com/company/web-prism',
+      'https://github.com/enzo-prism',
     ],
     // Prism's four services (Website Design, Content, Ads, AEO) as canonical offers so
     // AI/search engines see the core products. Values come from

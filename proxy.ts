@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { detectCrawler, formatCrawlerLog } from "@/lib/ai-crawlers";
 import {
+  markdownNotFoundResponse,
   markdownRewritePath,
   markdownTargetForPage,
   prefersMarkdown,
   resolveMarkdownRequest,
+  shouldUseMarkdownFallback,
 } from "@/lib/seo/markdown-routes";
 
 const CANONICAL_HOSTNAME = "www.design-prism.com";
@@ -62,18 +64,31 @@ export function proxy(request: NextRequest) {
 
   // Markdown copies for agents: /<path>.md, or Accept: text/markdown on the
   // page URL itself (lib/seo/markdown-routes.ts).
+  const wantsMarkdown = prefersMarkdown(request.headers.get("accept"));
   const markdownTarget =
     resolveMarkdownRequest(url.pathname) ??
-    (prefersMarkdown(request.headers.get("accept"))
-      ? markdownTargetForPage(url.pathname)
-      : null);
+    (wantsMarkdown ? markdownTargetForPage(url.pathname) : null);
   if (markdownTarget) {
     return NextResponse.rewrite(
       new URL(markdownRewritePath(markdownTarget), url.origin),
     );
   }
 
+  // Unknown `.md` paths return an agent-friendly Markdown 404 directly.
+  if (url.pathname.endsWith(".md")) {
+    return markdownNotFoundResponse(url.pathname);
+  }
+
+  // Unknown non-noindex paths requested with Accept: text/markdown check for
+  // redirects first and otherwise answer with an HTTP 404 Markdown body.
+  if (wantsMarkdown && shouldUseMarkdownFallback(url.pathname)) {
+    return NextResponse.rewrite(
+      new URL(`/api/markdown-fallback${url.pathname}`, url.origin),
+    );
+  }
+
   const response = NextResponse.next();
+  response.headers.append("Vary", "Accept");
   if (url.pathname === "/blog" && shouldNoindexBlogIndex(url.searchParams)) {
     response.headers.set("X-Robots-Tag", "noindex, follow");
   }

@@ -65,7 +65,7 @@ export function OwnerDecision({
           {visual ? (
             <div className="min-w-0">{visual}</div>
           ) : (
-            <div className="flex shrink-0 flex-wrap gap-2.5">
+            <div className="flex min-w-0 flex-wrap gap-2.5 lg:max-w-[38rem] lg:justify-end">
               {links.map((link) => (
                 <TrackedLink
                   key={link.href}

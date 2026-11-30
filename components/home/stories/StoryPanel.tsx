@@ -43,59 +43,17 @@ type StoryPanelProps = {
   total: number
 }
 
-/** iOS-style status bar drawn in one scalable SVG (time, signal, battery). */
+/** iOS-style status bar (time, signal, battery). */
 function PhoneStatusBar() {
   return (
-    <svg
-      viewBox="0 0 390 44"
+    <img
+      src="/icons/phone-status-bar.svg"
+      alt=""
       aria-hidden="true"
-      className={cn(styles.phoneStatus, 'text-white')}
-    >
-      <text
-        x="46"
-        y="29"
-        fill="currentColor"
-        fontSize="15"
-        fontWeight="600"
-        letterSpacing="-0.2"
-        className="font-sans"
-      >
-        9:41
-      </text>
-      <g fill="currentColor">
-        <rect x="297" y="21.5" width="3" height="6" rx="1" />
-        <rect x="302" y="19" width="3" height="8.5" rx="1" />
-        <rect x="307" y="16.5" width="3" height="11" rx="1" />
-        <rect x="312" y="14" width="3" height="13.5" rx="1" />
-      </g>
-      <rect
-        x="322.5"
-        y="14.5"
-        width="23"
-        height="12.5"
-        rx="4"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity="0.45"
-      />
-      <rect
-        x="324.5"
-        y="16.5"
-        width="19"
-        height="8.5"
-        rx="2.4"
-        fill="currentColor"
-      />
-      <rect
-        x="347"
-        y="18.5"
-        width="1.8"
-        height="4.5"
-        rx="0.9"
-        fill="currentColor"
-        fillOpacity="0.45"
-      />
-    </svg>
+      width={390}
+      height={44}
+      className={styles.phoneStatus}
+    />
   )
 }
 
@@ -171,10 +129,7 @@ export function StoryPanel({ story, index, total }: StoryPanelProps) {
                 <dd>
                   <ul className="flex flex-wrap gap-1.5">
                     {story.built.map((item) => (
-                      <li
-                        key={item}
-                        className="inline-flex h-7 items-center rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 text-[12px] leading-none text-muted-foreground"
-                      >
+                      <li key={item} className="prism-built-pill">
                         {item}
                       </li>
                     ))}
