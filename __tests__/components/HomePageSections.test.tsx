@@ -145,10 +145,10 @@ describe('ClientPage homepage flow', () => {
       belize?.structured?.results?.[0]?.value ?? 'missing',
     )
     expect(document.body).toHaveTextContent(/Google Search Console/)
-    expect(document.body).toHaveTextContent(/Verified October 4, 2026/)
+    expect(document.body).toHaveTextContent(/Verified November 29, 2026/)
   })
 
-  it('features three client stories, links every live site, shows the logos, and never former clients', () => {
+  it('features three client stories, links to the case-study index, shows the logos, and never former clients', () => {
     render(<ClientPage />)
 
     const work = document.getElementById('work') as HTMLElement
@@ -166,7 +166,7 @@ describe('ClientPage homepage flow', () => {
 
     expect(HOMEPAGE_CASE_STUDIES.slugs).toHaveLength(3)
     expect(
-      within(work).getByRole('link', { name: /see all \d+ live sites/i }),
+      within(work).getByRole('link', { name: /see all \d+ case studies/i }),
     ).toHaveAttribute('href', '/case-studies')
 
     const logos = within(

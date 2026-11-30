@@ -99,7 +99,7 @@ export default function HomeStories() {
         <div className="mt-10 flex justify-center sm:mt-12">
           <TrackedLink
             href={HOMEPAGE_CASE_STUDIES.allWork.href}
-            label="see all live sites"
+            label="see all case studies"
             location="homepage stories"
             className="group/all inline-flex min-h-12 items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-5 text-[15px] font-medium text-foreground transition-[background-color,border-color] duration-(--dur-ui) ease-(--ease-out) hover:border-white/25 hover:bg-white/[0.06] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >

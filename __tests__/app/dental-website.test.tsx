@@ -139,7 +139,8 @@ describe('/dental-website', () => {
     const stills = Array.from(section.querySelectorAll('img')).map((img) =>
       img.getAttribute('src'),
     )
-    expect(stills).toHaveLength(5)
+    expect(stills).toHaveLength(4)
+    expect(within(section).queryByRole('button', { name: /Mataria/i })).toBeNull()
     for (const src of stills) {
       // Frames from the interviews themselves, never the illustrated covers.
       expect(src).toMatch(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]+\/(maxres\d|hq\d)\.jpg$/)

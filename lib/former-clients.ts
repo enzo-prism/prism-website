@@ -11,4 +11,5 @@ export const FORMER_CLIENT_SLUGS = [
   'saorsa-growth-partners',
   'sr4-partners',
   'laguna-beach-dental-arts',
+  'mataria-dental-group',
 ] as const

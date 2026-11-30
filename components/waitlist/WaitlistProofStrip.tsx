@@ -88,7 +88,7 @@ export default function WaitlistProofStrip({ className }: { className?: string }
             <span className="mb-2 block text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[2rem]">
               <HomeCountUp value={SOCIAL_PROOF.combinedAudience} />
             </span>{' '}
-            followers across {channelList}
+            followers and subscribers across {channelList}
           </p>
           <p className="mt-auto pt-3 font-mono text-[11px] leading-4 text-subtle">
             Verified {SOCIAL_PROOF_VERIFIED_AT}

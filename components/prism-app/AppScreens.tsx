@@ -462,7 +462,7 @@ function SummaryScreen({
         id="forms"
         toneName="green"
         icon={<Mail />}
-        label="Forms Submitted"
+        label="Leads"
         period="Last 28 Days"
         value={DEMO_LEAD_TOTAL}
         unit="forms"
@@ -514,7 +514,7 @@ const REPORT_ROWS: ReadonlyArray<{
   change: string
 }> = [
   { icon: <UsersRound />, label: 'Visits', value: 5301, change: '9%' },
-  { icon: <Mail />, label: 'Forms submitted', value: DEMO_LEADS.october.count, change: DEMO_LEADS.october.change },
+  { icon: <Mail />, label: 'Leads', value: DEMO_LEADS.october.count, change: DEMO_LEADS.october.change },
   { icon: <Search />, label: 'Clicks from Google', value: 558, change: '24%' },
   { icon: <Eye />, label: 'Times shown on Google', value: 17298, change: '24%' },
   {
@@ -582,7 +582,7 @@ function ReportScreen() {
 function FormsScreen() {
   return (
     <>
-      <p className={styles.navTitle}>Forms Submitted</p>
+      <p className={styles.navTitle}>Leads</p>
       <div className={cn(styles.card, styles.chartCard)} style={tone('green')}>
         <Segments />
         <Total

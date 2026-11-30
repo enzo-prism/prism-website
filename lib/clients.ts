@@ -127,9 +127,4 @@ export const CLIENTS: ClientInfo[] = [
     href: '/case-studies/leadership-retreat',
     category: 'event',
   },
-  {
-    title: 'Mataria Dental Group',
-    location: 'Torrance, CA',
-    category: 'dentistry',
-  },
 ]

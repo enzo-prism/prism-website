@@ -106,7 +106,7 @@ describe('dated case-study metrics', () => {
       item.url.endsWith('/dr-christopher-wong'),
     )
     expect(wong.abstract).toBe(
-      '+49% Google Search impressions, year over year (Google Search Console: Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026).',
+      '+9% Google Search impressions over 90 days, year over year (Google Search Console: Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026).',
     )
   })
 })

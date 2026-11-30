@@ -163,7 +163,7 @@ export default function WaitlistThankYouPage() {
                   <span className="text-foreground">
                     {SOCIAL_PROOF.combinedAudience}
                   </span>{' '}
-                  followers across {channelList}.
+                  followers and subscribers across {channelList}.
                 </p>
                 <ul className="mt-6 grid gap-2.5 @lg:grid-cols-3">
                   {WAITLIST_SOCIAL_CHANNELS.map((channel) => (

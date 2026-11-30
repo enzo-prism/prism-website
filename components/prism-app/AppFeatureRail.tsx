@@ -22,7 +22,7 @@ import { Marquee } from '@/components/prism/marquee'
  * is structure.
  */
 const FEATURES: ReadonlyArray<{ icon: LucideIcon; label: string }> = [
-  { icon: Mail, label: 'Forms submitted' },
+  { icon: Mail, label: 'Leads' },
   { icon: Bell, label: 'New form alerts' },
   { icon: FileText, label: 'Monthly reports' },
   { icon: Share, label: 'Share as PDF or text' },

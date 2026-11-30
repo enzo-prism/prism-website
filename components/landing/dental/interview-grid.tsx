@@ -18,20 +18,13 @@ export type DentalInterview = {
 /**
  * Dental interviews shown on /dental-website and
  * /why-dental-practices-love-prism. Former-client interviews
- * (lib/former-clients.ts) stay off these proof surfaces, so wCQrUajsnk8 is
- * intentionally omitted.
+ * (lib/former-clients.ts) stay off these proof surfaces.
  */
 export const DENTAL_INTERVIEWS: readonly DentalInterview[] = [
   {
     youtubeId: 'HrksJeYb02Q',
     name: 'Dr. Christopher Wong',
     role: 'Practice owner, Palo Alto',
-    frame: 'maxres3',
-  },
-  {
-    youtubeId: 'WIWxwdZflzo',
-    name: 'Dr. Ahmed Mataria',
-    role: 'Mataria Dental Group',
     frame: 'maxres3',
   },
   {
@@ -60,15 +53,15 @@ type InterviewGridProps = {
 }
 
 /**
- * Bento of real interview stills: the first conversation leads at double
- * size, the rest sit in a 2x2. Each tile opens the interview in a dialog, so
- * nothing loads from YouTube until a visitor presses play.
+ * Four interviews fill one desktop row or two mobile rows. An extra
+ * lead interview can span the first two columns when the roster has five.
+ * The video loads only when a visitor presses play.
  */
 export function InterviewGrid({ interviews, location }: InterviewGridProps) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {interviews.map((interview, index) => {
-        const featured = index === 0
+        const featured = interviews.length === 5 && index === 0
         return (
           <li
             key={interview.youtubeId}

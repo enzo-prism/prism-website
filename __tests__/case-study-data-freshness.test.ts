@@ -20,7 +20,7 @@ const getStudy = (slug: string) => {
 }
 
 describe('case study data freshness', () => {
-  it('keeps the October 4 verified Search Console and GA4 windows exact', () => {
+  it('keeps the November 29 verified Search Console and GA4 windows exact', () => {
     const wong = getStudy('dr-christopher-wong')
     const olympic = getStudy('olympic-bootworks')
     const belize = getStudy('belize-kids-foundation')
@@ -28,29 +28,32 @@ describe('case study data freshness', () => {
     const saorsa = getStudy('saorsa-growth-partners')
 
     expect(wong.structured?.results?.[0]).toMatchObject({
-      value: '+49%',
-      dateRange: 'Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026',
+      value: '+9%',
+      dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
       detail:
-        'Google Search Console: 14,411 impressions grew to 21,426 in the latest complete 90-day year-over-year window.',
+        'Google recorded 17,771 search impressions from August 30 to November 27, 2026, up from 16,254 in the same period in 2025.',
     })
     expect(wong.structured?.story?.result).toContain(
-      'Google Search impressions rose 49% year over year',
+      'Google Search impressions rose 9% year over year',
     )
 
     expect(olympic.structured?.results).toBeUndefined()
 
     expect(belize.structured?.results?.[0]).toMatchObject({
-      value: '+60%',
-      dateRange: 'Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026',
+      value: '+20%',
+      dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
       detail:
-        'Google Search Console: 1,555 impressions grew to 2,490 in the latest complete 90-day year-over-year window.',
+        'Google recorded 1,802 search impressions from August 30 to November 27, 2026, up from 1,498 in the same period in 2025.',
     })
 
     expect(roseville.structured?.results).toBeUndefined()
     expect(saorsa.structured?.results).toBeUndefined()
     expect(wong.structured?.results).toHaveLength(1)
 
-    for (const study of [wong, olympic, belize, roseville, saorsa]) {
+    for (const study of [wong, belize]) {
+      expect(study.structured?.dateModified).toBe('2026-11-29T00:00:00.000Z')
+    }
+    for (const study of [olympic, roseville, saorsa]) {
       expect(study.structured?.dateModified).toBe('2026-10-04T00:00:00.000Z')
     }
   })
@@ -154,7 +157,7 @@ describe('case study data freshness', () => {
     expect(HOMEPAGE_NUMBERS.stats.map((stat) => stat.value)).toEqual([
       getStudy('dr-christopher-wong').structured?.results?.[0]?.value,
       getStudy('belize-kids-foundation').structured?.results?.[0]?.value,
-      '5,310',
+      '8,952',
       String(
         CASE_STUDIES.filter(
           (study) =>

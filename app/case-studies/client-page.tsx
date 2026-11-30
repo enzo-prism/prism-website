@@ -244,7 +244,7 @@ export default function CaseStudiesPage() {
                   </span>
                 </h1>
                 <p className="prism-rise text-lead mt-5 max-w-[40ch] text-pretty text-muted-foreground [--rise-delay:160ms]">
-                  Open any project to inspect the live site and what we shipped.
+                  Open a case study to see what we built and how it works.
                 </p>
                 <div className="prism-rise mt-9 flex flex-col gap-3 sm:flex-row [--rise-delay:240ms]">
                   <WaitlistButton location="case studies hero" size="xl" />
@@ -262,7 +262,7 @@ export default function CaseStudiesPage() {
                   <LedgerCell
                     label="Client stories"
                     value={String(ledger.stories)}
-                    note="Current clients, each with a live site."
+                    note="Published work for current clients."
                     className="border-b border-r border-white/[0.06]"
                   />
                   <LedgerCell
@@ -368,7 +368,7 @@ export default function CaseStudiesPage() {
       />
       <CollectionPageSchema
         name="Prism case studies"
-        description="Live websites and verified results from Prism's current clients across dental, software, founder-led, nonprofit, community, retail, and hospitality work."
+        description="Websites and verified results from Prism's current clients across dental, software, founder-led, nonprofit, community, retail, and hospitality work."
         url={`${SITE}/case-studies`}
         isPartOfId={`${SITE}/#website`}
       />

@@ -56,27 +56,30 @@ export const metadata: Metadata = buildRouteMetadata({
 /* ---- The shift ----------------------------------------------------------- */
 
 // Third-party figures only, each printed with its publisher and date and
-// checked against the primary source on 2026-10-18. They describe the
+// checked against the primary source on 2026-11-29. They describe the
 // market, never a Prism result.
 const SHIFT_STATS = [
   {
     value: '2.5B+',
     label: 'monthly active users of AI Overviews in Google Search',
-    source: 'Google I/O keynote',
-    date: 'May 2026',
+    source: 'Google Search',
+    url: 'https://blog.google/products-and-platforms/products/search/new-controls-website-owners/',
+    date: 'June 2026',
   },
   {
     value: '45%',
     label:
-      'of US consumers used AI tools for local business recommendations, up from 6% a year earlier',
+      'of surveyed US adults used AI tools for local business recommendations in the past year, up from 6% in the previous survey',
     source: 'BrightLocal Local Consumer Review Survey',
+    url: 'https://www.brightlocal.com/research/lcrs-ai-trust/',
     date: 'March 2026',
   },
   {
     value: '8% vs 15%',
     label:
-      'of Google visits included a click on a regular result when an AI summary appeared, versus when none did',
+      'of Google search visits in a US panel in March 2025 led to a regular result, with an AI summary versus without one',
     source: 'Pew Research Center',
+    url: 'https://www.pewresearch.org/short-reads/2025/07/21/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/',
     date: 'July 2025',
   },
 ] as const
@@ -655,7 +658,7 @@ export default function AeoPage() {
                   {stat.label}
                 </p>
                 <p className="mt-auto border-t border-white/[0.08] pt-4 font-mono text-[11px] leading-5 text-subtle">
-                  Source: {stat.source}
+                  <a className="underline underline-offset-2" href={stat.url}>{stat.source}</a>
                   <br />
                   {stat.date}
                 </p>

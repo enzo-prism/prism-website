@@ -156,7 +156,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage: 'https://www.design-prism.com/dr-wong-polaroids.png',
       heroVideoId: 'HrksJeYb02Q',
       datePublished: '2025-01-15T00:00:00.000Z',
-      dateModified: '2026-10-04T00:00:00.000Z',
+      dateModified: '2026-11-29T00:00:00.000Z',
       outcomes: [
         'The M&A transition was supported by a clear, story-driven online presence rather than leaving patients to guess what happened.',
         'The practice now runs on a modern dental website with strong SEO foundations and clean UX.',
@@ -166,13 +166,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       ],
       results: [
         {
-          value: '+49%',
+          value: '+9%',
           label:
-            'Google Search impressions in the latest 90 days, year over year',
+            'Google Search impressions over 90 days, year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026',
+          dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
           detail:
-            'Google Search Console: 14,411 impressions grew to 21,426 in the latest complete 90-day year-over-year window.',
+            'Google recorded 17,771 search impressions from August 30 to November 27, 2026, up from 16,254 in the same period in 2025.',
         },
       ],
       story: {
@@ -181,7 +181,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism rebuilt the patient-facing brand and digital operations: a modern website with clear ownership messaging, strong SEO foundations, aligned local listings and review profiles, and AI-optimized Google campaigns, all reporting into one rhythm.',
         result:
-          'Patients gained a clearer digital handoff, acquisition shifted from passive word-of-mouth to measured active channels, and Google Search impressions rose 49% year over year in the latest complete 90-day window.',
+          'Patients gained a clearer digital handoff, and the practice began tracking its active acquisition channels. Google Search impressions rose 9% year over year in the 90 days ending November 27, 2026.',
       },
       focus: 'Dental M&A handoff',
       scope: 'Website, SEO, ads, AI stack',
@@ -575,16 +575,16 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'belize-kids-foundation',
     segments: ['nonprofit'],
     structured: {
-      dateModified: '2026-10-04T00:00:00.000Z',
+      dateModified: '2026-11-29T00:00:00.000Z',
       results: [
         {
-          value: '+60%',
+          value: '+20%',
           label:
-            'Google Search impressions in the latest 90 days, year over year',
+            'Google Search impressions over 90 days, year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Jul 5-Oct 2, 2025 vs Jul 5-Oct 2, 2026',
+          dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
           detail:
-            'Google Search Console: 1,555 impressions grew to 2,490 in the latest complete 90-day year-over-year window.',
+            'Google recorded 1,802 search impressions from August 30 to November 27, 2026, up from 1,498 in the same period in 2025.',
         },
       ],
       story: {
@@ -593,7 +593,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism built a warm, vivid identity inspired by the Belize landscape, program storytelling that makes impact tangible, multiple giving pathways with clear impact statements, search architecture for donors actively looking for meaningful causes, and analytics across the donation funnel.',
         result:
-          'Giving now feels immediate and concrete instead of abstract, and Google Search impressions rose 60% year over year in the latest complete 90-day window, reaching donors beyond the founder’s personal network.',
+          'Supporters can now choose a program and give directly. Google Search impressions rose 20% year over year in the 90 days ending November 27, 2026.',
       },
     },
   },
@@ -631,18 +631,18 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Children’s Emotional Learning',
     location: 'Los Angeles, CA',
     description:
-      'A character-led home for emotional intelligence, mindfulness, and storytelling tools for children.',
+      'A character-led home for children’s emotional learning. On November 29, 2026, the public site showed a coming-soon page.',
     slug: 'we-are-saplings',
     segments: ['community', 'education'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-11-29T00:00:00.000Z',
       story: {
         situation:
           'Founder Clare Frattarola created We Are Saplings to help children build emotional intelligence through storytelling, mindfulness, and play. The brand needed to make emotional learning feel simple, approachable, and engaging for children and caregivers.',
         approach:
           'Prism built a joyful, character-led website around the Forest of Feelings, Clare’s founder story, and gentle tools that help children name emotions and practice coping skills, with clear paths to explore the brand’s stories and resources.',
         result:
-          'Families and educators can quickly understand how We Are Saplings uses stories and mindfulness to support emotional development, without mistaking it for a location-based preschool.',
+          'The design introduced families and educators to the brand’s stories and mindfulness activities for children.',
       },
     },
   },
@@ -835,13 +835,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/waikiki-dental-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-09-04T00:00:00.000Z',
+      dateModified: '2026-11-29T00:00:00.000Z',
       outcomes: [
         'Waikiki Dental relaunched on a live Next.js site with every call-to-action staying on site at a 3-step request-appointment flow.',
         'Fourteen services organized by category, with dedicated pages for IV sedation, implants, and same-day crowns.',
         'A Pacific Premium design system (Fraunces display serif, Manrope sans, royal Pacific blue, hibiscus coral) with real team photography.',
         'Formspree lead capture with saved drafts, plus Vercel Analytics and GA4 wired from launch day.',
-        'The practice’s 4.9-star reputation across 426 Google reviews is surfaced throughout the site as trust infrastructure.',
+        'The practice website displays its August 24, 2026 snapshot of 426 Google reviews, averaging 4.9 stars.',
       ],
       story: {
         situation:
@@ -849,7 +849,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism rebuilt the site on Next.js with a single source of truth for practice details, hours, services, and reviews; a 3-step Visit, When, Reach booking flow with saved drafts that submits to Formspree; a Pacific Premium design system with real team photography; and analytics wired from launch day.',
         result:
-          'New patients now meet the comfort story first (IV sedation, implants, and same-day crowns up front) and can request an appointment without ever leaving the site. The live site carries the 4.9-star reputation the practice earned across 426 Google reviews.',
+          'New patients now meet the comfort story first (IV sedation, implants, and same-day crowns up front) and can request an appointment without ever leaving the site. The site shows patient reviews alongside the date the practice verified its rating.',
       },
       focus: 'Dental website redesign',
       scope: 'Website, booking flow, local SEO, analytics',
@@ -872,11 +872,11 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/sacramento-dental-medicine-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-09-04T00:00:00.000Z',
+      dateModified: '2026-11-29T00:00:00.000Z',
       outcomes: [
         'Sacramento Dental Medicine relaunched on a live Next.js site with a mobile-first scheduler (visit type, day-part window, contact) and Formspree lead delivery.',
         'A distinct emergency path that routes high-intent visitors to a phone call, not a form.',
-        'A dedicated reviews page built on all 632 Google ratings (4.8 average) with verified distribution and short excerpts.',
+        'A dedicated reviews page shows the practice’s August 24, 2026 snapshot of 632 Google ratings, averaging 4.8 stars, with a rating breakdown and short excerpts.',
         'A Doctors section introducing Dr. Michael Narodovich and Dr. Lucas L. Sheppard, plus a gallery of real Elverta Road office photography alongside clearly labeled atmospheric stand-ins.',
         'Dentist and FAQPage JSON-LD, sitemap discipline, and reduced-motion plus keyboard-accessible controls.',
       ],
@@ -884,7 +884,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         situation:
           'Sacramento Dental Medicine provides modern family, cosmetic, and restorative dentistry in Antelope, including emergency care. The practice needed a site built to turn visits into booked chairs: a scheduler patients can complete on a phone, a fast lane for emergencies, and search fundamentals that hold up on the live domain.',
         approach:
-          'Prism redesigned the site around taking action: a mobile-first scheduler with large tap targets and front-desk-confirmed times, an “in pain? call now” band kept separate from the form flow, four service sections, a reviews page grounded in all 632 Google ratings, a Doctors section for both doctors, and Dentist plus FAQ schema underneath.',
+          'Prism redesigned the site around taking action: a mobile-first scheduler with large tap targets and front-desk-confirmed times, an “in pain? call now” band kept separate from the form flow, four service sections, a reviews page grounded in a dated snapshot of Google ratings, a Doctors section for both doctors, and Dentist plus FAQ schema underneath.',
         result:
           'The redesign is live at sacramentodentalmedicine.com with analytics and lead delivery in place. New patients meet a calm, clinical-premium front door, and the practice owns a review and doctor story it can point every referral to.',
       },

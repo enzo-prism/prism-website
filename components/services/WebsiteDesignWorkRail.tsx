@@ -28,7 +28,7 @@ const BOTTOM_ROW = getClientSites([
   'olympic-bootworks',
   'michael-njo-dds',
   'family-first-smile-care',
-  'we-are-saplings',
+  'town-centre-dental',
 ])
 
 function SiteCard({ site }: { site: ClientSite }) {

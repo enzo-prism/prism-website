@@ -27,7 +27,7 @@ const DESTINATIONS = [
   {
     href: "/case-studies",
     label: "The work",
-    description: "Real client sites, every one live.",
+    description: "Explore the websites we built for our clients.",
     icon: LayoutGrid,
   },
   {

@@ -30,7 +30,7 @@ The repo assumes pnpm; npm/yarn installs will fall out of sync.
 
 ### Social proof data
 
-`lib/proof-metrics.ts` owns the shared social snapshot; keep `public/ai-data.json` aligned. The October 17, 2026 Ayrshare refresh uses `SOCIAL_PROOF_VERIFIED_AT` separately from client-data verification. YouTube subscribers are API-rounded, and channel views differ from the older Studio lifetime measurement. Source details and validation are in [`docs/data-verification-2026-10-04.md`](./docs/data-verification-2026-10-04.md#social-only-refresh--october-17-2026).
+`lib/proof-metrics.ts` owns the shared social snapshot; keep `public/ai-data.json` aligned. Date each social snapshot with `SOCIAL_PROOF_VERIFIED_AT`. YouTube subscribers are API-rounded, and channel views include earlier gaming content. See the [November 29 source counts](./docs/data-verification-2026-11-29.md#social-accounts).
 
 ### Stack guardrails
 

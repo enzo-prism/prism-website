@@ -61,7 +61,7 @@ const handledThemes = [
     bullets: [
       "Google Business Profile optimization and management",
       "Local SEO + AEO to rank in map packs and AI answers",
-      "Consistent listings across 50+ directories (Apple Maps, Yelp, Bing, etc.)",
+      "Consistent listings on Google, Apple Maps, Yelp, and Bing",
     ],
   },
   {
