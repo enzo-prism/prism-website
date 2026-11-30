@@ -136,6 +136,7 @@ export default function HomeCountUp({
   return (
     <span
       ref={ref}
+      data-stat-value={value}
       className={`relative inline-block tabular-nums ${className ?? ''}`}
     >
       <span className="sr-only">{value}</span>

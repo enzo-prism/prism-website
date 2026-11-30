@@ -28,7 +28,8 @@ export async function GET(
   try {
     const response = await fetch(pageUrl, {
       headers: { accept: "text/html" },
-      next: { revalidate: 3600 },
+      // The converted response is CDN-cached below. Read current HTML on a miss.
+      cache: "no-store",
     })
     if (!response.ok) {
       return new Response(`Page returned ${response.status}`, {

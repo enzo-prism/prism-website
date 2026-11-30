@@ -48,7 +48,7 @@ export default function HomeNumbers() {
                 />
                 <span className="text-pretty text-[13px] leading-snug text-muted-foreground sm:text-[14px]">
                   {stat.label}
-                </span>
+                </span>{' '}
                 <span className="mt-auto pt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-subtle">
                   {stat.source}
                 </span>

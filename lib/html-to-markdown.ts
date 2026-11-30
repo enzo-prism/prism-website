@@ -114,6 +114,12 @@ function buildTurndown(baseUrl: string): TurndownService {
     },
   })
 
+  // Animated stats contain separate display and screen-reader copies.
+  turndown.addRule("statValue", {
+    filter: (node) => node.hasAttribute("data-stat-value"),
+    replacement: (_content, node) => ` ${(node as HTMLElement).getAttribute("data-stat-value")} `,
+  })
+
   turndown.addRule("buttons", {
     filter: "button",
     replacement: (content) => {
