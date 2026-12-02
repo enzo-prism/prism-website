@@ -118,22 +118,22 @@ test('priority titles and contextual links are rendered in HTML', async ({
 }, testInfo) => {
   await page.goto('/ads')
   await page
-    .getByRole('link', { name: /check the destination troubleshooting guide/i })
+    .getByRole('link', { name: /Google Ads destination fix/i })
     .locator('..')
     .screenshot({ path: testInfo.outputPath('ads-contextual-link.png') })
   await page
-    .getByRole('link', { name: /check the destination troubleshooting guide/i })
+    .getByRole('link', { name: /Google Ads destination fix/i })
     .click()
   await expect(page).toHaveTitle('Google Ads: destination not working | Prism')
   await page.goto('/services')
   await page
     .getByRole('link', {
-      name: /read how the website, ads, and local presence work together/i,
+      name: /Read the full approach/i,
     })
     .screenshot({ path: testInfo.outputPath('services-contextual-link.png') })
   await page
     .getByRole('link', {
-      name: /read how the website, ads, and local presence work together/i,
+      name: /Read the full approach/i,
     })
     .click()
   await expect(page).toHaveTitle(

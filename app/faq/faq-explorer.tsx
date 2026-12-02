@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Search, X } from 'lucide-react'
 
@@ -43,6 +43,12 @@ function normalize(value: string) {
  */
 export default function FaqExplorer({ topics }: FaqExplorerProps) {
   const [query, setQuery] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+  function clearSearch() {
+    setQuery('')
+    inputRef.current?.focus()
+  }
+
   const inputId = useId()
   const needle = normalize(query)
 
@@ -75,6 +81,7 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
             className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-subtle"
           />
           <Input
+            ref={inputRef}
             id={inputId}
             type="search"
             enterKeyHint="search"
@@ -87,7 +94,7 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
           {query ? (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={clearSearch}
               className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-subtle transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <X aria-hidden="true" className="size-4" />
@@ -158,7 +165,7 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
               return (
                 <li key={topic.id}>
                   <a
-                    href={`#faq-${topic.id}`}
+                    href={visible ? `#faq-${topic.id}` : undefined}
                     aria-disabled={!visible || undefined}
                     className={
                       visible
@@ -187,7 +194,7 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={clearSearch}
                 className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 Clear search

@@ -131,9 +131,9 @@ export function MobileActionBar({
           href={href}
           onClick={onNavigate}
           data-testid="mobile-action-bar-cta"
-          className="group/bar ml-auto inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-primary px-4 text-[14px] font-medium text-primary-foreground transition-[background-color,scale] duration-(--dur-press) ease-(--ease-out) hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]"
+          className="group/bar ml-auto inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl bg-primary px-4 text-[14px] font-medium text-primary-foreground transition-[background-color,scale] duration-(--dur-press) ease-(--ease-out) hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]"
         >
-          <span className="truncate">{label}</span>
+          <span className="py-1 text-center leading-tight">{label}</span>
           <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
         </Link>
       </div>

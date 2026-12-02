@@ -13,6 +13,8 @@ Recent updates introduced:
 - **A header-level "Copy markdown" action** that copies the full post MDX source for AI workflows
 - **Growth-first search curation** (with dental as a strong specialty proof cluster) so only approved posts appear in `/blog`, sitemap, RSS, latest-post APIs, and related-post blocks by default
 
+Long URLs in article text wrap within the reading column on narrow screens.
+
 Use this document when adding posts or customizing the discovery experience.
 
 ---

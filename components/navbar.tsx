@@ -155,7 +155,7 @@ function ServicesMenu({
         Services
       </NavigationMenuTrigger>
       {/* pr-2 evens out the stock content padding (p-2 pr-2.5). */}
-      <NavigationMenuContent className="pr-2">
+      <NavigationMenuContent className="max-h-[calc(100dvh-var(--prism-header-height)-env(safe-area-inset-bottom)-0.5rem)] overflow-y-auto overscroll-contain pr-2">
         <div className="grid w-[min(92vw,640px)] grid-cols-[1.35fr_1fr] gap-2 p-1.5">
           {/* The four services are equal tiles that share the featured
               card's height; "All services" keeps its natural height. */}

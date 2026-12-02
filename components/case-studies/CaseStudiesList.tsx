@@ -142,7 +142,7 @@ export default function CaseStudiesList({
                 className="h-10 gap-2 px-4 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-offset-0"
               >
                 {tab.label}
-                <span className="font-mono text-[11px] tabular-nums text-subtle">
+                <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
                   {tab.count}
                 </span>
               </TabsTrigger>

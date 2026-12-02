@@ -107,7 +107,7 @@ export function WorkCard({
               {host ? (
                 <span
                   className={cn(
-                    'mx-auto max-w-[60%] truncate rounded bg-white/[0.05] px-2 py-px font-mono text-[9px] text-subtle',
+                    'mx-auto max-w-[60%] truncate rounded bg-white/[0.05] px-2 py-px font-mono text-[9px] text-muted-foreground',
                     compact && 'max-sm:hidden',
                   )}
                 >

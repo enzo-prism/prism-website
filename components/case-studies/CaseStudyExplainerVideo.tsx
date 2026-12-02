@@ -380,7 +380,7 @@ export default function CaseStudyExplainerVideo({
               aria-hidden="true"
               className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,oklch(0.63_0.19_295/16%),transparent)] blur-2xl"
             />
-            <div className="grid gap-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
+            <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
               <div
                 ref={playerShellRef}
                 className="border-b border-white/[0.08] bg-background lg:flex lg:flex-col lg:justify-center lg:border-b-0 lg:border-r"
@@ -409,7 +409,7 @@ export default function CaseStudyExplainerVideo({
                   />
                   <div
                     className={cn(
-                      "absolute inset-x-4 top-4 flex items-start justify-between gap-3 transition-[opacity,transform] duration-300",
+                      "pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3 transition-[opacity,transform] duration-300",
                       showStageChrome
                         ? "translate-y-0 opacity-100"
                         : "pointer-events-none -translate-y-2 opacity-0",
@@ -438,7 +438,7 @@ export default function CaseStudyExplainerVideo({
                   ) : null}
                   <div
                     className={cn(
-                      "absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 transition-[opacity,transform] duration-300",
+                      "pointer-events-none absolute inset-x-4 bottom-4 hidden sm:flex items-end justify-between gap-4 transition-[opacity,transform] duration-300",
                       showStageChrome
                         ? "translate-y-0 opacity-100"
                         : "pointer-events-none translate-y-2 opacity-0",
@@ -450,6 +450,7 @@ export default function CaseStudyExplainerVideo({
                   </div>
                 </div>
                 <div className="border-t border-white/[0.08] bg-white/[0.02] px-4 py-4 sm:px-5">
+                  <p className="mb-4 text-base font-semibold leading-snug text-foreground sm:hidden">{video.title}</p>
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                     <div className="flex flex-wrap items-center gap-2">
                       <button
@@ -511,7 +512,7 @@ export default function CaseStudyExplainerVideo({
                           handleSeek(Number(event.target.value))
                         }
                         className={cn(
-                          "h-11 flex-1 cursor-pointer appearance-none rounded-full bg-transparent accent-white focus-visible:outline-hidden",
+                          "h-11 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-transparent accent-white focus-visible:outline-hidden",
                           "[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-white/15",
                           "[&::-webkit-slider-thumb]:mt-[-5px] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-foreground",
                           "[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-white/15",

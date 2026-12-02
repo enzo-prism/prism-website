@@ -108,39 +108,33 @@ function LedgerCell({
   href?: string
   className?: string
 }) {
-  const body = (
-    <>
+  const count = (
+    <HomeCountUp
+      value={value}
+      className="text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl"
+    />
+  )
+  return (
+    <div className={`group/ledger relative p-5 sm:p-6 ${href ? 'transition-colors hover:bg-white/[0.03]' : ''} ${className ?? ''}`}>
       <dt className="text-eyebrow text-subtle">{label}</dt>
       <dd className="mt-3 flex items-baseline justify-between gap-2">
-        <HomeCountUp
-          value={value}
-          className="text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl"
-        />
         {href ? (
-          <ArrowUpRight
-            aria-hidden="true"
-            className="size-4 shrink-0 text-subtle transition-[transform,color] duration-300 group-hover/ledger:-translate-y-0.5 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
-          />
-        ) : null}
+          <Link
+            href={href}
+            aria-label={`${label}: ${value}. ${note}`}
+            className="flex w-full items-baseline justify-between gap-2 after:absolute after:inset-0 focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-ring/50"
+          >
+            {count}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 shrink-0 text-subtle transition-[transform,color] duration-300 group-hover/ledger:-translate-y-0.5 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
+            />
+          </Link>
+        ) : count}
       </dd>
       <dd className="mt-2 text-[13px] leading-5 text-muted-foreground">{note}</dd>
-    </>
+    </div>
   )
-
-  if (href) {
-    return (
-      <div className={className}>
-        <Link
-          href={href}
-          className="group/ledger block h-full p-5 transition-colors hover:bg-white/[0.03] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:p-6"
-        >
-          {body}
-        </Link>
-      </div>
-    )
-  }
-
-  return <div className={`p-5 sm:p-6 ${className ?? ''}`}>{body}</div>
 }
 
 function GalleryClosingTile() {

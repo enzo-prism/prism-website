@@ -181,7 +181,7 @@ export function StoryPanel({ story, index, total }: StoryPanelProps) {
                   <span className="size-2 rounded-full bg-white/15" />
                   <span className="size-2 rounded-full bg-white/15" />
                   <span className="size-2 rounded-full bg-white/15" />
-                  <span className="mx-auto inline-flex max-w-[64%] items-center gap-1.5 truncate rounded-md bg-white/[0.05] px-2.5 py-[3px] font-mono text-[10px] leading-none text-subtle">
+                  <span className="mx-auto inline-flex max-w-[64%] items-center gap-1.5 truncate rounded-md bg-white/[0.05] px-2.5 py-[3px] font-mono text-[10px] leading-none text-muted-foreground">
                     <Lock className="size-2.5 shrink-0" strokeWidth={2} />
                     <span className="truncate">{story.host}</span>
                   </span>

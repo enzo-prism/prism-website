@@ -21,7 +21,7 @@ export const proseClassName = [
   '[&_h5]:mb-3 [&_h5]:mt-8 [&_h5]:text-base',
   '[&_h6]:mb-3 [&_h6]:mt-8 [&_h6]:text-sm [&_h6]:text-muted-foreground',
   // links (MDX CTA buttons opt out with .mdx-cta)
-  '[&_a:not(.mdx-cta)]:font-medium [&_a:not(.mdx-cta)]:text-foreground [&_a:not(.mdx-cta)]:underline [&_a:not(.mdx-cta)]:decoration-white/25 [&_a:not(.mdx-cta)]:decoration-1 [&_a:not(.mdx-cta)]:underline-offset-[5px] [&_a:not(.mdx-cta)]:transition-colors',
+  '[&_a:not(.mdx-cta)]:wrap-anywhere [&_a:not(.mdx-cta)]:font-medium [&_a:not(.mdx-cta)]:text-foreground [&_a:not(.mdx-cta)]:underline [&_a:not(.mdx-cta)]:decoration-white/25 [&_a:not(.mdx-cta)]:decoration-1 [&_a:not(.mdx-cta)]:underline-offset-[5px] [&_a:not(.mdx-cta)]:transition-colors',
   '[&_a:not(.mdx-cta):hover]:decoration-white/70 [&_a:not(.mdx-cta)]:rounded-[2px] [&_a:not(.mdx-cta):focus-visible]:outline-none [&_a:not(.mdx-cta):focus-visible]:ring-[3px] [&_a:not(.mdx-cta):focus-visible]:ring-ring/50',
   // emphasis
   '[&_strong]:font-semibold [&_strong]:text-foreground [&_b]:font-semibold [&_b]:text-foreground [&_em]:text-foreground/90',

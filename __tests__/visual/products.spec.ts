@@ -118,3 +118,12 @@ for (const width of [390, 768, 1280]) {
     ).toBeLessThanOrEqual(1)
   })
 }
+
+test('All services remains reachable in a short desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 380 })
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Main', exact: true })
+  await nav.getByRole('button', { name: 'Services' }).click()
+  await nav.getByRole('link', { name: 'All services' }).click()
+  await expect(page).toHaveURL(/\/services$/)
+})
