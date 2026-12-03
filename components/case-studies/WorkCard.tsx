@@ -52,10 +52,7 @@ export function WorkCard({
   return (
     <Link
       href={`/case-studies/${slug}`}
-      className={cn(
-        'group/work relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-white/[0.18] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
-        className,
-      )}
+      className={cn('group/work prism-work-card', className)}
     >
       <div
         className={cn(

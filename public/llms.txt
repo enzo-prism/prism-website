@@ -139,6 +139,7 @@ Best measured examples (verified November 29, 2026):
 
 ### AI search and visibility
 
+- [SMB website traffic and search benchmark (2026)](https://www.design-prism.com/blog/smb-website-traffic-benchmark-2026)
 - [AI search for dental practices](https://www.design-prism.com/blog/ai-search-for-dental-practice)
 - [How to show up in ChatGPT answers: an AEO playbook](https://www.design-prism.com/blog/how-to-rank-1-chatgpt)
 - [Small business SEO in the AI search era (Google AI Search)](https://www.design-prism.com/blog/google-io-2026-ai-search-small-business-playbook)

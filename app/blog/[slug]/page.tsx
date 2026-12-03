@@ -63,20 +63,49 @@ const formatReadableDate = (value: string) => {
 async function getRelatedPosts(slug: string, category: string): Promise<BlogCardPost[]> {
   const posts = (await getAllPosts()) ?? []
   const topic = getBlogFilterFromCategory(category)
-  const cards = posts
-    .filter((post) => post.slug !== slug)
-    .map((post) => ({
-      slug: post.slug,
-      title: post.title,
-      description: post.description,
-      date: post.date,
-      category: post.category,
-      image: post.image,
-      topic: getBlogFilterFromCategory(post.category),
-    }))
-  const sameTopic = cards.filter((post) => post.topic === topic)
-  const others = cards.filter((post) => post.topic !== topic)
-  return [...sameTopic, ...others].slice(0, 3)
+  const allCards = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    category: post.category,
+    image: post.image,
+    topic: getBlogFilterFromCategory(post.category),
+  }))
+
+  // Use a deterministic circular offset within the same topic so older
+  // evergreen posts receive contextual internal links instead of every post
+  // linking only to the same three newest articles.
+  const sameTopic = allCards.filter((post) => post.topic === topic)
+  const selfIdx = sameTopic.findIndex((post) => post.slug === slug)
+  const orderedSameTopic: typeof allCards = []
+  if (sameTopic.length > 1) {
+    const start = selfIdx >= 0 ? selfIdx : 0
+    for (let offset = 1; offset < sameTopic.length; offset += 1) {
+      const candidate = sameTopic[(start + offset) % sameTopic.length]
+      if (candidate.slug !== slug) orderedSameTopic.push(candidate)
+    }
+  }
+
+  const others = allCards.filter((post) => post.topic !== topic && post.slug !== slug)
+  const crossOffset = Math.max(0, allCards.findIndex((post) => post.slug === slug))
+  const rotatedOthers =
+    others.length > 0
+      ? [...others.slice(crossOffset % others.length), ...others.slice(0, crossOffset % others.length)]
+      : []
+
+  const picks = [...orderedSameTopic.slice(0, 2), ...rotatedOthers.slice(0, 1)]
+  if (picks.length < 3) {
+    const seen = new Set(picks.map((item) => item.slug))
+    for (const item of [...orderedSameTopic, ...rotatedOthers]) {
+      if (!seen.has(item.slug)) {
+        picks.push(item)
+        seen.add(item.slug)
+      }
+      if (picks.length === 3) break
+    }
+  }
+  return picks.slice(0, 3)
 }
 
 type SocialImageCandidate = {

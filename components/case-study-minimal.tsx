@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Archive, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
+import { Archive, ArrowUpRight, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
 
 import CaseStudyExplainerVideo from '@/components/case-studies/CaseStudyExplainerVideo'
 import CaseStudyFacts from '@/components/case-studies/CaseStudyFacts'
@@ -54,6 +55,17 @@ type MinimalCaseStudyPageProps = {
  * published story, outcomes, a facts list, the work highlights, three more current-client
  * stories, and the waitlist close.
  */
+const SERVICE_HUB_LINKS: Record<string, { label: string; href: string }> = {
+  'Website design': { label: 'Website Design', href: '/website-design' },
+  'Website transfer': { label: 'Website Design', href: '/website-design' },
+  'SEO/AEO': { label: 'AEO & AI Search', href: '/aeo' },
+  'Local listing optimization': { label: 'Local Listings', href: '/local-listings' },
+  'Google Ads': { label: 'Paid Ads', href: '/ads' },
+  'Meta ads': { label: 'Paid Ads', href: '/ads' },
+  'LinkedIn ads': { label: 'Paid Ads', href: '/ads' },
+  'Video editing': { label: 'Content', href: '/content' },
+}
+
 export default function MinimalCaseStudyPage({
   slug,
   heroFilm,
@@ -144,6 +156,15 @@ export default function MinimalCaseStudyPage({
   if (facts.length < 4)
     facts.push({ label: 'Location', value: caseStudy.location })
 
+  const serviceHubLinks = Array.from(
+    new Map(
+      workProfile.services
+        .map((service) => SERVICE_HUB_LINKS[service])
+        .filter((link): link is { label: string; href: string } => Boolean(link))
+        .map((link) => [link.href, link]),
+    ).values(),
+  )
+
   return (
     <div className="flex min-h-svh flex-col bg-background">
       <Navbar />
@@ -197,6 +218,26 @@ export default function MinimalCaseStudyPage({
         ) : null}
 
         <CaseStudyFacts facts={getCaseStudyFacts(caseStudy)} />
+
+        {serviceHubLinks.length > 0 ? (
+          <section aria-label="Services delivered" className="prism-container pb-6">
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-card/50 px-5 py-4">
+              <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                Prism services used
+              </span>
+              {serviceHubLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[13px] text-foreground/90 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+                >
+                  {link.label}
+                  <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <CaseStudyWorkHighlights caseStudySlug={caseStudy.slug} />
 

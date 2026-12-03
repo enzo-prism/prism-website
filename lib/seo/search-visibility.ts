@@ -143,6 +143,7 @@ export const INDEXABLE_BLOG_SLUGS = [
   'prism-approach-small-business-growth',
   'prism-flywheel-skyrocket-brick-and-mortar-growth',
   'seo-mystery-beverly-hills-dentist-traffic-from-china',
+  'smb-website-traffic-benchmark-2026',
   'turning-your-website-into-an-ai-powered-seo-flywheel',
   'website-traffic-no-inquiries',
   'who-prism-is-for',

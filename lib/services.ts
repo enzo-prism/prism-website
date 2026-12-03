@@ -7,6 +7,13 @@ import {
 
 export type PrismServiceId = 'website' | 'content' | 'ads' | 'aeo'
 
+export const CANONICAL_SERVICE_SCHEMA_IDS: Record<PrismServiceId, string> = {
+  website: 'website-design',
+  content: 'content',
+  ads: 'paid-ads-service',
+  aeo: 'aeo',
+}
+
 export type PrismService = {
   id: PrismServiceId
   label: string

@@ -25,11 +25,16 @@ import { Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { WaitlistStatus } from '@/components/prism/waitlist-status'
-import { FAQSchema, ServiceSchema } from '@/components/schema-markup'
+import {
+  BreadcrumbSchema,
+  FAQSchema,
+  ServiceSchema,
+} from '@/components/schema-markup'
 import TrackedLink from '@/components/tracked-link'
 import { Button } from '@/components/ui/button'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 import {
+  CANONICAL_SERVICE_SCHEMA_IDS,
   PRISM_SERVICES,
   toServiceCardTitle,
   type PrismServiceId,
@@ -283,9 +288,9 @@ const inlineLinkClassName =
   'group/link inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 export const metadata: Metadata = buildRouteMetadata({
-  titleStem: 'Outsourced marketing team for small business',
+  titleStem: 'Outsourced growth team for small businesses',
   description:
-    'See how a small team scopes website design, content, advertising and search around the customers your business wants to reach.',
+    'See how a small team scopes website design, content, advertising, and AEO around the customers your business wants to reach.',
   path: '/services',
   ogImage: '/prism-opengraph.png',
 })
@@ -572,11 +577,46 @@ export default function ServicesPage() {
           </div>
         </Section>
 
-        {/* Supporting capabilities (crawlable disclosure so the visual canvas stays clean) */}
+        {/* Supporting capabilities + visible industry & specialist paths */}
         <Section aria-labelledby="services-capabilities-heading" className="py-10 sm:py-12">
-          <h2 id="services-capabilities-heading" className="sr-only">
-            everything else supports those four.
-          </h2>
+          <div className="mb-8 rounded-2xl border border-white/[0.08] bg-card/60 p-6 sm:p-8">
+            <p className="text-eyebrow text-subtle">Who we help &amp; specialist paths</p>
+            <h2
+              id="services-capabilities-heading"
+              className="mt-2 text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl"
+            >
+              one senior team across industries and search channels.
+            </h2>
+            <p className="mt-2 max-w-[68ch] text-pretty text-sm leading-6 text-muted-foreground">
+              Prism (Design Prism) builds custom websites, content systems, paid ads, and answer engine optimization (AEO) for independent small businesses. Explore how our system adapts by industry or specialist channel:
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {[
+                { label: 'Dental practices', href: '/why-dental-practices-love-prism' },
+                { label: 'Local shop owners', href: '/why-local-shop-owners-love-prism' },
+                { label: 'Consulting firms', href: '/why-consulting-companies-love-prism' },
+                { label: 'Online communities', href: '/why-online-community-founders-love-prism' },
+                { label: 'Nonprofits', href: '/why-nonprofits-love-prism' },
+                { label: 'SEO systems', href: '/seo' },
+                { label: 'Local SEO agency', href: '/local-seo-agency' },
+                { label: 'SEO audit', href: '/seo/audit' },
+                { label: 'Google Ads for dentists', href: '/google/dental-ads' },
+                { label: 'Prism Proof', href: '/proof' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <TrackedLink
+                    href={link.href}
+                    label={link.label.toLowerCase()}
+                    location="services industry and specialist hub"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[13px] text-foreground/90 transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    {link.label}
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
+          </div>
           <DisclosurePanel
             eyebrow="Capabilities"
             summary="Explore all five supporting capability areas and specialist links"
@@ -681,10 +721,16 @@ export default function ServicesPage() {
         />
       </main>
       <Footer />
+      <BreadcrumbSchema
+        items={[
+          { name: 'Home', url: 'https://www.design-prism.com' },
+          { name: 'Services', url: 'https://www.design-prism.com/services' },
+        ]}
+      />
       {PRISM_SERVICES.map((service) => (
         <ServiceSchema
           key={`service-schema-${service.id}`}
-          serviceId={`services-${service.id}`}
+          serviceId={CANONICAL_SERVICE_SCHEMA_IDS[service.id]}
           name={service.name}
           description={service.description}
           serviceType={SERVICE_SCHEMA_TYPES[service.id]}

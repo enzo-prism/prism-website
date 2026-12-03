@@ -62,7 +62,7 @@ export async function generateMetadata({
         ? `Blog, page ${page}`
         : 'Blog: websites, SEO, ads and AI search',
     description:
-      'Practical lessons on websites, search, AI, ads, and local growth from real Prism work.',
+      'Practical guides on small business website design, local SEO, Google Ads, and AI answer engine optimization (AEO) from real Prism client work.',
     path: buildPageUrl({ category, page }),
     ogImage: '/prism-opengraph.png',
   })

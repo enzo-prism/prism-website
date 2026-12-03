@@ -392,6 +392,14 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         'Students now see clearer program paths for dental assisting, CPR/BLS, radiation safety, infection control, coronal polish, sealants, and N95 fit testing.',
         'The school gained cleaner lead capture, stronger visibility instrumentation, and a practical foundation for ongoing enrollment optimization.',
       ],
+      story: {
+        situation:
+          'Roseville Dental Academy offers hands-on California dental assisting and certification courses, but its previous GoDaddy website limited how clearly prospective students could compare programs, understand schedules, and submit admissions inquiries.',
+        approach:
+          'Prism migrated the school to a custom Next.js admissions platform on Vercel with dedicated course pages, structured student inquiry forms, GA4 conversion tracking, Google Search Console monitoring, Hotjar replays, and an ElevenLabs AI assistant for common enrollment questions.',
+        result:
+          'Prospective students now follow clear program paths from discovery to inquiry across every certification track, and the admissions team works from a measurable web platform that can be updated rapidly as cohorts open.',
+      },
       focus: 'Dental education admissions system',
       scope: 'Website migration, analytics, forms, AI assistant, search setup',
       canonicalUrl:

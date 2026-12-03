@@ -24,7 +24,11 @@ import PricingComparison, {
 } from '@/components/pricing/PricingComparison'
 import PricingHero from '@/components/pricing/PricingHero'
 import PricingPlans, { type PricingPlan } from '@/components/pricing/PricingPlans'
-import { FAQSchema, ServiceSchema } from '@/components/schema-markup'
+import {
+  FAQSchema,
+  ServiceSchema,
+} from '@/components/schema-markup'
+import { CANONICAL_SERVICE_SCHEMA_IDS } from '@/lib/services'
 import TrackedLink from '@/components/tracked-link'
 import { Badge } from '@/components/ui/badge'
 import { getCaseStudyMetric } from '@/lib/case-study-data'
@@ -536,7 +540,7 @@ function PricingStructuredData() {
   return (
     <>
       <ServiceSchema
-        serviceId="pricing-website"
+        serviceId={CANONICAL_SERVICE_SCHEMA_IDS.website}
         name={website.name}
         description={website.description}
         serviceType="Website design"
@@ -550,7 +554,7 @@ function PricingStructuredData() {
         }}
       />
       <ServiceSchema
-        serviceId="pricing-content"
+        serviceId={CANONICAL_SERVICE_SCHEMA_IDS.content}
         name={content.name}
         description={content.description}
         serviceType="Content and social media marketing"
@@ -564,7 +568,7 @@ function PricingStructuredData() {
         }}
       />
       <ServiceSchema
-        serviceId="pricing-ads"
+        serviceId={CANONICAL_SERVICE_SCHEMA_IDS.ads}
         name={ads.name}
         description={ads.description}
         serviceType="Paid advertising management"
@@ -578,7 +582,7 @@ function PricingStructuredData() {
         }}
       />
       <ServiceSchema
-        serviceId="pricing-aeo"
+        serviceId={CANONICAL_SERVICE_SCHEMA_IDS.aeo}
         name={aeo.name}
         description={aeo.description}
         serviceType="Answer engine optimization"

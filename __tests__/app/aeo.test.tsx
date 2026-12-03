@@ -73,6 +73,7 @@ jest.mock('@/components/footer', () => ({
 }))
 
 jest.mock('@/components/schema-markup', () => ({
+  BreadcrumbSchema: () => null,
   ServiceSchema: (props: ServiceSchemaProps) => mockServiceSchema(props),
   FAQSchema: (props: { questions: SchemaQuestion[] }) => mockFaqSchema(props),
 }))

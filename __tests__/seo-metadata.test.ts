@@ -12,8 +12,8 @@ import {
 } from "@/lib/seo/rules"
 
 describe("SEO metadata rules", () => {
-  it("uses compact site-wide metadata budgets", () => {
-    expect(TITLE_MAX_LENGTH).toBe(48)
+  it("uses SERP-aligned site-wide metadata budgets", () => {
+    expect(TITLE_MAX_LENGTH).toBe(60)
     expect(DESCRIPTION_MAX_LENGTH).toBe(155)
   })
 
@@ -49,12 +49,15 @@ describe("SEO metadata rules", () => {
     expect(simplifyTitleStem("local seo agency | prism")).toBe("SEO")
   })
 
-  it("keeps distinguishing words while trimming titles to the compact budget", () => {
+  it("keeps distinguishing words while trimming titles to the SERP budget", () => {
     expect(buildAbsoluteTitle("Paid Ads Management for Small Businesses")).toBe(
       "Paid Ads Management for Small Businesses | Prism",
     )
+    expect(buildAbsoluteTitle("Outsourced marketing team for small businesses")).toBe(
+      "Outsourced marketing team for small businesses | Prism",
+    )
     expect(buildAbsoluteTitle("Local Listing Optimization for Small Businesses")).toBe(
-      "Local Listing Optimization for Small | Prism",
+      "Local Listing Optimization for Small Businesses | Prism",
     )
   })
 

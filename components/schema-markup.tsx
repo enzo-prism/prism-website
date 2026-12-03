@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { CANONICAL_PRICING_OFFERS } from '@/lib/pricing-model'
+import { CANONICAL_SERVICE_SCHEMA_IDS } from '@/lib/services'
 import {
   datedMetricSummary,
   getCaseStudyMetric,
@@ -13,6 +14,8 @@ import {
   schemaImage,
   videoContentUrl as getVideoContentUrl,
 } from '@/lib/schema-helpers'
+
+export { CANONICAL_SERVICE_SCHEMA_IDS }
 
 export const serializeJsonLd = (data: unknown) =>
   JSON.stringify(data)
@@ -162,7 +165,14 @@ export function CaseStudySchema({
       : undefined,
   })
 
-  if (organization && organizationId) {
+  // GlobalSchemaGraph already emits the full canonical Prism Organization node
+  // on every page, so only emit an inline Organization node for third-party
+  // organizations.
+  if (
+    organization &&
+    organizationId &&
+    organizationId !== 'https://www.design-prism.com/#organization'
+  ) {
     schema.push({
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -224,8 +234,25 @@ export function GlobalSchemaGraph() {
       '@type': 'Person',
       '@id': 'https://www.design-prism.com/#founder',
       name: 'Enzo Sison',
+      jobTitle: 'Founder',
       url: 'https://www.design-prism.com/about',
-      sameAs: ['https://www.enzosison.com', 'https://x.com/NosisTheGod'],
+      worksFor: { '@id': 'https://www.design-prism.com/#organization' },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'California Polytechnic State University, San Luis Obispo',
+      },
+      knowsAbout: [
+        'website design and engineering',
+        'local SEO',
+        'answer engine optimization',
+        'dental practice marketing',
+        'paid search and social advertising',
+      ],
+      sameAs: [
+        'https://www.enzosison.com',
+        'https://x.com/NosisTheGod',
+        'https://github.com/enzo-prism',
+      ],
     },
     knowsAbout: [
       'dental practice marketing',
@@ -308,6 +335,12 @@ export function GlobalSchemaGraph() {
         description: CANONICAL_PRICING_OFFERS.website.description,
         availability: 'https://schema.org/LimitedAvailability',
         url: 'https://www.design-prism.com/website-design',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `https://www.design-prism.com/#${CANONICAL_SERVICE_SCHEMA_IDS.website}`,
+          name: CANONICAL_PRICING_OFFERS.website.name,
+          url: 'https://www.design-prism.com/website-design',
+        },
       },
       {
         '@type': 'Offer',
@@ -315,6 +348,12 @@ export function GlobalSchemaGraph() {
         description: CANONICAL_PRICING_OFFERS.content.description,
         availability: 'https://schema.org/LimitedAvailability',
         url: 'https://www.design-prism.com/content',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `https://www.design-prism.com/#${CANONICAL_SERVICE_SCHEMA_IDS.content}`,
+          name: CANONICAL_PRICING_OFFERS.content.name,
+          url: 'https://www.design-prism.com/content',
+        },
       },
       {
         '@type': 'Offer',
@@ -322,6 +361,12 @@ export function GlobalSchemaGraph() {
         description: CANONICAL_PRICING_OFFERS.ads.description,
         availability: 'https://schema.org/LimitedAvailability',
         url: 'https://www.design-prism.com/ads',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `https://www.design-prism.com/#${CANONICAL_SERVICE_SCHEMA_IDS.ads}`,
+          name: CANONICAL_PRICING_OFFERS.ads.name,
+          url: 'https://www.design-prism.com/ads',
+        },
       },
       {
         '@type': 'Offer',
@@ -329,6 +374,12 @@ export function GlobalSchemaGraph() {
         description: CANONICAL_PRICING_OFFERS.aeo.description,
         availability: 'https://schema.org/LimitedAvailability',
         url: 'https://www.design-prism.com/aeo',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `https://www.design-prism.com/#${CANONICAL_SERVICE_SCHEMA_IDS.aeo}`,
+          name: CANONICAL_PRICING_OFFERS.aeo.name,
+          url: 'https://www.design-prism.com/aeo',
+        },
       },
     ],
   }
@@ -500,19 +551,35 @@ export function PersonSchema({
   url,
   sameAs,
 }: PersonSchemaProps) {
+  const isFounder = personId === 'enzo-sison'
   const node = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id':
-      personId === 'enzo-sison'
-        ? 'https://www.design-prism.com/#founder'
-        : schemaEntityId(url, personId),
+    '@id': isFounder
+      ? 'https://www.design-prism.com/#founder'
+      : schemaEntityId(url, personId),
     name,
     jobTitle,
     description,
     image,
     url,
     sameAs,
+    ...(isFounder
+      ? {
+          worksFor: { '@id': 'https://www.design-prism.com/#organization' },
+          alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'California Polytechnic State University, San Luis Obispo',
+          },
+          knowsAbout: [
+            'website design and engineering',
+            'local SEO',
+            'answer engine optimization',
+            'dental practice marketing',
+            'paid search and social advertising',
+          ],
+        }
+      : {}),
   }
 
   return renderJsonLd(node)

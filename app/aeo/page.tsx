@@ -25,8 +25,9 @@ import { InlineWaitlistCta } from '@/components/prism/inline-waitlist-cta'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
-import { FAQSchema, ServiceSchema } from '@/components/schema-markup'
+import { BreadcrumbSchema, FAQSchema, ServiceSchema } from '@/components/schema-markup'
 import { AeoHeroVisual } from '@/components/services/AeoHeroVisual'
+import { AeoReadinessDiagnostic } from '@/components/services/AeoReadinessDiagnostic'
 import {
   ServiceBento,
   type ServiceBentoItem,
@@ -46,9 +47,9 @@ const CANONICAL_URL = 'https://www.design-prism.com/aeo'
 const AEO_OFFER = CANONICAL_PRICING_OFFERS.aeo
 
 export const metadata: Metadata = buildRouteMetadata({
-  titleStem: 'AEO (answer engine optimization)',
+  titleStem: 'AEO agency: answer engine optimization for SMBs',
   description:
-    'AEO for ChatGPT, Google AI Overviews, Gemini, Claude, and Perplexity: crawler access, answer-first pages, consistent listings, and monthly checks.',
+    'AEO (answer engine optimization) for ChatGPT, Google AI Overviews, Gemini, Claude, and Perplexity: crawler access, schema, answer-first pages, and checks.',
   path: '/aeo',
   ogImage: '/prism-opengraph.png',
 })
@@ -859,6 +860,8 @@ export default function AeoPage() {
           </Reveal>
         </Section>
 
+        <AeoReadinessDiagnostic />
+
         <Section aria-labelledby="aeo-playbooks-title">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
             <Reveal>
@@ -924,6 +927,13 @@ export default function AeoPage() {
         />
       </main>
       <Footer />
+      <BreadcrumbSchema
+        items={[
+          { name: 'Home', url: 'https://www.design-prism.com' },
+          { name: 'Services', url: 'https://www.design-prism.com/services' },
+          { name: 'AEO', url: CANONICAL_URL },
+        ]}
+      />
       <ServiceSchema
         serviceId="aeo"
         name="Prism AEO"

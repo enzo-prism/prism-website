@@ -1,4 +1,4 @@
-import { ChevronDown, Instagram } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
@@ -40,7 +40,7 @@ function CommentAttribution({ handle, className }: { handle: string; className?:
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-[13px] font-medium text-foreground/90">{handle}</span>
         <span className="inline-flex items-center gap-1 text-xs text-subtle">
-          <Instagram aria-hidden="true" className="size-3" />
+          <span aria-hidden="true" className="wol-ig" />
           on Instagram
         </span>
       </span>
@@ -58,8 +58,8 @@ function CommentCard({
   return (
     <figure
       className={cn(
+        'wol-card',
         className,
-        'mb-3 break-inside-avoid rounded-2xl border border-white/[0.08] bg-card p-4 sm:mb-4 sm:p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16]',
         comment.featured && 'bg-[radial-gradient(120%_90%_at_0%_0%,oklch(1_0_0/5%),transparent_60%)]',
       )}
     >
@@ -117,9 +117,6 @@ export function CommunityWall() {
   const spotlight = getCommunitySpotlight()
   const wall = getCommunityWall(communityComments, spotlight)
   const preview = wall.slice(0, COMMUNITY_PREVIEW_COUNT)
-  // Phones get a shorter preview; the comments they skip open first inside
-  // the disclosure (rendered there only below the sm breakpoint).
-  const mobileOverflow = preview.slice(COMMUNITY_MOBILE_PREVIEW_COUNT)
   const rest = wall.slice(COMMUNITY_PREVIEW_COUNT)
   const reactions = getReactionCounts().slice(0, 5)
 
@@ -179,7 +176,9 @@ export function CommunityWall() {
           <Masonry
             comments={preview}
             itemClassName={(index) =>
-              index >= COMMUNITY_MOBILE_PREVIEW_COUNT ? 'max-sm:hidden' : undefined
+              index >= COMMUNITY_MOBILE_PREVIEW_COUNT
+                ? 'max-sm:hidden group-has-open/wall:max-sm:block'
+                : undefined
             }
           />
           <div
@@ -201,11 +200,6 @@ export function CommunityWall() {
               />
             </summary>
             <div className="mt-8">
-              {mobileOverflow.length > 0 ? (
-                <div className="sm:hidden">
-                  <Masonry comments={mobileOverflow} />
-                </div>
-              ) : null}
               <Masonry comments={rest} />
             </div>
           </details>

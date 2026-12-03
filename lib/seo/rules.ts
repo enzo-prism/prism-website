@@ -23,8 +23,9 @@ export const PRISM_DISAMBIGUATION =
   "The marketing agency at design-prism.com, founded by Enzo Sison in 2023."
 
 export const TITLE_MIN_LENGTH = 10
-// Compact brand standard; Google does not publish a fixed title limit.
-export const TITLE_MAX_LENGTH = 48
+// Matches Google's ~580-600px SERP display window so commercial titles keep
+// complete phrases and high-intent qualifiers without mid-thought truncation.
+export const TITLE_MAX_LENGTH = 60
 export const DESCRIPTION_MIN_LENGTH = 24
 // Room for one complete, plain-language thought. 96 cut most authored
 // descriptions mid-sentence; ~155 matches what search results display.

@@ -201,8 +201,8 @@ If you rebrand or change domains, update the `CANONICAL_HOST` constant to keep f
 ## Adding a New Post
 
 1. Create `content/blog/my-post-slug.mdx`.
-2. Populate required frontmatter fields.
-3. Write content in Markdown/MDX. Avoid inline styling: the post layout applies the shared reading styles (`proseClassName` in `components/landing/prose.ts`). GitHub-style Markdown tables are not parsed (no `remark-gfm`), so use an HTML `<table>` when a post needs one.
+2. Populate required frontmatter fields, including an explicit named `author` (for example `Enzo Sison` or `Gwen Smith`) so `BlogPosting` JSON-LD resolves to a `Person` entity (`__tests__/blog-author-schema.test.ts` enforces this for all `INDEXABLE_BLOG_SLUGS`).
+3. Write content in Markdown/MDX. Avoid inline styling: the post layout applies the shared reading styles (`proseClassName` in `components/landing/prose.ts`). Standard GFM tables are supported via `remark-gfm` and styled in `components/mdx-components.tsx`.
 4. For embeds and interactive widgets, only use MDX components that are registered in `lib/mdx.tsx` / `components/mdx-components.tsx`. Use globally available names like `<YouTubeVideoEmbed />`, `<VideoObjectSchema />`, and `<VideoPlayer />` instead of assuming a post-local import alone will work at runtime.
 5. The layout renders the post title as the single H1. Use H2 for major sections and H3 for sub-sections to keep the article hierarchy clear.
 6. Decide search visibility:
@@ -224,11 +224,12 @@ If you rebrand or change domains, update the `CANONICAL_HOST` constant to keep f
 
 ## Priority search paths
 
-The Google Ads destination troubleshooting and Prism small-business growth
-articles have complete authored `seoTitle` values within the shared compact
-budget. Preserve the full problem/outcome when editing them; a passing length
-check alone does not establish a meaningful title. Their contextual entry points
-are the Ads service and Services process section, respectively, plus the existing
-lead-magnet article. The troubleshooting and growth articles link back to the
-relevant service/proof pages. These complement blog pagination; do not change
-canonical URLs, expand the index allowlist or add internal UTMs for these paths.
+The Google Ads destination troubleshooting, Prism small-business growth, and
+2026 SMB website traffic benchmark (`smb-website-traffic-benchmark-2026`)
+articles carry complete authored `seoTitle` values within the 60-character SERP
+title budget (`TITLE_MAX_LENGTH = 60` in `lib/seo/rules.ts`). Preserve the full
+problem/outcome when editing them; `scripts/seo-lint.ts` rejects titles over 60
+characters or ending in dangling/truncated modifiers before `| Prism`. Related
+posts on `/blog/[slug]` use a deterministic circular topic offset so every
+indexable post receives balanced contextual internal links beyond blog
+pagination. Do not change canonical URLs or add internal UTMs for these paths.

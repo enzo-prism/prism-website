@@ -12,7 +12,7 @@ import { FAQSchema, ServiceSchema } from '@/components/schema-markup'
 import { verifyChatGptAdsInvite } from '@/lib/chatgpt-ads-invites'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 
-const PAGE_TITLE = 'ChatGPT Ads'
+const PAGE_TITLE = 'ChatGPT Ads strategy & setup for businesses'
 const PAGE_DESCRIPTION =
   'Prism-managed ChatGPT ads strategy, campaign setup, landing paths, and measurement for eligible advertisers.'
 

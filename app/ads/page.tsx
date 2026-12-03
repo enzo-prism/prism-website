@@ -50,7 +50,7 @@ import { ADS_WAITLIST_CTA } from '@/lib/pricing-model'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = buildRouteMetadata({
-  titleStem: 'Google, Meta and TikTok ads management',
+  titleStem: 'Google, Meta & TikTok ads management for SMBs',
   description:
     'Google, Meta, TikTok, and Yelp ad campaigns with creative, landing pages, and tracking focused on qualified calls, inquiries, and appointments.',
   path: '/ads',

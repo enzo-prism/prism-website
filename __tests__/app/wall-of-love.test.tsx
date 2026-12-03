@@ -197,10 +197,9 @@ describe('WallOfLoveClientPage sources', () => {
       (figure) => figure.querySelector('blockquote'),
     )
 
-    // Phones get a shorter preview; those skipped items render once more,
-    // phone-only, inside the disclosure.
-    const mobileDuplicates = COMMUNITY_PREVIEW_COUNT - COMMUNITY_MOBILE_PREVIEW_COUNT
-    expect(cards).toHaveLength(communityComments.length + mobileDuplicates)
+    // Each comment renders once in the DOM; responsive disclosure visibility is
+    // CSS-driven so mobile does not duplicate card trees in HTML/RSC payloads.
+    expect(cards).toHaveLength(communityComments.length)
     for (const card of cards) {
       const quote = card.querySelector('blockquote')?.textContent?.replace(/^\u201c|\u201d$/g, '') ?? ''
       const handle = card.querySelector('figcaption')?.textContent?.replace(/on Instagram$/, '') ?? ''

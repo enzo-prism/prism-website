@@ -7,7 +7,7 @@ import MinimalCaseStudyPage from '@/components/case-study-minimal'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = buildRouteMetadata({
-  titleStem: 'Mach 1 case study',
+  titleStem: 'Mach 1 customer-led website launch case study',
   description:
     'How Prism relaunched mach1ai.com around customers’ own words and built the private growth tools its team runs on, from content to campaigns.',
   // Its share card comes from SOCIAL_IMAGE_EXCEPTIONS (lib/seo/rules.ts).

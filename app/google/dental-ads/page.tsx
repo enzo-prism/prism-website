@@ -28,13 +28,19 @@ import { LandingHero } from '@/components/landing/landing-hero'
 import Navbar from '@/components/navbar'
 import { BrowserFrame } from '@/components/prism/browser-frame'
 import { DisclosurePanel } from '@/components/prism/disclosure-panel'
+import { FaqList } from '@/components/prism/faq-list'
 import DentalAdsWorksheet from '@/components/services/DentalAdsWorksheet'
 import { FinalCta } from '@/components/prism/final-cta'
 import { Reveal } from '@/components/prism/reveal'
 import { Eyebrow, Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
-import { WebPageSchema } from '@/components/schema-markup'
+import {
+  BreadcrumbSchema,
+  FAQSchema,
+  ServiceSchema,
+  WebPageSchema,
+} from '@/components/schema-markup'
 import ScrollToTop from '@/components/scroll-to-top'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -179,9 +185,37 @@ const partnershipPoints = [
   'Search-term, negative-keyword, and budget reviews',
 ]
 
-const PAGE_TITLE = 'Google Ads for dentists'
+const dentalAdsFaqs = [
+  {
+    question: 'How does Prism run Google Ads for dental practices without violating healthcare ad policies?',
+    answer:
+      'We separate campaigns by treatment intent (general, cosmetic, implants, emergency), lean on high-intent search keywords and geographic radius targeting rather than restricted remarketing or Customer Match lists, and configure non-PHI call and form conversion tracking. Final policy enforcement always remains Google’s decision.',
+  },
+  {
+    question: 'How much ad budget does a single-location dental practice need to test Google Ads?',
+    answer:
+      'A viable test budget depends on your market’s cost per click, treatment margin, and front-desk booking rate. Use the break-even worksheet above to separate your direct Google media spend from management fees and calculate the maximum cost per inquiry your practice can sustain.',
+  },
+  {
+    question: 'How do you track whether dental Google Ads produce booked patients?',
+    answer:
+      'We track verified phone calls, website appointment form submissions, and landing-page actions back to specific campaigns and keywords, and we document clearly where digital attribution ends when final chairside booking lives inside your practice management software.',
+  },
+  {
+    question: 'Does Prism include landing pages and call tracking with dental Google Ads?',
+    answer:
+      'Yes. We pair procedure-specific search campaigns with mobile-first landing pages, clear call and booking paths, negative keyword maintenance, and weekly search-term audits so spend focuses on nearby high-intent patients.',
+  },
+  {
+    question: 'How are dental Google Ads priced and scoped?',
+    answer:
+      'Prism scopes every engagement custom after reviewing your market, locations, website, and goals through the waitlist. Media spend is paid directly to Google in your own ad account, separate from Prism’s management scope.',
+  },
+] as const
+
+const PAGE_TITLE = 'Google Ads for dentists & dental practices'
 const PAGE_DESCRIPTION =
-  'Google Ads for implants, Invisalign, and general dentistry with focused landing pages and clear tracking.'
+  'Policy-aware Google Ads for implants, Invisalign, and general dentistry with dedicated landing pages, break-even budget modeling, and call tracking.'
 const CANONICAL_URL = 'https://www.design-prism.com/google/dental-ads'
 
 export const metadata: Metadata = buildRouteMetadata({
@@ -425,6 +459,21 @@ export default function GoogleDentalAdsPage() {
           </DisclosurePanel>
         </Section>
 
+        <Section aria-labelledby="gda-faq-title" className="pt-4 sm:pt-6">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionHeader
+                id="gda-faq-title"
+                eyebrow="FAQ"
+                title="dental google ads questions, answered."
+                description="Policy rules, test budgets, conversion tracking, and how Prism scopes dental search campaigns."
+                titleClassName="max-w-[14ch]"
+              />
+            </div>
+            <FaqList items={[...dentalAdsFaqs]} name="google-dental-ads-faq" />
+          </div>
+        </Section>
+
         <FinalCta
           location="google dental ads final cta"
           href={GET_FREE_AUDIT_HREF}
@@ -435,6 +484,27 @@ export default function GoogleDentalAdsPage() {
       </main>
       <Footer />
       <ScrollToTop />
+      <BreadcrumbSchema
+        items={[
+          { name: 'Home', url: 'https://www.design-prism.com' },
+          { name: 'Ads', url: 'https://www.design-prism.com/ads' },
+          { name: PAGE_TITLE, url: CANONICAL_URL },
+        ]}
+      />
+      <ServiceSchema
+        serviceId="dental-google-ads"
+        name="Google Ads for dentists"
+        description={PAGE_DESCRIPTION}
+        serviceType="Dental Google Ads management"
+        areaServed="United States"
+        offerDetails={{
+          name: 'Google Ads for dentists',
+          description: PAGE_DESCRIPTION,
+          availability: 'https://schema.org/LimitedAvailability',
+          url: CANONICAL_URL,
+        }}
+      />
+      <FAQSchema questions={[...dentalAdsFaqs]} />
       <WebPageSchema
         name={PAGE_TITLE}
         description={PAGE_DESCRIPTION}

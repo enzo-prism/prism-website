@@ -22,7 +22,7 @@ import RecentShootsSection from './recent-shoots-section'
 
 const PAGE_TITLE = 'Dental office and team photography'
 const PAGE_DESCRIPTION =
-  'Capture your dental team, office, and patient experience in one focused photo shoot.'
+  'Capture your dental team, office space, and patient experience in one focused photo shoot designed to lift website trust and appointment inquiries.'
 const CANONICAL_URL =
   'https://www.design-prism.com/dental-photography/office-team'
 

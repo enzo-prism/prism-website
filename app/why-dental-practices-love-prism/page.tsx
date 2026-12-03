@@ -386,13 +386,28 @@ export default function DentalPracticesPage() {
               <div>
                 <p className="text-eyebrow text-subtle">What you get</p>
                 <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground">
-                  Explore our{' '}
-                  <InlineLink href="/dental-practice-seo-expert">
-                    seo for dentists playbook
-                  </InlineLink>{' '}
-                  or{' '}
+                  Prism runs your dental practice website, local SEO, Google Business Profile, AI search visibility (AEO), and paid patient acquisition as one connected system, with privacy-aware call and form tracking so you can see where new patient inquiries originate.
+                </p>
+                <p className="mt-4 text-pretty text-[14px] leading-relaxed text-muted-foreground">
+                  Explore:{' '}
                   <InlineLink href="/dental-website">
-                    dental practice website blueprint
+                    dental website design
+                  </InlineLink>
+                  {' · '}
+                  <InlineLink href="/dental-practice-seo-expert">
+                    dental SEO expert
+                  </InlineLink>
+                  {' · '}
+                  <InlineLink href="/google/dental-ads">
+                    Google Ads for dentists
+                  </InlineLink>
+                  {' · '}
+                  <InlineLink href="/blog/ai-search-for-dental-practice">
+                    AI search for dentists
+                  </InlineLink>
+                  {' · '}
+                  <InlineLink href="/proof">
+                    Prism Proof
                   </InlineLink>
                   .
                 </p>

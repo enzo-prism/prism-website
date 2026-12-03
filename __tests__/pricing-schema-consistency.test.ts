@@ -83,7 +83,7 @@ describe('pricing schema consistency', () => {
 
     expect(content).not.toContain('price: String(website.price)')
     expect(content).not.toContain('price: String(aeo.price)')
-    expect(content).toContain('serviceId="pricing-aeo"')
+    expect(content).toContain('serviceId={CANONICAL_SERVICE_SCHEMA_IDS.aeo}')
     expect(content).not.toContain("priceCurrency: 'USD'")
     expect(content).not.toContain('priceCurrency: "USD"')
   })

@@ -71,7 +71,6 @@ export const metadata: Metadata = {
       type: "image/png",
     },
   },
-  generator: "v0.dev",
   alternates: {
     // Machine-readable company/proof snapshot for AI answer engines, and the
     // blog feed so readers and crawlers can find new posts from any page.

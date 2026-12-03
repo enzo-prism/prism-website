@@ -1,6 +1,7 @@
 import fs from "fs"
 import path from "path"
 import { isRouteIndexable } from "../lib/seo/search-visibility.ts"
+import { TITLE_MAX_LENGTH } from "../lib/seo/rules.ts"
 
 type InventoryRow = Record<string, string>
 
@@ -143,6 +144,23 @@ function lint() {
     if (!hasValidBranding(finalTitle)) {
       findings.push({
         code: "invalid_branding",
+        detail: `${row.route} (${finalTitle})`,
+      })
+    }
+    if (finalTitle.length > TITLE_MAX_LENGTH) {
+      findings.push({
+        code: "title_too_long",
+        detail: `${row.route} (${finalTitle.length} chars > ${TITLE_MAX_LENGTH}: ${finalTitle})`,
+      })
+    }
+    const stemBeforeBrand = finalTitle.replace(/\s*\|\s*Prism\s*$/i, "").trim()
+    if (
+      /\b(?:for|to|of|in|on|with|and|or|the|a|an|small|local|30-day|sell)\s*$/i.test(
+        stemBeforeBrand,
+      )
+    ) {
+      findings.push({
+        code: "dangling_or_truncated_title",
         detail: `${row.route} (${finalTitle})`,
       })
     }
