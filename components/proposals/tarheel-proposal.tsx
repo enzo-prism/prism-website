@@ -20,7 +20,6 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { Marquee } from "@/components/prism/marquee"
 import { PrismLogo } from "@/components/prism/prism-logo"
 import { Button } from "@/components/ui/button"
 import {
@@ -237,24 +236,11 @@ export function TarheelProposal() {
                       </ul>
                     ) : null}
                     {item.icon === "insurance" ? (
-                      <Marquee
-                        aria-hidden="true"
-                        duration={28}
-                        gap="0.5rem"
-                        className="mt-auto"
-                      >
-                        {[56, 72, 48, 80, 60, 68].map((width, i) => (
-                          <span
-                            key={i}
-                            className="flex h-8 shrink-0 items-center rounded-full border border-white/[0.08] bg-white/[0.02] px-4"
-                          >
-                            <span
-                              className="block h-1.5 rounded-full bg-white/15"
-                              style={{ width }}
-                            />
-                          </span>
-                        ))}
-                      </Marquee>
+                      // Placeholder until Melissa sends the plan list. The
+                      // Marquee rail (components/prism/marquee) can return here.
+                      <p className="mt-auto text-pretty text-[15px] leading-[1.6] text-muted-foreground">
+                        Your in-network plans, beautifully displayed here.
+                      </p>
                     ) : null}
                   </li>
                 )
