@@ -25,6 +25,40 @@ export const TARHEEL_CONTENT = {
       "A modern, refreshed home for all seven offices, every doctor, and every patient, built to help more families across the Triangle find you, on Google and in AI search.",
     meta: "Prepared for Melissa Papp · December 2026",
   },
+  /*
+   * Added in the design pass (Dec 11): the three things leadership asked
+   * every vendor for (pricing, own or rent, SEO and AEO) as one summary, and
+   * what we noticed on today's site. Every fact is from the copy below or
+   * checked on tarheelperio.com on Dec 11. Enzo to approve before sharing.
+   */
+  glance: {
+    label: "At a glance",
+    headline: "The short version, for December 21.",
+    items: [
+      { term: "Investment", value: "$1,000/mo", detail: "No setup fee. Month to month." },
+      { term: "Ownership", value: "100% yours", detail: "Design, content, and code. No renting." },
+      { term: "Search", value: "SEO + AEO", detail: "Google and AI search, for every office." },
+      { term: "Timeline", value: "30 days", detail: "From kickoff to fully live." },
+    ],
+  },
+  noticed: {
+    label: "What we noticed",
+    headline: "Today's site is quietly underselling you.",
+    items: [
+      {
+        where: "Contact page",
+        text: "The introduction lists five offices and leaves out Pittsboro and Fuquay-Varina.",
+      },
+      {
+        where: "Our Doctors",
+        text: "Eight periodontists, and no way to see who practices at which office.",
+      },
+      {
+        where: "Continuing education",
+        text: "\"2025 CE Course Schedule Coming Soon\" still appears on the site in December 2026.",
+      },
+    ],
+  },
   heard: {
     label: "What we heard",
     items: [

@@ -1,7 +1,7 @@
 import { ArrowRight, Lock } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { PrismLogo } from "@/components/prism/prism-logo"
+import { Button } from "@/components/ui/button"
 import { TARHEEL_UNLOCK_PATH } from "@/lib/proposals/tarheel-gate"
 
 type GateError = "wrong" | "locked" | undefined
@@ -12,53 +12,56 @@ const ERROR_COPY: Record<"wrong" | "locked", string> = {
 }
 
 /**
- * Plain HTML form that posts to the server route. No client JS, no proposal
- * content. Calm gate: logo above one centered panel with a soft blue glow.
+ * Plain HTML form that posts to the server route. No client JS, and no
+ * proposal content or client name: anyone can load this screen.
  */
 export function TarheelGateForm({ error }: { error: GateError }) {
   return (
-    <main className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 py-16">
+    <main className="relative isolate flex min-h-svh flex-col overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-140px] h-[360px] w-[760px] max-w-[140vw] -translate-x-1/2 rounded-full bg-spectrum-blue/12 blur-[120px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-fade-b opacity-40"
       />
-      <div className="relative flex w-full max-w-[440px] flex-col items-center gap-10 sm:gap-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem] opacity-60"
+        style={{ background: "radial-gradient(50% 55% at 50% 0%, oklch(0.4 0.09 255 / 70%) 0%, transparent 75%)" }}
+      />
+
+      <div className="prism-container flex h-16 items-center">
         <PrismLogo />
-        <div className="w-full rounded-3xl border border-border bg-card p-6 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:p-10">
-          <div className="grid size-12 place-items-center rounded-xl border border-border bg-spectrum-blue/12">
-            <Lock aria-hidden="true" strokeWidth={1.5} className="size-6 text-spectrum-blue" />
-          </div>
+      </div>
+
+      <div className="prism-container flex flex-1 items-center justify-center pb-24">
+        <div className="prism-rise w-full max-w-sm rounded-3xl border border-border bg-card/80 p-7 shadow-[0_40px_120px_-40px_oklch(0_0_0/90%)] backdrop-blur-xl sm:p-8">
+          <span className="grid size-11 place-items-center rounded-2xl border border-border bg-background">
+            <Lock aria-hidden="true" className="size-4.5 text-muted-foreground" />
+          </span>
           <p className="mt-6 text-eyebrow text-subtle">Private proposal</p>
-          <h1 className="mt-3 text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[2.35rem]">
-            Enter the password to continue.
-          </h1>
-          <form
-            method="post"
-            action={TARHEEL_UNLOCK_PATH}
-            className="mt-6 flex flex-col"
-          >
-            <label htmlFor="password" className="text-sm text-muted-foreground">
+          <h1 className="mt-3 text-heading">Enter the password to continue.</h1>
+          <form method="post" action={TARHEEL_UNLOCK_PATH} className="mt-7 flex flex-col gap-3">
+            <label htmlFor="password" className="sr-only">
               Password
             </label>
             <input
               id="password"
               name="password"
               type="password"
+              placeholder="Password"
               autoComplete="current-password"
               required
+              autoFocus
               maxLength={200}
               aria-describedby={error ? "gate-error" : undefined}
               aria-invalid={error ? true : undefined}
-              className={`mt-2 h-12 w-full rounded-xl border bg-popover px-4 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                error ? "border-destructive" : "border-input"
-              }`}
+              className="h-12 w-full rounded-xl border border-border bg-background px-4 text-base text-foreground outline-none placeholder:text-subtle focus-visible:border-white/25 focus-visible:ring-[3px] focus-visible:ring-ring/40 aria-invalid:border-destructive/60"
             />
             {error ? (
-              <p id="gate-error" role="alert" className="mt-2 text-sm text-destructive">
+              <p id="gate-error" role="alert" className="text-sm text-destructive">
                 {ERROR_COPY[error]}
               </p>
             ) : null}
-            <Button type="submit" size="xl" className="mt-6 w-full">
+            <Button type="submit" size="lg" className="mt-1 w-full rounded-xl">
               Continue
               <ArrowRight aria-hidden="true" className="size-4" />
             </Button>

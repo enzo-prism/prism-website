@@ -1,0 +1,85 @@
+/*
+ * Tar Heel proposal: page-scoped styles. The screen design uses the stock
+ * Prism tokens; this file adds the concept-preview skeleton shimmer and a
+ * light print layout, because leadership is likely to review a printout or
+ * PDF on December 21 and the dark canvas would print white-on-white.
+ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(14 54 100 / 8%) 0%,
+    rgb(14 54 100 / 14%) 50%,
+    rgb(14 54 100 / 8%) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s var(--ease-in-out, ease-in-out) infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  .root {
+    --background: #fff;
+    --foreground: #0b0b0d;
+    --card: #fff;
+    --card-foreground: #0b0b0d;
+    --popover: #fff;
+    --muted-foreground: #3d3d45;
+    --subtle-foreground: #62626b;
+    --border: #d9d9de;
+    --primary: #0b0b0d;
+    --primary-foreground: #fff;
+
+    background: #fff !important;
+    color: #0b0b0d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .root :is(section, header, footer) {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .root :is(li, figure, .keep) {
+    break-inside: avoid;
+  }
+
+  .root :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+
+  .root :global(.text-display) {
+    font-size: 2.6rem;
+  }
+
+  .root :global(.text-title) {
+    font-size: 1.9rem;
+  }
+
+  .screenOnly {
+    display: none !important;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}
