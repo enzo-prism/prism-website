@@ -107,11 +107,11 @@
   }
 
   /* Keyboard focus inside a covered card brings that card forward. */
-  .deck[data-fit='true'] .item:focus-within {
+  .deck[data-fit='true'] .item:has(:focus-visible) {
     z-index: 10;
   }
 
-  .deck[data-fit='true'] .item:focus-within .shade {
+  .deck[data-fit='true'] .item:has(:focus-visible) .shade {
     opacity: 0;
   }
 

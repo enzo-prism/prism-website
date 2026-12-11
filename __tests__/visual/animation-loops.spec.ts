@@ -102,3 +102,43 @@ test('reduced motion shows the finished artwork and usable service links', async
   await expect(page).toHaveURL(/\/aeo$/)
   await expect(page.locator('#service-hero-title')).toBeVisible()
 })
+
+test('pausing a story leaves the next panel reachable as the deck stacks', async ({
+  page,
+  isMobile,
+  browserName,
+}) => {
+  test.skip(isMobile, 'The sticky deck only applies on desktop.')
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const deck = page.getByRole('list', { name: 'Client stories' })
+  await expect(deck).toHaveAttribute('data-fit', 'true')
+  const panels = deck.getByRole('article')
+  const first = panels.first()
+  const next = panels.nth(1)
+  await first.getByRole('button', { name: /^Pause/ }).click()
+  await next.evaluate((panel) => {
+    panel.parentElement?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  })
+
+  const frontPanel = () =>
+    next.evaluate((panel) => {
+      const { left, top, width, height } = panel.getBoundingClientRect()
+      return document
+        .elementFromPoint(left + width / 2, top + height / 2)
+        ?.closest('article')
+        ?.getAttribute('aria-labelledby')
+    })
+  await expect.poll(frontPanel).toBe(await next.getAttribute('aria-labelledby'))
+
+  // Keyboard users must still be able to uncover the earlier card.
+  await next.getByRole('link', { name: /^Read/ }).focus()
+  // macOS WebKit needs Option to include buttons in tab navigation.
+  const optionTab = browserName === 'webkit' && process.platform === 'darwin'
+  await page.keyboard.press(optionTab ? 'Alt+Shift+Tab' : 'Shift+Tab')
+  await expect(first.locator(':focus-visible')).toHaveCount(1)
+  await expect
+    .poll(frontPanel)
+    .toBe(await first.getAttribute('aria-labelledby'))
+})

@@ -398,7 +398,10 @@ them; a client without a logo shows its name. Former clients never appear.
 
 ### Featured stories
 
-Named shortcuts jump to each project on all screens. The desktop and phone previews link to the same case study as the text button.
+Named shortcuts jump to each project on all screens. The desktop and phone
+previews link to the same case study as the text button. Give each preview
+its own pause control. Bring a covered panel forward only for visible
+keyboard focus, so a pointer click on Pause leaves the next panel usable.
 
 The homepage `#work` deck: three large panels (`rounded-[2rem]`, hairline,
 `bg-card`; Exquisite Dentistry, Olympic Bootworks, Mach 1) that stack as a
