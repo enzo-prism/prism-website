@@ -1,22 +1,210 @@
 /*
- * Tar Heel proposal: page-scoped styles. The screen design uses the stock
- * Prism tokens; this file adds the concept-preview skeleton shimmer and a
- * light print layout, because leadership is likely to review a printout or
- * PDF on December 21 and the dark canvas would print white-on-white.
+ * Tar Heel proposal: page-scoped motion and print.
+ *
+ * Rules (DESIGN.md motion):
+ * - The server HTML is the finished frame. Scenes only play under
+ *   prefers-reduced-motion: no-preference, and only after <InView> (see
+ *   tarheel-motion.tsx) marks an element data-inview="pending" | "in".
+ * - Transform and opacity only, so phones composite instead of repaint.
+ *   No animated blur or filters.
+ * - Infinite loops sit inside [data-loop] so LoopVisibility pauses them
+ *   off screen.
+ * - Delays come from the --d custom property, in milliseconds.
+ * - The print layout is light, because leadership may review a printout.
  */
 
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    rgb(14 54 100 / 8%) 0%,
-    rgb(14 54 100 / 14%) 50%,
-    rgb(14 54 100 / 8%) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2.4s var(--ease-in-out, ease-in-out) infinite;
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes th-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-@keyframes shimmer {
+@keyframes th-word {
+  from {
+    transform: translate3d(0, 108%, 0) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes th-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-scale-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes th-scale-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes th-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-85deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0);
+  }
+}
+
+@keyframes th-frame-in {
+  from {
+    opacity: 0;
+    transform: perspective(1600px) translate3d(0, 70px, 0) rotateX(20deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-frame-tilt {
+  from {
+    transform: perspective(1600px) translate3d(0, 40px, 0) rotateX(26deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes th-drift-a {
+  from {
+    transform: translate3d(-12%, -6%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14%, 8%, 0) scale(1.18);
+  }
+}
+
+@keyframes th-drift-b {
+  from {
+    transform: translate3d(10%, 4%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-16%, -8%, 0) scale(0.92);
+  }
+}
+
+@keyframes th-beam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-30%, 0, 0) rotate(-18deg);
+  }
+  20%,
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(130%, 0, 0) rotate(-18deg);
+  }
+}
+
+@keyframes th-ping {
+  from {
+    opacity: 0.55;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes th-dash {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes th-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes th-typing-out {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes th-sheen {
+  from {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(320%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes th-cta-sheen {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  28%,
+  100% {
+    transform: translate3d(320%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes th-shimmer {
   from {
     background-position: 100% 0;
   }
@@ -25,11 +213,350 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
+/* Scheduling card: a cursor glides to the button, presses, a toast lands. */
+@keyframes th-cursor {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate3d(70px, 56px, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(0, 0, 0);
+  }
+  48% {
+    transform: translate3d(0, 0, 0) scale(0.86);
+  }
+  54%,
+  86% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
 }
+
+@keyframes th-press {
+  0%,
+  44% {
+    transform: none;
+  }
+  49% {
+    transform: scale(0.94);
+  }
+  56%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes th-toast {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  60%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Phone card: the mini site scrolls, pauses, scrolls back. */
+@keyframes th-phone-scroll {
+  0%,
+  18% {
+    transform: translate3d(0, 0, 0);
+  }
+  48%,
+  66% {
+    transform: translate3d(0, -52%, 0);
+  }
+  96%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes th-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes th-heard {
+  from {
+    opacity: 0.22;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-chip-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes th-panel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Static structure (all motion settings)                              */
+/* ------------------------------------------------------------------ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(14 54 100 / 8%) 0%,
+    rgb(14 54 100 / 15%) 50%,
+    rgb(14 54 100 / 8%) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Word masks for headline reveals. Padding keeps descenders unclipped. */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.chipFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(89 152 172 / 0%), rgb(89 152 172 / 55%));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.progress {
+  display: none;
+}
+
+.typing {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: th-shimmer 2.4s var(--ease-in-out) infinite;
+  }
+
+  /* Hero: plays on first paint, no JS needed. */
+  .heroWord {
+    animation: th-word 1s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  .heroRise {
+    animation: th-rise 0.9s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  .frame {
+    transform-origin: 50% 0;
+    animation: th-frame-in 1.3s var(--ease-out) 380ms both;
+  }
+
+  /* Scroll-linked: the concept site tilts flat as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .frame {
+      animation: th-frame-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    .heardLine {
+      animation: th-heard linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation: th-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  .auroraA {
+    animation: th-drift-a 22s var(--ease-in-out) infinite alternate;
+  }
+
+  .auroraB {
+    animation: th-drift-b 28s var(--ease-in-out) infinite alternate;
+  }
+
+  .beam {
+    animation: th-beam 9s var(--ease-in-out) 1.4s infinite;
+  }
+
+  /* Picker */
+  .chipFill {
+    animation: th-chip-fill linear forwards;
+  }
+
+  .panelSwap {
+    animation: th-panel 420ms var(--ease-out) both;
+  }
+
+  .popIn {
+    animation: th-pop 520ms var(--ease-out) both;
+  }
+
+  /* In-view scenes: hidden while pending, played once in. */
+  [data-inview='pending'] :is(.rise, .pop, .slide, .flip, .fade) {
+    opacity: 0;
+  }
+
+  [data-inview='pending'] .word {
+    transform: translate3d(0, 108%, 0);
+  }
+
+  [data-inview='pending'] :is(.lineX) {
+    transform: scaleX(0);
+  }
+
+  [data-inview='pending'] :is(.lineY) {
+    transform: scaleY(0);
+  }
+
+  [data-inview='in'] .word {
+    animation: th-word 0.95s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .rise {
+    animation: th-rise 0.85s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .fade {
+    animation: th-panel 0.9s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .pop {
+    animation: th-pop 0.6s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .slide {
+    animation: th-slide 0.7s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .flip {
+    transform-origin: 50% 0;
+    animation: th-flip 0.8s var(--ease-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .lineX {
+    transform-origin: 0 50%;
+    animation: th-scale-x 1.8s var(--ease-in-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .lineY {
+    transform-origin: 50% 0;
+    animation: th-scale-y 1.8s var(--ease-in-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='pending'] .draw {
+    stroke-dashoffset: var(--len, 600);
+  }
+
+  [data-inview='in'] .draw {
+    stroke-dasharray: var(--len, 600);
+    animation: th-dash 1.6s var(--ease-in-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  [data-inview='in'] .sheen {
+    animation: th-sheen 1.5s var(--ease-in-out) calc(var(--d, 0) * 1ms) both;
+  }
+
+  /* Loops (paused off screen by LoopVisibility through [data-loop]). */
+  .ping {
+    animation: th-ping 2.6s var(--ease-out) calc(var(--d, 0) * 1ms) infinite;
+  }
+
+  .cursor {
+    animation: th-cursor 4.8s var(--ease-in-out) infinite;
+  }
+
+  .press {
+    animation: th-press 4.8s var(--ease-in-out) infinite;
+  }
+
+  .toast {
+    animation: th-toast 4.8s var(--ease-in-out) infinite;
+  }
+
+  .phoneScroll {
+    animation: th-phone-scroll 7s var(--ease-in-out) 0.6s infinite;
+  }
+
+  .ctaSheen {
+    animation: th-cta-sheen 5s var(--ease-in-out) 1.5s infinite;
+  }
+
+  /* AI answer: the question lands, dots type, the answer arrives. Without
+     JS or with reduced motion the dots never show (.typing is display:none). */
+  [data-inview='in'] .typing {
+    display: flex;
+    animation: th-typing-out 200ms var(--ease-out) 1s both;
+  }
+
+  [data-inview='in'] .typing > span {
+    animation: th-dot 0.9s var(--ease-in-out) infinite;
+  }
+
+  [data-inview='in'] .typing > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  [data-inview='in'] .typing > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print                                                               */
+/* ------------------------------------------------------------------ */
 
 @media print {
   @page {
@@ -75,11 +602,15 @@
     font-size: 1.9rem;
   }
 
-  .screenOnly {
-    display: none !important;
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
   }
 
-  .skeleton {
-    animation: none;
+  .screenOnly,
+  .progress,
+  .typing {
+    display: none !important;
   }
 }
