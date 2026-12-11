@@ -58,11 +58,12 @@ const PANEL =
   "rounded-3xl border border-border bg-card shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)]"
 
 /** Typeset straight apostrophes as curly, without changing any words. */
-const curly = (text: string) => text.replace(/'/g, "\u2019")
+const curly = (text: string) =>
+  text.replace(/'/g, "\u2019").replace(/Tar Heel/g, "Tar\u00a0Heel")
 
 function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return (
-    <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-border bg-spectrum-blue/12">
+    <span className="grid size-12 shrink-0 place-items-center rounded-[12px] border border-border bg-spectrum-blue/12">
       <Icon aria-hidden="true" strokeWidth={1.5} className="size-6 text-spectrum-blue" />
     </span>
   )
@@ -87,12 +88,12 @@ function splitDeliverable(text: string) {
 // (desktop) and 7px per mile (mobile). Decorative only.
 const DOTS = [
   { name: "Raleigh", x: 0, y: 0, label: "right" },
-  { name: "Cary", x: -79, y: -7, label: "below" },
+  { name: "Cary", x: -79, y: -7, label: "above" },
   { name: "Garner", x: 17, y: 48, label: "right" },
   { name: "Wake Forest", x: 73, y: -139, label: "left" },
-  { name: "Durham", x: -147, y: -146, label: "left" },
+  { name: "Durham", x: -147, y: -146, label: "above" },
   { name: "Fuquay-Varina", x: -90, y: 139, label: "below" },
-  { name: "Pittsboro", x: -304, y: 41, label: "below" },
+  { name: "Pittsboro", x: -304, y: 41, label: "above" },
 ] as const
 
 function Constellation({ className }: { className?: string }) {
@@ -118,7 +119,7 @@ function Constellation({ className }: { className?: string }) {
           <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-spectrum-blue" />
           <span
             className={cn(
-              "absolute whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.14em] text-subtle lg:text-[11px] lg:tracking-[0.18em]",
+              "absolute whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-subtle lg:tracking-[0.18em] lg:tracking-[0.18em]",
               dot.label === "right" && "left-5 top-1/2 -translate-y-1/2",
               dot.label === "left" && "right-5 top-1/2 -translate-y-1/2",
               (dot.label as string) === "above" && "bottom-4 left-1/2 -translate-x-1/2",
@@ -161,7 +162,7 @@ export function TarheelProposal() {
             <div>
               <p className="inline-flex items-start gap-2.5 text-eyebrow text-subtle">
                 <span aria-hidden="true" className="mt-[0.5em] h-px w-5 shrink-0 bg-white/25" />
-                {c.hero.eyebrow}
+                {curly(c.hero.eyebrow)}
               </p>
               <h1
                 id="proposal-hero"
@@ -275,7 +276,7 @@ export function TarheelProposal() {
                 </h2>
               </div>
               <div className="flex flex-col justify-end gap-8 lg:gap-10">
-                <p className="text-pretty text-lead text-muted-foreground">{c.own.body}</p>
+                <p className="text-pretty text-lead text-muted-foreground">{curly(c.own.body)}</p>
                 <ul className="flex flex-wrap gap-2">
                   {[
                     { icon: PenTool, label: "Design" },
@@ -286,7 +287,7 @@ export function TarheelProposal() {
                       key={label}
                       className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 text-[15px] text-muted-foreground"
                     >
-                      <Icon aria-hidden="true" strokeWidth={1.5} className="size-5" />
+                      <Icon aria-hidden="true" strokeWidth={1.5} className="size-5 text-spectrum-blue" />
                       {label}
                     </li>
                   ))}
@@ -300,7 +301,12 @@ export function TarheelProposal() {
         <section aria-labelledby="proposal-timeline" className="py-20 lg:py-24">
           <div className="prism-container">
             <h2 id="proposal-timeline" className="max-w-[760px] text-balance text-title">
-              {c.timeline.headline}
+              <span className="md:hidden">
+                Fully live within
+                <br />
+                30 days.
+              </span>
+              <span className="hidden md:inline">{c.timeline.headline}</span>
             </h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-4 md:gap-0 lg:mt-16">
               {c.timeline.steps.map((step, index) => {
@@ -356,7 +362,7 @@ export function TarheelProposal() {
               </span>
               <div>
                 <p className="flex flex-wrap items-baseline gap-x-3">
-                  <span className="text-display">$1,000</span>
+                  <span className="text-[64px] font-semibold leading-[0.98] tracking-[-0.05em] lg:text-[104px] lg:leading-[0.94] lg:tracking-[-0.055em]">$1,000</span>
                   <span className="text-lead text-muted-foreground">per month</span>
                 </p>
                 <p className="mt-3 text-foreground">{c.investment.line}</p>
@@ -370,7 +376,7 @@ export function TarheelProposal() {
                   </li>
                 ))}
               </ul>
-              <Button asChild size="xl" className="w-full">
+              <Button asChild size="xl" className="w-full !text-base">
                 <a href={`mailto:${c.next.email}`}>
                   {c.next.cta}
                   <ArrowRight aria-hidden="true" className="size-4" />
@@ -415,7 +421,7 @@ export function TarheelProposal() {
                 </li>
               ))}
             </ol>
-            <Button asChild size="xl" className="mt-8 w-full sm:w-auto lg:mt-10">
+            <Button asChild size="xl" className="mt-8 w-full !text-base sm:w-auto lg:mt-10">
               <a href={`mailto:${c.next.email}`}>
                 {c.next.cta} ({c.next.email})
                 <ArrowRight aria-hidden="true" className="size-4" />

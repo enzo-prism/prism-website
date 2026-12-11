@@ -24,12 +24,12 @@ export function TarheelGateForm({ error }: { error: GateError }) {
       />
       <div className="relative flex w-full max-w-[440px] flex-col items-center gap-10 sm:gap-12">
         <PrismLogo />
-        <div className="w-full rounded-3xl border border-border bg-card p-6 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:p-10">
-          <div className="grid size-12 place-items-center rounded-xl border border-border bg-spectrum-blue/12">
+        <div className="w-full rounded-3xl border border-border bg-card px-6 py-10 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05)] sm:p-10">
+          <div className="grid size-12 place-items-center rounded-[12px] border border-border bg-spectrum-blue/12">
             <Lock aria-hidden="true" strokeWidth={1.5} className="size-6 text-spectrum-blue" />
           </div>
           <p className="mt-6 text-eyebrow text-subtle">Private proposal</p>
-          <h1 className="mt-3 text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[2.35rem]">
+          <h1 className="mt-3 text-balance text-[1.55rem] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[2.35rem]">
             Enter the password to continue.
           </h1>
           <form
@@ -49,7 +49,7 @@ export function TarheelGateForm({ error }: { error: GateError }) {
               maxLength={200}
               aria-describedby={error ? "gate-error" : undefined}
               aria-invalid={error ? true : undefined}
-              className={`mt-2 h-12 w-full rounded-xl border bg-popover px-4 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`mt-2 h-12 w-full rounded-[12px] border bg-popover px-4 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 error ? "border-destructive" : "border-input"
               }`}
             />
@@ -58,7 +58,7 @@ export function TarheelGateForm({ error }: { error: GateError }) {
                 {ERROR_COPY[error]}
               </p>
             ) : null}
-            <Button type="submit" size="xl" className="mt-6 w-full">
+            <Button type="submit" size="xl" className="mt-6 w-full !text-base">
               Continue
               <ArrowRight aria-hidden="true" className="size-4" />
             </Button>
