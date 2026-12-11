@@ -1,4 +1,5 @@
 import { ClientLogo } from '@/components/prism/client-logo'
+import { LoopToggle } from '@/components/prism/loop-toggle'
 import { Marquee } from '@/components/prism/marquee'
 import { CLIENT_LOGOS } from '@/lib/client-logos'
 import { cn } from '@/lib/utils'
@@ -24,15 +25,22 @@ export function ClientLogoRail({
   duration = 70,
 }: ClientLogoRailProps) {
   return (
-    <div id={id} data-testid="client-logo-rail" className={cn('prism-logo-rail relative', className)}>
-      <p className="prism-container text-center font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-        {label}
-      </p>
+    <div
+      id={id}
+      data-testid="client-logo-rail"
+      className={cn('prism-logo-rail relative', className)}
+    >
+      <div className="prism-container flex items-center justify-center gap-4">
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+          {label}
+        </p>
+        <LoopToggle label="client logos" />
+      </div>
       <Marquee
         label="Prism clients"
         duration={duration}
         gap="3.5rem"
-        className="mt-7 sm:mt-8"
+        className="mt-4 sm:mt-5"
       >
         {CLIENT_LOGOS.map((logo) => (
           <ClientLogo key={logo.slug} logo={logo} />

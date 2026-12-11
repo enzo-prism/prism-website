@@ -1,0 +1,56 @@
+/* Each scene tells a short sequence once when its Reveal enters. */
+.scene {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in oklch, var(--service-light) 16%, transparent),
+    transparent 85%
+  );
+}
+
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: auto 10% 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--service-light),
+    transparent
+  );
+}
+
+.scene svg {
+  color: color-mix(in oklch, var(--service-light) 72%, white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-reveal='shown']) .scene > * {
+    animation: arrive var(--dur-enter) var(--ease-out) var(--dur-ui) backwards;
+  }
+  :global([data-reveal='shown']) .scene > :nth-child(2) {
+    animation-delay: var(--dur-sheet);
+  }
+  :global([data-reveal='shown']) .scene > :nth-child(3),
+  :global([data-reveal='shown']) .sources {
+    animation: arrive var(--dur-enter) var(--ease-out) var(--dur-enter)
+      backwards;
+  }
+  :global([data-reveal='shown']) .scene::after {
+    animation: light var(--dur-refract) var(--ease-out) backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.97);
+  }
+}
+@keyframes light {
+  from {
+    transform: scaleX(0);
+  }
+}

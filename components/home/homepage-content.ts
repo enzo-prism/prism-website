@@ -36,15 +36,6 @@ export const HOMEPAGE_HERO = {
   subheading: 'Designers, engineers, and marketers for small businesses.',
   primaryCta: { label: 'Tell us about your business', href: '/waitlist' },
   secondaryCta: { label: 'See the work', href: '#work' },
-  /** Labels for the refracted bands, top to bottom. */
-  spectrumLabels: [
-    'website design',
-    'content',
-    'ads',
-    'search',
-    'ai answers',
-    'reviews',
-  ],
   /** Client logo rail under the refraction scene. */
   logosLabel: 'Loved by B2B and consumer brands',
 } as const

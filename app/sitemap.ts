@@ -42,12 +42,12 @@ function buildSitemapEntry(route: StaticRouteInput): MetadataRoute.Sitemap[numbe
 // Truthful last-modified dates for static indexable routes (updated on real
 // content/markup releases; never generated from `new Date()` per request).
 const STATIC_ROUTE_LASTMOD: Record<string, string> = {
-  "/": "2026-12-03",
+  "/": "2026-12-11",
   "/about": "2026-11-25",
-  "/pricing": "2026-12-03",
-  "/waitlist": "2026-11-30",
+  "/pricing": "2026-12-11",
+  "/waitlist": "2026-12-11",
   "/faq": "2026-11-25",
-  "/services": "2026-12-03",
+  "/services": "2026-12-11",
   "/website-design": "2026-11-30",
   "/content": "2026-11-30",
   "/ads": "2026-12-03",
@@ -59,7 +59,7 @@ const STATIC_ROUTE_LASTMOD: Record<string, string> = {
   "/seo/audit": "2026-11-25",
   "/proof": "2026-11-30",
   "/wall-of-love": "2026-12-03",
-  "/case-studies": "2026-12-03",
+  "/case-studies": "2026-12-11",
   "/blog": "2026-12-03",
   "/privacy-policy": "2026-11-09",
   "/terms-of-service": "2026-11-09",

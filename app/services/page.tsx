@@ -319,8 +319,7 @@ export default function ServicesPage() {
               </div>
               <h1
                 id="services-hero-heading"
-                className="text-display text-gradient prism-rise mt-6 max-w-[11ch] pb-2"
-                style={rise(80)}
+                className="text-display text-gradient mt-6 max-w-[11ch] pb-2"
               >
                 one team for your growth.
               </h1>

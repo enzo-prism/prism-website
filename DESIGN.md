@@ -23,9 +23,9 @@ colors:
 typography:
   hero:
     fontFamily: "Geist Sans"
-    fontSize: 164px
+    fontSize: 108px
     fontWeight: 600
-    lineHeight: 0.86
+    lineHeight: 0.94
     letterSpacing: "-0.062em"
   display:
     fontFamily: "Geist Sans"
@@ -292,16 +292,26 @@ left-aligned: when a link uses the stock `NavigationMenuLink`, override its
 
 ### Hero
 
-The homepage opens with current capacity and “your growth team.” in two lines of
-`text-hero`, a single centered subhead line, and the refraction scene
-(`HomeRefraction`) visible above the fold, with the `HomeAppCard` pointer to
-Prism Grow from `xl` only. Set “your growth” in `text-gradient` and “team.” in
-`prism-glint`; the h1 has no entrance, so it paints in the first frame. One
-action: the white `WaitlistButton` ("Tell us about your business") with "See
-the work" as a quiet text link to `#work`, so the eye never chooses between
-two buttons. Below `md` the four services sit under the prism as tiles, each
-marked with its service band (see Service bands); tapping one morphs the band
-into the top of that service's hero.
+The homepage keeps “your growth team.” on two lines. The headline, capacity,
+subhead and actions paint immediately. The first line uses `text-gradient`
+and “team.” uses a fit-content `prism-glint` so the whole spectrum fits
+the word. Below `lg` the stack is centered. From `lg` the copy is on the left
+and the optical scene fills the right. The hero scale caps at 108px with
+0.94 leading so the descender clears the second line.
+
+Keep the `WaitlistButton` primary and “See the work” a text link to `#work`.
+`HomeAppCard` is a quiet text link below those actions from `xl`. The optical
+layer is always pointer-transparent, including its bleed. Four service links
+sit below both columns (two per row below `sm`). Their bands extend on focus
+and hover, then morph into the selected service hero where supported.
+
+`HomeRefraction` registers a single light pulse to the entry and exit points
+on the 1536 × 1024 glass illustration. A fine pointer changes the highlights.
+The image stays still and preloads at its native aspect ratio. `FinalCta`
+uses a lazy second close-up along the bottom edge, with a small scroll
+entrance where supported. Both WebPs under `public/illustrations/prism-*`
+are generated decorative artwork, separate from the official Prism mark.
+
 `/app` uses the same `prism-glint` on its one accent word ("leads.") and
 otherwise `text-gradient`, with the drawn Prism Grow phone as its hero
 surface and the demo alert as its single satellite.
@@ -321,11 +331,11 @@ product UI).
 
 Each service owns one band of the spectrum, everywhere it appears
 (`PRISM_SERVICE_BANDS` in `lib/services.ts`): Website Design blue, Content
-orange (warm), Ads green, AEO violet. The bands mark the phone hero tiles,
+orange (warm), Ads green, AEO violet. The bands mark the hero shortcuts,
 the phone menu tiles, the homepage "what we do" rows (`HomeServices`, a tint
 strongest at the left edge plus a 3px band), and the `ServiceHero` `band`
 line on `/website-design`, `/content`, `/ads` and `/aeo`, so a colour always
-means the same service. The hero tile and the service hero share a
+means the same service. The focus choices on the waitlist use these same colors alongside native checked states. The hero shortcut and service hero share a
 view-transition name (`serviceBandTransitionName`, wrapped in
 `BandTransition`), and React's `<ViewTransition>` morphs one into the other on
 navigation (`--dur-sheet`, `--ease-drawer`). Browsers without the API, and
@@ -360,7 +370,7 @@ structured HTML. Never cloak or omit SEO text. Instead:
 - Start FAQs (`ServiceFaq`, `DentalFaq`, `FaqList`) collapsed by default while
   keeping every answer in server-rendered HTML matching `FAQPage` JSON-LD.
 - Embed visual vignettes (`SERVICE_VISUALS`) directly inside `/pricing` plan
-  cards as well as `/services` cards so commercial grids lead with UI instead
+  cards as well as `/services` cards and the homepage service rows so commercial grids lead with UI instead
   of bullet walls.
 
 ### Prism logo
@@ -387,6 +397,8 @@ the same. Nameless marks and unreadable seals get the client name beside
 them; a client without a logo shows its name. Former clients never appear.
 
 ### Featured stories
+
+Named shortcuts jump to each project on all screens. The desktop and phone previews link to the same case study as the text button.
 
 The homepage `#work` deck: three large panels (`rounded-[2rem]`, hairline,
 `bg-card`; Exquisite Dentistry, Olympic Bootworks, Mach 1) that stack as a
@@ -523,7 +535,7 @@ quiet enough that text stays readable.
   into the spectrum once, then one glint crosses it and it rests; never
   looped, because an outcome stays put. `text-spectrum` pans once and rests.
   Press: a 0.97 scale over `--dur-press`.
-- Allowed: the hero refraction choreography and pointer swing, the accent
+- Allowed: the hero refraction pulse and pointer highlights, the closing glass entrance, service preview sequences, the accent
   word's single refraction, marquees (`Marquee` rails such as the logo rail),
   scroll reveals (`Reveal`), count-ups (`HomeCountUp`), pointer spotlights
   and parallax, the slow spectrum beam, the live dot ping, the story deck
@@ -533,7 +545,9 @@ quiet enough that text stays readable.
   play-once tiles (see below), hover lifts of 1 to 2px, press states.
 - Loops pause off screen: `LoopVisibility` marks marquees, `[data-loop]`
   containers and page sections `data-offscreen="true"` outside the viewport
-  and `globals.css` pauses every animation inside them. `HeroLoopingVideo`
+  and `globals.css` pauses every animation inside them. The logo rail and each
+  browsing project have their own `LoopToggle`. Pause holds the current frame.
+  Reduced motion omits controls and displays the complete static content. `HeroLoopingVideo`
   mounts its `<video>` only once the frame is about a screen away.
 - No animation library: CSS, the tokens, and small client islands only
   (`framer-motion` and `lib/animations.ts` were removed on 2026-11-25).

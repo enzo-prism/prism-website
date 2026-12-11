@@ -45,7 +45,7 @@
       },
       "fontSize": {
         "hero": [
-          "164px",
+          "108px",
           {
             "letterSpacing": "-0.062em",
             "fontWeight": "600"

@@ -13,7 +13,7 @@ type Segment = { text: string; numeric: boolean }
 
 function splitSegments(value: string): Segment[] {
   const segments: Segment[] = []
-  const pattern = /\d+/g
+  const pattern = /\d+(?:,\d{3})*/g
   let lastIndex = 0
   let match: RegExpExecArray | null
 
@@ -48,7 +48,7 @@ function easeOut(progress: number) {
 export default function HomeCountUp({
   value,
   className,
-  durationMs = 1300,
+  durationMs = 700,
 }: HomeCountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null)
   const frameRef = useRef<number | null>(null)
@@ -84,7 +84,11 @@ export default function HomeCountUp({
         segments
           .map((segment) =>
             segment.numeric
-              ? String(Math.round(Number(segment.text) * progress))
+              ? Math.round(
+                  Number(segment.text.replaceAll(',', '')) * progress,
+                ).toLocaleString('en-US', {
+                  useGrouping: segment.text.includes(','),
+                })
               : segment.text,
           )
           .join(''),

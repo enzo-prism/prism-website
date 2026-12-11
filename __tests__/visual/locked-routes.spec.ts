@@ -261,13 +261,15 @@ async function snapshotHomeSection(
   }
   await section.scrollIntoViewIfNeeded()
 
+  await section.locator('img').evaluateAll((images) =>
+    Promise.all(images.map((image) => (image as HTMLImageElement).decode())),
+  )
   await stabilizePage(page)
   await expectLockedRouteSnapshotSurface(page)
-  // The phone action bar is fixed chrome, not part of the section, and its
-  // blurred text renders differently on macOS and Linux. The full-page home
-  // snapshot still covers it.
+  // Exclude both fixed bars from section-only images. The floating header
+  // otherwise covers the middle of sections taller than the viewport.
   await page.addStyleTag({
-    content: '[data-testid="mobile-action-bar"]{visibility:hidden !important}',
+    content: 'header[data-solid], [data-testid="mobile-action-bar"]{visibility:hidden !important}',
   })
   await page.waitForTimeout(300)
 
@@ -410,6 +412,7 @@ test('home hero layout stays readable across responsive breakpoints', async ({
   )
 
   const breakpoints = [
+    { width: 320, height: 568 },
     { width: 390, height: 844 },
     { width: 430, height: 932 },
     { width: 768, height: 1024 },
@@ -469,6 +472,16 @@ test('home hero layout stays readable across responsive breakpoints', async ({
       }
     })
 
+    // A transparent scene wrapper once intercepted the lower half of both links.
+    for (const label of [/see the work/i, /tell us about your business/i]) {
+      const link = hero.getByRole('link', { name: label })
+      await expect.poll(() => link.evaluate((node) => {
+        const rect = node.getBoundingClientRect()
+        return [0.25, 0.5, 0.75].every((fraction) =>
+          node.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height * fraction)),
+        )
+      })).toBe(true)
+    }
     expect(result).not.toBeNull()
     expect(
       result?.overflow,

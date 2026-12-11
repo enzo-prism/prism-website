@@ -1,127 +1,107 @@
-import { ArrowDown } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 
 import { HomeAppCard } from '@/components/home/HomeAppCallout'
 import HomeRefraction from '@/components/home/HomeRefraction'
 import { HOMEPAGE_HERO } from '@/components/home/homepage-content'
+import { BandTransition } from '@/components/prism/band-transition'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { WaitlistStatus } from '@/components/prism/waitlist-status'
 import TrackedAnchor from '@/components/tracked-anchor'
 import TrackedLink from '@/components/tracked-link'
-import { BandTransition } from '@/components/prism/band-transition'
 import {
   PRISM_SERVICE_BANDS,
   PRISM_SERVICES,
   serviceBandTransitionName,
 } from '@/lib/services'
 
-/** The four services, each with its own band (lib/services.ts). */
-const HERO_SERVICE_BANDS = (['website', 'content', 'ads', 'aeo'] as const).map(
-  (id) => {
-    const service = PRISM_SERVICES.find((item) => item.id === id)!
-    return {
-      id,
-      label: service.name,
-      href: service.href,
-      band: PRISM_SERVICE_BANDS[id],
-    }
-  },
-)
-
 export default function HomeHero() {
   return (
     <section
       id="homepage-hero"
       aria-labelledby="home-hero-title"
-      className="relative isolate overflow-hidden pt-[calc(var(--prism-header-height,64px)+1.25rem)] sm:pt-[calc(var(--prism-header-height,64px)+1.75rem)]"
+      className="relative isolate overflow-hidden bg-background pt-[var(--prism-header-height,64px)]"
     >
-      <div
-        aria-hidden="true"
-        className="bg-grid absolute inset-x-0 top-0 -z-10 h-[860px] opacity-80"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[-12%] -z-10 h-[720px] w-[1100px] max-w-[160vw] -translate-x-1/2 bg-[radial-gradient(closest-side,oklch(1_0_0/9%),transparent)]"
-      />
+      <div className="prism-container">
+        <div className="relative lg:flex lg:min-h-[min(43vw,37rem)] lg:items-center">
+          <div className="relative z-10 flex flex-col items-center pt-4 text-center sm:pt-10 lg:items-start lg:py-10 lg:text-left">
+            <WaitlistStatus className="min-h-11 max-[360px]:gap-1.5 max-[360px]:px-2 max-[360px]:text-[11px]" />
 
-      <div className="prism-container flex flex-col items-center text-center">
-        <WaitlistStatus className="prism-rise [--rise-delay:60ms]" />
+            <h1 id="home-hero-title" className="text-hero mt-5 lg:mt-7">
+              <span className="text-gradient block whitespace-nowrap">
+                {HOMEPAGE_HERO.titleLead}
+              </span>{' '}
+              <span className="prism-glint mx-auto block w-fit whitespace-nowrap lg:mx-0">
+                {HOMEPAGE_HERO.titleAccent}
+              </span>
+            </h1>
 
-        <h1 id="home-hero-title" className="text-hero mt-5 pb-2 sm:mt-5">
-          <span className="text-gradient block whitespace-nowrap">
-            {HOMEPAGE_HERO.titleLead}
-          </span>{' '}
-          <span className="prism-glint block whitespace-nowrap">
-            {HOMEPAGE_HERO.titleAccent}
-          </span>
-        </h1>
+            <p className="text-lead mt-3 max-w-[36ch] text-balance text-muted-foreground lg:mt-6">
+              {HOMEPAGE_HERO.subheading}
+            </p>
 
-        <p className="text-lead prism-rise mt-3 max-w-[38rem] text-pretty text-muted-foreground [--rise-delay:240ms] sm:mt-4">
-          {HOMEPAGE_HERO.subheading}
-        </p>
-
-        {/* One primary action. "See the work" is a quiet text link, so the
-            eye never has to choose between two buttons. */}
-        <div className="prism-rise mt-7 flex w-full flex-col items-center justify-center gap-2 [--rise-delay:320ms] sm:w-auto sm:flex-row sm:gap-5">
-          <WaitlistButton
-            label={HOMEPAGE_HERO.primaryCta.label}
-            location="homepage hero"
-            size="xl"
-            className="w-full sm:w-auto"
-          />
-          <TrackedAnchor
-            href={HOMEPAGE_HERO.secondaryCta.href}
-            label="see the work"
-            location="homepage hero"
-            className="group/work inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            {HOMEPAGE_HERO.secondaryCta.label}
-            <ArrowDown
-              aria-hidden="true"
-              className="size-4 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/work:translate-y-0.5"
-            />
-          </TrackedAnchor>
-        </div>
-      </div>
-
-      <div className="relative -mt-6 sm:-mt-12 lg:-mt-16">
-        <HomeRefraction labels={HOMEPAGE_HERO.spectrumLabels} />
-        <HomeAppCard />
-      </div>
-
-      {/* Phones: the band labels ride off the right edge of the scene, so
-          the four services land under the prism instead, each in the band
-          it came out of (one beam in, a spectrum out). */}
-      <nav
-        aria-label="Services"
-        className="prism-container relative -mt-2 pb-12 md:hidden"
-      >
-        <ul className="grid grid-cols-2 gap-2">
-          {HERO_SERVICE_BANDS.map((service, index) => (
-            <li
-              key={service.href}
-              className="prism-rise"
-              style={{ ['--rise-delay' as string]: `${1500 + index * 90}ms` }}
-            >
-              <TrackedLink
-                href={service.href}
-                label={service.label}
-                location="homepage hero services"
-                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 text-[13px] font-medium text-foreground/90 transition-[background-color,scale] duration-(--dur-press) ease-(--ease-out) hover:bg-white/[0.06] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]"
+            <div className="mt-5 flex w-full flex-col items-center gap-1 sm:w-auto sm:flex-row sm:gap-4 lg:mt-8">
+              <WaitlistButton
+                label={HOMEPAGE_HERO.primaryCta.label}
+                location="homepage hero"
+                size="xl"
+                className="w-full sm:w-auto"
+              />
+              <TrackedAnchor
+                href={HOMEPAGE_HERO.secondaryCta.href}
+                label="see the work"
+                location="homepage hero"
+                className="group/work inline-flex min-h-12 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-foreground/85 transition-colors duration-(--dur-ui) hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                {/* The band grows into the service page's hero. */}
-                <BandTransition name={serviceBandTransitionName(service.id)}>
-                  <span
+                {HOMEPAGE_HERO.secondaryCta.label}
+                <ArrowDown
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/work:translate-y-0.5"
+                />
+              </TrackedAnchor>
+            </div>
+            <HomeAppCard />
+          </div>
+          <HomeRefraction />
+        </div>
+
+        <nav aria-label="Services" className="relative pb-2 lg:pb-4">
+          <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6 lg:gap-x-10">
+            {PRISM_SERVICES.map((service) => (
+              <li key={service.id}>
+                <TrackedLink
+                  href={service.href}
+                  label={service.name}
+                  location="homepage hero services"
+                  style={
+                    {
+                      '--band': PRISM_SERVICE_BANDS[service.id],
+                    } as CSSProperties
+                  }
+                  className="group/service relative flex min-h-12 items-center gap-2 border-t border-white/15 text-sm font-medium transition-colors hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:outline-ring sm:min-h-16 lg:text-base"
+                >
+                  <BandTransition name={serviceBandTransitionName(service.id)}>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-px left-0 h-0.5 w-full origin-left scale-x-[0.14] bg-[var(--band)] motion-safe:transition-transform motion-safe:duration-(--dur-enter) motion-safe:ease-(--ease-out) group-hover/service:scale-x-100 group-focus-visible/service:scale-x-100"
+                    />
+                  </BandTransition>
+                  {service.name}
+                  {service.id === 'aeo' && (
+                    <span className="text-sm font-normal text-muted-foreground max-[375px]:sr-only">
+                      AI search
+                    </span>
+                  )}
+                  <ArrowRight
                     aria-hidden="true"
-                    className="h-4 w-1 shrink-0 rounded-full"
-                    style={{ background: service.band }}
+                    className="ml-auto mr-1 size-4 shrink-0 text-muted-foreground transition-transform duration-(--dur-ui) group-hover/service:translate-x-1 group-hover/service:text-foreground"
                   />
-                </BandTransition>
-                {service.label}
-              </TrackedLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+                </TrackedLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </section>
   )
 }

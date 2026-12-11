@@ -1,5 +1,5 @@
-.stepEnter {
-  animation: waitlist-step-enter 260ms var(--ease-out) both;
+form:not([data-step='focus']) .stepEnter {
+  animation: waitlist-step-enter var(--dur-sheet) var(--ease-out) both;
 }
 
 @keyframes waitlist-step-enter {
@@ -14,7 +14,28 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stepEnter {
+  form:not([data-step='focus']) .stepEnter {
     animation: none;
+  }
+}
+
+.service:has(:checked) {
+  border-color: var(--band);
+  background: color-mix(in oklch, var(--band) 9%, transparent);
+}
+
+.service > span:first-of-type {
+  color: color-mix(in oklch, var(--band) 75%, white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service:has(:checked) > span:last-child svg {
+    animation: check var(--dur-sheet) var(--ease-out);
+  }
+}
+@keyframes check {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
   }
 }

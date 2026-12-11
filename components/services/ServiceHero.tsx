@@ -161,10 +161,9 @@ export function ServiceHero({
                   // One step under text-display (same weight, leading, and
                   // tracking) so two short sentences hold their own lines in
                   // the left column.
-                  'prism-rise text-gradient mt-6 pb-2 text-[clamp(2.85rem,1.5rem+5vw,6rem)] font-semibold leading-[0.94] tracking-[-0.055em]',
+                  'text-gradient mt-6 pb-2 text-[clamp(2.85rem,1.5rem+5vw,6rem)] font-semibold leading-[0.94] tracking-[-0.055em]',
                   titleClassName,
                 )}
-                style={rise(120)}
               >
                 {title}
               </h1>
@@ -182,10 +181,9 @@ export function ServiceHero({
             <h1
               id="service-hero-title"
               className={cn(
-                'prism-rise text-display text-gradient mt-6 max-w-[14ch] text-balance pb-2',
+                'text-display text-gradient mt-6 max-w-[14ch] text-balance pb-2',
                 titleClassName,
               )}
-              style={rise(120)}
             >
               {title}
             </h1>

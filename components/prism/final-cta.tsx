@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -40,23 +41,14 @@ export function FinalCta({
       aria-labelledby={headingId}
     >
       <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-4 pb-16 pt-14 text-center sm:px-12 sm:pb-24 sm:pt-20">
-        <div
-          aria-hidden="true"
-          className="bg-grid absolute inset-0 -z-10 opacity-60"
+        <Image
+          src="/illustrations/prism-facets.webp"
+          alt=""
+          width={1983}
+          height={793}
+          unoptimized
+          className="prism-facets pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full mix-blend-screen"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(50%_60%_at_20%_100%,oklch(0.66_0.21_29/28%),transparent_70%),radial-gradient(45%_60%_at_50%_100%,oklch(0.86_0.15_90/18%),transparent_70%),radial-gradient(50%_60%_at_80%_100%,oklch(0.66_0.16_258/30%),transparent_70%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-[10%] bottom-0 -z-10 h-px bg-spectrum opacity-80 blur-[0.5px]"
-        />
-        <div
-          aria-hidden="true"
-          className="bg-noise absolute inset-0 -z-10 opacity-[0.07]"
-        />
-
         <div className="mx-auto flex max-w-3xl flex-col items-center">
           <span
             aria-hidden="true"

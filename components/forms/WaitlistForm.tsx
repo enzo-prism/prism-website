@@ -1,6 +1,7 @@
 'use client'
 
 import type {
+  CSSProperties,
   ChangeEvent,
   FocusEvent,
   FormEvent,
@@ -36,7 +37,7 @@ import { Textarea } from '@/components/ui/textarea'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
 import { useFormValidation } from '@/hooks/use-form-validation'
 import { appendAttributionToFormData } from '@/lib/marketing-attribution'
-import { PRISM_SERVICES } from '@/lib/services'
+import { PRISM_SERVICES, PRISM_SERVICE_BANDS } from '@/lib/services'
 import {
   CAPACITY_MESSAGE,
   WAITLIST_DRAFT_STORAGE_KEY,
@@ -746,7 +747,7 @@ export default function WaitlistForm({
     switch (sectionId) {
       case 'focus':
         stepBody = (
-          <fieldset className="grid min-w-0 gap-2.5">
+          <fieldset className="grid min-w-0 grid-cols-2 gap-2.5 max-[359px]:grid-cols-1">
             <legend className="sr-only">{sectionTitle}</legend>
             {WAITLIST_FOCUS_CHOICES.map((option, index) => {
               const Icon = FOCUS_ICONS[option.value]
@@ -764,14 +765,20 @@ export default function WaitlistForm({
                     // set it apart from the multi-select above.
                     <span
                       aria-hidden="true"
-                      className="flex items-center gap-3 py-0.5 text-eyebrow text-subtle"
+                      className="col-span-full flex items-center gap-3 py-0.5 text-eyebrow text-subtle"
                     >
                       <span className="h-px flex-1 bg-white/[0.08]" />
                       or
                       <span className="h-px flex-1 bg-white/[0.08]" />
                     </span>
                   ) : null}
-                  <label className={optionCardClassName}>
+                  <label
+                    className={cn(
+                      optionCardClassName,
+                      isNotSure ? 'col-span-full' : [styles.service, 'flex-col items-start gap-2 sm:gap-2 sm:pr-3.5'],
+                    )}
+                    style={isNotSure ? undefined : { '--band': PRISM_SERVICE_BANDS[option.value] } as CSSProperties}
+                  >
                     <input
                       type="checkbox"
                       name="focus[]"
@@ -801,7 +808,7 @@ export default function WaitlistForm({
                     </span>
                     <span
                       aria-hidden="true"
-                      className="grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/20 bg-white/[0.02] text-transparent transition-colors duration-200 group-has-[:checked]/option:border-primary group-has-[:checked]/option:bg-primary group-has-[:checked]/option:text-primary-foreground motion-reduce:transition-none"
+                      className={cn(!isNotSure && 'absolute right-3 top-3', 'grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/20 bg-white/[0.02] text-transparent transition-colors duration-200 group-has-[:checked]/option:border-primary group-has-[:checked]/option:bg-primary group-has-[:checked]/option:text-primary-foreground motion-reduce:transition-none')}
                     >
                       <Check className="size-3.5" strokeWidth={3} />
                     </span>

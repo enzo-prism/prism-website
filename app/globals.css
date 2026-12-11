@@ -595,11 +595,13 @@ select {
   font-weight: 600;
 }
 
-/* The tagline ("impossible is temporary."). One step above display; used
-   once, on the homepage hero. */
+/* One column on phones, half of the hero from lg. */
 @utility text-hero {
-  font-size: clamp(3.05rem, 0.75rem + 10.6vw, 10.25rem);
-  line-height: 0.86;
+  font-size: min(16.4vw, 6.75rem);
+  @media (min-width: 1024px) {
+    font-size: min(8.4vw, 6.75rem);
+  }
+  line-height: 0.94;
   letter-spacing: -0.062em;
   font-weight: 600;
 }
@@ -1592,5 +1594,40 @@ select {
 
   .prism-logo-rail .prism-logo-mask {
     transform: scale(0.874);
+  }
+}
+
+.prism-logo-rail:has([data-loop-paused='true']) .prism-marquee-track {
+  animation-play-state: paused;
+}
+
+/* A keyboard jump should never land on a still-hidden reveal or under
+   fixed navigation. Keep native anchor offsets independent of this. */
+[data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+main :focus-visible {
+  scroll-margin-block-start: calc(var(--prism-header-height, 64px) + 1rem);
+}
+@media (max-width: 767px) {
+  html[data-action-bar='on'] :is(main, footer) :focus-visible {
+    scroll-margin-block-end: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* The two facets come to rest before the close reaches mid-screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .prism-facets {
+      animation: prism-facets-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes prism-facets-in {
+      from { opacity: 0.35; transform: translateY(8%); }
+    }
   }
 }

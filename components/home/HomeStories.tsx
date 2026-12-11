@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 
 import { HOMEPAGE_CASE_STUDIES } from '@/components/home/homepage-content'
 import type { HomepageStory } from '@/components/home/homepage-content'
-import { SellsToChip } from '@/components/home/stories/SellsToChip'
 import { StoriesDeck } from '@/components/home/stories/StoriesDeck'
 import {
   StoryPanel,
@@ -13,8 +12,6 @@ import {
 import { InlineWaitlistCta } from '@/components/prism/inline-waitlist-cta'
 import { SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
-
-const SELLS_TO_ORDER: HomepageStory['sellsTo'][] = ['consumers', 'businesses']
 
 /**
  * #work: three client stories, each told as the impossible, what we built,
@@ -33,10 +30,10 @@ export default function HomeStories() {
     <section
       id="work"
       aria-labelledby="home-stories-title"
-      className="relative scroll-mt-[calc(var(--prism-header-height,64px)+1rem)] py-24 sm:py-32"
+      className="relative mt-12 sm:mt-20 scroll-mt-[calc(var(--prism-header-height,64px)+1rem)] pb-16 sm:pb-24"
     >
       <div className="prism-container">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <SectionHeader
             id="home-stories-title"
             eyebrow={eyebrow}
@@ -45,47 +42,38 @@ export default function HomeStories() {
             className="lg:max-w-[44rem]"
           />
 
-          <dl
-            aria-label="Who each client sells to"
-            className="hidden shrink-0 lg:mb-1 lg:grid lg:grid-cols-[auto_auto] lg:items-center lg:justify-start lg:gap-x-3 lg:gap-y-2"
+          <nav
+            aria-label="Featured projects"
+            className="grid grid-cols-3 gap-2 lg:min-w-72 lg:grid-cols-1 lg:gap-0"
           >
-            {SELLS_TO_ORDER.map((kind) => {
-              const matches = stories
-                .map((story, index) => ({ story, index }))
-                .filter(({ story }) => story.sellsTo === kind)
-              if (matches.length === 0) return null
-              return (
-                <div
-                  key={kind}
-                  className="col-span-2 grid grid-cols-subgrid items-center"
+            {stories.map((story, index) => (
+              <a
+                key={story.slug}
+                href={`#${storyAnchorId(story.slug)}`}
+                className="group/jump flex min-h-11 items-center gap-2 border-t border-white/15 py-2 text-[13px] font-medium leading-tight text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:text-sm lg:gap-4"
+              >
+                <span
+                  aria-hidden="true"
+                  className="hidden font-mono text-xs sm:block"
                 >
-                  <dt>
-                    <SellsToChip sellsTo={kind} />
-                  </dt>
-                  <dd className="-ml-1 flex items-center">
-                    {matches.map(({ story, index }) => (
-                      <a
-                        key={story.slug}
-                        href={`#${storyAnchorId(story.slug)}`}
-                        aria-label={`Story ${index + 1}: ${story.company}`}
-                        className="group/legend relative inline-flex size-10 flex-col items-center justify-center gap-1.5 rounded-full font-mono text-[11px] tabular-nums tracking-[0.08em] text-subtle outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                      >
-                        <span className="leading-none">{pad(index + 1)}</span>
-                        <span
-                          aria-hidden="true"
-                          className="h-[2px] w-3.5 rounded-full opacity-70 transition-opacity group-hover/legend:opacity-100"
-                          style={{ background: storyBand(index, stories.length) }}
-                        />
-                      </a>
-                    ))}
-                  </dd>
-                </div>
-              )
-            })}
-          </dl>
+                  {pad(index + 1)}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-0.5 shrink-0 rounded-full"
+                  style={{ background: storyBand(index, stories.length) }}
+                />
+                {story.company}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="ml-auto hidden size-4 rotate-90 transition-transform group-hover/jump:translate-y-1 sm:block"
+                />
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <StoriesDeck aria-label="Client stories" className="mt-14 sm:mt-20">
+        <StoriesDeck aria-label="Client stories" className="mt-6 sm:mt-10">
           {stories.map((story, index) => (
             <StoryPanel
               key={story.slug}

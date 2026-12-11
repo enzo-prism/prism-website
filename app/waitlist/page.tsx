@@ -88,14 +88,14 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
           className="pointer-events-none absolute left-[8%] top-[-10%] -z-10 h-[620px] w-[900px] max-w-[150vw] bg-[radial-gradient(closest-side,oklch(1_0_0/7%),transparent)]"
         />
 
-        <div className="prism-container grid flex-1 grid-cols-1 gap-y-12 pb-24 pt-10 sm:pb-32 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-14 lg:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] xl:gap-x-24">
+        <div className="prism-container grid flex-1 grid-cols-1 gap-y-6 pb-24 pt-6 sm:gap-y-10 sm:pb-32 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-14 lg:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] xl:gap-x-24">
           <header className="flex flex-col items-start lg:col-start-1 lg:row-start-1">
-            <WaitlistStatus asLink={false} className="prism-rise [--rise-delay:40ms]" />
+            <WaitlistStatus asLink={false} className="hidden lg:inline-flex prism-rise [--rise-delay:40ms]" />
             {/* No entrance on the h1: it is the page's largest paint. */}
-            <h1 className="text-display text-gradient mt-7 max-w-[12ch] text-balance pb-2 lg:text-[clamp(3.5rem,1.6rem+3.6vw,5.75rem)]">
+            <h1 className="text-display text-gradient lg:mt-7 max-w-[12ch] text-balance pb-2 lg:text-[clamp(3.5rem,1.6rem+3.6vw,5.75rem)]">
               {review ? 'what would we fix first?' : 'tell us about your business.'}
             </h1>
-            <p className="text-lead prism-rise mt-5 max-w-[30rem] text-pretty text-muted-foreground [--rise-delay:200ms]">
+            <p className="text-lead mt-3 lg:mt-5 max-w-[30rem] text-pretty text-muted-foreground">
               {review ? 'See how we review the path from a customer’s first visit to their next action.' : <>Prism is fully booked. {CAPACITY_MESSAGE.intakeLead}{' '}<WaitlistIntakeMonth />.</>}
             </p>
             {review ? (
@@ -110,7 +110,7 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
             />
             <div
               data-waitlist-form-card=""
-              className="prism-beam prism-rise rounded-[1.75rem] border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset,0_40px_120px_-40px_oklch(0_0_0/90%)] [--rise-delay:160ms] sm:p-8"
+              className="prism-beam rounded-[1.75rem] border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset,0_40px_120px_-40px_oklch(0_0_0/90%)] sm:p-8"
             >
               {review ? (
                 <div className="grid gap-6">

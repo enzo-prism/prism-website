@@ -42,8 +42,7 @@ export default function PricingHero() {
 
         <h1
           id="pricing-hero-heading"
-          className="text-display text-gradient prism-rise mt-6 max-w-[17ch] text-balance pb-2"
-          style={rise(80)}
+          className="text-display text-gradient mt-6 max-w-[17ch] text-balance pb-2"
         >
           a clearer way to invest in growth.
         </h1>

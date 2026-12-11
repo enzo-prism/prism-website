@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ArrowRight, Lock, MapPin } from 'lucide-react'
 
 import type { HomepageStory } from '@/components/home/homepage-content'
+import { LoopToggle } from '@/components/prism/loop-toggle'
 import TrackedLink from '@/components/tracked-link'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -173,75 +174,86 @@ export function StoryPanel({ story, index, total }: StoryPanelProps) {
             />
 
             <div className="relative w-full pb-[15%] pr-[9%]">
-              <figure className="relative overflow-hidden rounded-[0.875rem] border border-white/10 bg-popover shadow-[0_40px_120px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset]">
-                <div
-                  aria-hidden="true"
-                  className="flex h-7 items-center gap-1.5 border-b border-white/[0.06] px-3 sm:h-8"
-                >
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="mx-auto inline-flex max-w-[64%] items-center gap-1.5 truncate rounded-md bg-white/[0.05] px-2.5 py-[3px] font-mono text-[10px] leading-none text-muted-foreground">
-                    <Lock className="size-2.5 shrink-0" strokeWidth={2} />
-                    <span className="truncate">{story.host}</span>
-                  </span>
-                  <span className="w-[42px]" />
-                </div>
-                <div
-                  className={cn(
-                    styles.viewport,
-                    styles.viewportDesktop,
-                    'bg-background',
-                  )}
-                >
-                  <Image
-                    src={story.desktopImage}
-                    alt={`${story.company} website built by Prism`}
-                    width={desktop.width}
-                    height={desktop.height}
-                    sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 92vw"
-                    className={styles.capture}
-                    style={
-                      {
-                        '--browse-duration': `${getBrowseDuration(desktop, 'desktop')}s`,
-                      } as CSSProperties
-                    }
-                  />
-                </div>
-              </figure>
-
-              <figure className="absolute bottom-0 right-0 w-[29%] min-w-[88px] rounded-[1.35rem] border border-white/[0.12] bg-popover p-[4px] shadow-[0_40px_80px_-24px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/8%)_inset] sm:rounded-[1.9rem] sm:p-[5px]">
-                <div
-                  className={cn(
-                    styles.phoneScreen,
-                    'rounded-[1.05rem] bg-black sm:rounded-[1.55rem]',
-                  )}
-                >
-                  <PhoneStatusBar />
+              <TrackedLink
+                href={`/case-studies/${story.slug}`}
+                label={`preview ${story.company}`}
+                location="homepage stories"
+                aria-label={`Explore ${story.company}`}
+                className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <figure className="relative overflow-hidden rounded-[0.875rem] border border-white/10 bg-popover shadow-[0_40px_120px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset]">
+                  <div
+                    aria-hidden="true"
+                    className="flex h-7 items-center gap-1.5 border-b border-white/[0.06] px-3 sm:h-8"
+                  >
+                    <span className="size-2 rounded-full bg-white/15" />
+                    <span className="size-2 rounded-full bg-white/15" />
+                    <span className="size-2 rounded-full bg-white/15" />
+                    <span className="mx-auto inline-flex max-w-[64%] items-center gap-1.5 truncate rounded-md bg-white/[0.05] px-2.5 py-[3px] font-mono text-[10px] leading-none text-muted-foreground">
+                      <Lock className="size-2.5 shrink-0" strokeWidth={2} />
+                      <span className="truncate">{story.host}</span>
+                    </span>
+                    <span className="w-[42px]" />
+                  </div>
                   <div
                     className={cn(
                       styles.viewport,
-                      styles.viewportPhone,
+                      styles.viewportDesktop,
                       'bg-background',
                     )}
                   >
                     <Image
-                      src={story.mobileImage}
-                      alt={`${story.company} mobile website built by Prism`}
-                      width={mobile.width}
-                      height={mobile.height}
-                      sizes="(min-width: 1024px) 190px, 30vw"
+                      src={story.desktopImage}
+                      alt={`${story.company} website built by Prism`}
+                      width={desktop.width}
+                      height={desktop.height}
+                      sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 92vw"
                       className={styles.capture}
                       style={
                         {
-                          '--browse-duration': `${getBrowseDuration(mobile, 'mobile')}s`,
-                          '--browse-delay': '1.4s',
+                          '--browse-duration': `${getBrowseDuration(desktop, 'desktop')}s`,
                         } as CSSProperties
                       }
                     />
                   </div>
-                </div>
-              </figure>
+                </figure>
+
+                <figure className="absolute bottom-0 right-0 w-[29%] min-w-[88px] rounded-[1.35rem] border border-white/[0.12] bg-popover p-[4px] shadow-[0_40px_80px_-24px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/8%)_inset] sm:rounded-[1.9rem] sm:p-[5px]">
+                  <div
+                    className={cn(
+                      styles.phoneScreen,
+                      'rounded-[1.05rem] bg-black sm:rounded-[1.55rem]',
+                    )}
+                  >
+                    <PhoneStatusBar />
+                    <div
+                      className={cn(
+                        styles.viewport,
+                        styles.viewportPhone,
+                        'bg-background',
+                      )}
+                    >
+                      <Image
+                        src={story.mobileImage}
+                        alt={`${story.company} mobile website built by Prism`}
+                        width={mobile.width}
+                        height={mobile.height}
+                        sizes="(min-width: 1024px) 190px, 30vw"
+                        className={styles.capture}
+                        style={
+                          {
+                            '--browse-duration': `${getBrowseDuration(mobile, 'mobile')}s`,
+                            '--browse-delay': '1.4s',
+                          } as CSSProperties
+                        }
+                      />
+                    </div>
+                  </div>
+                </figure>
+              </TrackedLink>
+              <div className="absolute bottom-0 left-0">
+                <LoopToggle label={`${story.company} preview`} />
+              </div>
             </div>
           </div>
         </div>

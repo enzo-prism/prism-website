@@ -200,7 +200,7 @@
     animation-play-state: paused;
   }
 
-  .item[data-playing='true'] .capture {
+  .item[data-playing='true']:not(:has([data-loop-paused='true'])) .capture {
     animation-play-state: running;
     will-change: transform;
   }

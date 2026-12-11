@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 
 import HomeCountUp from '@/components/home/HomeCountUp'
 import { HOMEPAGE_NUMBERS } from '@/components/home/homepage-content'
@@ -60,9 +60,13 @@ export default function HomeNumbers() {
             </li>
           ))}
         </ul>
-        <details className="mx-auto mt-5 max-w-2xl text-center">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle transition-colors hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
+        <details className="group mx-auto mt-5 max-w-2xl text-center">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle transition-colors hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
             Sources &amp; methodology
+            <ChevronDown
+              aria-hidden="true"
+              className="size-4 transition-transform group-open:rotate-180"
+            />
           </summary>
           <p className="mt-2 text-pretty text-[12px] leading-relaxed text-subtle">
             {HOMEPAGE_NUMBERS.note}
