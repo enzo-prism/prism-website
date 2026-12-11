@@ -222,6 +222,13 @@ export function TarheelProposal() {
                           {curly(body.charAt(0).toUpperCase() + body.slice(1))}
                         </p>
                       ) : null}
+                      {item.icon === "insurance" ? (
+                        // Placeholder until Melissa sends the plan list. The
+                        // Marquee rail (components/prism/marquee) can return here.
+                        <p className="mt-4 text-[14px] leading-[1.5] text-muted-foreground">
+                          Your in-network plans, beautifully displayed here.
+                        </p>
+                      ) : null}
                     </div>
                     {item.icon === "locations" ? (
                       <ul aria-hidden="true" className="flex flex-wrap gap-2">
@@ -234,13 +241,6 @@ export function TarheelProposal() {
                           </li>
                         ))}
                       </ul>
-                    ) : null}
-                    {item.icon === "insurance" ? (
-                      // Placeholder until Melissa sends the plan list. The
-                      // Marquee rail (components/prism/marquee) can return here.
-                      <p className="mt-auto text-pretty text-[15px] leading-[1.6] text-muted-foreground">
-                        Your in-network plans, beautifully displayed here.
-                      </p>
                     ) : null}
                   </li>
                 )
