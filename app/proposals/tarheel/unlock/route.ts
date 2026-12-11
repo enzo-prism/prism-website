@@ -23,7 +23,26 @@ function back(request: NextRequest, error?: "wrong" | "locked") {
   return NextResponse.redirect(url, 303)
 }
 
+/**
+ * Browsers send Origin on a cross-site or same-site form POST. Reject a
+ * mismatched one. A missing Origin is allowed so plain clients (curl) and
+ * older browsers still work; the cookie is SameSite=Lax either way.
+ */
+function isCrossOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get("origin")
+  if (!origin || origin === "null") return origin === "null"
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host")
+  try {
+    return new URL(origin).host !== (host ?? request.nextUrl.host)
+  } catch {
+    return true
+  }
+}
+
 export async function POST(request: NextRequest) {
+  if (isCrossOrigin(request)) return back(request, "wrong")
+
   const key =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
 

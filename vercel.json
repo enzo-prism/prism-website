@@ -23,6 +23,19 @@
           "value": "Accept, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
         }
       ]
+    },
+    {
+      "source": "/proposals/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
   ]
 }

@@ -113,6 +113,15 @@ images: {
         ],
       },
       {
+        // Next answers a trailing slash with its own 308 before the proxy
+        // runs, so the private-proposal headers are repeated here.
+        source: '/proposals/:path*/',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
+      {
         // Private client proposals (/proposals/*): never indexed, archived or
         // cached, on the password gate and on the unlocked page alike.
         source: '/proposals/:path*',

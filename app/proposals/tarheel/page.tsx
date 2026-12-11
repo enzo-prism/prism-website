@@ -5,7 +5,6 @@ import { TarheelGateForm } from "@/components/proposals/tarheel-gate-form"
 import { TarheelProposal } from "@/components/proposals/tarheel-proposal"
 import {
   TARHEEL_COOKIE_NAME,
-  TARHEEL_PROPOSAL_PATH,
   isValidSession,
 } from "@/lib/proposals/tarheel-gate"
 import { buildRouteMetadata } from "@/lib/seo/metadata"
@@ -13,13 +12,18 @@ import { buildRouteMetadata } from "@/lib/seo/metadata"
 // Private proposal: never indexed, never cached, never prerendered.
 export const dynamic = "force-dynamic"
 
+// Keeps the site-wide title and OG image policy, but a private page gets no
+// self-canonical (it is noindex and must not be treated as a public URL).
+const base = buildRouteMetadata({
+  titleStem: "Private proposal",
+  description: "A private proposal from Prism.",
+  path: "/proposals/tarheel",
+  index: false,
+})
+
 export const metadata: Metadata = {
-  ...buildRouteMetadata({
-    titleStem: "Private proposal",
-    description: "A private proposal from Prism.",
-    path: TARHEEL_PROPOSAL_PATH,
-    index: false,
-  }),
+  ...base,
+  alternates: { ...base.alternates, canonical: null },
   robots: {
     index: false,
     follow: false,

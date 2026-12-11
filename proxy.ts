@@ -52,7 +52,16 @@ export function proxy(request: NextRequest) {
   }
 
   if (shouldRedirect) {
-    return NextResponse.redirect(url, 301);
+    const redirect = NextResponse.redirect(url, 301);
+    // Private proposals: the trailing-slash redirect carries noindex too.
+    if (
+      url.pathname === "/proposals" ||
+      url.pathname.startsWith("/proposals/")
+    ) {
+      redirect.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      redirect.headers.set("Cache-Control", "private, no-store");
+    }
+    return redirect;
   }
 
   // Which pages do answer engines (and the search crawlers behind AI
