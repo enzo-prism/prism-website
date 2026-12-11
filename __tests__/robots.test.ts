@@ -10,7 +10,7 @@ describe('robots', () => {
     expect(wildcard).toMatchObject({
       userAgent: '*',
       allow: ['/api/blog/'],
-      disallow: ['/api/'],
+      disallow: ['/api/', '/proposals/'],
     })
     expect(result.sitemap).toBe('https://www.design-prism.com/sitemap.xml')
     expect(result.host).toBeUndefined()
@@ -36,6 +36,37 @@ describe('robots', () => {
         'Google-Extended',
       ]),
     )
-    expect(aiRule).toMatchObject({ disallow: ['/api/'] })
+    expect(aiRule).toMatchObject({ disallow: ['/api/', '/proposals/'] })
+  })
+
+  it('keeps private client proposals away from every named crawler', () => {
+    const result = robots()
+    const rules = Array.isArray(result.rules) ? result.rules : [result.rules]
+    const named = new Set<string>()
+    for (const rule of rules) {
+      const agents = Array.isArray(rule.userAgent)
+        ? rule.userAgent
+        : [rule.userAgent as string]
+      expect(rule.disallow).toContain('/proposals/')
+      agents.forEach((agent) => named.add(agent))
+    }
+    expect([...named]).toEqual(
+      expect.arrayContaining([
+        '*',
+        'Googlebot',
+        'Google-Extended',
+        'GPTBot',
+        'ChatGPT-User',
+        'OAI-SearchBot',
+        'ClaudeBot',
+        'Claude-Web',
+        'anthropic-ai',
+        'PerplexityBot',
+        'CCBot',
+        'Bytespider',
+        'Applebot-Extended',
+        'Amazonbot',
+      ]),
+    )
   })
 })

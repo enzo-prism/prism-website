@@ -387,3 +387,10 @@ The hero links directly to `/app#whats-new`. Its server-rendered release notes c
 Midas summarizes AI usage, estimated value, and remaining limits in the Mac menu bar. zRead reads selected text aloud with Mac Voice or the user’s ElevenLabs voices. Public product sites were checked October 4, 2026. Open-source positioning is supplied by the Prism owner; no new version, performance, or pricing claims are inferred.
 
 Social surfaces read the channel figures and `SOCIAL_PROOF_VERIFIED_AT` from `lib/proof-metrics.ts`. The [November 29 verification](data-verification-2026-11-29.md#social-accounts) records the source for each account. YouTube activity is channel views, and its API subscriber count is rounded.
+
+## Private proposals (app/proposals/*) (2026-12-11)
+
+- /proposals/tarheel is a private, password-gated sales proposal for Tar Heel Periodontics. It is not linked from the nav or footer, not in the sitemap (/proposals is in NOINDEX_PREFIXES), and app/robots.ts disallows /proposals/ for * and every named crawler.
+- Gate: page.tsx is force-dynamic and reads the th_proposal cookie (an HMAC-signed expiry, HttpOnly, Secure, SameSite=Lax, path /proposals/tarheel). Without a valid cookie it renders only components/proposals/tarheel-gate-form.tsx, a plain HTML form that POSTs to app/proposals/tarheel/unlock/route.ts. The route compares the password in constant time against TARHEEL_PROPOSAL_PASSWORD, sleeps on failure, and applies a best-effort per-IP lockout. The proposal copy lives in lib/proposals/tarheel-content.ts (server-only) and renders through components/proposals/tarheel-proposal.tsx only after the cookie verifies, so it never reaches the HTML, RSC payload, or a client bundle for a locked visitor.
+- next.config.mjs sends X-Robots-Tag: noindex, nofollow, noarchive and Cache-Control: private, no-store on /proposals/:path*; the page also sets a noindex, nofollow, noarchive robots meta.
+- Copy is final and used as written (no em dashes, no invented stats). Add new proposals as sibling folders with their own env var and cookie path.

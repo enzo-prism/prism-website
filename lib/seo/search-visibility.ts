@@ -102,6 +102,8 @@ export const NOINDEX_PREFIXES = [
   '/offers',
   '/openai',
   '/podcast',
+  // Private password-gated client proposals. Never indexed or in the sitemap.
+  '/proposals',
 ] as const
 
 // Only posts a likely client would search for. Posts about AI tools, model

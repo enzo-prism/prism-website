@@ -112,6 +112,15 @@ images: {
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
+      {
+        // Private client proposals (/proposals/*): never indexed, archived or
+        // cached, on the password gate and on the unlocked page alike.
+        source: '/proposals/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
       // NOTE: browser-side immutable caching of Next's /_next/image endpoint is
       // NOT configurable here — Next controls that route's Cache-Control
       // internally (it returns max-age=0, must-revalidate to browsers regardless
