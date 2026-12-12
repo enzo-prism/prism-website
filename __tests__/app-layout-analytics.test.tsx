@@ -3,12 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import RootLayout from "@/app/layout"
 
-jest.mock("geist/font/mono", () => ({
-  GeistMono: { variable: "geist-mono" },
-}))
-jest.mock("geist/font/sans", () => ({
-  GeistSans: { variable: "geist-sans" },
-}))
+jest.mock("next/font/local", () => ({ variable }: { variable: string }) => ({ variable }))
 
 jest.mock("@/components/skip-to-content", () => ({
   __esModule: true,

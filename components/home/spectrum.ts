@@ -44,8 +44,21 @@ const dust = Array.from({ length: 130 }, (_, i) => ({
   phase: noise(i) * Math.PI * 2,
 }))
 
+// Reuse the stable optical samples. Only recompute the palette when
+// moving between service bands, keeping the same rounding and positions.
+const samples = Array.from({ length: 145 }, (_, i) => ({
+  u: i / 144,
+  seed: noise(i),
+  offset: noise(i + 3) * 1424,
+  dash: [4 + noise(i) * 32, 1370],
+}))
+let cachedFocus = -1
+let cachedAmount = -1
+const hues: string[] = []
+const reflections: string[] = []
+
 export function paintSpectrum(
-  ctx: CanvasRenderingContext2D,
+  ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
   seconds = 0,
   pan = 0,
   tilt = 0,
@@ -94,6 +107,14 @@ export function paintSpectrum(
   const exit = 942 + (exitY - 422) * 0.79
   const pulse = (seconds % 6.8) / 2.8
   const power = Math.exp(-(((pulse - 0.5) * 10) ** 2))
+  if (focus !== cachedFocus || amount !== cachedAmount) {
+    cachedFocus = focus
+    cachedAmount = amount
+    for (let i = 0; i <= 144; i++)
+      hues[i] = color(mix(samples[i].u, focus, amount * 0.86))
+    for (let i = 0; i < 15; i++)
+      reflections[i] = color(mix(1 - i / 14, focus, amount * 0.86))
+  }
   const tint = color(focus)
   glow(780, 500, 590, 490, 'rgb(67, 98, 221)', 0.065)
   glow(650, 860, 530, 130, 'rgb(61, 106, 248)', 0.11)
@@ -101,7 +122,7 @@ export function paintSpectrum(
   for (let i = 0; i < 15; i++) {
     const u = i / 14
     const offset = sin(u * 6 + wave) * 24 + pan * 36
-    const hue = color(mix(1 - u, focus, amount * 0.86))
+    const hue = reflections[i]
     glow(
       471 + u * 571 + offset,
       909 + offset * 0.2,
@@ -148,7 +169,7 @@ export function paintSpectrum(
     stroke(
       'rgb(183,211,255)',
       i % 9 === 0 ? 22 : 1.4,
-      i % 9 === 0 ? 0.055 : 0.12 + noise(i) * 0.36,
+      i % 9 === 0 ? 0.055 : 0.12 + samples[i].seed * 0.36,
     )
   }
   ctx.beginPath()
@@ -161,11 +182,10 @@ export function paintSpectrum(
   // through itself, so the bright caustics are where real paths converge.
   const phase = wave + pan * 0.84
   for (let i = 0; i <= 144; i++) {
-    const u = i / 144
+    const { u, seed, offset, dash } = samples[i]
     const edge = u * 2 - 1
     const twist = sin(u * PI * 2 + phase) * 89
-    const v = mix(u, focus, amount * 0.86)
-    const hue = color(v)
+    const hue = hues[i]
     const y1 = exitY + edge * 119 + twist * 0.2
     const y2 = 500 + edge * 398 + cos(phase + u * 5.1) * 170 + pan * 74
     const y3 = 436 + edge * 300 + sin(phase * 0.8 + u * 5.8) * 110 + tilt * 83
@@ -179,16 +199,13 @@ export function paintSpectrum(
     ctx.moveTo(exit + edge * 9, exitY + edge * 12)
     ctx.bezierCurveTo(exit + 220, y1, 1240 + twist, y2, 1620, y3)
     const peak = 0.55 + 0.45 * cos(34 * u + phase)
-    const intensity = 0.11 + 0.39 * peak * peak + 0.21 * noise(i)
+    const intensity = 0.11 + 0.39 * peak * peak + 0.21 * seed
     if (i % 4 === 0) stroke(hue, 42, 0.018 + peak * 0.024)
     if (i % 2 === 0) stroke(hue, 10, 0.068 + peak * 0.1)
     stroke(hue, i % 7 === 0 ? 2.65 : 1.25, intensity)
     if (i % 6 === 0) {
-      ctx.setLineDash([4 + noise(i) * 32, 1370])
-      ctx.lineDashOffset = -(
-        (seconds * (145 + 85 * noise(i)) + noise(i + 3) * 1424) %
-        1460
-      )
+      ctx.setLineDash(dash)
+      ctx.lineDashOffset = -((seconds * (145 + 85 * seed) + offset) % 1460)
       stroke('white', 1.7, 0.76)
       ctx.setLineDash([])
     }

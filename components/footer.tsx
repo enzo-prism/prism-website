@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { ArrowRight } from 'lucide-react'
 
 import { PrismLogo } from '@/components/prism/prism-logo'

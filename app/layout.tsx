@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { GeistMono } from "geist/font/mono"
-import { GeistSans } from "geist/font/sans"
+import { GeistMono, GeistSans } from "./fonts"
 import Script from "next/script"
 import type React from "react"
 import { Suspense } from "react"

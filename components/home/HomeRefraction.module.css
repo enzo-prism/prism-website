@@ -36,6 +36,11 @@
 .light {
   mix-blend-mode: screen;
 }
+.light canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .light,
 .scene:has(.light[data-ready='true']) .poster {
   visibility: hidden;

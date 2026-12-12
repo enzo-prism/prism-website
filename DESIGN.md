@@ -317,7 +317,9 @@ The still and moving light use the same renderer in a 1600 × 1000 coordinate
 system. The crystal starts at (320, 65) and spans 920 units. Keep these
 proportions when changing the composition. Start with the finished WebP.
 The client replaces only the light layer with a canvas, at most about 30
-frames per second, capped at 1440 backing pixels wide. Stop drawing when
+frames per second, capped at 1440 backing pixels wide. Render in a worker
+where supported. Keep the same painter and timing on the main thread for
+other browsers and show the still until the first frame. Stop drawing when
 paused, outside the viewport, or in a hidden tab. Reduced motion, no JS and
 unavailable canvas keep the complete still. The closing `FinalCta` uses a
 lazy close-up along its bottom edge. Both glass illustrations are decorative,

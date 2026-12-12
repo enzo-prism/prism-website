@@ -83,6 +83,14 @@
   max-width: none;
 }
 
+/* Preserve both frame geometries and all server-rendered sources. A browser
+   without scripting or support for this query keeps native lazy loading. */
+@media (scripting: enabled) {
+  .item:not([data-prepared]):not(:target):not(:focus-within):not(:hover) .capture {
+    display: none;
+  }
+}
+
 /* ---- Stacked deck (lg+, tall enough viewports) --------------------------
    Rows share one height (the tallest story, never less than the preferred
    panel height) so a covered card never peeks out below the next one. The

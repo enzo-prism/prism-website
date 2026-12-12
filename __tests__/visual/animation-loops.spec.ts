@@ -1,6 +1,47 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('Hero motion', () => {
+  test('the first viewport defers story captures until the work link is focused', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Check the request budget on desktop and mobile Chrome',
+    )
+    const captures = new Set<string>()
+    const fonts = new Set<string>()
+    page.on('request', (request) => {
+      const url = new URL(request.url())
+      const image = url.searchParams.get('url') || url.pathname
+      if (image.startsWith('/case-studies/scroll/')) captures.add(image)
+      if (url.pathname.endsWith('.woff2')) fonts.add(url.pathname)
+    })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/')
+    await expect(
+      page.getByRole('button', { name: 'Pause prism animation' }),
+    ).toBeVisible()
+    await page.evaluate(() => document.fonts.ready.then(() => true))
+    expect(page.workers().length).toBeGreaterThan(0)
+    expect(fonts.size).toBe(2)
+    expect([...captures]).toEqual([])
+    await page
+      .locator('#homepage-hero')
+      .getByRole('link', { name: 'See the work', exact: true })
+      .focus()
+    await expect.poll(() => captures.size).toBe(2)
+    await page
+      .locator('#work article')
+      .first()
+      .locator('img')
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((image) => (image as HTMLImageElement).decode()),
+        ),
+      )
+  })
+
   test('homepage refraction scene and logo rail are in motion', async ({
     page,
   }) => {
@@ -14,9 +55,15 @@ test.describe('Hero motion', () => {
     // Compare actual pixels in the outgoing beam rather than animation names.
     const sample = () =>
       light.evaluate((canvas: HTMLCanvasElement) => {
-        const ctx = canvas.getContext('2d')!
+        // A transferred canvas cannot expose its worker context on the page.
+        // Sample the actual composited beam in a single-pixel-wide copy.
+        const sample = document.createElement('canvas')
+        sample.width = 1
+        sample.height = canvas.height
+        const ctx = sample.getContext('2d')!
         const x = Math.round(canvas.width * 0.75)
-        const column = ctx.getImageData(x, 0, 1, canvas.height).data
+        ctx.drawImage(canvas, -x, 0)
+        const column = ctx.getImageData(0, 0, 1, canvas.height).data
         return column.reduce((sum, value, index) => sum + value * index, 0)
       })
     const initial = await sample()
@@ -106,6 +153,14 @@ test('reduced motion shows the finished artwork and usable service links', async
       ),
     ),
   ).toEqual([1254, 1600])
+  // WebKit reports a 0.01ms tab-size transition on descendants when the
+  // webfont replaces its fallback. Inspect the painted, font-ready scene.
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    )
+  })
   expect(
     await scene.evaluate(
       (node) => node.getAnimations({ subtree: true }).length,

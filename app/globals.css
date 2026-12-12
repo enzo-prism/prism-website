@@ -1,6 +1,30 @@
 @import 'tailwindcss';
 @config "../tailwind.config.cjs";
 
+/* Fallback for glyphs outside the preloaded Latin subsets. */
+@font-face {
+  font-family: GeistFull;
+  src: url('../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: GeistMonoFull;
+  src: url('../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Match next/font's adjusted Arial metrics for the preloaded Geist face. */
+@font-face {
+  font-family: GeistAdjusted;
+  src: local('Arial');
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0%;
+  size-adjust: 106.28%;
+}
+
 /* Critical Mobile Viewport Reset */
 * {
   box-sizing: border-box;
@@ -1628,6 +1652,22 @@ main :focus-visible {
     }
     @keyframes prism-facets-in {
       from { opacity: 0.35; transform: translateY(8%); }
+    }
+  }
+}
+
+/* Avoid downloading the far end of a 70s strip during first paint.
+   Keep the first screen visible before hydration, and the full wrap for
+   reduced motion, very wide windows and browsers without scripting. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 1919px) {
+  .prism-logo-rail .prism-logo-item:nth-child(n+13) .prism-logo-mask:not([data-warm]) {
+    mask-image: none;
+    background: transparent;
+  }
+  @media (max-width: 767px) {
+    .prism-logo-rail .prism-logo-item:nth-child(n+7) .prism-logo-mask:not([data-warm]) {
+      mask-image: none;
+      background: transparent;
     }
   }
 }

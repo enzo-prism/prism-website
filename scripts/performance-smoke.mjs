@@ -98,28 +98,6 @@ async function measureRoute(profile, route) {
   const context = await browser.newContext(profile.contextOptions)
   const page = await context.newPage()
 
-  let jsRequestCount = 0
-  let jsTransferBytes = 0
-
-  page.on('response', async (response) => {
-    const url = response.url()
-    if (!url.includes('/_next/') || !url.endsWith('.js')) {
-      return
-    }
-
-    jsRequestCount += 1
-
-    const contentLength = response.headers()['content-length']
-    if (!contentLength) {
-      return
-    }
-
-    const parsed = Number.parseInt(contentLength, 10)
-    if (!Number.isNaN(parsed)) {
-      jsTransferBytes += parsed
-    }
-  })
-
   await page.addInitScript(() => {
     // Core Web Vitals observers. Chromium reports LCP + CLS; Firefox/WebKit
     // may report neither, in which case those budgets are skipped (same
@@ -162,15 +140,45 @@ async function measureRoute(profile, route) {
   }
 
   const navigationTiming = await page.evaluate(() => {
+    // Chunked responses frequently omit Content-Length. Count the encoded
+    // bytes of completed first-party chunks at the same point as load timing.
+    const scripts = performance
+      .getEntriesByType('resource')
+      .filter(({ name }) => {
+        const url = new URL(name)
+        return (
+          url.origin === location.origin &&
+          url.pathname.startsWith('/_next/') &&
+          url.pathname.endsWith('.js')
+        )
+      })
+    const bytes = scripts.reduce(
+      (sum, script) => sum + script.encodedBodySize,
+      0,
+    )
+    const chunks = {
+      jsRequestCount: scripts.length,
+      jsTransferKb: bytes > 0 ? Number((bytes / 1024).toFixed(1)) : null,
+    }
     const [entry] = performance.getEntriesByType('navigation')
-    const vitals = window.__PRISM_VITALS__ ?? { lcpMs: null, cls: 0, clsSeen: false }
+    const vitals = window.__PRISM_VITALS__ ?? {
+      lcpMs: null,
+      cls: 0,
+      clsSeen: false,
+    }
     if (!entry || !('domContentLoadedEventEnd' in entry)) {
-      return { domContentLoadedMs: null, loadEventEndMs: null, ...vitals }
+      return {
+        domContentLoadedMs: null,
+        loadEventEndMs: null,
+        ...chunks,
+        ...vitals,
+      }
     }
 
     return {
       domContentLoadedMs: entry.domContentLoadedEventEnd,
       loadEventEndMs: entry.loadEventEnd,
+      ...chunks,
       ...vitals,
     }
   })
@@ -186,9 +194,8 @@ async function measureRoute(profile, route) {
     loadEventEndMs: navigationTiming?.loadEventEndMs ?? null,
     lcpMs: navigationTiming?.lcpMs ?? null,
     cls: navigationTiming?.clsSeen ? navigationTiming.cls : null,
-    jsRequestCount,
-    jsTransferKb:
-      jsTransferBytes > 0 ? Number((jsTransferBytes / 1024).toFixed(1)) : null,
+    jsRequestCount: navigationTiming.jsRequestCount,
+    jsTransferKb: navigationTiming.jsTransferKb,
   }
 }
 

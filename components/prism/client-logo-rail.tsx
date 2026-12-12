@@ -1,4 +1,5 @@
 import { ClientLogo } from '@/components/prism/client-logo'
+import { LogoWarmup } from './logo-warmup'
 import { LoopToggle } from '@/components/prism/loop-toggle'
 import { Marquee } from '@/components/prism/marquee'
 import { CLIENT_LOGOS } from '@/lib/client-logos'
@@ -36,6 +37,7 @@ export function ClientLogoRail({
         </p>
         <LoopToggle label="client logos" />
       </div>
+      <LogoWarmup />
       <Marquee
         label="Prism clients"
         duration={duration}

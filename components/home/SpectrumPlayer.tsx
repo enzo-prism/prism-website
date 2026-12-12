@@ -2,84 +2,55 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
-import { paintSpectrum, wavelengths } from './spectrum'
+import type { LightState } from './spectrum-engine'
+import type { attachLight } from './spectrum-runtime'
 import styles from './HomeRefraction.module.css'
 
 export default function SpectrumPlayer() {
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const layer = useRef<HTMLSpanElement>(null)
   const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
   const toggle = useRef<() => void>(() => {})
   useEffect(() => {
-    const surface = canvas.current
-    const hero = surface?.closest('section')
-    if (
-      !surface ||
-      !hero ||
-      typeof window.matchMedia !== 'function' ||
-      !window.IntersectionObserver
-    )
+    const host = layer.current
+    const hero = host?.closest('section')
+    if (!host || !hero || !window.matchMedia || !window.IntersectionObserver)
       return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const ctx = surface.getContext('2d', { alpha: false })
-    if (!ctx) return
-
-    let visible = false,
-      held = false,
-      frame = 0,
-      previous = 0,
-      elapsed = 0
-    let pan = 0,
-      tilt = 0,
-      focus = 0,
-      amount = 0
-    let x = 0,
-      y = 0,
-      band: number | undefined
-    const active = () => visible && !document.hidden && !motion.matches && !held
-
-    const tick = (now: number) => {
-      frame = 0
-      if (!active()) return
-      // Time is local to the visible scene. Never catch up after a pause.
-      const delta = previous ? now - previous : 0
-      if (!previous || delta >= 31) {
-        previous = now
-        const step = Math.min(delta, 80)
-        elapsed += step
-        const ease = 1 - Math.exp(-step / 140)
-        pan += (x - pan) * ease
-        tilt += (y - tilt) * ease
-        if (band !== undefined) focus += (band - focus) * ease
-        amount += ((band === undefined ? 0 : 1) - amount) * ease
-        paintSpectrum(ctx, elapsed / 1000, pan, tilt, focus, amount)
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    function sync() {
-      if (frame) cancelAnimationFrame(frame)
-      frame = previous = 0
-      if (active()) frame = requestAnimationFrame(tick)
-    }
-    const resize = () => {
-      // Cap the backing store on high-density screens. CSS owns the layout.
-      const width = Math.min(
+    const state: LightState = { x: 0, y: 0, active: false, width: 0 }
+    let runtime: ReturnType<typeof attachLight> | undefined
+    let visible = false
+    let held = false
+    let disposed = false
+    let pending = false
+    const measure = () =>
+      Math.min(
         1440,
-        Math.round(surface.clientWidth * Math.min(2, window.devicePixelRatio)),
+        Math.round(host.clientWidth * Math.min(2, window.devicePixelRatio)),
       )
-      if (width && surface.width !== width) {
-        surface.width = width
-        surface.height = Math.round(width * 0.625)
-        paintSpectrum(ctx, elapsed / 1000, pan, tilt, focus, amount)
+    const sync = () => {
+      state.active = visible && !document.hidden && !held && !motion.matches
+      if (motion.matches) {
+        runtime?.stop()
+        runtime = undefined
+        setReady(false)
+        return
       }
-    }
-    const setup = () => {
-      if (!motion.matches) {
-        resize()
-        paintSpectrum(ctx, elapsed / 1000, pan, tilt, focus, amount)
+      if (runtime) runtime.update()
+      else if (state.active && !pending) {
+        pending = true
+        void import('./spectrum-runtime')
+          .then(({ attachLight }) => {
+            if (!disposed && state.active)
+              runtime = attachLight(host, state, setReady)
+          })
+          .catch(() => {
+            /* The complete poster stays visible if the chunk fails. */
+          })
+          .finally(() => {
+            pending = false
+          })
       }
-      setReady(!motion.matches)
-      sync()
     }
     toggle.current = () => {
       held = !held
@@ -90,61 +61,76 @@ export default function SpectrumPlayer() {
       visible = entry.isIntersecting
       sync()
     })
-    observer.observe(surface)
-    const steer = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' || !active()) return
-      const rect = surface.getBoundingClientRect()
-      x = Math.max(
-        -1,
-        Math.min(1, (2 * (event.clientX - rect.left)) / rect.width - 1),
-      )
-      y = Math.max(
-        -1,
-        Math.min(1, (2 * (event.clientY - rect.top)) / rect.height - 1),
-      )
+    state.width = measure()
+    observer.observe(host)
+    const resize = () => {
+      const width = measure()
+      if (width && width !== state.width) {
+        state.width = width
+        runtime?.update()
+      }
     }
-    function reset() {
-      x = y = 0
+    // Coalesce high-frequency pointer events to one geometry read per frame.
+    let pointerFrame = 0
+    let clientX = 0
+    let clientY = 0
+    const steer = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || !state.active) return
+      clientX = event.clientX
+      clientY = event.clientY
+      if (pointerFrame) return
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0
+        const rect = host.getBoundingClientRect()
+        state.x = Math.max(
+          -1,
+          Math.min(1, (2 * (clientX - rect.left)) / rect.width - 1),
+        )
+        state.y = Math.max(
+          -1,
+          Math.min(1, (2 * (clientY - rect.top)) / rect.height - 1),
+        )
+        runtime?.update()
+      })
+    }
+    const reset = () => {
+      cancelAnimationFrame(pointerFrame)
+      pointerFrame = state.x = state.y = 0
+      runtime?.update()
     }
     const tune = () => {
       const item =
         hero.querySelector<HTMLElement>('[data-wavelength]:focus-visible') ??
         hero.querySelector<HTMLElement>('[data-wavelength]:hover')
-      const id = item?.dataset.wavelength as
-        | keyof typeof wavelengths
-        | undefined
-      const target = id ? wavelengths[id] : undefined
-      if (target !== undefined && amount < 0.01) focus = target
-      band = target
+      state.service = item?.dataset.wavelength as LightState['service']
+      runtime?.update()
     }
     const nav = hero.querySelector('nav')
     const events = ['pointerover', 'pointerout', 'focusin', 'focusout']
-    const onResize = () => {
-      if (!motion.matches) resize()
-    }
     events.forEach((name) => nav?.addEventListener(name, tune))
     hero.addEventListener('pointermove', steer, { passive: true })
     hero.addEventListener('pointerleave', reset)
     document.addEventListener('visibilitychange', sync)
-    window.addEventListener('resize', onResize)
-    motion.addEventListener('change', setup)
-    setup()
+    window.addEventListener('resize', resize)
+    motion.addEventListener('change', sync)
     return () => {
-      cancelAnimationFrame(frame)
+      disposed = true
+      cancelAnimationFrame(pointerFrame)
       observer.disconnect()
+      runtime?.stop()
       events.forEach((name) => nav?.removeEventListener(name, tune))
       hero.removeEventListener('pointermove', steer)
       hero.removeEventListener('pointerleave', reset)
-      window.removeEventListener('resize', onResize)
+      window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', sync)
-      motion.removeEventListener('change', setup)
+      motion.removeEventListener('change', sync)
     }
   }, [])
   const Icon = paused ? Play : Pause
   return (
     <>
-      <canvas
-        ref={canvas}
+      <span
+        ref={layer}
         className={styles.light}
         data-ready={ready}
         aria-hidden="true"

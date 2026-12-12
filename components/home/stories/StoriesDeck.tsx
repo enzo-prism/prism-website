@@ -40,17 +40,15 @@ export function StoriesDeck({
 
   useEffect(() => {
     const list = listRef.current
-    if (
-      !list ||
-      typeof window.matchMedia !== 'function' ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      return
-    }
-
+    if (!list) return
     const items = Array.from(list.children).filter(
       (node): node is HTMLElement => node instanceof HTMLElement,
     )
+    if (!items.length) return
+    if (!window.matchMedia || !window.IntersectionObserver) {
+      for (const item of items) item.dataset.prepared = 'true'
+      return
+    }
     const deckQuery = window.matchMedia(DECK_QUERY)
     const motionQuery = window.matchMedia(MOTION_QUERY)
     const visible = new Set<Element>()
@@ -60,7 +58,7 @@ export function StoriesDeck({
     let fits = false
 
     const measure = () => {
-      if (!deckQuery.matches || items.length === 0) {
+      if (!deckQuery.matches) {
         fits = false
       } else {
         const root = getComputedStyle(document.documentElement)
@@ -128,6 +126,34 @@ export function StoriesDeck({
       }
     }
 
+    // Long screenshots can be several screens tall. Native lazy loading
+    // can request all six immediately, even when no card is in view.
+    const prepare = (item: HTMLElement) => {
+      item.dataset.prepared = 'true'
+      warmup.unobserve(item)
+    }
+    const warmup = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) prepare(entry.target as HTMLElement)
+        }
+      },
+      { rootMargin: '180px 0px' },
+    )
+    items.forEach((item) => warmup.observe(item))
+
+    // Prepare the first pair as soon as scrolling starts or a work link
+    // is targeted. Hash visits and keyboard focus also work before mount.
+    const first = () => prepare(items[0])
+    const links = document.querySelectorAll('a[href="#work"]')
+    window.addEventListener('scroll', first, { once: true, passive: true })
+    const signals = ['pointerenter', 'focus', 'touchstart']
+    links.forEach((link) =>
+      signals.forEach((event) =>
+        link.addEventListener(event, first, { passive: true }),
+      ),
+    )
+
     const itemObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -153,6 +179,11 @@ export function StoriesDeck({
     remeasure()
 
     return () => {
+      warmup.disconnect()
+      window.removeEventListener('scroll', first)
+      links.forEach((link) =>
+        signals.forEach((event) => link.removeEventListener(event, first)),
+      )
       itemObserver.disconnect()
       resizeObserver?.disconnect()
       setListening(false)

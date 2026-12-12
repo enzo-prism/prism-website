@@ -6,7 +6,7 @@ import {
   type MouseEventHandler,
   type ReactNode,
 } from 'react'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 
 import { trackLinkInteraction } from '@/utils/analytics'
 

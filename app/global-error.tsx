@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { GeistMono } from 'geist/font/mono';
-import { GeistSans } from 'geist/font/sans';
+import { GeistMono, GeistSans } from './fonts';
 import { RotateCcw } from 'lucide-react';
 
 import './globals.css';
