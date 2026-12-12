@@ -294,8 +294,9 @@ left-aligned: when a link uses the stock `NavigationMenuLink`, override its
 
 The homepage keeps “your growth team.” on two lines. The headline, capacity,
 subhead and actions paint immediately. The first line uses `text-gradient`
-and “team.” uses a fit-content `prism-glint` so the whole spectrum fits
-the word. Below `lg` the stack is centered. From `lg` the copy is on the left
+and “team.” uses a fit-content `prism-glint` with the softer peach, rose,
+lavender and ice-blue reflections sampled from the glass. Scope those
+color stops to the word so the four service bands keep their meaning. Below `lg` the stack is centered. From `lg` the copy is on the left
 and the optical scene fills the right. The hero scale caps at 108px with
 0.94 leading so the descender clears the second line.
 
@@ -305,12 +306,22 @@ layer is always pointer-transparent, including its bleed. Four service links
 sit below both columns (two per row below `sm`). Their bands extend on focus
 and hover, then morph into the selected service hero where supported.
 
-`HomeRefraction` registers a single light pulse to the entry and exit points
-on the 1536 × 1024 glass illustration. A fine pointer changes the highlights.
-The image stays still and preloads at its native aspect ratio. `FinalCta`
-uses a lazy second close-up along the bottom edge, with a small scroll
-entrance where supported. Both WebPs under `public/illustrations/prism-*`
-are generated decorative artwork, separate from the official Prism mark.
+`HomeRefraction` pairs a preloaded, generated crystal with a separate
+light field. A bundle of white strands meets the left bevel and splits
+into a moving spectrum at the opposite face. The glass stays sharp and
+stationary as the angle of the light responds to the pointer. Service hover
+or keyboard focus gathers the spectrum into that service's band. The
+44px pause control is the only interactive part of the optical scene.
+
+The still and moving light use the same renderer in a 1600 × 1000 coordinate
+system. The crystal starts at (320, 65) and spans 920 units. Keep these
+proportions when changing the composition. Start with the finished WebP.
+The client replaces only the light layer with a canvas, at most about 30
+frames per second, capped at 1440 backing pixels wide. Stop drawing when
+paused, outside the viewport, or in a hidden tab. Reduced motion, no JS and
+unavailable canvas keep the complete still. The closing `FinalCta` uses a
+lazy close-up along its bottom edge. Both glass illustrations are decorative,
+separate from the official Prism mark.
 
 `/app` uses the same `prism-glint` on its one accent word ("leads.") and
 otherwise `text-gradient`, with the drawn Prism Grow phone as its hero
@@ -538,7 +549,7 @@ quiet enough that text stays readable.
   into the spectrum once, then one glint crosses it and it rests; never
   looped, because an outcome stays put. `text-spectrum` pans once and rests.
   Press: a 0.97 scale over `--dur-press`.
-- Allowed: the hero refraction pulse and pointer highlights, the closing glass entrance, service preview sequences, the accent
+- Allowed: the responsive spectrum and its pause control, the closing glass entrance, service preview sequences, the accent
   word's single refraction, marquees (`Marquee` rails such as the logo rail),
   scroll reveals (`Reveal`), count-ups (`HomeCountUp`), pointer spotlights
   and parallax, the slow spectrum beam, the live dot ping, the story deck

@@ -7,18 +7,31 @@ test.describe('Hero motion', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
 
-    const scene = page.locator('[data-testid="home-refraction"] svg')
-    await scene.scrollIntoViewIfNeeded()
-    await expect(scene).toBeVisible()
-    // The spectrum extends from the glass on load (CSS keyframes).
-    const spectrumAnimations = await page.evaluate(() =>
-      Array.from(
-        document.querySelectorAll('[data-testid="home-refraction"] polygon'),
-      ).map((node) => getComputedStyle(node).animationName),
-    )
-    expect(spectrumAnimations.some((name) => name && name !== 'none')).toBe(
-      true,
-    )
+    const scene = page.getByTestId('home-refraction')
+    const light = scene.locator('canvas')
+    await expect(light).toBeVisible()
+    await light.scrollIntoViewIfNeeded()
+    // Compare actual pixels in the outgoing beam rather than animation names.
+    const sample = () =>
+      light.evaluate((canvas: HTMLCanvasElement) => {
+        const ctx = canvas.getContext('2d')!
+        const x = Math.round(canvas.width * 0.75)
+        const column = ctx.getImageData(x, 0, 1, canvas.height).data
+        return column.reduce((sum, value, index) => sum + value * index, 0)
+      })
+    const initial = await sample()
+    await expect.poll(sample).not.toBe(initial)
+    await scene.getByRole('button', { name: 'Pause prism animation' }).click()
+    const frozen = await sample()
+    await page.waitForTimeout(240)
+    expect(await sample()).toBe(frozen)
+    await scene.getByRole('button', { name: 'Resume prism animation' }).click()
+    await expect.poll(sample).not.toBe(frozen)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(light).toBeHidden()
+    await expect(scene.getByRole('button')).toHaveCount(0)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await expect(light).toBeVisible()
 
     for (const id of ['clients']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded()
@@ -79,13 +92,20 @@ test('reduced motion shows the finished artwork and usable service links', async
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const scene = page.getByTestId('home-refraction')
-  await expect(scene.locator('img')).toBeVisible()
+  await expect(scene.locator('img:visible')).toHaveCount(2)
+  await expect(scene.locator('canvas')).toBeHidden()
+  await expect(scene.getByRole('button')).toHaveCount(0)
   expect(
-    await scene.locator('img').evaluate(async (img: HTMLImageElement) => {
-      await img.decode()
-      return img.naturalWidth
-    }),
-  ).toBe(1536)
+    await scene.locator('img').evaluateAll(async (images) =>
+      Promise.all(
+        images.map(async (node) => {
+          const image = node as HTMLImageElement
+          await image.decode()
+          return image.naturalWidth
+        }),
+      ),
+    ),
+  ).toEqual([1254, 1600])
   expect(
     await scene.evaluate(
       (node) => node.getAnimations({ subtree: true }).length,

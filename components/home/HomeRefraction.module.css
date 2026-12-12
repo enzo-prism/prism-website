@@ -1,106 +1,113 @@
-/* Keep the artwork out of the click plane, including its bleed. */
 .scene {
   position: relative;
-  width: min(100vw, 36rem);
+  width: min(110vw, 42rem);
+  aspect-ratio: 8/5;
   margin: 0 0 0.5rem;
   left: 50%;
   translate: -50% 0;
   pointer-events: none;
   user-select: none;
   mix-blend-mode: screen;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 12% 81%,
-    transparent
-  );
+}
+
+.optics,
+.light,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.optics,
+.light {
+  mask-image:
+    linear-gradient(to right, transparent, black 23% 87%, transparent),
+    linear-gradient(to bottom, transparent, black 11% 87%, transparent);
+  mask-composite: intersect;
+}
+.crystal {
+  position: absolute;
+  width: 57.5%;
+  height: auto;
+  top: 6.5%;
+  left: 20%;
+}
+.poster,
+.light {
+  mix-blend-mode: screen;
+}
+.light,
+.scene:has(.light[data-ready='true']) .poster {
+  visibility: hidden;
+}
+.light[data-ready='true'] {
+  visibility: visible;
+}
+.toggle {
+  position: absolute;
+  pointer-events: auto;
+  right: 10%;
+  bottom: 4%;
+  border: 1px solid oklch(1 0 0 / 16%);
+  background: var(--background);
+  transition:
+    color var(--dur-ui),
+    background var(--dur-ui);
+}
+.toggle:hover {
+  background: oklch(1 0 0 / 13%);
 }
 
 @media (min-width: 1024px) {
   .scene {
     position: absolute;
-    left: 47%;
+    left: 40%;
     top: 50%;
     translate: 0 -50%;
-    width: 62%;
+    width: 72%;
     margin: 0;
   }
-}
-
-.scene svg {
-  mix-blend-mode: screen;
-}
-.rays,
-.beam,
-.entry,
-.exit,
-.band,
-.sheen {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .swing {
-    transform-origin: 925px 524px;
-    transform: rotate(calc(var(--swing, 0) * 4deg));
+  .toggle {
+    right: 16.7%;
+    bottom: 4%;
   }
-  .beam {
-    animation: beam var(--dur-refract) var(--ease-in-out) both;
-  }
-  .entry,
-  .exit {
-    animation: flash var(--dur-count) var(--ease-out) var(--dur-sheet) both;
-  }
-  .exit {
-    animation-delay: var(--dur-enter);
-  }
-  .band {
-    transform-origin: 925px 524px;
-    animation: disperse var(--dur-refract) var(--ease-out) both;
-    animation-delay: calc(var(--dur-enter) + var(--band-index) * 45ms);
-  }
-  .sheen {
-    animation: sweep var(--dur-refract) var(--ease-in-out) var(--dur-count) both;
-  }
-  /* A fine pointer brings a faint moving highlight back after the pulse. */
-  .rays {
-    opacity: calc(max(var(--swing, 0), -1 * var(--swing, 0)) * 0.45);
+  .optics,
+  .light {
+    mask-image:
+      linear-gradient(to right, transparent 6%, black 27% 85%, transparent),
+      linear-gradient(to bottom, transparent, black 11% 87%, transparent);
   }
 }
-
-@keyframes beam {
-  from {
-    transform: translateX(-250px);
-  }
-  25%,
-  58% {
-    opacity: 1;
-  }
-  to {
-    transform: translateX(925px);
+.hero {
+  background:
+    radial-gradient(
+      ellipse 38% 64% at 72% 51%,
+      oklch(0.4 0.13 267 / 20%),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 94% 40%,
+      oklch(0.49 0.14 19 / 9%),
+      transparent
+    ),
+    var(--background);
+}
+@media (max-width: 1023px) {
+  .hero {
+    background:
+      radial-gradient(
+        ellipse 65% 30% at 52% 69%,
+        oklch(0.42 0.14 269 / 22%),
+        transparent
+      ),
+      var(--background);
   }
 }
-@keyframes flash {
-  30% {
-    opacity: 0.9;
-  }
-}
-@keyframes disperse {
-  from {
-    transform: scale(0);
-  }
-  32% {
-    opacity: 0.55;
-  }
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes sweep {
-  32% {
-    opacity: 0.28;
-  }
-  to {
-    transform: translateX(850px);
-  }
+.accent {
+  --spectrum-red: oklch(0.89 0.083 68);
+  --spectrum-orange: oklch(0.8 0.126 27);
+  --spectrum-yellow: oklch(0.8 0.12 351);
+  --spectrum-green: oklch(0.79 0.119 307);
+  --spectrum-blue: oklch(0.77 0.133 266);
+  --spectrum-violet: oklch(0.88 0.115 212);
 }

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight } from 'lucide-react'
 
 import { HomeAppCard } from '@/components/home/HomeAppCallout'
 import HomeRefraction from '@/components/home/HomeRefraction'
+import styles from './HomeRefraction.module.css'
 import { HOMEPAGE_HERO } from '@/components/home/homepage-content'
 import { BandTransition } from '@/components/prism/band-transition'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
@@ -20,7 +21,7 @@ export default function HomeHero() {
     <section
       id="homepage-hero"
       aria-labelledby="home-hero-title"
-      className="relative isolate overflow-hidden bg-background pt-[var(--prism-header-height,64px)]"
+      className={`${styles.hero} relative isolate overflow-hidden pt-[var(--prism-header-height,64px)]`}
     >
       <div className="prism-container">
         <div className="relative lg:flex lg:min-h-[min(43vw,37rem)] lg:items-center">
@@ -31,12 +32,14 @@ export default function HomeHero() {
               <span className="text-gradient block whitespace-nowrap">
                 {HOMEPAGE_HERO.titleLead}
               </span>{' '}
-              <span className="prism-glint mx-auto block w-fit whitespace-nowrap lg:mx-0">
+              <span
+                className={`${styles.accent} prism-glint mx-auto block w-fit whitespace-nowrap lg:mx-0`}
+              >
                 {HOMEPAGE_HERO.titleAccent}
               </span>
             </h1>
 
-            <p className="text-lead mt-3 max-w-[36ch] text-balance text-muted-foreground lg:mt-6">
+            <p className="text-lead mt-3 max-w-[36ch] lg:max-w-[37ch] text-balance text-muted-foreground lg:mt-5">
               {HOMEPAGE_HERO.subheading}
             </p>
 
@@ -45,7 +48,7 @@ export default function HomeHero() {
                 label={HOMEPAGE_HERO.primaryCta.label}
                 location="homepage hero"
                 size="xl"
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto shadow-[0_0_32px_oklch(0.75_0.08_260/16%)]"
               />
               <TrackedAnchor
                 href={HOMEPAGE_HERO.secondaryCta.href}
@@ -72,6 +75,7 @@ export default function HomeHero() {
                 <TrackedLink
                   href={service.href}
                   label={service.name}
+                  data-wavelength={service.id}
                   location="homepage hero services"
                   style={
                     {
