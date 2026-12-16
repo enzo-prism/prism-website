@@ -24,9 +24,8 @@ const REVEAL_AFTER_PX = 420
  * The phone's one action, under the thumb (DESIGN.md "Mobile"). Below md the
  * header is logo + menu only, so this bar carries the waitlist once the hero
  * has scrolled away. It steps aside whenever another waitlist link is on
- * screen (the hero, an inline invitation, the closing band, the footer), so
- * the page never shows the same action twice, and it clears the home
- * indicator with the safe-area inset.
+ * screen or a site walkthrough is in view, keeping the player controls clear.
+ * The safe-area inset leaves space for the home indicator.
  */
 export function MobileActionBar({
   href,
@@ -36,7 +35,7 @@ export function MobileActionBar({
   onNavigate,
 }: MobileActionBarProps) {
   const [scrolledPast, setScrolledPast] = useState(false)
-  const [otherCtaVisible, setOtherCtaVisible] = useState(false)
+  const [barObstructsContent, setBarObstructsContent] = useState(false)
 
   useEffect(() => {
     let frame = 0
@@ -65,7 +64,7 @@ export function MobileActionBar({
           if (entry.isIntersecting) visible.add(entry.target)
           else visible.delete(entry.target)
         }
-        setOtherCtaVisible(visible.size > 0)
+        setBarObstructsContent(visible.size > 0)
       },
       // The bar's own height at the bottom counts as covered.
       { rootMargin: '0px 0px -96px 0px' },
@@ -74,7 +73,7 @@ export function MobileActionBar({
     const observed = new WeakSet<Element>()
     const scan = () => {
       document
-        .querySelectorAll('main a[href^="/waitlist"], footer a[href^="/waitlist"]')
+        .querySelectorAll('main a[href^="/waitlist"], footer a[href^="/waitlist"], main #walkthrough')
         .forEach((link) => {
           if (observed.has(link)) return
           observed.add(link)
@@ -101,7 +100,7 @@ export function MobileActionBar({
     }
   }, [disabled])
 
-  const shown = !disabled && !suppressed && scrolledPast && !otherCtaVisible
+  const shown = !disabled && !suppressed && scrolledPast && !barObstructsContent
 
   return (
     <div

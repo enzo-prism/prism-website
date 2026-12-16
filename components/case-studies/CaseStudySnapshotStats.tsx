@@ -65,6 +65,9 @@ export default function CaseStudySnapshotStats({
               <dd className="mt-3 max-w-[34ch] text-sm leading-6 text-muted-foreground">
                 {metric.label}
               </dd>
+              <dd className="mt-2 text-sm leading-6 text-muted-foreground">
+                {metric.detail}
+              </dd>
               {metric.sourceName || metric.dateRange ? (
                 <dd className="mt-4 flex items-start gap-2 text-xs leading-5 text-subtle">
                   <BadgeCheck aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
@@ -103,9 +106,6 @@ export default function CaseStudySnapshotStats({
             </div>
           ))}
         </dl>
-        {metric?.detail ? (
-          <p className="mt-3 text-xs leading-5 text-subtle">{metric.detail}</p>
-        ) : null}
       </div>
     </section>
   )

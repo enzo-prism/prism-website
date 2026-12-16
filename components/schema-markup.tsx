@@ -217,7 +217,7 @@ export function CaseStudySchema({
 }
 
 export function GlobalSchemaGraph() {
-  const wongImpressions = getCaseStudyMetric('dr-christopher-wong')
+  const wongClicks = getCaseStudyMetric('dr-christopher-wong')
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -272,7 +272,7 @@ export function GlobalSchemaGraph() {
           'https://www.design-prism.com/case-studies/dr-christopher-wong#article',
         name: 'Dr. Christopher B. Wong case study',
         url: 'https://www.design-prism.com/case-studies/dr-christopher-wong',
-        abstract: datedMetricSummary(wongImpressions),
+        abstract: datedMetricSummary(wongClicks),
       },
       {
         '@type': 'Article',
@@ -280,7 +280,7 @@ export function GlobalSchemaGraph() {
           'https://www.design-prism.com/case-studies/roseville-dental-academy#article',
         name: 'Roseville Dental Academy case study',
         url: 'https://www.design-prism.com/case-studies/roseville-dental-academy',
-        abstract: 'A modern admissions platform with clearer program paths, student inquiry forms, analytics, and AI assistant support.',
+        abstract: datedMetricSummary(getCaseStudyMetric('roseville-dental-academy')),
       },
       {
         '@type': 'Article',
@@ -288,7 +288,7 @@ export function GlobalSchemaGraph() {
           'https://www.design-prism.com/case-studies/olympic-bootworks#article',
         name: 'Olympic Bootworks case study',
         url: 'https://www.design-prism.com/case-studies/olympic-bootworks',
-        abstract: 'Integrated Fantic catalog with current pricing, test-ride inquiries, and owned website and email infrastructure.',
+        abstract: datedMetricSummary(getCaseStudyMetric('olympic-bootworks')),
       },
     ],
     url: 'https://www.design-prism.com',

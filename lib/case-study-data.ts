@@ -111,18 +111,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'AI agent platform',
     location: 'Austin, TX',
     description:
-      'A new website for an AI agent company, led by its customers’ own words, plus the private growth tools its team runs on.',
+      'Five customer films show how teams use Mach 1. Behind the scenes, Prism built tools for finding clips, planning posts and reviewing campaigns.',
     slug: 'mach-1',
     segments: ['it'],
     structured: {
       datePublished: '2026-10-18T00:00:00.000Z',
-      dateModified: '2026-10-18T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
         'mach1ai.com relaunched in October 2026 around five customer stories, each told in the customer’s own words with captioned films and sourced results.',
         'Support, sales, customer success, and operations each have their own page, and five everyday processes link from the homepage straight to the page that shows how they run.',
         'Tower, the product’s assistant, and the way the team works with customers are shown in illustrated scenes instead of described in jargon.',
         'A free AEO report gives visitors a useful reason to reach out before they are ready for a sales call.',
         'Behind the site, the growth team plans and measures content, reviews ads, and finds approved interview clips in private tools Prism built around how they work.',
+      ],
+      results: [
+        {
+          value: '+35%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          detail:
+            'Google Search sent 377 clicks to the site, up from 279 during the same three months in 2025. The period includes visits before and after the October relaunch.',
+        },
       ],
       story: {
         situation:
@@ -149,30 +159,27 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Palo Alto, CA',
     description:
-      'How we supported a clear practice transition and built a stronger, measurable growth system.',
+      'When a Palo Alto practice changed hands, patients needed to know who would see them, where to go and how to request a visit.',
     slug: 'dr-christopher-wong',
     segments: ['dental', 'local'],
     structured: {
       heroImage: 'https://www.design-prism.com/dr-wong-polaroids.png',
       heroVideoId: 'HrksJeYb02Q',
       datePublished: '2025-01-15T00:00:00.000Z',
-      dateModified: '2026-11-29T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
-        'The M&A transition was supported by a clear, story-driven online presence rather than leaving patients to guess what happened.',
-        'The practice now runs on a modern dental website with strong SEO foundations and clean UX.',
-        'Local presence and review profiles now reflect Dr. Wong as the primary dentist, not just the previous owner.',
-        'Acquisition has shifted from passive word-of-mouth to active, AI-optimized ads and Google campaigns.',
-        'The development and design stack is modern, AI-native, and capable of continuous improvement rather than one-off redesigns.',
+        'A personal introduction puts the new dentist’s name and face together.',
+        'The practice’s local listings and reviews point to Dr. Wong and the Palo Alto office.',
+        'Appointment requests and phone clicks are tracked separately.',
       ],
       results: [
         {
-          value: '+9%',
-          label:
-            'Google Search impressions over 90 days, year over year',
+          value: '+44%',
+          label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
           detail:
-            'Google recorded 17,771 search impressions from August 30 to November 27, 2026, up from 16,254 in the same period in 2025.',
+            'Google Search sent 279 clicks to the site, up from 194 during the same three months in 2025.',
         },
       ],
       story: {
@@ -181,7 +188,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism rebuilt the patient-facing brand and digital operations: a modern website with clear ownership messaging, strong SEO foundations, aligned local listings and review profiles, and AI-optimized Google campaigns, all reporting into one rhythm.',
         result:
-          'Patients gained a clearer digital handoff, and the practice began tracking its active acquisition channels. Google Search impressions rose 9% year over year in the 90 days ending November 27, 2026.',
+          'Patients can meet Dr. Wong on video, check the Palo Alto office hours and request a visit. The same name and location appear on the practice’s local listings.',
       },
       focus: 'Dental M&A handoff',
       scope: 'Website, SEO, ads, AI stack',
@@ -200,18 +207,18 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'High-End Dentistry',
     location: 'Los Angeles, CA',
     description:
-      'Creating a sophisticated online experience that matches their premium in-person patient care.',
+      'A Los Angeles patient can compare cosmetic work in the smile gallery or go straight to scheduling a routine visit on Wilshire Boulevard.',
     slug: 'exquisite-dentistry',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
           'Exquisite Dentistry had everything most practices want: years of reputation, elite cosmetic work, deep community trust, and a high-end patient base. But the website undersold all of it, and because search and maps still produced leads, touching the site felt risky.',
         approach:
           'Prism rebuilt the website and booking flow through an evidence-first, staged process: modern design that matches the in-person experience, SEO treated as something to protect and upgrade rather than collateral damage, and rebuilt forms, funnel, and attribution.',
         result:
-          'The digital experience now matches the caliber of the practice: premium positioning patients can feel online, cleaner conversion paths, and the trust signals and measurement to support long-term growth.',
+          'Patients can browse the smile gallery and financing information before requesting a consultation. Someone who needs an exam or urgent visit can call from the first screen.',
       },
     },
     explainerVideo: {
@@ -231,41 +238,49 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   },
   {
     id: '3',
-    title: 'Olympic Bootworks: a measurable retail platform for Tahoe',
+    title: 'Olympic Bootworks in both Tahoe seasons',
     client: 'Olympic Bootworks',
     clientLogo:
       'https://res.cloudinary.com/dhqpqfw6w/image/upload/v1771353639/Olympic-bootworks_fwtza3.webp',
     websiteUrl: 'https://www.olympicbootworks.com',
     category: 'retail',
-    industry: 'Retail & E-Bikes',
+    industry: 'Ski & Bike Retail',
     location: 'Tahoe, CA',
     description:
-      'An integrated Fantic e-bike catalog with current pricing, test-ride inquiries, analytics, and an owned Google + email stack.',
+      'Skiers can see how a custom fitting works and choose a Tahoe shop before they drive. In summer, riders can compare Fantic bikes and ask Buck about a specific model.',
     slug: 'olympic-bootworks',
     segments: ['local'],
     structured: {
-      heroImage: 'https://www.design-prism.com/olympic-bootworks.png',
+      heroImage:
+        'https://www.design-prism.com/case-studies/olympic-bootworks-home-desktop.jpg',
       heroVideoId: 'Cgi7CZHMYQ0',
       datePublished: '2025-02-15T00:00:00.000Z',
-      dateModified: '2026-10-04T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
-        'The site connects retail discovery, current product information, and direct inquiries in one measurable platform.',
-        'Olympic Bootworks went from “great store, weak website” to one integrated retail platform for its brand, services, and Fantic e-bikes.',
-        'Shoppers can compare the current Fantic lineup and visible pricing, then ask the shop about sizing, availability, test rides, pickup, or shipping.',
-        'The business escaped website + email technical debt and moved to owned infrastructure.',
-        'The Fantic catalog now routes high-consideration purchases into direct guidance from the shop.',
+        'The fitting guide walks through shell checks, custom footbeds and adjustments after the first day on snow.',
+        'Olympic Valley and South Lake Tahoe each have a map, weekly hours and a direct number.',
+        'A model page carries the bike name into the inquiry, so the first reply can address sizing and availability.',
+      ],
+      results: [
+        {
+          value: '+9%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          detail:
+            'Clicks rose from 1,050 to 1,147 despite fewer impressions. The share of search appearances that led to a click rose from 6.0% to 11.5%.',
+        },
       ],
       story: {
         situation:
-          'Olympic Bootworks had the hard part: a legendary bootfitting reputation, Olympians in the fitting room, and customers who drive hours. Online it had a basic Squarespace page, weak local discovery, and no clear way for riders to compare high-consideration Fantic e-bikes before contacting the shop.',
+          'A skier driving to Tahoe needs to know which shop to visit and what happens in the fitting room. The old Squarespace page left much of that explanation to the staff.',
         approach:
-          'Prism rebuilt the legacy site into a modern, mobile-first brand and services experience, integrated the Fantic e-bike catalog at Olympic Bootworks with visible current pricing and direct email and test-ride inquiry paths, and moved the shop onto an owned Google Workspace and email stack with clean DNS.',
+          'Prism put the fitting process next to real shop photos. Each location has its own hours, map and contact details. We also moved the domain and email into accounts the shop controls.',
         result:
-          'Riders can compare Fantic models and current pricing, request a test ride, and contact the shop directly. Olympic Bootworks now owns an integrated retail website and email infrastructure, with analytics in place to guide future improvements.',
+          'Skiers can call or email the right shop before setting out. Riders can see current pricing and start a test-ride inquiry with their chosen Fantic model already in the email.',
       },
-      focus: 'Integrated retail catalog + growth platform',
-      scope:
-        'Website rebuild, Fantic e-bike catalog, pricing + inquiry paths, analytics + SEO, Workspace + DNS cleanup',
+      focus: 'Boot fitting and bike inquiries',
+      scope: 'Two shops, fitting guide, Fantic catalog and email',
       canonicalUrl:
         'https://www.design-prism.com/case-studies/olympic-bootworks',
     },
@@ -307,18 +322,18 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Los Gatos, CA',
     description:
-      'Services clarity, office comforts, and measurable conversion flows built for families.',
+      'One Los Gatos office cares for several generations. Its site brings services, first-visit details and appointment requests together for the family member doing the planning.',
     slug: 'family-first-smile-care',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
           'Family First Smile Care, founded and led by Dr. Tim J. Chuang, provides comprehensive dental care for all ages with a family-oriented approach, but its services, office comforts, and booking paths weren’t coming through clearly online.',
         approach:
           'Prism designed a modern website that makes it easy to understand services, appreciate the office amenities families care about, and book care quickly, with conversion tracking behind every flow.',
         result:
-          'Services are clear, comforts are visible, and booking is effortless, with measurement in place to keep improving the patient journey.',
+          'Parents can review the new patient information and request an appointment. Returning families have a separate link to pay a bill.',
       },
     },
   },
@@ -331,17 +346,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Brentwood, CA',
     description:
-      'Modern website, clear services, streamlined booking, and end‑to‑end analytics.',
+      'Meet Dr. G, check insurance information and book a visit with the Brentwood office from the same page.',
     slug: 'town-centre-dental',
     segments: ['dental', 'local'],
     structured: {
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '62%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 98 of 158 organic search sessions as engaged, compared with 25% across all 546 sessions on the same site.',
+        },
+      ],
       story: {
         situation:
           'Town Centre Dental, led by Dr. Gerard “Dr. G” Banaga, provides comprehensive family dentistry in Brentwood, but the web presence didn’t make services easy to discover or appointments easy to book.',
         approach:
           'Prism modernized the practice’s web presence: clarified services and team pages, structured content and Google Business Profile work for local discovery, streamlined appointment paths, and end-to-end analytics from click to booked visit.',
         result:
-          'Patients can find, understand, and book care without friction, and the practice can see the whole funnel instead of guessing.',
+          'Visitors can check the insurance page, see the office hours and reach appointment booking from the main navigation.',
       },
     },
   },
@@ -354,17 +380,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Santa Rosa, CA',
     description:
-      'Brand refresh, custom site, multi‑channel acquisition, and tracking built for scale.',
+      'A single home for two practices after a merger, with directions, new patient information and a guide to dental services in Santa Rosa.',
     slug: 'grace-dental-santa-rosa',
     segments: ['dental', 'local'],
     structured: {
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '+93%',
+          label: 'Google Search impressions year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          detail:
+            'The site appeared in search results 4,137 times, up from 2,140. Clicks rose from 111 to 122.',
+        },
+      ],
       story: {
         situation:
           'After an M&A transition, Grace Dental in Santa Rosa, led by Dr. Tingjen Ji, needed a relaunch that preserved patient trust while building a modern acquisition engine.',
         approach:
           'Prism relaunched the brand and website post-M&A, built service hubs for exams, cleanings, implants, veneers, and whitening, stood up acquisition channels, and implemented end-to-end tracking.',
         result:
-          'A brand, site, and acquisition stack built to perform from day one, and to scale as the practice grows.',
+          'New patients can find Dr. Ji’s office on the map, review services from implants to routine care and reach the team directly.',
       },
     },
   },
@@ -378,19 +415,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dental Education',
     location: 'Roseville, CA',
     description:
-      'A stock GoDaddy web presence became a Vercel-hosted admissions platform with analytics, forms, Search Console, Hotjar, and an ElevenLabs AI assistant.',
+      'A future dental assistant and a working professional renewing a certification need different answers. The school now gives each a starting point.',
     slug: 'roseville-dental-academy',
     segments: ['dental', 'local', 'education'],
     structured: {
       heroImage:
         'https://www.design-prism.com/case-studies/roseville-dental-academy-og.jpg',
       datePublished: '2026-05-22T00:00:00.000Z',
-      dateModified: '2026-10-04T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
-        'Roseville Dental Academy moved from a limited stock-site setup to a Vercel-hosted production site that can be iterated like real software.',
-        'The new admissions surface connects GA4, custom conversion events, Search Console, Hotjar, Formspree, and AI assistant support into one measurement-ready system.',
-        'Students now see clearer program paths for dental assisting, CPR/BLS, radiation safety, infection control, coronal polish, sealants, and N95 fit testing.',
-        'The school gained cleaner lead capture, stronger visibility instrumentation, and a practical foundation for ongoing enrollment optimization.',
+        'The nine-week program has its own path for prospective students.',
+        'Working dental staff can go directly to courses such as radiation safety, infection control and CPR.',
+        'The admissions team can distinguish form submissions from phone clicks and course views.',
+      ],
+      results: [
+        {
+          value: '64%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 2,232 of 3,512 organic search sessions as engaged, compared with 35% across all 12,847 sessions on the same site.',
+        },
       ],
       story: {
         situation:
@@ -398,7 +444,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism migrated the school to a custom Next.js admissions platform on Vercel with dedicated course pages, structured student inquiry forms, GA4 conversion tracking, Google Search Console monitoring, Hotjar replays, and an ElevenLabs AI assistant for common enrollment questions.',
         result:
-          'Prospective students now follow clear program paths from discovery to inquiry across every certification track, and the admissions team works from a measurable web platform that can be updated rapidly as cohorts open.',
+          'Students can compare the nine-week dental assisting program with individual certifications before they inquire. The school can update each course as dates change.',
       },
       focus: 'Dental education admissions system',
       scope: 'Website migration, analytics, forms, AI assistant, search setup',
@@ -416,11 +462,11 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Online Community',
     location: 'Los Gatos, CA',
     description:
-      'A defiant brand identity, a content-first website, and a multi-channel audience engine across Substack, YouTube, TikTok, and a Facebook community for a movement that celebrates aging loudly.',
+      'Suz’s short videos lead into a library of essays, recipes and guides, with places for readers to join the conversation.',
     slug: 'rebellious-aging',
     segments: ['community'],
     structured: {
-      dateModified: '2026-06-22T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       focus: 'Brand and audience engine',
       scope:
         'Brand identity, website, Substack, YouTube, TikTok, Facebook community, decks and print',
@@ -433,13 +479,23 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         'A Facebook community built as the gathering place where readers become members and the conversation lives.',
         'Business cards, slide decks, and supporting collateral designed in the same system so every offline and presentation touchpoint matches the brand.',
       ],
+      results: [
+        {
+          value: '30/30',
+          label: 'days with a published post on YouTube or TikTok',
+          sourceName: 'Ayrshare publishing history',
+          dateRange: 'Nov 1-30, 2026',
+          detail:
+            'Suz published on every day of November. Of 79 posts, 64 went to both channels, for 73 YouTube and 70 TikTok publications.',
+        },
+      ],
       story: {
         situation:
           'Rebellious Aging is built on a sharp conviction: the mainstream narrative around aging is wrong. Founder Suz Rohde had a bold point of view and growing content, but no cohesive brand and no connected system to make it discoverable, hold a content library, and turn an audience into a community.',
         approach:
           'Prism built the whole stack: a defiant brand identity (logo, type, color, business cards, and slide decks), a content-first website at rebelwithsuz.com, and a multi-channel audience engine spanning Substack, YouTube, TikTok, and a Facebook community, all designed in one consistent voice and wired for content-led growth.',
         result:
-          'Rebellious Aging now has a brand and a connected audience engine as bold as its positioning. An owned home, owned email, owned video, and an active community work together instead of scattered, disconnected profiles.',
+          'A reader can start with a short video, find a recipe or guide on the site, subscribe to Suz’s writing or join the Facebook group.',
       },
       canonicalUrl:
         'https://www.design-prism.com/case-studies/rebellious-aging',
@@ -454,17 +510,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Santa Rosa, CA',
     description:
-      'Calming patient journey, local visibility, and analytics readiness for a specialty practice.',
+      'A Santa Rosa practice gives patients a direct route to urgent care and dentists a separate place to refer a patient.',
     slug: 'wine-country-root-canal',
     segments: ['dental', 'local'],
     structured: {
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '+15%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          detail:
+            'Google Search sent 242 clicks to the site, up from 210 during the same three months in 2025.',
+        },
+      ],
       story: {
         situation:
           'Endodontics has a central tension: how do you communicate specialist expertise without amplifying patient fear? Wine Country Root Canal’s patients arrive anxious, often on referral, and most endodontic websites make that anxiety worse.',
         approach:
           'Prism built a calm, place-rooted brand drawing on the local landscape, service pages that explain root canals, retreatments, and apicoectomies in plain language, prominent doctor and testimonial content, frictionless booking, and SEO covering both patient and referring-dentist searches.',
         result:
-          'A digital presence that signals expertise through calm rather than clinical distance, built to convert anxious patients and earn referring dentists’ confidence, with analytics readiness from day one.',
+          'Patients can read about a root canal and request an appointment, or call directly in an emergency. Referring dentists have their own entry in the navigation.',
       },
     },
   },
@@ -516,18 +583,18 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'AI & Product Engineering',
     location: 'Bengaluru, India',
     description:
-      'Clear product storytelling for a global AI, high-performance computing, and software engineering company.',
+      'Buyers can explore Infobell’s engineering services and compare software products before contacting a regional office.',
     slug: 'infobell-it',
     segments: ['it'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
           'Infobell IT Solutions is a Bengaluru-headquartered, global product-engineering company spanning artificial intelligence, high-performance computing, cloud-native development, performance engineering, and its own software products. Its breadth needed a clearer story than a generic IT-services website could provide.',
         approach:
           'Prism organized the website around Infobell’s current engineering capabilities and product portfolio, giving enterprise buyers clearer paths into AI, HPC, cloud modernization, performance optimization, and software solutions, with search and analytics supporting discovery.',
         result:
-          'Infobell now presents itself as the global AI and product-engineering company it is, with complex capabilities and software products easier for enterprise buyers to understand before the first conversation.',
+          'A technical buyer can compare the company’s AI and high-performance computing work, explore product frameworks and find a regional contact.',
       },
     },
     explainerVideo: {
@@ -555,17 +622,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Nonprofit',
     location: 'Palo Alto, CA',
     description:
-      'Accessible storytelling and donor journeys that amplify early cancer detection work.',
+      'A visitor can start with a question about early detection, follow a research team’s work and explore ways to fund it.',
     slug: 'canary-foundation',
     segments: ['nonprofit'],
     structured: {
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '54%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 303 of 560 organic search sessions as engaged, compared with 22% across all 2,605 sessions on the same site.',
+        },
+      ],
       story: {
         situation:
-          'Canary Foundation funds research advancing early cancer detection, work whose importance wasn’t translating into a compelling digital experience for donors, or for the scientists who might collaborate.',
+          'A donor might arrive with one type of cancer in mind. A researcher might want the latest team report. Both need a clear route through two decades of work.',
         approach:
-          'Prism developed an identity balancing hope and urgency, structured the site for both donor and research audiences, built donation pages around transparent impact and frictionless giving, and configured analytics across the giving funnel.',
+          'Prism organized the research around four cancer programs and linked them to updates. The foundation’s history sits alongside the science, so visitors can also learn how the work began.',
         result:
-          'A digital presence that matches the importance of the mission: clearer storytelling, stronger donor trust, and measurable engagement across both audiences.',
+          'Readers can follow a program down to individual projects. The giving page puts financial reports, online donations, matching gifts and other ways to help in one place.',
       },
     },
   },
@@ -579,20 +657,19 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Nonprofit',
     location: 'San Pedro, Belize',
     description:
-      'Program storytelling, supporter flows, and analytics groundwork that keep impact front and center.',
+      'A donor can explore how Belize Kids supports children’s education and choose a program to support.',
     slug: 'belize-kids-foundation',
     segments: ['nonprofit'],
     structured: {
-      dateModified: '2026-11-29T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       results: [
         {
-          value: '+20%',
-          label:
-            'Google Search impressions over 90 days, year over year',
+          value: '+27%',
+          label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
           detail:
-            'Google recorded 1,802 search impressions from August 30 to November 27, 2026, up from 1,498 in the same period in 2025.',
+            'Google Search sent 79 clicks to the site, up from 62 during the same three months in 2025.',
         },
       ],
       story: {
@@ -601,7 +678,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         approach:
           'Prism built a warm, vivid identity inspired by the Belize landscape, program storytelling that makes impact tangible, multiple giving pathways with clear impact statements, search architecture for donors actively looking for meaningful causes, and analytics across the donation funnel.',
         result:
-          'Supporters can now choose a program and give directly. Google Search impressions rose 20% year over year in the 90 days ending November 27, 2026.',
+          'Supporters can read about the programs, see who runs them and go directly to the giving page.',
       },
     },
   },
@@ -614,18 +691,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Hospitality',
     location: 'San Pedro, Belize',
     description:
-      'Immersive visuals, direct inquiry flows, and analytics for a private beachfront estate on Ambergris Caye.',
+      'Explore a private beachfront estate on Ambergris Caye, compare seasonal rates by suite count and send the team a request for dates.',
     slug: 'canary-cove',
     segments: ['hospitality', 'local'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '84%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 92 of 109 organic search sessions as engaged, compared with 48% across all 1,338 sessions on the same site.',
+        },
+      ],
       story: {
         situation:
-          'Canary Cove is a private beachfront estate on Ambergris Caye, reserved for one group at a time. For a destination like this the website is the first visit. It has to create desire and trust long before a guest ever arrives.',
+          'Canary Cove hosts one group at a time. A family choosing dates needs to know how everyone will fit, what the stay includes and how the season affects the price.',
         approach:
-          'Prism built an immersive, visuals-first experience with concierge-ready booking flows and analytics that show how guests discover and explore the retreat.',
+          'Prism paired a photo tour with a rates page organized by season and suite count. The booking request asks about the space, dates and party before collecting contact details.',
         result:
-          'The estate’s digital presence now matches the experience itself: immersive storytelling backed by clean inquiry paths and measurement.',
+          'Guests can check the nightly rate and minimum stay before sharing their details. The team receives a request it can quote personally, with no payment taken at this step.',
       },
     },
   },
@@ -639,18 +726,18 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Children’s Emotional Learning',
     location: 'Los Angeles, CA',
     description:
-      'A character-led home for children’s emotional learning. On November 29, 2026, the public site showed a coming-soon page.',
+      'Families and teachers can pair the Big Feelings Toolkit with free audio stories or explore a class together.',
     slug: 'we-are-saplings',
     segments: ['community', 'education'],
     structured: {
-      dateModified: '2026-11-29T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
-          'Founder Clare Frattarola created We Are Saplings to help children build emotional intelligence through storytelling, mindfulness, and play. The brand needed to make emotional learning feel simple, approachable, and engaging for children and caregivers.',
+          'Clare Frattarola wanted to give children a way to talk about difficult feelings with an adult. Families and teachers needed to see how the characters could help.',
         approach:
-          'Prism built a joyful, character-led website around the Forest of Feelings, Clare’s founder story, and gentle tools that help children name emotions and practice coping skills, with clear paths to explore the brand’s stories and resources.',
+          'Prism built the original site around the characters and their stories. The current site pairs the card deck with audio that families can play together.',
         result:
-          'The design introduced families and educators to the brand’s stories and mindfulness activities for children.',
+          'A caregiver can listen to a story for free, look inside the toolkit and find a class from the same homepage.',
       },
     },
   },
@@ -664,18 +751,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'San Luis Obispo, CA',
     description:
-      'Reassuring website design, local presence support, and conversion tracking for a periodontic team.',
+      'One site serves two audiences in San Luis Obispo. Patients can explore treatment options while dentists can go directly to referrals.',
     slug: 'coast-periodontics-and-laser-surgery',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '61%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 315 of 515 organic search sessions as engaged, compared with 41% across all 1,063 sessions on the same site.',
+        },
+      ],
       story: {
         situation:
           'Coast Periodontics, led by board-certified periodontist Dr. Bryce Chun, serves two audiences with opposite needs: anxious patients facing gum surgery and implants, and referring general dentists who need to see specialist authority before trusting a colleague with complex cases.',
         approach:
           'Prism built a calm-authority brand and a site that serves both: plain-language service pages that reassure rather than intimidate, credential depth for referring dentists, prominent testimonials, immediate booking, and local SEO covering both patient and professional referral searches.',
         result:
-          'One digital presence that converts anxious patients and earns professional referrals, without compromising for either audience.',
+          'Patients can look up a procedure such as gum grafting before contacting the office. Dentists have a separate route for referrals.',
       },
     },
   },
@@ -689,18 +786,28 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Consulting',
     location: 'San Mateo, CA',
     description:
-      'Narrative clarity, modern website, and local visibility for a dental transition advisory firm.',
+      'Practice owners can explore valuations, compare sale options and prepare for a confidential conversation with Dr. Michael Njo.',
     slug: 'practice-transitions-institute',
     segments: ['consulting'],
     structured: {
-      dateModified: '2026-11-02T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
+      results: [
+        {
+          value: '+14%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          detail:
+            'Google Search sent 99 clicks to the site, up from 87 during the same three months in 2025.',
+        },
+      ],
       story: {
         situation:
           'PTI had deep credibility in dental practice transitions, but its digital footprint did not look as credible as its track record, and dentists quietly researching transitions for months had little reason to stay and return.',
         approach:
           'Prism built the site around PTI’s six-stage process (discovery, valuation, deal navigation, transition support, protection, and next moves), with real client testimonials as trust infrastructure, a search-driven content hierarchy, local SEO, and analytics across the inquiry funnel.',
         result:
-          'PTI’s authority is now visible before a conversation starts: a warm, credible platform built for long-consideration decisions, with measurable paths from quiet research to consultation.',
+          'A practice owner can compare sale paths, explore Dr. Njo’s books or events and book a confidential consultation when ready.',
       },
     },
     explainerVideo: {
@@ -727,42 +834,43 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Professional Development',
     location: 'Savannah, GA',
     description:
-      'The 2026 Leadership Retreat at Thompson Savannah, with a clear agenda, speakers, registration, and hotel booking paths.',
+      'The June 2026 gathering in Savannah brought the three-day agenda, speakers and hotel details together in one place.',
     slug: 'leadership-retreat',
     segments: ['education', 'community'],
     structured: {
-      dateModified: '2026-08-30T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
-          'The retreat is a small, intentionally curated gathering for dental professionals, boutique by design. Each year it moves cities, so each year the site must re-establish legitimacy and convert intrigued-but-skeptical dentists into booked rooms, with every registration mattering.',
+          'Returning guests and first-time attendees needed to see what the Savannah retreat would offer before committing to a trip.',
         approach:
-          'Prism built a luxury-travel-grade experience: cinematic photography and a warm visual language for each edition, an interactive day-by-day itinerary, integrated hotel booking with group rates, past-attendee proof treated as primary content, and analytics on the path to registration.',
+          'Prism paired a day-by-day program with speaker introductions, venue information and a look back at past retreats.',
         result:
-          'The retreat looks like what it is (closer to a luxury travel brand than a CE course listing), and moving from “I want to come” to “I’ve booked my room” takes minimal effort.',
+          'For the June 4–6 event, guests could plan three days at Thompson Savannah, review the sessions and reach registration without searching separate emails.',
       },
     },
   },
   {
     id: '19',
-    title: 'Modern Dental Presence',
+    title: 'Guidance for dental practice owners',
     client: 'Dental Strategies',
     websiteUrl: 'https://www.michaelnjodds.com',
-    category: 'dentistry',
+    category: 'consulting',
     founder: 'Dr. Michael Njo',
-    industry: 'Dentistry',
+    industry: 'Dental Consulting',
     location: 'Bay Area, CA',
     description:
-      'Credibility-first website with clear services, patient flows, and tracking.',
+      'Dr. Michael Njo’s site helps dentists find guidance on starting, growing, valuing or selling a practice.',
     slug: 'michael-njo-dds',
-    segments: ['dental', 'local'],
+    segments: ['dental', 'consulting'],
     structured: {
+      dateModified: '2026-12-15T00:00:00.000Z',
       story: {
         situation:
-          'Dr. Michael Njo built two decades of practice on relationships and referrals, but new patients judge a website. A dated presence meant losing searchers to competitors with better marketing, while intent-driven search traffic went completely uncaptured.',
+          'A dentist starting a practice has different questions from an owner weighing a sale. Both need to understand Dr. Njo’s experience before sharing their plans.',
         approach:
-          'Prism built the full digital infrastructure: a warm, credible brand and website organized around what a new patient needs to book, Google Ads targeting high-intent local searches and optimized for appointments rather than clicks, SEO and local listings, and analytics.',
+          'The site groups consulting services around stages of ownership. Books, interviews and testimonials give visitors ways to explore Dr. Njo’s approach before a call.',
         result:
-          'The digital presence finally matches the dentistry: findable for the searches that matter, credible at first glance, and measurable end to end.',
+          'Owners can start with a resource, hear from other dentists and book a conversation about their own practice.',
       },
     },
   },
@@ -829,35 +937,43 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   },
   {
     id: '24',
-    title: 'Pacific Premium Website for Anxiety-Free Dentistry',
+    title: 'Planning a first visit to Waikiki Dental',
     client: 'Waikiki Dental',
     websiteUrl: 'https://waikikidental.com',
     category: 'dentistry',
     industry: 'Dentistry',
     location: 'Roseville, CA',
     description:
-      'Live website redesign with on-site appointment requests, a 14-service search structure, and a Pacific Premium design system for an anxiety-friendly practice.',
+      'A Roseville practice explains sedation options, introduces the team and gives patients a choice of ways to schedule.',
     slug: 'waikiki-dental',
     segments: ['dental', 'local'],
     structured: {
       heroImage:
         'https://www.design-prism.com/case-studies/waikiki-dental-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-11-29T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
-        'Waikiki Dental relaunched on a live Next.js site with every call-to-action staying on site at a 3-step request-appointment flow.',
-        'Fourteen services organized by category, with dedicated pages for IV sedation, implants, and same-day crowns.',
-        'A Pacific Premium design system (Fraunces display serif, Manrope sans, royal Pacific blue, hibiscus coral) with real team photography.',
-        'Formspree lead capture with saved drafts, plus Vercel Analytics and GA4 wired from launch day.',
-        'The practice website displays its August 24, 2026 snapshot of 426 Google reviews, averaging 4.9 stars.',
+        'Sedation has its own page for patients researching their first visit.',
+        'The team and office photography show the practice before patients arrive.',
+        'Online scheduling sits alongside call and text options.',
+      ],
+      results: [
+        {
+          value: '56%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 77 of 137 organic search sessions as engaged, compared with 29% across all 1,542 sessions on the same site.',
+        },
       ],
       story: {
         situation:
-          'Waikiki Dental pairs family, cosmetic, implant, and sedation dentistry with an anxiety-friendly chairside manner. The practice needed a front door that matched that positioning: on-site appointment requests instead of third-party scheduling links, and a visual home for its comfort story.',
+          'A patient who dreads a dental visit may have questions about sedation before they feel ready to book.',
         approach:
-          'Prism rebuilt the site on Next.js with a single source of truth for practice details, hours, services, and reviews; a 3-step Visit, When, Reach booking flow with saved drafts that submits to Formspree; a Pacific Premium design system with real team photography; and analytics wired from launch day.',
+          'Prism paired real team photography with dedicated service pages. Information about IV sedation, implants and crowns sits alongside ways to contact the Roseville office.',
         result:
-          'New patients now meet the comfort story first (IV sedation, implants, and same-day crowns up front) and can request an appointment without ever leaving the site. The site shows patient reviews alongside the date the practice verified its rating.',
+          'Patients can review care options at their own pace, choose a time online or call or text the front desk.',
       },
       focus: 'Dental website redesign',
       scope: 'Website, booking flow, local SEO, analytics',
@@ -873,28 +989,36 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     industry: 'Dentistry',
     location: 'Antelope, CA',
     description:
-      'Live website redesign with a mobile-first scheduler, a dedicated emergency path, and Dentist plus FAQ schema for a family practice.',
+      'Patients in Antelope can book routine care online or find the office number immediately when they need urgent help.',
     slug: 'sacramento-dental-medicine',
     segments: ['dental', 'local'],
     structured: {
       heroImage:
         'https://www.design-prism.com/case-studies/sacramento-dental-medicine-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-11-29T00:00:00.000Z',
+      dateModified: '2026-12-15T00:00:00.000Z',
       outcomes: [
-        'Sacramento Dental Medicine relaunched on a live Next.js site with a mobile-first scheduler (visit type, day-part window, contact) and Formspree lead delivery.',
-        'A distinct emergency path that routes high-intent visitors to a phone call, not a form.',
-        'A dedicated reviews page shows the practice’s August 24, 2026 snapshot of 632 Google ratings, averaging 4.8 stars, with a rating breakdown and short excerpts.',
-        'A Doctors section introducing Dr. Michael Narodovich and Dr. Lucas L. Sheppard, plus a gallery of real Elverta Road office photography alongside clearly labeled atmospheric stand-ins.',
-        'Dentist and FAQPage JSON-LD, sitemap discipline, and reduced-motion plus keyboard-accessible controls.',
+        'Patients can reach urgent care instructions directly from the navigation.',
+        'Routine visits have an online booking option.',
+        'Doctor profiles and guides help families prepare for a first visit.',
+      ],
+      results: [
+        {
+          value: '59%',
+          label: 'engagement rate for organic search visits',
+          sourceName: 'Google Analytics 4',
+          dateRange: 'Sep 1-Nov 30, 2026',
+          detail:
+            'GA4 counted 283 of 477 organic search sessions as engaged, compared with 20% across all 2,344 sessions on the same site.',
+        },
       ],
       story: {
         situation:
-          'Sacramento Dental Medicine provides modern family, cosmetic, and restorative dentistry in Antelope, including emergency care. The practice needed a site built to turn visits into booked chairs: a scheduler patients can complete on a phone, a fast lane for emergencies, and search fundamentals that hold up on the live domain.',
+          'Someone with a toothache needs the phone number quickly. A family choosing a new dentist may want to meet the doctors and check insurance first.',
         approach:
-          'Prism redesigned the site around taking action: a mobile-first scheduler with large tap targets and front-desk-confirmed times, an “in pain? call now” band kept separate from the form flow, four service sections, a reviews page grounded in a dated snapshot of Google ratings, a Doctors section for both doctors, and Dentist plus FAQ schema underneath.',
+          'Prism separated the emergency call option from routine scheduling and organized services, doctor profiles and patient guides around common questions.',
         result:
-          'The redesign is live at sacramentodentalmedicine.com with analytics and lead delivery in place. New patients meet a calm, clinical-premium front door, and the practice owns a review and doctor story it can point every referral to.',
+          'The office address, phone number and online booking link are together at the top of the page. Patients can also find emergency instructions directly from the care menu.',
       },
       focus: 'Dental website redesign',
       scope: 'Website, scheduler UX, SEO schema, analytics',
@@ -911,7 +1035,10 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
  */
 export function undatedMetricLabel(metric: CaseStudyResultMetric): string {
   return metric.label
-    .replace(/\s+in the latest(?: complete)? \d+(?:-day)?(?: days| window)?(?=[,.]|$)/i, '')
+    .replace(
+      /\s+in the latest(?: complete)? \d+(?:-day)?(?: days| window)?(?=[,.]|$)/i,
+      '',
+    )
     .trim()
 }
 

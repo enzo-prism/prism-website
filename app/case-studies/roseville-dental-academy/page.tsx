@@ -159,7 +159,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
         <CaseStudyVisualHero
           title="Roseville Dental Academy"
           headline={getCaseStudyHeadline(SLUG)}
-          description="Prism moved the academy from a stock GoDaddy presence to a measurable admissions system: a Vercel-hosted website, deeper analytics, cleaner forms, Search Console, Hotjar, Meta attribution, and an ElevenLabs AI assistant for prospective students."
+          description={caseStudy.description}
           eyebrow="Dental education case study"
           badges={[
             {
@@ -177,7 +177,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
           homeMobileAlt="Mobile Roseville Dental Academy homepage with signup path"
         />
 
-        <CaseStudySnapshotStats facts={facts} />
+        <CaseStudySnapshotStats facts={facts} metric={caseStudy.structured?.results?.[0]} />
 
         <Section
           aria-labelledby="roseville-shift-title"
@@ -339,6 +339,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
         datePublished={caseStudy.structured?.datePublished}
         dateModified={caseStudy.structured?.dateModified}
         clientName="Roseville Dental Academy"
+        results={caseStudy.structured?.results}
         outcome="Roseville Dental Academy gained a measurable admissions system with clearer student inquiry paths, modern analytics, AI support, and search visibility foundations."
         breadcrumbs={[
           { name: 'Home', url: 'https://www.design-prism.com' },

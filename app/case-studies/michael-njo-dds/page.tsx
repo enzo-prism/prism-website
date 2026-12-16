@@ -5,7 +5,7 @@ import { buildRouteMetadata } from '@/lib/seo/metadata'
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'Dental Strategies case study',
   description:
-    'How Prism rebuilt Dental Strategies around its brand, patient journey, search, and analytics.',
+    'How Dental Strategies helps dentists explore practice ownership, learn from Dr. Michael Njo and book a consultation.',
   path: '/case-studies/michael-njo-dds',
   ogImage: '/case-studies/michael-njo-dds-home-desktop.jpg',
 })

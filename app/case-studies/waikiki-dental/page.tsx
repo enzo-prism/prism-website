@@ -9,7 +9,7 @@ const structured = cs?.structured
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'Waikiki Dental website redesign',
   description:
-    'How Prism rebuilt Waikiki Dental’s Roseville site around comfort-first care: on-site 3-step booking, 14 services, and a Pacific Premium design system.',
+    'See how Waikiki Dental introduces its Roseville team, explains sedation options and makes it easier to plan a first visit.',
   path: '/case-studies/waikiki-dental',
   ogImage:
     structured?.heroImage ?? '/case-studies/waikiki-dental-home-desktop.jpg',

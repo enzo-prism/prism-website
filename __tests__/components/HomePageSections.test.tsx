@@ -145,7 +145,7 @@ describe('ClientPage homepage flow', () => {
       belize?.structured?.results?.[0]?.value ?? 'missing',
     )
     expect(document.body).toHaveTextContent(/Google Search Console/)
-    expect(document.body).toHaveTextContent(/Verified November 29, 2026/)
+    expect(document.body).toHaveTextContent(/Search clicks verified December 15, 2026/)
   })
 
   it('features three client stories, links to the case-study index, shows the logos, and never former clients', () => {

@@ -5,6 +5,7 @@
  * complete snapshot together so homepage, offer, social, and proof pages do
  * not drift apart.
  */
+export const CASE_STUDY_VERIFIED_AT = 'December 15, 2026'
 export const PROOF_METRICS_VERIFIED_AT = 'November 29, 2026'
 export const SOCIAL_PROOF_VERIFIED_AT = 'November 29, 2026'
 

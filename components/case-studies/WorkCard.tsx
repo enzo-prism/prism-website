@@ -198,8 +198,8 @@ export function WorkCard({
             </p>
             {metric.sourceName ? (
               <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-subtle">
-                <BadgeCheck aria-hidden="true" className="size-3.5" />
-                {metric.sourceName}
+                <BadgeCheck aria-hidden="true" className="size-3.5 shrink-0" />
+                {[metric.sourceName, metric.dateRange].filter(Boolean).join(' · ')}
               </p>
             ) : null}
           </div>

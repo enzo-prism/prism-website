@@ -21,7 +21,7 @@ describe("case study facts", () => {
       for (const fact of facts) expect(fact.value).not.toMatch(/latest|—/i)
     }
     const wong = getCaseStudyFacts(CASE_STUDIES.find((study) => study.slug === "dr-christopher-wong")!)
-    expect(wong.find((fact) => fact.label === "Result")?.value).toContain("Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026")
+    expect(wong.find((fact) => fact.label === "Result")?.value).toContain("Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026")
     expect(wong.find((fact) => fact.label === "Case study published")?.value).toBe("Jan 15, 2025")
   })
 

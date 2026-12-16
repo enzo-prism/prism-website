@@ -59,7 +59,7 @@ type SeoCaseStudy = {
   summary: string
 }
 
-// Dr. Wong and Belize Kids carry the two published Search Console results;
+// Dr. Wong and Belize Kids feature published Search Console results;
 // the metric, source, and window come straight from lib/case-study-data.
 const SEO_CASE_STUDIES: SeoCaseStudy[] = [
   {

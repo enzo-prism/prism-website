@@ -59,8 +59,8 @@ export const metadata: Metadata = buildRouteMetadata({
 // Real, source-attributed results from lib/case-study-data.ts (Google Search
 // Console). These are the only published client result metrics; do not
 // invent others.
-const wongImpressions = getCaseStudyMetric('dr-christopher-wong')
-const belizeImpressions = getCaseStudyMetric('belize-kids-foundation')
+const wongClicks = getCaseStudyMetric('dr-christopher-wong')
+const belizeClicks = getCaseStudyMetric('belize-kids-foundation')
 
 const WONG_CLIENT = 'Dr. Christopher Wong'
 const WONG_HREF = '/case-studies/dr-christopher-wong'
@@ -279,10 +279,10 @@ function HeroProof() {
         className="group/proof flex max-w-2xl flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-card/70 px-6 py-4 backdrop-blur-md transition-colors hover:border-white/20 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex-row sm:gap-5 sm:text-left"
       >
         <span className="text-[2.5rem] font-semibold leading-none tracking-[-0.05em] text-foreground">
-          {wongImpressions.value}
+          {wongClicks.value}
         </span>
         <span className="text-[15px] leading-6 text-muted-foreground">
-          {wongImpressions.label} for {WONG_CLIENT}
+          {wongClicks.label} for {WONG_CLIENT}
           <ArrowUpRight
             aria-hidden="true"
             className="ml-1 inline size-4 align-[-2px] text-foreground transition-transform duration-200 group-hover/proof:-translate-y-0.5 group-hover/proof:translate-x-0.5"
@@ -291,7 +291,7 @@ function HeroProof() {
       </Link>
       <p className="font-mono text-[11px] text-subtle">
         Source:{' '}
-        {[wongImpressions.sourceName, wongImpressions.dateRange]
+        {[wongClicks.sourceName, wongClicks.dateRange]
           .filter(Boolean)
           .join(' · ')}
       </p>
@@ -442,24 +442,24 @@ export default function WebsiteDesignPage() {
           <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-12">
             <Reveal className="flex lg:col-span-4">
               <ProofMetricCard
-                value={wongImpressions.value}
-                label={wongImpressions.label}
+                value={wongClicks.value}
+                label={wongClicks.label}
                 client={WONG_CLIENT}
                 href={WONG_HREF}
-                sourceName={wongImpressions.sourceName}
-                dateRange={wongImpressions.dateRange}
+                sourceName={wongClicks.sourceName}
+                dateRange={wongClicks.dateRange}
                 beam
                 className="w-full"
               />
             </Reveal>
             <Reveal delay={80} className="flex lg:col-span-4">
               <ProofMetricCard
-                value={belizeImpressions.value}
-                label={belizeImpressions.label}
+                value={belizeClicks.value}
+                label={belizeClicks.label}
                 client="Belize Kids"
                 href="/case-studies/belize-kids-foundation"
-                sourceName={belizeImpressions.sourceName}
-                dateRange={belizeImpressions.dateRange}
+                sourceName={belizeClicks.sourceName}
+                dateRange={belizeClicks.dateRange}
                 className="w-full"
               />
             </Reveal>

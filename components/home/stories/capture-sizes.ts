@@ -1,6 +1,6 @@
 /**
  * Intrinsic pixel sizes of the full-page captures in
- * public/case-studies/scroll/ (read with PIL on 2026-10-12). They size the
+ * public/case-studies/scroll/ (measured after capture). They size the
  * next/image boxes before load and pace the in-frame browse loop. The loop
  * itself measures the real image (translate -100% + 100cqh), so a re-capture
  * with a different height still scrolls exactly to the bottom.
@@ -18,9 +18,9 @@ const CAPTURE_SIZES: Record<string, CaptureSize> = {
   },
   '/case-studies/scroll/canary-cove-desktop.webp': {
     width: 1280,
-    height: 3361,
+    height: 4178,
   },
-  '/case-studies/scroll/canary-cove-mobile.webp': { width: 600, height: 7474 },
+  '/case-studies/scroll/canary-cove-mobile.webp': { width: 600, height: 8077 },
   '/case-studies/scroll/practice-transitions-institute-desktop.webp': {
     width: 1280,
     height: 3740,
@@ -31,11 +31,11 @@ const CAPTURE_SIZES: Record<string, CaptureSize> = {
   },
   '/case-studies/scroll/olympic-bootworks-desktop.webp': {
     width: 1280,
-    height: 3143,
+    height: 4178,
   },
   '/case-studies/scroll/olympic-bootworks-mobile.webp': {
     width: 600,
-    height: 7717,
+    height: 8077,
   },
   '/case-studies/scroll/roseville-dental-academy-desktop.webp': {
     width: 1280,

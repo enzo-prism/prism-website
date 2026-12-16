@@ -35,6 +35,7 @@ import {
 import TrackedLink from '@/components/tracked-link'
 import { Button } from '@/components/ui/button'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
+import { datedMetricSummary } from '@/lib/case-study-data'
 import { WAITLIST_CTA } from '@/lib/waitlist'
 
 const SITE = 'https://www.design-prism.com'
@@ -42,10 +43,11 @@ const SITE = 'https://www.design-prism.com'
 const ledger = getWorkLedger()
 const galleryStudies = orderForGallery(CURRENT_CASE_STUDIES)
 
-// One source/window line under the ledger when every metric shares it.
+// Only attribute the two figures displayed in this summary.
+const highlights = ledger.metrics.slice(0, 2)
 const metricSources = Array.from(
   new Set(
-    ledger.metrics.map(({ metric }) =>
+    highlights.map(({ metric }) =>
       [metric.sourceName, metric.dateRange].filter(Boolean).join(', '),
     ),
   ),
@@ -179,12 +181,13 @@ function GalleryClosingTile() {
 }
 
 export default function CaseStudiesPage() {
-  const galleryItems = galleryStudies.map((study) => {
+  const galleryItems = galleryStudies.map((study, index) => {
     const metric = getVerifiedMetric(study)
+    const featured = Boolean(metric) && (index === 0 || index === 3)
     return {
       slug: study.slug,
       group: getWorkGroup(study),
-      featured: Boolean(metric),
+      featured,
       card: (
         <WorkCard
           slug={study.slug}
@@ -196,7 +199,7 @@ export default function CaseStudiesPage() {
           host={getHostLabel(study.websiteUrl)}
           metric={metric}
           hasExplainerVideo={Boolean(study.explainerVideo)}
-          featured={Boolean(metric)}
+          featured={featured}
           compactOnMobile
         />
       ),
@@ -265,7 +268,7 @@ export default function CaseStudiesPage() {
                     note={`Across ${ledger.countries} countries.`}
                     className="border-b border-white/[0.06]"
                   />
-                  {ledger.metrics.slice(0, 2).map(({ study, metric }, index) => (
+                  {highlights.map(({ study, metric }, index) => (
                     <LedgerCell
                       key={study.slug}
                       label={study.client}
@@ -280,8 +283,7 @@ export default function CaseStudiesPage() {
                   <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-subtle">
                     <BadgeCheck aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
                     <span>
-                      Search metrics: {metricSources.join('; ')}. Projects
-                      without a verified metric do not show one.
+                      {metricSources.join(' · ')}
                     </span>
                   </p>
                 ) : null}
@@ -342,8 +344,8 @@ export default function CaseStudiesPage() {
           eyebrow="Featured flows"
           title="explore three live customer journeys."
           links={[
-            { label: "Request a test ride", href: "/case-studies/olympic-bootworks#walkthrough" },
-            { label: "Inquire about a stay", href: "/case-studies/canary-cove" },
+            { label: "Plan a boot fitting", href: "/case-studies/olympic-bootworks#walkthrough" },
+            { label: "Inquire about a stay", href: "/case-studies/canary-cove#walkthrough" },
             { label: "Evaluate a B2B product", href: "/case-studies/mach-1" },
           ]}
         />
@@ -375,7 +377,7 @@ export default function CaseStudiesPage() {
           return {
             name: study.title,
             description: metric
-              ? `${study.description} Verified metric: ${metric.value} ${metric.label}.`
+              ? `${study.description} ${datedMetricSummary(metric)}`
               : study.description,
             url: `${SITE}/case-studies/${study.slug}`,
             image: shot ? `${SITE}${shot}` : undefined,

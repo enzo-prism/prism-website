@@ -3,7 +3,7 @@ import { CASE_STUDIES, getCaseStudyMetric } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
 import {
   CONNECTED_CLIENT_TRAFFIC,
-  PROOF_METRICS_VERIFIED_AT,
+  CASE_STUDY_VERIFIED_AT,
 } from '@/lib/proof-metrics'
 
 /*
@@ -44,17 +44,17 @@ export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Verified ${PROOF_METRICS_VERIFIED_AT}. Search impressions compare ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. The portfolio count includes published case studies for current clients.`,
+  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. The portfolio count includes published case studies for current clients.`,
   stats: [
     {
       value: DR_WONG_SEARCH_METRIC.value,
-      label: 'Search impressions · Dr. Wong',
+      label: 'Search clicks · Dr. Wong',
       source: DR_WONG_SEARCH_METRIC.sourceName ?? 'Google Search Console',
       href: '/case-studies/dr-christopher-wong',
     },
     {
       value: BELIZE_SEARCH_METRIC.value,
-      label: 'Search impressions · Belize Kids',
+      label: 'Search clicks · Belize Kids',
       source: BELIZE_SEARCH_METRIC.sourceName ?? 'Google Search Console',
       href: '/case-studies/belize-kids-foundation',
     },
@@ -143,14 +143,14 @@ export const HOMEPAGE_CASE_STUDIES = {
       industry: 'Boot fitting and Fantic e-bikes',
       location: 'Tahoe, CA',
       host: 'olympicbootworks.com',
-      impossible: 'Bring a Tahoe fitting room online for riders hours away.',
+      impossible: 'Help skiers plan a fitting before the drive to Tahoe.',
       built: [
-        'Site rebuild',
+        'Fitting guide',
+        'Shop hours and maps',
         'Fantic e-bike catalog',
         'Test-ride requests',
-        'Owned email + domain',
       ],
-      now: 'Live Fantic catalog, test-ride requests, and owned infrastructure.',
+      now: 'Skiers can choose a shop. Riders can ask about a specific bike.',
       desktopImage: '/case-studies/scroll/olympic-bootworks-desktop.webp',
       mobileImage: '/case-studies/scroll/olympic-bootworks-mobile.webp',
     },

@@ -8,33 +8,33 @@
 export const CASE_STUDY_HEADLINES: Readonly<Record<string, string>> = {
   'mach-1': 'an ai agent company, told by its customers.',
   'dr-christopher-wong': 'a practice handoff patients could follow.',
-  'exquisite-dentistry': 'luxury dentistry that feels like luxury online.',
-  'olympic-bootworks': 'e-bikes riders can compare before they call.',
+  'exquisite-dentistry': 'a smile gallery with a path to a consultation.',
+  'olympic-bootworks': 'a boot fitting starts before the drive to tahoe.',
   'laguna-beach-dental-arts': 'a practice relaunch, measured from day one.',
   'family-first-smile-care': 'a family practice that is easy to book.',
-  'town-centre-dental': 'a patient funnel the practice can finally see.',
-  'grace-dental-santa-rosa': 'a post-merger relaunch built to scale.',
+  'town-centre-dental': 'insurance and booking within easy reach.',
+  'grace-dental-santa-rosa': 'one front door for two practices.',
   'roseville-dental-academy':
-    'from a stock godaddy site to an admissions engine.',
-  'rebellious-aging': 'a movement that celebrates aging, loudly.',
+    'a clearer route from course to application.',
+  'rebellious-aging': 'a daily publishing rhythm for suz.',
   'wine-country-root-canal':
     'specialty care that feels calm from the first click.',
   'sr4-partners': 'a consulting presence that matches the work.',
   'infobell-it': 'complex ai engineering, made clear to buyers.',
-  'canary-foundation': 'a mission donors can understand and trust.',
-  'belize-kids-foundation': 'giving that feels immediate, not abstract.',
-  'canary-cove': 'a private estate that feels like the stay itself.',
+  'canary-foundation': 'a clear path from research to giving.',
+  'belize-kids-foundation': 'a direct way to support children in belize.',
+  'canary-cove': 'a private stay guests can plan room by room.',
   'we-are-saplings': 'emotional learning, told through its characters.',
   'coast-periodontics-and-laser-surgery':
     'one site for anxious patients and referring dentists.',
   'practice-transitions-institute':
     'transition advice that earns trust before the first call.',
-  'leadership-retreat': 'a leadership retreat that books like luxury travel.',
-  'michael-njo-dds': 'a dental presence that matches the dentistry.',
+  'leadership-retreat': 'three days in savannah, easy to plan.',
+  'michael-njo-dds': 'guidance at every stage of practice ownership.',
   'saorsa-growth-partners': 'a focused consultancy with a clear front door.',
   'mataria-dental-group': 'a practice handoff told as a human story.',
-  'waikiki-dental': 'anxiety-free dentistry, from the first screen.',
-  'sacramento-dental-medicine': 'a calm, clinical front door for families.',
+  'waikiki-dental': 'a calmer way to plan a dental visit.',
+  'sacramento-dental-medicine': 'a faster path to urgent dental care.',
 }
 
 export function getCaseStudyHeadline(slug: string): string | undefined {

@@ -104,28 +104,124 @@
   },
   "case_studies": [
     {
-      "client": "Dr. Christopher B. Wong",
-      "result": "+9% Google Search impressions over 90 days, year over year",
-      "period": "Google Search Console: Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026",
+      "client": "Mach 1",
+      "result": "+35% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
       "source": "Google Search Console",
+      "detail": "Google Search sent 377 clicks to the site, up from 279 during the same three months in 2025. The period includes visits before and after the October relaunch.",
+      "url": "https://www.design-prism.com/case-studies/mach-1"
+    },
+    {
+      "client": "Dr. Christopher B. Wong",
+      "result": "+44% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "source": "Google Search Console",
+      "detail": "Google Search sent 279 clicks to the site, up from 194 during the same three months in 2025.",
       "url": "https://www.design-prism.com/case-studies/dr-christopher-wong"
     },
     {
       "client": "Olympic Bootworks",
-      "result": "Integrated Fantic catalog with current pricing, test-ride inquiries, and owned website and email infrastructure.",
+      "result": "+9% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "source": "Google Search Console",
+      "detail": "Clicks rose from 1,050 to 1,147 despite fewer impressions. The share of search appearances that led to a click rose from 6.0% to 11.5%.",
       "url": "https://www.design-prism.com/case-studies/olympic-bootworks"
     },
     {
+      "client": "Town Centre Dental",
+      "result": "62% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 98 of 158 organic search sessions as engaged, compared with 25% across all 546 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/town-centre-dental"
+    },
+    {
+      "client": "Grace Dental Santa Rosa",
+      "result": "+93% Google Search impressions year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "source": "Google Search Console",
+      "detail": "The site appeared in search results 4,137 times, up from 2,140. Clicks rose from 111 to 122.",
+      "url": "https://www.design-prism.com/case-studies/grace-dental-santa-rosa"
+    },
+    {
       "client": "Roseville Dental Academy",
-      "result": "A modern admissions website with clear program paths, lead capture, analytics, and AI assistant support.",
+      "result": "64% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 2,232 of 3,512 organic search sessions as engaged, compared with 35% across all 12,847 sessions on the same site.",
       "url": "https://www.design-prism.com/case-studies/roseville-dental-academy"
     },
     {
-      "client": "Belize Kids",
-      "result": "+20% Google Search impressions over 90 days, year over year",
-      "period": "Google Search Console: Aug 30-Nov 27, 2025 vs Aug 30-Nov 27, 2026",
+      "client": "Rebellious Aging",
+      "result": "30/30 days with a published post on YouTube or TikTok",
+      "period": "Nov 1-30, 2026",
+      "source": "Ayrshare publishing history",
+      "detail": "Suz published on every day of November. Of 79 posts, 64 went to both channels, for 73 YouTube and 70 TikTok publications.",
+      "url": "https://www.design-prism.com/case-studies/rebellious-aging"
+    },
+    {
+      "client": "Wine Country Root Canal",
+      "result": "+15% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
       "source": "Google Search Console",
+      "detail": "Google Search sent 242 clicks to the site, up from 210 during the same three months in 2025.",
+      "url": "https://www.design-prism.com/case-studies/wine-country-root-canal"
+    },
+    {
+      "client": "Canary Foundation",
+      "result": "54% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 303 of 560 organic search sessions as engaged, compared with 22% across all 2,605 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/canary-foundation"
+    },
+    {
+      "client": "Belize Kids",
+      "result": "+27% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "source": "Google Search Console",
+      "detail": "Google Search sent 79 clicks to the site, up from 62 during the same three months in 2025.",
       "url": "https://www.design-prism.com/case-studies/belize-kids-foundation"
+    },
+    {
+      "client": "Canary Cove",
+      "result": "84% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 92 of 109 organic search sessions as engaged, compared with 48% across all 1,338 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/canary-cove"
+    },
+    {
+      "client": "Coast Periodontics",
+      "result": "61% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 315 of 515 organic search sessions as engaged, compared with 41% across all 1,063 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/coast-periodontics-and-laser-surgery"
+    },
+    {
+      "client": "Practice Transitions Institute",
+      "result": "+14% Google Search clicks year over year",
+      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "source": "Google Search Console",
+      "detail": "Google Search sent 99 clicks to the site, up from 87 during the same three months in 2025.",
+      "url": "https://www.design-prism.com/case-studies/practice-transitions-institute"
+    },
+    {
+      "client": "Waikiki Dental",
+      "result": "56% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 77 of 137 organic search sessions as engaged, compared with 29% across all 1,542 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/waikiki-dental"
+    },
+    {
+      "client": "Sacramento Dental Medicine",
+      "result": "59% engagement rate for organic search visits",
+      "period": "Sep 1-Nov 30, 2026",
+      "source": "Google Analytics 4",
+      "detail": "GA4 counted 283 of 477 organic search sessions as engaged, compared with 20% across all 2,344 sessions on the same site.",
+      "url": "https://www.design-prism.com/case-studies/sacramento-dental-medicine"
     }
   ],
   "proof_inventory": {
@@ -255,6 +351,6 @@
     "llms_full_txt": "https://www.design-prism.com/llms-full.txt",
     "markdown_copies": "Every indexable page has a markdown copy at its URL plus .md (homepage: https://www.design-prism.com/index.md; posts: /blog/<slug>.md). Requests that send Accept: text/markdown to the page URL get the same markdown."
   },
-  "updated": "2026-11-29",
+  "updated": "2026-12-15",
   "last_verified": "2026-11-29"
 }

@@ -89,11 +89,13 @@ describe('Work index (/case-studies)', () => {
     expect(hero.getByText('Client stories')).toBeInTheDocument()
     expect(hero.getAllByText(String(currentStudies.length)).length).toBeGreaterThan(0)
 
-    expect(verifiedStudies.map((study) => study.slug).sort()).toEqual([
-      'belize-kids-foundation',
+    expect(verifiedStudies).toHaveLength(15)
+    const highlights = verifiedStudies.slice(0, 2)
+    expect(highlights.map((study) => study.slug)).toEqual([
+      'mach-1',
       'dr-christopher-wong',
     ])
-    for (const study of verifiedStudies) {
+    for (const study of highlights) {
       const metric = study.structured!.results![0]
       const cell = hero.getByRole('link', { name: new RegExp(metric.value.replace('+', '\\+')) })
       expect(cell).toHaveAttribute('href', `/case-studies/${study.slug}`)
@@ -111,6 +113,13 @@ describe('Work index (/case-studies)', () => {
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'))
 
+    for (const study of verifiedStudies) {
+      const card = panel.querySelector('a[href="/case-studies/' + study.slug + '"]')
+      const metric = study.structured!.results![0]
+      expect(card).toHaveTextContent(metric.value)
+      expect(card).toHaveTextContent(metric.sourceName!)
+      expect(card).toHaveTextContent(metric.dateRange!)
+    }
     for (const study of currentStudies) {
       expect(hrefs).toContain(`/case-studies/${study.slug}`)
     }
