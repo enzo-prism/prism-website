@@ -454,11 +454,11 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   },
   {
     id: '8',
-    title: 'Building a Brand and Audience Engine for Bold Aging',
+    title: 'A daily publishing rhythm for Rebellious Aging',
     client: 'Rebellious Aging',
     websiteUrl: 'https://rebelwithsuz.com',
     category: 'online community',
-    founder: 'Suz Rohde',
+    founder: 'Suz',
     industry: 'Online Community',
     location: 'Los Gatos, CA',
     description:
@@ -467,35 +467,32 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     segments: ['community'],
     structured: {
       dateModified: '2026-12-15T00:00:00.000Z',
-      focus: 'Brand and audience engine',
+      focus: 'Daily publishing',
       scope:
-        'Brand identity, website, Substack, YouTube, TikTok, Facebook community, decks and print',
+        'Website, newsletter, social video and community',
       outcomes: [
-        'A defiant, warm brand identity (logo, color, and type) that reads more like a magazine than a generic wellness brand, applied consistently across web, social, and print.',
-        'A content-first website at rebelwithsuz.com built for a growing library, search-first discovery, and clear paths from reader to community member.',
-        'A Substack publication designed so Suz can publish essays and grow an owned email audience that does not depend on social algorithms.',
-        'A YouTube channel established for long-form video that anchors the content series and feeds the rest of the ecosystem.',
-        "A TikTok presence that turns the movement's point of view into short-form discovery and reach.",
-        'A Facebook community built as the gathering place where readers become members and the conversation lives.',
-        'Business cards, slide decks, and supporting collateral designed in the same system so every offline and presentation touchpoint matches the brand.',
+        'The website brings recipes, essays and free guides into one searchable library.',
+        'Readers can follow Suz by email on Substack or join her Facebook group.',
+        'Ayrshare recorded 73 YouTube uploads and 70 TikTok posts in November 2026. A video shared on both channels counts once on each.',
       ],
       results: [
         {
-          value: '30/30',
-          label: 'days with a published post on YouTube or TikTok',
-          sourceName: 'Ayrshare publishing history',
-          dateRange: 'Nov 1-30, 2026',
+          value: '10,111',
+          label: 'YouTube views on 73 November uploads',
+          sourceName: 'YouTube and Ayrshare',
+          sourceUrl: 'https://www.youtube.com/channel/UCUNMosDEhrT6hYNQGHJmeAg',
+          dateRange: 'Nov 1-30, 2026 uploads · views as of Dec 15, 2026',
           detail:
-            'Suz published on every day of November. Of 79 posts, 64 went to both channels, for 73 YouTube and 70 TikTok publications.',
+            'Suz published on all 30 days. Of 79 posts, 64 ran on both YouTube and TikTok. The view count includes only YouTube plays, including repeat views.',
         },
       ],
       story: {
         situation:
-          'Rebellious Aging is built on a sharp conviction: the mainstream narrative around aging is wrong. Founder Suz Rohde had a bold point of view and growing content, but no cohesive brand and no connected system to make it discoverable, hold a content library, and turn an audience into a community.',
+          'Suz wanted women who found a short video about aging to have somewhere to go next. A recipe, a longer essay and a group conversation all belong in different places.',
         approach:
-          'Prism built the whole stack: a defiant brand identity (logo, type, color, business cards, and slide decks), a content-first website at rebelwithsuz.com, and a multi-channel audience engine spanning Substack, YouTube, TikTok, and a Facebook community, all designed in one consistent voice and wired for content-led growth.',
+          'Prism gave Rebellious Aging a consistent identity across the website, Substack and social channels. We organized the library around what readers want to cook, learn or try.',
         result:
-          'A reader can start with a short video, find a recipe or guide on the site, subscribe to Suz’s writing or join the Facebook group.',
+          'Suz kept a daily publishing schedule across two video channels. New visitors can start with her welcome letter, browse the library and choose how to stay in touch.',
       },
       canonicalUrl:
         'https://www.design-prism.com/case-studies/rebellious-aging',

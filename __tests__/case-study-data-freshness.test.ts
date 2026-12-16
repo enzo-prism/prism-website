@@ -59,9 +59,13 @@ describe('case study data freshness', () => {
     expect(
       getStudy('roseville-dental-academy').structured?.results?.[0]?.value,
     ).toBe('64%')
-    expect(
-      getStudy('rebellious-aging').structured?.results?.[0]?.sourceName,
-    ).toContain('Ayrshare')
+    expect(getStudy('rebellious-aging').structured?.results?.[0]).toMatchObject({
+      value: '10,111',
+      label: 'YouTube views on 73 November uploads',
+      sourceName: 'YouTube and Ayrshare',
+      dateRange: 'Nov 1-30, 2026 uploads · views as of Dec 15, 2026',
+      detail: expect.stringContaining('all 30 days'),
+    })
     expect(
       getStudy('grace-dental-santa-rosa').structured?.results?.[0]?.label,
     ).toContain('impressions')
