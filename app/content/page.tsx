@@ -388,8 +388,10 @@ export default function ContentOsPage() {
 
         <OwnerDecision
           eyebrow="Customer stories"
-          title="five launch films for Mach 1."
+          title="from a recording to a month of publishing."
+          body="For Rebellious Aging, we checked the publishing log against the public YouTube channel. See which videos went live and how we counted views across the November uploads."
           links={[
+            { label: "Rebellious Aging results", href: "/case-studies/rebellious-aging" },
             { label: "See the Mach 1 launch", href: "/case-studies/mach-1" },
             { label: "Content that converts", href: "/blog/content-that-converts-give-away-secrets-sell-implementation" },
             { label: "One video to SEO flywheel", href: "/blog/from-one-video-to-seo-flywheel" },

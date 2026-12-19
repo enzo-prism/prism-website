@@ -12,7 +12,7 @@ export default function HomeRefraction() {
           width={1254}
           height={1254}
           preload
-          unoptimized
+          sizes="(min-width: 1024px) 42vw, (min-width: 610px) 386px, 63vw"
           className={styles.crystal}
         />
         <Image
@@ -21,7 +21,8 @@ export default function HomeRefraction() {
           width={1600}
           height={1000}
           preload
-          unoptimized
+          sizes="(min-width: 1024px) 72vw, (min-width: 610px) 672px, 110vw"
+          data-spectrum-poster
           className={styles.poster}
         />
       </div>

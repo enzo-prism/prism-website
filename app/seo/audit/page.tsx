@@ -1,3 +1,4 @@
+import { OwnerDecision } from '@/components/prism/owner-decision'
 import type { Metadata } from "next"
 import Link from "next/link"
 import {
@@ -270,6 +271,16 @@ export default function SeoAuditServicePage() {
           </ul>
         </Card>
       </SeoSection>
+
+      <OwnerDecision
+        eyebrow="Sample audit finding"
+        title="an old booking link still gets search visits."
+        body="A service page sends mobile visitors to a retired form. First, update the link and redirect the old address. Then test the route on a phone, confirm one receipt in the office inbox and exclude the test from lead reports."
+        links={[
+          { label: 'Trace a missing inquiry', href: '/blog/website-traffic-no-inquiries' },
+          { label: 'Check local listings', href: '/local-listings' },
+        ]}
+      />
 
       <FAQSection
         title="seo audit service questions."

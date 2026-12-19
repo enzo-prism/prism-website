@@ -13,6 +13,7 @@ export const GeistSans = localFont({
 })
 export const GeistMono = localFont({
   src: './fonts/GeistMono-latin.woff2',
+  preload: false,
   variable: '--font-geist-mono',
   weight: '100 900',
   adjustFontFallback: false,

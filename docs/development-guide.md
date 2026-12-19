@@ -70,6 +70,11 @@ The live confirmation route is `app/waitlist/thank-you/`. `app/thank-you/` remai
 
 ## SEO Hygiene
 
+When refreshing the October 2026 benchmark, reconcile the 19 production properties with the private project register. Keep the nine-practice median separate from the full cohort. Check aggregate counts, quartiles, the FAQ and the generated Markdown against the published study. Never commit property exports. Session channel rows, search impressions and received inquiries measure different things.
+
+For each release, check the rendered canonical, sitemap modification date, article, RSS and Markdown versions together. The production workflow notifies IndexNow for changed sitemap routes. Verify Google coverage separately in URL Inspection. Record the last crawl date before assessing results. For the eight search questions in the ChatGPT guide, keep retrieved pages separate from actual citations and referral visits.
+
+
 - Route-level metadata should use `buildRouteMetadata` from `lib/seo/metadata.ts` so titles, descriptions, canonical URLs, Open Graph, Twitter, and robots directives stay consistent.
 - Titles use one `| Prism` suffix unless the title already starts with the brand, such as `Prism Proof`; descriptions are normalized with shared rules in `lib/seo/rules.ts`.
 - Metadata should stay clean, descriptive, and minimal. The shared internal budgets trim page titles to 48 characters and meta descriptions to 155 characters across route, blog, and library pages; these are editorial guardrails, not limits published by Google.

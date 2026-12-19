@@ -613,9 +613,9 @@ export default function AeoPage() {
           }
           description={
             <>
-              <span className="text-foreground">Prism AEO</span>: make your
-              business easy for ChatGPT, AI Overviews, Gemini, Claude, and
-              Perplexity to cite.
+              <span className="text-foreground">Prism AEO</span> helps small businesses
+              appear in AI search. We test buyer questions, fix gaps in your
+              service pages and track citations and visits each month.
             </>
           }
           ctaHref={AEO_WAITLIST_CTA.href}
@@ -908,9 +908,11 @@ export default function AeoPage() {
 
         <OwnerDecision
           eyebrow="Explore next"
-          title="see real search and AI work."
+          title="where did the visit come from?"
+          body="Our October study separates AI referrals from organic search. See how we checked the sources, then follow a dental practice from a search question to a booking page."
           links={[
-            { label: "Olympic Bootworks walkthrough", href: "/case-studies/olympic-bootworks#walkthrough" },
+            { label: "AI referrals across 19 sites", href: "/blog/smb-website-traffic-benchmark-2026" },
+            { label: "Dental search example", href: "/blog/ai-search-for-dental-practice" },
             { label: "Organic SEO services", href: "/seo" },
             { label: "ChatGPT Ads strategy", href: "/chatgpt-ads" },
             { label: "AI phone agents for dentists", href: "/ai-agents/dental" },

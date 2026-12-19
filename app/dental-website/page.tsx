@@ -94,7 +94,7 @@ const designEssentials = [
 const designExamples = [
   {
     label: 'Dr. Christopher Wong',
-    description: 'Practice transition and a modern rebuild',
+    description: 'A Palo Alto practice changes hands while keeping existing patients connected',
     href: '/case-studies/dr-christopher-wong',
   },
   {
@@ -103,9 +103,9 @@ const designExamples = [
     href: '/case-studies/waikiki-dental',
   },
   {
-    label: 'Family First Smile Care',
-    description: 'A patient-first experience and clearer booking',
-    href: '/case-studies/family-first-smile-care',
+    label: 'Exquisite Dentistry',
+    description: 'From a Los Angeles smile gallery to a consultation request',
+    href: '/case-studies/exquisite-dentistry',
   },
   {
     label: 'Wine Country Root Canal',
@@ -225,7 +225,7 @@ const buildSteps = [
 ]
 
 export const metadata: Metadata = buildRouteMetadata({
-  titleStem: 'Dental website design for practices',
+  titleStem: 'Dental website design with California examples',
   description:
     'Fast, mobile-first dental websites that earn patient trust and make booking an appointment easy.',
   path: '/dental-website',
@@ -256,7 +256,7 @@ export default function DentalWebsitePage() {
               alt="Dr. Christopher B. Wong dental practice homepage built by Prism"
               url="chriswongdds.com"
               priority
-              sizes="(min-width: 1024px) 760px, 92vw"
+              sizes="(min-width: 1280px) 760px, (min-width: 1024px) 57vw, 92vw"
             />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
               <DentalProofStat />
@@ -282,7 +282,7 @@ export default function DentalWebsitePage() {
                 id="dw-proof-title"
                 eyebrow="Proof"
                 title="dental website examples and case studies."
-                description="Live dental launches across California."
+                description="See how a Los Angeles practice connects its smile gallery to consultations and how a Palo Alto office handled an ownership change."
               />
               <ArrowLink href="/case-studies" className="shrink-0">
                 See every case study
@@ -522,6 +522,20 @@ export default function DentalWebsitePage() {
               </div>
             </div>
           </DisclosurePanel>
+        </Section>
+
+        <Section aria-labelledby="dw-cost" className="py-10 sm:py-12">
+          <SectionHeader
+            id="dw-cost"
+            eyebrow="Planning a switch"
+            title="what changes the cost of a dental website?"
+            description="Count the locations, treatment pages, booking systems and old URLs that need to move. Compare the build fee and ongoing costs over the same period."
+          />
+          <div className="mt-5 flex flex-wrap gap-5">
+            <TextLink href="/blog/dental-website-cost-guide-2026">Compare dental website costs</TextLink>
+            <TextLink href="/blog/dentist-website-design-checklist">Check the site before launch</TextLink>
+            <TextLink href="/case-studies/family-first-smile-care">Family First booking example</TextLink>
+          </div>
         </Section>
 
         <DentalFaq

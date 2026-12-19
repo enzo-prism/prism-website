@@ -41,7 +41,9 @@ describe('case study data freshness', () => {
       for (const clicks of [before, after]) {
         expect(metric?.detail).toContain(clicks.toLocaleString('en-US'))
       }
-      expect(study.structured?.dateModified).toBe('2026-12-15T00:00:00.000Z')
+      expect(study.structured?.dateModified).toBe(
+        study.category === 'dentistry' ? '2026-12-19T00:00:00.000Z' : '2026-12-15T00:00:00.000Z',
+      )
     },
   )
 

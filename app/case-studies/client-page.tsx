@@ -241,7 +241,7 @@ export default function CaseStudiesPage() {
                   </span>
                 </h1>
                 <p className="prism-rise text-lead mt-5 max-w-[40ch] text-pretty text-muted-foreground [--rise-delay:160ms]">
-                  Open a case study to see what we built and how it works.
+                  Follow a booking, a product inquiry or a practice handoff from the first click.
                 </p>
                 <div className="prism-rise mt-9 flex flex-col gap-3 sm:flex-row [--rise-delay:240ms]">
                   <WaitlistButton location="case studies hero" size="xl" />

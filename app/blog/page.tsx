@@ -260,6 +260,8 @@ export default async function Blog({
             links={[
               { label: 'Hiring vs. growth partner', href: '/blog/who-prism-is-for' },
               { label: 'Traffic without inquiries', href: '/blog/website-traffic-no-inquiries' },
+              { label: 'Dental website checklist', href: '/blog/dentist-website-design-checklist' },
+              { label: 'AI answer visibility test', href: '/blog/how-to-rank-1-chatgpt' },
               { label: 'Google Maps playbook', href: '/blog/google-maps-visibility-playbook-2025' },
             ]}
           />

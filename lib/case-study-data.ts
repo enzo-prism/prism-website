@@ -166,7 +166,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage: 'https://www.design-prism.com/dr-wong-polaroids.png',
       heroVideoId: 'HrksJeYb02Q',
       datePublished: '2025-01-15T00:00:00.000Z',
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       outcomes: [
         'A personal introduction puts the new dentist’s name and face together.',
         'The practice’s local listings and reviews point to Dr. Wong and the Palo Alto office.',
@@ -211,7 +211,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'exquisite-dentistry',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       story: {
         situation:
           'Exquisite Dentistry had everything most practices want: years of reputation, elite cosmetic work, deep community trust, and a high-end patient base. But the website undersold all of it, and because search and maps still produced leads, touching the site felt risky.',
@@ -326,7 +326,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'family-first-smile-care',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       story: {
         situation:
           'Family First Smile Care, founded and led by Dr. Tim J. Chuang, provides comprehensive dental care for all ages with a family-oriented approach, but its services, office comforts, and booking paths weren’t coming through clearly online.',
@@ -350,7 +350,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'town-centre-dental',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       results: [
         {
           value: '62%',
@@ -384,7 +384,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'grace-dental-santa-rosa',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       results: [
         {
           value: '+93%',
@@ -422,7 +422,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/roseville-dental-academy-og.jpg',
       datePublished: '2026-05-22T00:00:00.000Z',
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       outcomes: [
         'The nine-week program has its own path for prospective students.',
         'Working dental staff can go directly to courses such as radiation safety, infection control and CPR.',
@@ -511,7 +511,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'wine-country-root-canal',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       results: [
         {
           value: '+15%',
@@ -752,7 +752,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'coast-periodontics-and-laser-surgery',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       results: [
         {
           value: '61%',
@@ -948,7 +948,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/waikiki-dental-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       outcomes: [
         'Sedation has its own page for patients researching their first visit.',
         'The team and office photography show the practice before patients arrive.',
@@ -993,7 +993,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/sacramento-dental-medicine-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-19T00:00:00.000Z',
       outcomes: [
         'Patients can reach urgent care instructions directly from the navigation.',
         'Routine visits have an online booking option.',

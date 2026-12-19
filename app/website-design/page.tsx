@@ -326,8 +326,8 @@ export default function WebsiteDesignPage() {
           titleClassName="max-w-[19ch]"
           description={
             <>
-              <span className="text-foreground">Designed and built by Prism</span>
-              : a custom look for your brand, fast mobile build, and tracking live on day one.
+              <span className="text-foreground">Custom websites for small businesses.</span>{' '}
+              Prism writes the pages, builds the site and connects your forms and analytics. You own it at launch.
             </>
           }
           ctaHref={WEBSITE_WAITLIST_CTA.href}
@@ -437,7 +437,14 @@ export default function WebsiteDesignPage() {
               id="website-design-results-title"
               eyebrow="Results"
               title="measured at the source."
+              description="Compare search clicks with the requests your team actually receives."
             />
+            <Link
+              href="/blog/website-traffic-no-inquiries"
+              className="mt-4 inline-block text-sm text-foreground underline underline-offset-4"
+            >
+              Getting traffic but no inquiries? Check the path.
+            </Link>
           </Reveal>
           <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-12">
             <Reveal className="flex lg:col-span-4">
@@ -500,12 +507,14 @@ export default function WebsiteDesignPage() {
         />
 
         <OwnerDecision
-          eyebrow="Design in use"
-          title="see real customer flows."
+          eyebrow="After launch"
+          title="your domain, code, content and data."
+          body="Keep the site with your team or ask us to handle ongoing care. Compare a single location with a business that needs to route requests to several offices."
           links={[
             { label: "Olympic Bootworks walkthrough", href: "/case-studies/olympic-bootworks#walkthrough" },
             { label: "Canary Cove estate", href: "/case-studies/canary-cove" },
-            { label: "AI-powered SEO flywheel", href: "/blog/turning-your-website-into-an-ai-powered-seo-flywheel" },
+            { label: "Compare project scopes", href: "/pricing#website-scope" },
+            { label: "Dental website design", href: "/dental-website" },
             { label: "Lovable AI review for owners", href: "/blog/lovable-ai-review-business-owners" },
           ]}
         />

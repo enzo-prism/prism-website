@@ -1,16 +1,14 @@
 ---
-title: 'google ads destination not working error: how to fix it fast'
-h1Title: fix the google ads destination not working error in minutes
-description: >-
-  ads paused with a destination not working policy? allow adsbot, clear security
-  blocks, and appeal the review in minutes.
+title: 'google ads destination not working error: how to diagnose it'
+h1Title: fix the google ads destination not working error step by step
+description: 'Check the final URL, redirects, server errors and crawler access before requesting a review of your Google Ads destination.'
 date: '2025-11-05'
 author: Enzo Sison
 category: google ads troubleshooting
 image: 'https://res.cloudinary.com/dhqpqfw6w/image/upload/v1770786137/Prism_rgeypo.png'
 gradientClass: bg-gradient-to-br from-amber-200/40 via-rose-200/40 to-sky-200/40
 openGraph:
-  title: 'google ads destination not working error: how to fix it fast'
+  title: 'google ads destination not working error: how to diagnose it'
   description: >-
     diagnose why adsbot-google cannot crawl your landing page, lift the block,
     and get your campaigns running again.
@@ -27,12 +25,12 @@ openGraph:
   locale: en_US
   type: article
   publishedTime: '2025-11-05T00:00:00.000Z'
-  modifiedTime: '2026-11-09T00:00:00.000Z'
+  modifiedTime: '2026-12-19T00:00:00.000Z'
   authors:
     - Enzo Sison
 twitter:
   card: summary_large_image
-  title: 'google ads destination not working error: how to fix it fast'
+  title: 'google ads destination not working error: how to diagnose it'
   description: >-
     why google pauses campaigns with destination not working and the exact steps
     prism uses to clear the policy.
@@ -41,100 +39,25 @@ twitter:
       https://www.design-prism.com/api/og/blog/google-ads-destination-not-working
 canonical: 'https://www.design-prism.com/blog/google-ads-destination-not-working'
 seoTitle: "Google Ads: destination not working"
-seoDescription: "Ads paused with a 'destination not working' policy? Allow AdsBot, clear security blocks, and appeal the review in minutes."
+seoDescription: 'Diagnose Google Ads destination errors by response code, test the landing page on mobile and desktop, and review the corrected URL.'
 ---
 
-*By Enzo Sison, Founder of Prism*
+## how do you fix a destination error in Google Ads?
 
-## how do you fix "destination not working" in google ads?
+Open the affected ad and copy its expanded destination, including any tracking parameters. Check that exact link on mobile and desktop. The homepage can work while a specific campaign link fails.
 
-allow adsbot-google in your robots.txt, whitelist it in your firewall or cdn, and make sure the landing page loads over https without redirect loops or timeouts. run google's adsbot crawler test on desktop and mobile, then appeal in policy manager. once google re-crawls the page, your ads resume.
+| What you see | What to check | How to confirm the fix |
+| --- | --- | --- |
+| Page missing (404) | A typo, removed page or old campaign address | Open the corrected destination and confirm the advertised service appears. |
+| Access denied (403) | A login screen, region rule or challenge page | Review the request with your hosting team. Confirm the public page loads for the intended audience and verified AdsBot traffic. |
+| Server error (5xx) or timeout | Hosting logs and availability during the failed review | Confirm repeated successful loads before asking for review. |
+| Redirect loop | HTTP, host and tracking redirects | Trace the expanded link to a single working final page. |
 
-## intro
+## what to check before requesting review
 
-when a google ads campaign stops delivering with a "destination not working" notice, it means adsbot-google could not successfully load your landing page. the crawler treats that as a broken or unsafe experience and pauses the ads. once you understand what is blocking the bot, the fix is straightforward.
+1. Verify that a visitor can open the advertised page without signing in. Keep access controls on private pages.
+2. Check the actual landing page with the team responsible for your site. A crawler name alone cannot establish the identity of a request.
+3. Follow [Google’s destination troubleshooting instructions](https://support.google.com/adspolicy/answer/16428019?hl=en) for the affected ad. Use the available review process after fixing the issue. Google determines the outcome and timing.
+4. Once the page loads, [test the path to an inquiry](/blog/website-traffic-no-inquiries) separately. A successful page load cannot confirm form delivery.
 
-For the wider campaign setup, see [Prism Ads](/ads). If the ad can load but the page does not turn visits into inquiries, [our small business growth approach](/blog/prism-approach-small-business-growth) explains how the website, campaign, and measurement fit together.
-
-<div className="my-8">
-  <Image
-    src="https://res.cloudinary.com/dhqpqfw6w/image/upload/v1762371279/destination_not_working_cskblq.webp"
-    alt="Troubleshooting steps for resolving the Google Ads destination not working policy"
-    width={1200}
-    height={675}
-    className="rounded-lg w-full h-auto"
-  />
-</div>
-
-## 1. what the error means
-
-google reviews every landing page with adsbot-google. if the bot runs into a block, endless redirect, timeout, or unreadable response, the campaign is flagged. you will usually see a message like:
-
-> "the ads are appropriately marked for the destination not working policy as the landing pages can't be crawled successfully."
-
-translation: the crawler could not reach your page, so google is protecting users until you resolve it.
-
-## 2. common causes
-
-- 🚫 robots.txt disallows adsbot or forgets to add an allow rule.
-- 🔐 firewalls and security plugins (cloudflare, wordfence, siteground security, etc.) block unknown bots by default.
-- 🧩 redirect chains or https errors send the crawler to a dead end.
-- 📱 mobile site returns different markup, or the m-dot version is missing.
-- ⚡ the server times out or heavy scripts crash during load.
-
-## 3. how to diagnose the problem
-
-google offers a crawler test to mimic adsbot. use it before you change anything:
-
-1. open the crawler test: [support.google.com/adspolicy/answer/6368661](https://support.google.com/adspolicy/answer/6368661)
-2. paste your landing page url.
-3. run both desktop and mobile scans.
-
-errors like "robot error" or "http 403" confirm the bot is blocked. a timeout means the page never finished loading.
-
-## 4. how to fix it
-
-### a. update robots.txt
-
-make sure the bot is explicitly allowed:
-
-```txt
-User-agent: AdsBot-Google
-Allow: /
-```
-
-### b. check your host or cdn
-
-if you rely on cloudflare, godaddy, wp engine, or similar services:
-
-- whitelist `adsbot-google` and `googlebot`.
-- temporarily disable bot protection, javascript challenge pages, or rate limiting.
-- confirm your ssl certificate is valid and unexpired.
-
-### c. test again
-
-rerun the adsbot test until both desktop and mobile versions respond with a clean load. if the crawl still fails, recheck redirects and server logs for 4xx or 5xx codes.
-
-## 5. appeal the policy decision
-
-once the page passes the crawler test:
-
-1. open your google ads account and head to **policy manager**.
-2. locate **destination not working**.
-3. click **appeal**, choose **i have fixed the issue**, and submit.
-
-google will re-crawl the landing page. if everything works, the policy clears and ads resume.
-
-## 6. quick tips
-
-- always use https in your ad urls.
-- keep redirects minimal, and avoid bouncing users to outside domains.
-- test desktop, tablet, and mobile landing pages before launching new campaigns.
-
-## conclusion
-
-destination errors look intimidating, but they simply mean google's crawler cannot reach your site. once you open the door for adsbot, appeal the policy, and confirm the page loads, your ads go back online. if you run campaigns for clients, add crawler tests to your pre-launch checklist so you never lose impressions over access issues again.
-
-## 💡 need help debugging ad destination issues?
-
-prism helps small businesses resolve google ads technical errors fast, from crawlability fixes and hosting tweaks to policy appeals. [join the prism waitlist →](/waitlist?focus=ads)
+For help connecting landing pages and campaign tracking, see [Prism Ads](/ads).

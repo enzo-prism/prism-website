@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Archive, ArrowUpRight, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
 
+import { OwnerDecision } from '@/components/prism/owner-decision'
 import CaseStudyExplainerVideo from '@/components/case-studies/CaseStudyExplainerVideo'
 import CaseStudyFacts from '@/components/case-studies/CaseStudyFacts'
 import CaseStudyMoreWork from '@/components/case-studies/CaseStudyMoreWork'
@@ -240,6 +241,19 @@ export default function MinimalCaseStudyPage({
         ) : null}
 
         <CaseStudyWorkHighlights caseStudySlug={caseStudy.slug} />
+
+        {!archived && caseStudy.category === 'dentistry' ? (
+          <OwnerDecision
+            eyebrow="For practice owners"
+            title="planning a practice redesign?"
+            body="See how we move treatment pages, preserve old links and test the path from a local search to a booking request."
+            links={[
+              { label: 'Dental website design', href: '/dental-website' },
+              { label: 'Dental SEO', href: '/dental-practice-seo-expert' },
+              { label: 'Compare website costs', href: '/blog/dental-website-cost-guide-2026' },
+            ]}
+          />
+        ) : null}
 
         <CaseStudyMoreWork
           slug={caseStudy.slug}

@@ -82,10 +82,9 @@ export function ServiceHero({
   const actions = (
     <div
       className={cn(
-        'prism-rise flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center',
+        'flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center',
         split ? 'mt-7' : 'mt-8 justify-center',
       )}
-      style={rise(280)}
     >
       <WaitlistButton location={location} href={ctaHref} size="xl" />
       <Button asChild size="xl" variant="outline">
@@ -103,10 +102,9 @@ export function ServiceHero({
   const lead = (
     <p
       className={cn(
-        'prism-rise text-lead text-pretty text-muted-foreground',
+        'text-lead text-pretty text-muted-foreground',
         split ? 'max-w-[44ch]' : 'mt-5 max-w-[56ch]',
       )}
-      style={rise(200)}
     >
       {description}
     </p>

@@ -143,7 +143,12 @@ describe('WebsiteDesignPage launch hero', () => {
     const { container } = render(<WebsiteDesignPage />)
     const hero = container.querySelector('main section') as HTMLElement
 
-    expect(hero).toHaveTextContent(/^.*Designed and built by Prism: a custom look for your brand/)
+    expect(hero).toHaveTextContent('Custom websites for small businesses.')
+    expect(hero).toHaveTextContent('You own it at launch.')
+    expect(screen.getByText(/Getting traffic but no inquiries/)).toHaveAttribute(
+      'href',
+      '/blog/website-traffic-no-inquiries',
+    )
     expect(container.textContent).not.toMatch(/PRO website/i)
   })
 

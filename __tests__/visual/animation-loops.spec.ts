@@ -148,11 +148,19 @@ test('reduced motion shows the finished artwork and usable service links', async
         images.map(async (node) => {
           const image = node as HTMLImageElement
           await image.decode()
-          return image.naturalWidth
+          // With srcset, naturalWidth is density-corrected for the chosen candidate.
+          return {
+            source: new URL(image.currentSrc).searchParams.get('url'),
+            originalWidth: image.getAttribute('width'),
+            decoded: image.naturalWidth > 0 && image.naturalHeight > 0,
+          }
         }),
       ),
     ),
-  ).toEqual([1254, 1600])
+  ).toEqual([
+    { source: '/illustrations/prism-crystal.webp', originalWidth: '1254', decoded: true },
+    { source: '/illustrations/prism-spectrum.webp', originalWidth: '1600', decoded: true },
+  ])
   // WebKit reports a 0.01ms tab-size transition on descendants when the
   // webfont replaces its fallback. Inspect the painted, font-ready scene.
   await page.evaluate(async () => {

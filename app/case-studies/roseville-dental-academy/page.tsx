@@ -22,6 +22,7 @@ import Footer from '@/components/footer'
 import Navbar from '@/components/navbar'
 import { BrowserFrame } from '@/components/prism/browser-frame'
 import { FinalCta } from '@/components/prism/final-cta'
+import { OwnerDecision } from '@/components/prism/owner-decision'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
@@ -316,6 +317,16 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
         </Section>
 
         <CaseStudyWorkHighlights caseStudySlug={SLUG} />
+
+        <OwnerDecision
+          eyebrow="For school owners"
+          title="where do prospective students drop off?"
+          body="Give first-time applicants and returning students separate paths. Then test each inquiry from the program page through to the admissions inbox."
+          links={[
+            { label: 'Website design', href: '/website-design' },
+            { label: 'Trace a missing inquiry', href: '/blog/website-traffic-no-inquiries' },
+          ]}
+        />
 
         <CaseStudyMoreWork
           slug={SLUG}

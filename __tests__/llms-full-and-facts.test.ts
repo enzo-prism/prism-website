@@ -82,6 +82,24 @@ describe("/llms-full.txt", () => {
     for (const post of posts) expect(text).toContain(`URL: https://www.design-prism.com/blog/${post.slug}\n`)
   })
 
+  it("keeps the October 2026 study totals and cohort medians consistent", () => {
+    const rows = [...text.matchAll(/^\| [^|]+ \| (\d+) \| ([\d,]+) total \| ([^|]+) \|$/gm)]
+    const [total, dental, ...other] = rows
+    expect(rows).toHaveLength(6)
+    const cohorts = [dental, ...other]
+    const count = (column: number) =>
+      cohorts.reduce((sum, row) => sum + Number(row[column].replaceAll(",", "")), 0)
+    expect(count(1)).toBe(19)
+    expect(count(2)).toBe(8952)
+    expect(total[2]).toBe("8,952")
+    expect(total[3]).toContain("median: 196")
+    expect(dental[2]).toBe("2,300")
+    expect(dental[3]).toContain("median: 211")
+    expect(text).toContain("35 to 357.5 new users")
+    expect(text).toContain("AI Assistant | 64 | 41 | 64.1%")
+    expect(text).not.toContain("112 and 695 new users")
+  })
+
   it("has one H1 and no MDX leftovers", () => {
     const outsideCode = text.replace(/^```[\s\S]*?^```/gm, "")
     expect(outsideCode.match(/^# /gm)).toHaveLength(1)

@@ -264,6 +264,11 @@ const faqs = [
       'Custom design, copy, mobile-first development, analytics, and search and AI foundations. Exact pages and features are confirmed up front, and the finished site is 100% yours.',
   },
   {
+    question: 'What changes the cost of a website?',
+    answer:
+      'A single office might need service pages, one booking link and one inbox. A multi-location project can add office pages, redirects from older sites and separate booking and tracking for each team. We agree on the build cost before work starts. Ongoing care and ad spend are separate.',
+  },
+  {
     question: 'What is Website Care?',
     answer:
       'Optional ongoing care covering hosting, updates, and continuous refinements after launch. Added only once your site ships, and cancelable anytime.',
@@ -490,13 +495,14 @@ export default function PricingPageClient() {
       </Section>
 
       {/* FAQ */}
-      <Section aria-labelledby="pricing-faq-heading" className="pt-4 sm:pt-6">
+      <Section id="website-scope" aria-labelledby="pricing-faq-heading" className="scroll-mt-20 pt-4 sm:pt-6">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader
               id="pricing-faq-heading"
               eyebrow="FAQ"
               title="pricing questions."
+              description="One office might need a booking link. Several locations may need separate schedules, redirects and inboxes."
               titleClassName="max-w-[15ch]"
             />
             <TrackedLink
@@ -520,6 +526,7 @@ export default function PricingPageClient() {
         eyebrow="Next step"
         title="one clear scope before work starts."
         links={[
+          { label: "Dental website cost examples", href: "/blog/dental-website-cost-guide-2026" },
           { label: "Meet the team", href: "/about" },
           { label: "In-house vs agency guide", href: "/blog/who-prism-is-for" },
         ]}

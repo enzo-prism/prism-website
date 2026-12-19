@@ -64,6 +64,29 @@ function moreWorkHrefs() {
 }
 
 describe('case study template', () => {
+  it.each(['exquisite-dentistry', 'town-centre-dental', 'dr-christopher-wong'])(
+    'connects %s to practice services and cost guidance',
+    (slug) => {
+      render(<MinimalCaseStudyPage slug={slug} />)
+      const links = within(screen.getByRole('region', { name: 'For practice owners' }))
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href'))
+      expect(links).toEqual([
+        '/dental-website',
+        '/dental-practice-seo-expert',
+        '/blog/dental-website-cost-guide-2026',
+      ])
+    },
+  )
+
+  it.each(['laguna-beach-dental-arts', 'olympic-bootworks'])(
+    'keeps practice recommendations off archived or unrelated work (%s)',
+    (slug) => {
+      render(<MinimalCaseStudyPage slug={slug} />)
+      expect(screen.queryByRole('region', { name: 'For practice owners' })).toBeNull()
+    },
+  )
+
   it('leads with the outcome, the client name, the live site, and the waitlist CTA', () => {
     render(<MinimalCaseStudyPage slug="dr-christopher-wong" />)
 

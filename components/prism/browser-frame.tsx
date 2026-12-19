@@ -65,7 +65,7 @@ export function BrowserFrame({
           width={width}
           height={height}
           sizes={sizes}
-          priority={priority}
+          preload={priority}
           className={cn('block h-auto w-full', imageClassName)}
         />
       )}

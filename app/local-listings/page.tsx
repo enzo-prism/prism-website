@@ -1,3 +1,4 @@
+import { OwnerDecision } from '@/components/prism/owner-decision'
 import FAQSection from '@/components/faq-section'
 import BrandLogo, { type BrandLogoKey } from '@/components/brand-logo'
 import Footer from '@/components/footer'
@@ -555,6 +556,16 @@ export default async function LocalListingsPage() {
           title="local listings faq."
           subtitle="Quick answers so you know exactly how we manage and grow every profile."
           items={faqItems}
+        />
+
+        <OwnerDecision
+          eyebrow="Example listing check"
+          title="the map still sends people to the old office."
+          body="Start with the address the owner confirms. Compare the map pin, directions link and contact page. Correct each mismatch, then open directions on a phone and verify the route ends at the right entrance."
+          links={[
+            { label: 'Check Google Maps visibility', href: '/blog/google-maps-visibility-playbook-2025' },
+            { label: 'Review local SEO', href: '/local-seo-agency' },
+          ]}
         />
 
         <FinalCta

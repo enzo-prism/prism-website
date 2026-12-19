@@ -28,7 +28,12 @@ export default function SpectrumPlayer() {
         1440,
         Math.round(host.clientWidth * Math.min(2, window.devicePixelRatio)),
       )
+    // Give the server-rendered still a paint before starting the canvas.
+    const poster = hero.querySelector<HTMLImageElement>('[data-spectrum-poster]')
+    let canAnimate = false
+    let paintFrame = 0
     const sync = () => {
+      if (!canAnimate || disposed) return
       state.active = visible && !document.hidden && !held && !motion.matches
       if (motion.matches) {
         runtime?.stop()
@@ -51,6 +56,19 @@ export default function SpectrumPlayer() {
             pending = false
           })
       }
+    }
+    const startAfterPaint = () => {
+      paintFrame = requestAnimationFrame(() => {
+        paintFrame = requestAnimationFrame(() => {
+          canAnimate = true
+          sync()
+        })
+      })
+    }
+    if (!poster || poster.complete) startAfterPaint()
+    else {
+      poster.addEventListener('load', startAfterPaint, { once: true })
+      poster.addEventListener('error', startAfterPaint, { once: true })
     }
     toggle.current = () => {
       held = !held
@@ -115,6 +133,9 @@ export default function SpectrumPlayer() {
     motion.addEventListener('change', sync)
     return () => {
       disposed = true
+      poster?.removeEventListener('load', startAfterPaint)
+      poster?.removeEventListener('error', startAfterPaint)
+      cancelAnimationFrame(paintFrame)
       cancelAnimationFrame(pointerFrame)
       observer.disconnect()
       runtime?.stop()
