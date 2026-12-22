@@ -297,6 +297,8 @@ export function LightScene() {
       // The two sequences differ in length, so start again from a whole frame.
       sweepStart = 0
       target = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
+      // The tall scene follows the page, which may already be scrolled.
+      onScroll()
       position = target
       frameWidth = 0
       resize()
