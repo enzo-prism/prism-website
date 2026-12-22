@@ -357,6 +357,10 @@ The phone has its own compositions, not the desktop stacked in one column
   work gallery's half-width tiles crop the phone capture, not the desktop one.
 - With no hover, light rests on: the primary button keeps its caustic and
   icons keep their colored ray.
+- Every line of text on a phone holds 4.5:1 (3:1 at 24px and up) against the
+  pixels actually behind it, lights on and off: measure over the ray, the
+  photo or the tint, not against the token. In a service hero the quiet text
+  is a softened white, because the stock dark grays fade on a lit color.
 - Sections are `py-14` on phones, cards 20 to 24px inside.
 
 ### Visual-first progressive disclosure

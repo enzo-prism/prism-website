@@ -70,7 +70,7 @@ export function DisclosurePanel({
             {eyebrow ? (
               <span className="text-eyebrow text-subtle">{eyebrow}</span>
             ) : null}
-            <span className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+            <span className="text-pretty text-[15px] font-medium tracking-[-0.01em] text-foreground">
               {summary}
             </span>
           </span>
@@ -80,7 +80,7 @@ export function DisclosurePanel({
             <span
               className={cn(
                 'rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-subtle',
-                openLabel ? 'hidden sm:inline-flex' : 'inline-flex',
+                'hidden sm:inline-flex',
               )}
             >
               {pillMeta}

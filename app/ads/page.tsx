@@ -117,7 +117,7 @@ function AdAnatomy() {
         </div>
         <div className="mt-4 flex items-start gap-2.5">
           <AnatomyMarker index={1} />
-          <p className="text-[16px] font-medium leading-snug tracking-[-0.01em] text-spectrum-blue">
+          <p className="text-[16px] font-medium leading-snug tracking-[-0.01em] text-spectrum-blue max-md:text-[color-mix(in_oklch,var(--spectrum-blue)_78%,var(--foreground))]">
             Same-week appointments near you
           </p>
         </div>
@@ -621,7 +621,7 @@ export default function AdsPage() {
                   duration={FOUNDER_VIDEO.duration}
                   location="ads founder video"
                 />
-                <figcaption className="mt-3 text-sm text-subtle">
+                <figcaption className="mt-3 text-sm text-subtle max-md:mt-5 max-md:text-foreground">
                   {FOUNDER_VIDEO.title}
                 </figcaption>
               </figure>
