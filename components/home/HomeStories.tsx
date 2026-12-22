@@ -124,7 +124,9 @@ function StoryPocket({ story }: { story: HomepageStory }) {
           width={780}
           height={1688}
           sizes="272px"
-          controlClassName="bottom-auto top-[14.75rem]"
+          // Fills the pocket: a film taller than it would never count as on
+          // screen, and touch plays it only when it is.
+          className="h-full"
         />
       ) : (
         <Image src={poster} alt={alt} width={780} height={1688} sizes="272px" />

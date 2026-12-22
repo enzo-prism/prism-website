@@ -1699,11 +1699,20 @@ main :focus-visible {
   transform: none;
 }
 
-/* Touch has no hover, so the light rests under the primary button instead. */
+/* Touch has no hover, so the light rests under the primary button instead. It
+   fades through a mask, not a blur: Safari cuts a blurred layer off square. */
 @media (hover: none) {
   .prism-btn.caustic.bg-primary::after {
-    opacity: calc(var(--caustic-strength, 0.9) * 0.6);
+    height: 22px;
+    border-radius: 0;
+    clip-path: none;
+    filter: none;
+    opacity: calc(var(--caustic-strength, 0.9) * 0.42);
     transform: none;
+    mask-image:
+      linear-gradient(to bottom, #000, rgb(0 0 0 / 35%) 40%, transparent),
+      linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
   }
 }
 

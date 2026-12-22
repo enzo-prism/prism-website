@@ -521,15 +521,25 @@
     display: none;
   }
 
+  /* Five stills share the card's own width, whatever it is. */
   .stills {
-    margin-right: -1.125rem;
+    width: 100%;
+    margin-top: 0.625rem;
   }
 
   .stills img {
-    width: 3rem;
-    height: 1.95rem;
-    margin-right: -1.45rem;
+    width: 2.75rem;
+    height: 1.8rem;
+    margin-right: calc((100% - 2.75rem) / 4 - 2.75rem);
     box-shadow: 0 0 0 2px var(--card);
+  }
+
+  .stills img:nth-child(5) {
+    margin-right: 0;
+  }
+
+  .stills img:nth-child(n + 6) {
+    display: none;
   }
 }
 
