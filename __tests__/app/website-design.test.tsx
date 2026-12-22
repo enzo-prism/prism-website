@@ -315,7 +315,7 @@ describe('WebsiteDesignPage sections', () => {
     render(<WebsiteDesignPage />)
 
     const finalCta = screen
-      .getByRole('heading', { level: 2, name: "let's design your site." })
+      .getByRole('heading', { level: 2, name: "let’s design your site." })
       .closest('section') as HTMLElement
     const cta = within(finalCta).getByRole('link', {
       name: 'Tell us about your business',

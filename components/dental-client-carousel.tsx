@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 import { trackCTAClick } from '@/utils/analytics'
 
@@ -80,10 +80,17 @@ export default function DentalClientCarousel() {
             <span className="inline-flex shrink-0 items-center gap-1.5 text-[13px] text-muted-foreground transition-colors group-hover/client:text-foreground">
               <span className="hidden md:inline">{client.external === false ? 'View case study' : 'View site'}</span>
               <span className="sr-only md:hidden">{client.external === false ? 'View case study' : 'View site'}</span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 transition-transform duration-200 group-hover/client:-translate-y-0.5 group-hover/client:translate-x-0.5"
-              />
+              {client.external !== false ? (
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/client:-translate-y-0.5 group-hover/client:translate-x-0.5"
+                />
+              ) : (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/client:translate-x-0.5"
+                />
+              )}
             </span>
           </a>
         </li>

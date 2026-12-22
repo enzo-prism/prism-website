@@ -1,4 +1,4 @@
-import { ArrowUpRight, Quote } from 'lucide-react'
+import { ArrowRight, Quote } from 'lucide-react'
 
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
@@ -82,9 +82,9 @@ function ClientAttribution({ note, featured }: { note: ClientNote; featured: boo
         </span>
         <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground transition-colors group-hover/client:text-foreground">
           {note.business.name}
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden="true"
-            className="size-3.5 shrink-0 transition-transform duration-200 group-hover/client:-translate-y-0.5 group-hover/client:translate-x-0.5"
+            className="size-3.5 shrink-0 transition-transform duration-200 group-hover/client:translate-x-0.5"
           />
           <span className="sr-only">, read the case study</span>
         </span>

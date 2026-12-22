@@ -370,7 +370,7 @@
 
 .heroNoticeTime {
   margin-left: auto;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .heroNoticeTitle {
@@ -1192,7 +1192,7 @@ button.linkRow:hover {
   font-size: calc(22 * var(--u));
   font-weight: 600;
   line-height: 1.15;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .changePill {
@@ -1205,7 +1205,7 @@ button.linkRow:hover {
   background: color-mix(in oklch, var(--spectrum-green) 18%, transparent);
   font-size: calc(14 * var(--u));
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
   color: var(--spectrum-green);
 }
 
@@ -1351,7 +1351,7 @@ button.metric:hover {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .metricNote {
@@ -1425,7 +1425,7 @@ button.metric:hover {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .totalUnit {
@@ -1540,7 +1540,7 @@ button.metric:hover {
 
 .rowValue {
   color: var(--ios-secondary);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 /* Charts draw when their screen arrives and reset while it is away. */
@@ -1685,7 +1685,7 @@ button.metric:hover {
   background: var(--popover);
   font-size: 0.8125rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
   color: var(--foreground);
 }
 

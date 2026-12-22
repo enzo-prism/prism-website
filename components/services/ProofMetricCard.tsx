@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import HomeCountUp from '@/components/home/HomeCountUp'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
@@ -63,9 +63,9 @@ export function ProofMetricCard({
         >
           Read the case study
           <span className="sr-only"> for {client}</span>
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden="true"
-            className="size-4 transition-transform duration-200 group-hover/metric:-translate-y-0.5 group-hover/metric:translate-x-0.5"
+            className="size-4 transition-transform duration-200 group-hover/metric:translate-x-0.5"
           />
         </Link>
       </div>

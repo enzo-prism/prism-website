@@ -689,6 +689,14 @@ select {
   color: #0c0e12;
 }
 
+/* The light spill reaches past the hero it sits in. Whatever follows that hero
+   is positioned, so the light falls behind its words and never on them. */
+@layer base {
+  :has(> [data-light-spill]) ~ * {
+    position: relative;
+  }
+}
+
 /* Display type scale. Authored as utilities so they always beat the legacy
    `main h1/h2/h3` fallbacks in @layer base. */
 @utility text-display {
@@ -697,6 +705,10 @@ select {
   letter-spacing: -0.045em;
   font-weight: 620;
   font-stretch: var(--display-width);
+  /* The narrowest phones: long words must still fit the column. */
+  @media (max-width: 359px) {
+    font-size: 2.2rem;
+  }
 }
 
 /* The homepage promise. */
@@ -1532,6 +1544,12 @@ main :focus-visible {
   letter-spacing: -0.005em;
 }
 
+/* Mona Sans draws its tabular figures like code (slashed zeros, slab ones), so
+   the site sets every number in the regular figures. */
+.tabular-nums {
+  font-variant-numeric: lining-nums;
+}
+
 /* ---- Caustic (the signature hover) ----------------------------------------
    The element lifts and light passes through it: a soft spectrum appears on
    the surface below its bottom edge. The clip keeps the blur from washing
@@ -1610,7 +1628,8 @@ main :focus-visible {
   .night-room {
     top: auto;
     height: min(166.7vw, 86%);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    /* The beam enters below the copy and the button, never behind them. */
+    mask-image: linear-gradient(to bottom, transparent 40%, #000 64%);
   }
 
   .night-room .light-still {

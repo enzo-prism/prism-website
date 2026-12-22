@@ -164,7 +164,7 @@ export default function SeoAuditServicePage() {
     <>
       <SeoHero
         eyebrow="SEO audit service"
-        title="seo audit service that finds what blocks rankings."
+        title="SEO audit service that finds what blocks rankings."
         titleClassName="max-w-[18ch]"
         subtitle="Prism audits technical health, on-page intent, internal links, schema, and trust signals so you know what to fix first, and why."
         location="seo audit hero"
@@ -176,7 +176,7 @@ export default function SeoAuditServicePage() {
           <SectionHeader
             id="audit-coverage-title"
             eyebrow="coverage"
-            title="what an seo audit service checks."
+            title="what an SEO audit service checks."
             description="We map the technical and content signals Google uses to decide who ranks, then translate them into actions."
           />
         </Reveal>
@@ -232,7 +232,7 @@ export default function SeoAuditServicePage() {
             <SectionHeader
               id="audit-process-title"
               eyebrow="process"
-              title="how the seo audit service works."
+              title="how the SEO audit service works."
               description="A fast baseline, a deep diagnosis, and a roadmap you can act on right away."
             />
           </Reveal>
@@ -281,7 +281,7 @@ export default function SeoAuditServicePage() {
       />
 
       <FAQSection
-        title="seo audit service questions."
+        title="SEO audit service questions."
         subtitle="What teams ask before an audit."
         items={faqItems}
       />

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { trackCTAClick } from '@/utils/analytics'
 
 interface AppProject {
@@ -44,7 +44,11 @@ export default function MinimalAppsList({ projects }: MinimalAppsListProps) {
             </div>
             {project.url ? (
               <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-muted-foreground transition-colors duration-200 group-hover:border-white/25 group-hover:text-foreground">
-                <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                {!project.url.startsWith('/') ? (
+                  <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                ) : (
+                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                )}
               </span>
             ) : (
               <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 text-[13px] text-subtle">

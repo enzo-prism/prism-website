@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { BlogPostErrorBoundary } from '@/components/blog-error-boundary'
 import BlogScrollProgress from '@/components/blog/BlogScrollProgress'
@@ -255,9 +255,9 @@ export default function BlogPostLayout({
                     className="group/more inline-flex min-h-10 items-center gap-1.5 self-start rounded-full text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:self-auto"
                   >
                     {isEnzoAuthor ? "Read Enzo's story" : 'More from Prism'}
-                    <ArrowUpRight
+                    <ArrowRight
                       aria-hidden="true"
-                      className="size-4 transition-transform duration-200 group-hover/more:-translate-y-px group-hover/more:translate-x-px"
+                      className="size-4 transition-transform duration-200 group-hover/more:translate-x-px"
                     />
                   </Link>
                 </footer>
@@ -288,9 +288,9 @@ export default function BlogPostLayout({
                 className="group/all inline-flex min-h-10 items-center gap-1.5 self-start rounded-full text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:self-auto"
               >
                 All posts
-                <ArrowUpRight
+                <ArrowRight
                   aria-hidden="true"
-                  className="size-4 transition-transform duration-200 group-hover/all:-translate-y-px group-hover/all:translate-x-px"
+                  className="size-4 transition-transform duration-200 group-hover/all:translate-x-px"
                 />
               </Link>
             </div>

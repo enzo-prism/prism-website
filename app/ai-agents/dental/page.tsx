@@ -30,55 +30,55 @@ const agentFeatures = [
   {
     title: 'appointment scheduling',
     description:
-      'where supported, the agent can read approved availability, request an appointment, and send a confirmation. we verify each practice-management connection before enabling write actions.',
+      'Where supported, the agent can read approved availability, request an appointment, and send a confirmation. We verify each practice-management connection before enabling write actions.',
   },
   {
     title: 'after-hours coverage',
     description:
-      'after-hours calls can be logged and routed through practice-approved escalation rules. the agent does not diagnose, provide clinical guidance, or replace emergency instructions.',
+      'After-hours calls can be logged and routed through practice-approved escalation rules. The agent does not diagnose, provide clinical guidance, or replace emergency instructions.',
   },
   {
     title: 'insurance & billing questions',
     description:
-      'the agent can answer approved administrative FAQs and collect details for staff follow-up. benefits, coverage, treatment, and final cost questions stay with qualified staff and insurers.',
+      'The agent can answer approved administrative FAQs and collect details for staff follow-up. Benefits, coverage, treatment, and final cost questions stay with qualified staff and insurers.',
   },
   {
     title: 'appointment reminders',
     description:
-      "with the practice's approved consent and communication settings, outbound reminders can request confirmations and route changes back to the team.",
+      "With the practice's approved consent and communication settings, outbound reminders can request confirmations and route changes back to the team.",
   },
   {
     title: 'new patient intake',
     description:
-      'collect the minimum approved intake details, explain published first-visit information, and hand sensitive or clinical questions to the practice.',
+      'Collect the minimum approved intake details, explain published first-visit information, and hand sensitive or clinical questions to the practice.',
   },
   {
     title: 'call routing & overflow',
     description:
-      'during busy periods, your agent handles routine calls while your team focuses on patients in the chair. complex cases transfer cleanly to staff.',
+      'During busy periods, your agent handles routine calls while your team focuses on patients in the chair. Complex cases transfer cleanly to staff.',
   },
 ]
 
 const impactStats = [
   {
     stat: 'Coverage',
-    label: 'capture approved after-hours requests',
-    context: 'availability and escalation rules are set by the practice',
+    label: 'Capture approved after-hours requests',
+    context: 'Availability and escalation rules are set by the practice',
   },
   {
     stat: 'Overflow',
-    label: 'handle routine calls during busy periods',
-    context: 'unsupported or sensitive requests transfer to staff',
+    label: 'Handle routine calls during busy periods',
+    context: 'Unsupported or sensitive requests transfer to staff',
   },
   {
     stat: 'Handoff',
-    label: 'route calls with collected context',
-    context: 'clinical decisions and final answers stay with people',
+    label: 'Route calls with collected context',
+    context: 'Clinical decisions and final answers stay with people',
   },
   {
     stat: 'Measured',
-    label: 'review call outcomes and exceptions',
-    context: "performance is evaluated against the practice's baseline",
+    label: 'Review call outcomes and exceptions',
+    context: "Performance is evaluated against the practice's baseline",
   },
 ]
 
@@ -93,34 +93,34 @@ const integrations = [
 
 const faqs = [
   {
-    question: "will patients know they're talking to an ai?",
+    question: "Will patients know they're talking to an AI?",
     answer:
-      'we recommend clear disclosure that the caller is speaking with an ai assistant. the greeting, recording notice, consent language, and escalation path are reviewed with the practice before launch.',
+      'We recommend clear disclosure that the caller is speaking with an AI assistant. The greeting, recording notice, consent language, and escalation path are reviewed with the practice before launch.',
   },
   {
-    question: "what happens if the ai can't handle a question?",
+    question: "What happens if the AI can't handle a question?",
     answer:
-      'we configure explicit limits, approved answers, and transfer rules. clinical, sensitive, or unsupported questions are routed to staff instead of being answered by the agent.',
+      'We configure explicit limits, approved answers, and transfer rules. Clinical, sensitive, or unsupported questions are routed to staff instead of being answered by the agent.',
   },
   {
-    question: 'how long does setup take?',
+    question: 'How long does setup take?',
     answer:
-      'timing depends on call-flow complexity, vendor access, privacy review, integrations, testing, and staff approval. prism confirms the implementation plan before work begins.',
+      'Timing depends on call-flow complexity, vendor access, privacy review, integrations, testing, and staff approval. Prism confirms the implementation plan before work begins.',
   },
   {
-    question: 'does it work with my practice management software?',
+    question: 'Does it work with my practice management software?',
     answer:
-      'integration options vary by product, account, API access, and approved data scope. we verify the exact read, write, and handoff capabilities for your system before promising automation.',
+      'Integration options vary by product, account, API access, and approved data scope. We verify the exact read, write, and handoff capabilities for your system before promising automation.',
   },
   {
-    question: 'how do you handle patient privacy?',
+    question: 'How do you handle patient privacy?',
     answer:
-      'we minimize the data collected, map where it is stored and sent, and review vendor agreements and account settings with the practice. PHI is submitted to ElevenLabs only for an Enterprise customer with an executed ElevenLabs BAA and Zero Retention Mode enabled and configured. otherwise, the agent collects non-PHI or routes the caller to staff. the practice remains responsible for its compliance program.',
+      'We minimize the data collected, map where it is stored and sent, and review vendor agreements and account settings with the practice. PHI is submitted to ElevenLabs only for an Enterprise customer with an executed ElevenLabs BAA and Zero Retention Mode enabled and configured. Otherwise, the agent collects non-PHI or routes the caller to staff. The practice remains responsible for its compliance program.',
   },
   {
-    question: 'what does it cost?',
+    question: 'What does it cost?',
     answer:
-      'pricing depends on call volume and integrations. join the waitlist and Prism will map the right next step when we can take on your practice.',
+      'Pricing depends on call volume and integrations. Join the waitlist and Prism will map the right next step when we can take on your practice.',
   },
 ]
 
@@ -141,22 +141,22 @@ const featureIcons: LucideIcon[] = [CalendarCheck, Moon, Receipt, BellRing, Clip
 const relatedServices = [
   {
     label: 'dental websites',
-    description: 'conversion-first sites that earn trust and book appointments',
+    description: 'Conversion-first sites that earn trust and book appointments',
     href: '/dental-website',
   },
   {
-    label: 'dental seo',
-    description: 'local search work aimed at high-intent patients',
+    label: 'dental SEO',
+    description: 'Local search work aimed at high-intent patients',
     href: '/dental-practice-seo-expert',
   },
   {
-    label: 'facebook ads',
-    description: 'targeted campaigns aimed at new patient inquiries',
+    label: 'Facebook ads',
+    description: 'Targeted campaigns aimed at new patient inquiries',
     href: '/facebook-ads-for-dentists',
   },
   {
     label: 'custom email',
-    description: 'professional @yourpractice.com email for your team',
+    description: 'Professional @yourpractice.com email for your team',
     href: '/custom-email-for-dental-practices',
   },
 ]
@@ -168,8 +168,8 @@ export default function DentalAIAgentsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="AI voice agents for dental practices"
-          title="an ai receptionist for routine calls and careful handoffs."
-          description="prism builds custom elevenlabs ai agents for dental practices. extend phone coverage, handle approved scheduling and administrative workflows, and route clinical or sensitive questions to your team."
+          title="an AI receptionist for routine calls and careful handoffs."
+          description="Prism builds custom ElevenLabs AI agents for dental practices. Extend phone coverage, handle approved scheduling and administrative workflows, and route clinical or sensitive questions to your team."
           location="dental ai agents hero"
           ctaHref="/waitlist"
           ctaLabel={FREE_AUDIT_CTA_TEXT}
@@ -178,7 +178,7 @@ export default function DentalAIAgentsPage() {
         >
           <Callout
             tone="warn"
-            title="protected health information"
+            title="Protected health information"
             icon={<ShieldCheck className="size-4" aria-hidden />}
             className="max-w-3xl text-left"
           >
@@ -201,8 +201,8 @@ export default function DentalAIAgentsPage() {
             <SectionHeader
               id="agent-handles-title"
               eyebrow="Built for dental workflows"
-              title="what your dental ai agent handles."
-              description="every feature is designed around the calls your front desk fields daily: scheduling, insurance, intake, and after-hours triage."
+              title="what your dental AI agent handles."
+              description="Every feature is designed around the calls your front desk fields daily: scheduling, insurance, intake, and after-hours triage."
             />
           </Reveal>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -229,8 +229,8 @@ export default function DentalAIAgentsPage() {
               <SectionHeader
                 id="agent-case-title"
                 eyebrow="The business case"
-                title="the operating case for an ai receptionist."
-                description="the business case depends on your call volume, staffing, integrations, and conversion baseline. prism measures coverage, handoffs, and booked outcomes instead of promising a universal return."
+                title="the operating case for an AI receptionist."
+                description="The business case depends on your call volume, staffing, integrations, and conversion baseline. Prism measures coverage, handoffs, and booked outcomes instead of promising a universal return."
               />
             </Reveal>
             <Reveal delay={120}>
@@ -278,7 +278,7 @@ export default function DentalAIAgentsPage() {
 
         <DentalFaq
           idPrefix="dental-ai-agents"
-          description="common questions from dental practices evaluating ai phone agents."
+          description="Common questions from dental practices evaluating AI phone agents."
           items={faqs}
         />
 
@@ -287,8 +287,8 @@ export default function DentalAIAgentsPage() {
             <SectionHeader
               id="agent-related-title"
               eyebrow="The full dental growth stack"
-              title="pair your ai agent with prism’s dental services."
-              description="ai phone agents work best when every touchpoint (your website, ads, seo, and follow-up) is working together."
+              title="pair your AI agent with Prism’s dental services."
+              description="AI phone agents work best when every touchpoint (your website, ads, SEO, and follow-up) is working together."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">

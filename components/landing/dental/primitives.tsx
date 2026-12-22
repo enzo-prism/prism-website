@@ -270,9 +270,9 @@ export function DentalProofStat({ className }: DentalProofStatProps) {
         <span className="text-[clamp(3rem,2.2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.055em] text-foreground tabular-nums">
           {metric.value}
         </span>
-        <ArrowUpRight
+        <ArrowRight
           aria-hidden="true"
-          className="mt-1 size-4 text-subtle transition-[color,transform] duration-200 group-hover/proof:-translate-y-0.5 group-hover/proof:translate-x-0.5 group-hover/proof:text-foreground"
+          className="mt-1 size-4 text-subtle transition-[color,transform] duration-200 group-hover/proof:translate-x-0.5 group-hover/proof:text-foreground"
         />
       </span>
       <span className="max-w-[34ch] text-[15px] leading-6 text-muted-foreground">
@@ -362,9 +362,9 @@ export function DentalCaseStudyGrid({ studies, className }: DentalCaseStudyGridP
             />
             <span className="mt-4 flex items-center justify-between gap-3">
               <span className="text-[17px] font-semibold tracking-[-0.02em] text-foreground">{study.client}</span>
-              <ArrowUpRight
+              <ArrowRight
                 aria-hidden="true"
-                className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/study:-translate-y-0.5 group-hover/study:translate-x-0.5 group-hover/study:text-foreground"
+                className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/study:translate-x-0.5 group-hover/study:text-foreground"
               />
             </span>
             {study.location ? (

@@ -627,7 +627,7 @@ export default function DentalPracticesPage() {
         />
 
         <FAQSection
-          title="dental marketing faq."
+          title="dental marketing FAQ."
           subtitle="Scope, timeline, and results."
           items={segmentFaqItems}
         />

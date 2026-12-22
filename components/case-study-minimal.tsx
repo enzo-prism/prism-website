@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Archive, ArrowUpRight, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
+import { Archive, ArrowRight, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
 
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import CaseStudyExplainerVideo from '@/components/case-studies/CaseStudyExplainerVideo'
@@ -233,7 +233,7 @@ export default function MinimalCaseStudyPage({
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] text-foreground/90 transition-colors hover:bg-white/[0.12]"
                 >
                   {link.label}
-                  <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
+                  <ArrowRight aria-hidden="true" className="size-3.5 text-subtle" />
                 </Link>
               ))}
             </div>

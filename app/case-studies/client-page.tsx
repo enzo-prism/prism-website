@@ -1,6 +1,6 @@
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { ArrowDown, ArrowRight, BadgeCheck } from 'lucide-react'
 
 import CaseStudiesList from '@/components/case-studies/CaseStudiesList'
 import CaseStudyIndex from '@/components/case-studies/CaseStudyIndex'
@@ -128,9 +128,9 @@ function LedgerCell({
             className="flex w-full items-baseline justify-between gap-2 after:absolute after:inset-0 focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-ring/50"
           >
             {count}
-            <ArrowUpRight
+            <ArrowRight
               aria-hidden="true"
-              className="size-4 shrink-0 text-subtle transition-[transform,color] duration-300 group-hover/ledger:-translate-y-0.5 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
+              className="size-4 shrink-0 text-subtle transition-[transform,color] duration-300 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
             />
           </Link>
         ) : count}

@@ -260,7 +260,7 @@ export default function GuideTabs() {
 
   const overviewItems = useMemo(
     () => [
-      { label: "equipment budget estimate (not prism service pricing)", value: content.budget },
+      { label: "equipment budget estimate (not Prism service pricing)", value: content.budget },
       { label: "goal", value: content.goal }
     ],
     [content]
@@ -309,7 +309,7 @@ export default function GuideTabs() {
                 <span>{tier.label}</span>
                 {tier.comingSoon && (
                   <span className="ml-2 text-[13px] text-subtle">
-                    soon
+                    Soon
                   </span>
                 )}
               </button>
@@ -337,7 +337,7 @@ export default function GuideTabs() {
 
         {content.guideIncludes.length > 0 && (
           <div className={panelClass}>
-            <p className="text-eyebrow text-subtle">this guide includes</p>
+            <p className="text-eyebrow text-subtle">This guide includes</p>
             <DotList className="mt-4 grid gap-x-8 space-y-0 gap-y-2 sm:grid-cols-2" items={content.guideIncludes} />
           </div>
         )}
@@ -531,9 +531,9 @@ export default function GuideTabs() {
 
             <div className="flex flex-col gap-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="text-eyebrow text-subtle">ready to deploy</p>
+                <p className="text-eyebrow text-subtle">Ready to deploy</p>
                 <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-foreground">
-                  have assets already? prism will wire them everywhere.
+                  have assets already? Prism will wire them everywhere.
                 </h3>
                 <p className="mt-2 max-w-[60ch] text-[14px] leading-6 text-muted-foreground">
                   Drop your monthly highlight folder and we&apos;ll push it to websites, ads, local listings, consult decks, and content calendars.

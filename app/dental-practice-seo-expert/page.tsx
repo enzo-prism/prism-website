@@ -51,66 +51,66 @@ const whatYouGet = [
   {
     title: "audit + roadmap (first 7–14 days)",
     description:
-      "we crawl your site, review your local presence, and ship a prioritized plan so you know exactly what to fix first and what compounds over time.",
+      "We crawl your site, review your local presence, and ship a prioritized plan so you know exactly what to fix first and what compounds over time.",
   },
   {
     title: "treatment + location intent map",
     description:
-      "we map pages to the searches patients actually make (implants, invisalign, emergency dentistry, etc.) so each page is the clearest possible answer.",
+      "We map pages to the searches patients actually make (implants, Invisalign, emergency dentistry, etc.) so each page is the clearest possible answer.",
   },
   {
     title: "content briefs + on-page upgrades",
     description:
-      "clear service explanations, financing and insurance expectations, and the right next step so visitors can call, send an inquiry, or book an appointment.",
+      "Clear service explanations, financing and insurance expectations, and the right next step so visitors can call, send an inquiry, or book an appointment.",
   },
   {
-    title: "maps + google business profile plan",
+    title: "maps + Google Business Profile plan",
     description:
-      "categories, services, attributes, photos, posts, and q&a aligned so your listings reinforce your website, and your website reinforces your listings.",
+      "Categories, services, attributes, photos, posts, and Q&A aligned so your listings reinforce your website, and your website reinforces your listings.",
   },
   {
-    title: "technical seo backlog + implementation",
+    title: "technical SEO backlog + implementation",
     description:
-      "speed, clean indexation, internal linking, schema, and canonical hygiene so engines can crawl, understand, and trust your practice.",
+      "Speed, clean indexation, internal linking, schema, and canonical hygiene so engines can crawl, understand, and trust your practice.",
   },
   {
-    title: "plain-english reporting tied to outcomes",
+    title: "plain-English reporting tied to outcomes",
     description:
-      "we track search visibility alongside calls and leads from your website forms so you can see what’s working.",
+      "We track search visibility alongside calls and leads from your website forms so you can see what’s working.",
   },
 ]
 
 const searches = [
-  "dental implants",
+  "Dental implants",
   "invisalign",
-  "emergency dentist",
-  "root canal",
-  "teeth whitening",
-  "pediatric dentist",
-  "cosmetic dentist",
-  "dentist near me (maps + organic)",
+  "Emergency dentist",
+  "Root canal",
+  "Teeth whitening",
+  "Pediatric dentist",
+  "Cosmetic dentist",
+  "Dentist near me (maps + organic)",
 ]
 
 const processSteps = [
   {
     step: "Audit",
-    description: "crawl your site, map your listings, and identify the fastest wins plus the long-term plan.",
+    description: "Crawl your site, map your listings, and identify the fastest wins plus the long-term plan.",
   },
   {
     step: "Architecture",
-    description: "design the page map for treatments, locations, providers, and FAQs so relevance is unambiguous.",
+    description: "Design the page map for treatments, locations, providers, and FAQs so relevance is unambiguous.",
   },
   {
     step: "Implementation",
-    description: "ship the on-page and technical changes that improve crawlability, clarity, and conversion.",
+    description: "Ship the on-page and technical changes that improve crawlability, clarity, and conversion.",
   },
   {
     step: "Trust graph",
-    description: "tighten listings + reviews + citations so google sees consistent, real-world proof.",
+    description: "Tighten listings + reviews + citations so Google sees consistent, real-world proof.",
   },
   {
     step: "Iterate",
-    description: "publish improvements and compound momentum with monthly strategy checkpoints.",
+    description: "Publish improvements and compound momentum with monthly strategy checkpoints.",
   },
 ]
 
@@ -208,52 +208,52 @@ function getDentalCaseStudies() {
 const rankingSignals = [
   {
     title: "relevance",
-    description: "match the exact treatment + location intent behind searches.",
+    description: "Match the exact treatment + location intent behind searches.",
     bullets: [
-      "google business profile categories + services reflect your real treatments",
-      "treatment pages mirror how patients search (implants, invisalign, emergency)",
-      "clear contact and location signals on-site",
+      "Google Business Profile categories + services reflect your real treatments",
+      "Treatment pages mirror how patients search (implants, Invisalign, emergency)",
+      "Clear contact and location signals on-site",
     ],
   },
   {
     title: "distance (proximity)",
-    description: "be eligible in the geos that matter, accurately.",
+    description: "Be eligible in the geos that matter, accurately.",
     bullets: [
-      "correct address or service-area settings (no “fake” locations)",
-      "one page per real location when you have multiple offices",
-      "consistent NAP across the web so google can match entities",
+      "Correct address or service-area settings (no “fake” locations)",
+      "One page per real location when you have multiple offices",
+      "Consistent NAP across the web so Google can match entities",
     ],
   },
   {
     title: "prominence",
-    description: "prove you’re trusted with steady real-world signals.",
+    description: "Prove you’re trusted with steady real-world signals.",
     bullets: [
-      "review velocity + specific patient feedback",
-      "citations and local mentions that corroborate your practice",
-      "engagement signals: calls, direction requests, website clicks",
+      "Review velocity + specific patient feedback",
+      "Citations and local mentions that corroborate your practice",
+      "Engagement signals: calls, direction requests, website clicks",
     ],
   },
 ]
 
 const wontDo = [
-  "keyword-stuff your business name in google business profile",
-  "buy fake reviews, links, or citation packages",
-  "publish thin “dentist in [city]” doorway pages",
-  "ship structured data that doesn’t match visible content",
+  "Keyword-stuff your business name in Google Business Profile",
+  "Buy fake reviews, links, or citation packages",
+  "Publish thin “dentist in [city]” doorway pages",
+  "Ship structured data that doesn’t match visible content",
 ]
 
 const engagementOptions = [
   {
     title: "audit + roadmap",
-    description: "clear priorities, fast wins, and a 90-day plan.",
+    description: "Clear priorities, fast wins, and a 90-day plan.",
   },
   {
     title: "monthly consulting",
-    description: "reviews, content direction, and a technical backlog your team can ship.",
+    description: "Reviews, content direction, and a technical backlog your team can ship.",
   },
   {
     title: "consultant-led delivery",
-    description: "we execute the work with your practice, end to end.",
+    description: "We execute the work with your practice, end to end.",
   },
 ]
 
@@ -267,8 +267,8 @@ export default function DentalPracticeSeoExpertPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Dentist SEO"
-          title="dentist seo."
-          description="dentist seo (seo for dentists) helps your practice show up when nearby patients search in google maps (the local pack), organic results, and ai-powered search."
+          title="dentist SEO."
+          description="Dentist SEO (SEO for dentists) helps your practice show up when nearby patients search in Google Maps (the local pack), organic results, and AI-powered search."
           location="dentist seo hero"
           ctaHref={primaryCta.href}
           secondary={{ label: secondaryCta.label, href: secondaryCta.href }}
@@ -276,10 +276,10 @@ export default function DentalPracticeSeoExpertPage() {
           <div className="mx-auto grid max-w-5xl gap-4 text-left md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
             <Card className="p-6 sm:p-8">
               <p className="text-[15px] leading-7 text-muted-foreground">
-                prism runs a consultant-led dentist seo system built around high-intent treatments, clean technical structure, and compounding trust signals across local + organic.
+                Prism runs a consultant-led dentist SEO system built around high-intent treatments, clean technical structure, and compounding trust signals across local + organic.
               </p>
               <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-                consultant-led. built for owner-dentists, specialty practices, and multi-location groups. expect clearer treatment pages, stronger
+                Consultant-led. Built for owner-dentists, specialty practices, and multi-location groups. Expect clearer treatment pages, stronger
                 maps visibility, and a roadmap tied to calls and bookings.
               </p>
             </Card>
@@ -287,16 +287,16 @@ export default function DentalPracticeSeoExpertPage() {
               <p className="text-eyebrow text-subtle">Read the guides</p>
               <ul className="mt-4 space-y-3 text-[15px] leading-6 text-muted-foreground">
                 <li>
-                  want the full guide? read <TextLink href="/blog/dental-seo-guide">dental seo guide</TextLink>.
+                  Want the full guide? Read <TextLink href="/blog/dental-seo-guide">dental SEO guide</TextLink>.
                 </li>
                 <li>
-                  want the dentist-specific ai overviews checklist? read{" "}
-                  <TextLink href="/blog/ai-search-for-dental-practice">ai search for dental practice</TextLink>.
+                  Want the dentist-specific AI Overviews checklist? Read{" "}
+                  <TextLink href="/blog/ai-search-for-dental-practice">AI search for dental practice</TextLink>.
                 </li>
                 <li>
-                  want the step-by-step checklist to rank higher in google? read{" "}
+                  Want the step-by-step checklist to rank higher in Google? Read{" "}
                   <TextLink href="/blog/dental-practice-rank-higher-google-search">
-                    dental practice rank higher in google search
+                    dental practice rank higher in Google search
                   </TextLink>
                   .
                 </li>
@@ -310,8 +310,8 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-maps-title"
               eyebrow="Google Maps"
-              title="dentist seo: how google decides who shows up."
-              description="local rankings are a scoring system built around three signals: relevance, distance, and prominence. dentist seo makes those signals unambiguous, with clean listings, strong reviews, and pages that corroborate what you do and where you do it."
+              title="dentist SEO: how Google decides who shows up."
+              description="Local rankings are a scoring system built around three signals: relevance, distance, and prominence. Dentist SEO makes those signals unambiguous, with clean listings, strong reviews, and pages that corroborate what you do and where you do it."
               titleClassName="max-w-[20ch]"
             />
           </Reveal>
@@ -335,9 +335,9 @@ export default function DentalPracticeSeoExpertPage() {
             <Callout tone="warn" title="what we won’t do">
               <CheckList marker="dot" className="mt-1 grid gap-x-10 space-y-0 gap-y-2 sm:grid-cols-2" items={wontDo} />
               <p className="mt-5">
-                want the maps checklist? read{" "}
-                <TextLink href="/blog/google-maps-visibility-playbook-2025">google maps visibility checklist</TextLink>.
-                need listings cleanup? start with <TextLink href="/local-listings">local listings</TextLink>.
+                Want the maps checklist? Read{" "}
+                <TextLink href="/blog/google-maps-visibility-playbook-2025">Google Maps visibility checklist</TextLink>.
+                Need listings cleanup? Start with <TextLink href="/local-listings">local listings</TextLink>.
               </p>
             </Callout>
           </Reveal>
@@ -348,8 +348,8 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-includes-title"
               eyebrow="Deliverables"
-              title="what dentist seo includes."
-              description="dental seo is two systems working together: maps trust + website clarity. no tricks, just a repeatable process that makes your practice easier to understand, easier to trust, and easier to choose. these are the core dentist seo deliverables we ship."
+              title="what dentist SEO includes."
+              description="Dental SEO is two systems working together: maps trust + website clarity. No tricks, just a repeatable process that makes your practice easier to understand, easier to trust, and easier to choose. These are the core dentist SEO deliverables we ship."
             />
           </Reveal>
 
@@ -359,19 +359,19 @@ export default function DentalPracticeSeoExpertPage() {
                 <p className="text-eyebrow text-subtle">Google Maps</p>
                 <h3 className="text-heading mt-3 text-foreground">maps + local pack visibility</h3>
                 <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
-                  improve relevance, distance eligibility, and prominence signals, then track actions like calls and direction requests.
+                  Improve relevance, distance eligibility, and prominence signals, then track actions like calls and direction requests.
                 </p>
                 <CheckList
                   className="mt-6"
                   items={[
-                    "google business profile categories, services, attributes, and photos",
-                    "review velocity and response systems",
-                    "listings/citations consistency (NAP cleanup)",
-                    "spam-safe improvement (no name stuffing, no fake reviews)",
+                    "Google Business Profile categories, services, attributes, and photos",
+                    "Review velocity and response systems",
+                    "Listings/citations consistency (NAP cleanup)",
+                    "Spam-safe improvement (no name stuffing, no fake reviews)",
                   ]}
                 />
                 <p className="mt-6 text-[15px] text-muted-foreground">
-                  need the listings subsystem? start with <TextLink href="/local-listings">local listings</TextLink>.
+                  Need the listings subsystem? Start with <TextLink href="/local-listings">local listings</TextLink>.
                 </p>
               </SpotlightCard>
             </Reveal>
@@ -380,19 +380,19 @@ export default function DentalPracticeSeoExpertPage() {
                 <p className="text-eyebrow text-subtle">Organic</p>
                 <h3 className="text-heading mt-3 text-foreground">treatment pages that convert</h3>
                 <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
-                  become the clearest answer for the services patients actually search, and make the next step obvious.
+                  Become the clearest answer for the services patients actually search, and make the next step obvious.
                 </p>
                 <CheckList
                   className="mt-6"
                   items={[
-                    "intent-mapped service pages (implants, invisalign, emergency, etc.)",
-                    "internal linking that clarifies hierarchy (treatments, locations, providers, faqs)",
-                    "technical hygiene: indexation, canonicals, performance, and schema",
-                    "patient-ready answers: pricing context, timelines, and booking paths",
+                    "Intent-mapped service pages (implants, Invisalign, emergency, etc.)",
+                    "Internal linking that clarifies hierarchy (treatments, locations, providers, FAQs)",
+                    "Technical hygiene: indexation, canonicals, performance, and schema",
+                    "Patient-ready answers: pricing context, timelines, and booking paths",
                   ]}
                 />
                 <p className="mt-6 text-[15px] text-muted-foreground">
-                  want a faster site foundation for compounding rankings? explore{" "}
+                  Want a faster site foundation for compounding rankings? Explore{" "}
                   <TextLink href="/dental-website">a dental practice website</TextLink>.
                 </p>
               </Card>
@@ -434,8 +434,8 @@ export default function DentalPracticeSeoExpertPage() {
                   systems, and reporting on calls and website leads.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <ArrowLink href="/why-dental-practices-love-prism">see dental proof</ArrowLink>
-                  <ArrowLink href={primaryCta.href}>join the waitlist</ArrowLink>
+                  <ArrowLink href="/why-dental-practices-love-prism">See dental proof</ArrowLink>
+                  <ArrowLink href={primaryCta.href}>Join the waitlist</ArrowLink>
                 </div>
               </Card>
             </Reveal>
@@ -444,8 +444,8 @@ export default function DentalPracticeSeoExpertPage() {
               <SectionHeader
                 id="dseo-engagement-title"
                 eyebrow="Engagement options"
-                title="dentist seo, your way."
-                description="hire prism for consulting-only, consultant-led implementation, or full done-for-you delivery. The same roadmap either way, just different levels of hands-on execution."
+                title="dentist SEO, your way."
+                description="Hire Prism for consulting-only, consultant-led implementation, or full done-for-you delivery. The same roadmap either way, just different levels of hands-on execution."
               />
               <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                 {engagementOptions.map((item, index) => (
@@ -469,8 +469,9 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-searches-title"
               eyebrow="High-intent searches"
+              align="center"
               title="rank for the treatments that pay."
-              description="we build around service lines and local intent, so search engines connect the dots and patients find the exact page they need."
+              description="We build around service lines and local intent, so search engines connect the dots and patients find the exact page they need."
             />
             <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2.5">
               {searches.map((term) => (
@@ -491,8 +492,8 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-process-title"
               eyebrow="The process"
-              title="how prism runs dentist seo."
-              description="start with clarity, then earn trust. that’s how you get durable rankings and steady patient demand."
+              title="how Prism runs dentist SEO."
+              description="Start with clarity, then earn trust. That’s how you get durable rankings and steady patient demand."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
@@ -516,7 +517,7 @@ export default function DentalPracticeSeoExpertPage() {
                 id="dseo-proof-title"
                 eyebrow="Proof"
                 title="dental case studies."
-                description="see how prism supports real practices with modern websites, local presence, and growth systems."
+                description="See how Prism supports real practices with modern websites, local presence, and growth systems."
               />
               <DentalProofStat className="w-full lg:max-w-sm" />
             </Reveal>
@@ -546,8 +547,8 @@ export default function DentalPracticeSeoExpertPage() {
 
         <DentalFaq
           idPrefix="dentist-seo"
-          title="dentist seo questions."
-          description="what most dentists want to know before hiring an seo partner."
+          title="dentist SEO questions."
+          description="What most dentists want to know before hiring an SEO partner."
           items={faqItems}
         />
 

@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card"
 import { HowToSchema, ServiceSchema } from "@/components/schema-markup"
 import { FREE_AUDIT_CTA_TEXT } from "@/lib/constants"
 import {
-  ArrowUpRight,
+  ArrowRight,
   Ban,
   BarChart3,
   ClipboardList,
@@ -45,91 +45,91 @@ export const metadata: Metadata = buildRouteMetadata({
 const agencyPillars = [
   {
     title: "clear priorities",
-    description: "you always know what we’re doing this month and why it matters for rankings and revenue.",
+    description: "You always know what we’re doing this month and why it matters for rankings and revenue.",
   },
   {
     title: "hands-on execution",
-    description: "we don’t just send audits. we ship fixes: listings, pages, reviews, schema, and tracking.",
+    description: "We don’t just send audits. We ship fixes: listings, pages, reviews, schema, and tracking.",
   },
   {
     title: "proof and reporting",
-    description: "we track calls, leads from website forms, bookings, direction requests, and the searches that drive them.",
+    description: "We track calls, leads from website forms, bookings, direction requests, and the searches that drive them.",
   },
   {
     title: "ownership and transparency",
-    description: "you keep admin access to your profiles and data. everything is transferable.",
+    description: "You keep admin access to your profiles and data. Everything is transferable.",
   },
 ]
 
 const rankingModel = [
   {
     title: "relevance",
-    description: "matching the exact intent behind searches like “local seo agency” and the services you actually provide.",
+    description: "Matching the exact intent behind searches like “local SEO agency” and the services you actually provide.",
   },
   {
     title: "distance (proximity)",
-    description: "accurate location and service-area signals so you’re eligible when buyers search nearby.",
+    description: "Accurate location and service-area signals so you’re eligible when buyers search nearby.",
   },
   {
     title: "prominence",
-    description: "the trust graph: reviews, citations, mentions, links, and engagement that compounds over time.",
+    description: "The trust graph: reviews, citations, mentions, links, and engagement that compounds over time.",
   },
 ]
 
 const processSteps = [
   {
     step: "baseline + plan",
-    description: "we benchmark where you show up today, map competitors, and pick the fastest path to wins without spam tactics.",
+    description: "We benchmark where you show up today, map competitors, and pick the fastest path to wins without spam tactics.",
   },
   {
     step: "fix the ecosystem",
-    description: "we clean listings and citations, tighten categories and services, and remove confusion signals like duplicates.",
+    description: "We clean listings and citations, tighten categories and services, and remove confusion signals like duplicates.",
   },
   {
     step: "ship local pages",
-    description: "we build the service and location pages that answer what people search, with schema and internal links that make sense.",
+    description: "We build the service and location pages that answer what people search, with schema and internal links that make sense.",
   },
   {
     step: "build the flywheel",
-    description: "we run review and content systems that keep activity steady month to month.",
+    description: "We run review and content systems that keep activity steady month to month.",
   },
 ]
 
 // Merged from the retired /local-seo-services page (2026-11-09).
 const whatYouGet = [
   {
-    title: "google business profile + map-pack lift",
-    description: "categories, services, photos, posts, and signals that improve relevance and drive clicks, calls, and directions.",
+    title: "Google Business Profile + map-pack lift",
+    description: "Categories, services, photos, posts, and signals that improve relevance and drive clicks, calls, and directions.",
   },
   {
     title: "local listings + citations",
-    description: "consistent name, address, phone, and business details across Apple, Yelp, Bing, and key directories.",
+    description: "Consistent name, address, phone, and business details across Apple, Yelp, Bing, and key directories.",
   },
   {
     title: "reviews + reputation engine",
-    description: "review capture flows, response playbooks, and reporting on volume, recency, and sentiment.",
+    description: "Review capture flows, response playbooks, and reporting on volume, recency, and sentiment.",
   },
   {
     title: "local landing pages that convert",
-    description: "service and location pages built like clear answers, with schema, internal links, and conversion-ready layouts.",
+    description: "Service and location pages built like clear answers, with schema, internal links, and conversion-ready layouts.",
   },
   {
-    title: "technical + on-page seo cleanup",
-    description: "indexing hygiene, canonical consistency, structured data, and page experience improvements that keep the foundation clean.",
+    title: "technical + on-page SEO cleanup",
+    description: "Indexing hygiene, canonical consistency, structured data, and page experience improvements that keep the foundation clean.",
   },
   {
     title: "reporting that ties to revenue",
-    description: "see your calls, website leads, bookings, and direction requests alongside your top searches.",
+    description: "See your calls, website leads, bookings, and direction requests alongside your top searches.",
   },
 ]
 
 const WHAT_YOU_GET_ICONS = [MapPin, ListChecks, Star, FileText, Code2, BarChart3] as const
 
 const whatWeWontDo = [
-  "keyword-stuff your business name in google business profile",
-  "create dozens of thin, near-duplicate city pages (doorway patterns)",
-  "buy fake reviews, links, or citations",
-  "hide what we’re doing behind vague reports",
+  "Keyword-stuff your business name in Google Business Profile",
+  "Create dozens of thin, near-duplicate city pages (doorway patterns)",
+  "Buy fake reviews, links, or citations",
+  "Hide what we’re doing behind vague reports",
 ]
 
 const faqItems = [
@@ -212,19 +212,19 @@ export default function LocalSeoAgencyPage() {
     {
       icon: ClipboardList,
       lead: "Want a deliverables checklist? See",
-      label: "what local seo services include",
+      label: "what local SEO services include",
       href: "#included",
     },
     {
       icon: Stethoscope,
       lead: "Dental practice? Start with",
-      label: "seo for dentists",
+      label: "SEO for dentists",
       href: "/dental-practice-seo-expert",
     },
     {
       icon: Wrench,
       lead: "Need a baseline first? Start with our",
-      label: "seo audit service",
+      label: "SEO audit service",
       href: "/seo/audit",
     },
   ]
@@ -234,8 +234,8 @@ export default function LocalSeoAgencyPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
-          eyebrow="local seo agency"
-          title="a local seo agency partner for small businesses."
+          eyebrow="local SEO agency"
+          title="a local SEO agency partner for small businesses."
           titleClassName="max-w-[17ch]"
           description="Google Maps, clean listings, steady reviews, and local pages tied to calls."
           location="local seo agency hero"
@@ -273,7 +273,7 @@ export default function LocalSeoAgencyPage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
             <div>
               <Reveal>
-                <SectionHeader id="agency-results-title" eyebrow="case studies" title="local seo results." />
+                <SectionHeader id="agency-results-title" eyebrow="Case studies" title="local SEO results." />
               </Reveal>
               <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {relatedCaseStudies.map((study, index) => (
@@ -299,7 +299,7 @@ export default function LocalSeoAgencyPage() {
               </div>
             </div>
             <Reveal delay={120}>
-              <p className="text-eyebrow text-subtle">from the blog</p>
+              <p className="text-eyebrow text-subtle">From the blog</p>
               <h2 className="text-heading mt-4 text-foreground">agency selection guides</h2>
               <ul className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {relatedPosts.map((post) => (
@@ -309,16 +309,16 @@ export default function LocalSeoAgencyPage() {
                       className="group/post flex min-h-14 items-center justify-between gap-4 rounded-sm text-[15px] font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       {post.title}
-                      <ArrowUpRight
+                      <ArrowRight
                         aria-hidden="true"
-                        className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/post:-translate-y-0.5 group-hover/post:translate-x-0.5 group-hover/post:text-foreground"
+                        className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/post:translate-x-0.5 group-hover/post:text-foreground"
                       />
                     </Link>
                   </li>
                 ))}
               </ul>
               <TextLink href="/blog" className="mt-4">
-                browse all posts
+                Browse all posts
               </TextLink>
             </Reveal>
           </div>
@@ -328,7 +328,7 @@ export default function LocalSeoAgencyPage() {
           <Reveal>
             <SectionHeader
               id="agency-included-title"
-              eyebrow="local seo services"
+              eyebrow="local SEO services"
               title="what you get."
               description="Six pillars across maps, search, and AI answers."
             />
@@ -365,7 +365,7 @@ export default function LocalSeoAgencyPage() {
                 <SectionHeader
                   id="agency-partner-title"
                   eyebrow="working together"
-                  title="what it’s like to work with prism."
+                  title="what it’s like to work with Prism."
                 />
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {agencyPillars.map((item, index) => (
@@ -379,7 +379,7 @@ export default function LocalSeoAgencyPage() {
                 <p className="mt-6 text-sm text-muted-foreground">
                   Want the full SEO picture? Start at{" "}
                   <Link href="/seo" className={inlineLink}>
-                    seo
+                    SEO
                   </Link>
                   .
                 </p>
@@ -403,7 +403,7 @@ export default function LocalSeoAgencyPage() {
                 <p className="mt-6 text-sm text-muted-foreground">
                   Maps-first checklist:{" "}
                   <Link href="/blog/google-maps-visibility-playbook-2025" className={inlineLink}>
-                    google maps visibility checklist
+                    Google Maps visibility checklist
                   </Link>
                   .
                 </p>
@@ -426,11 +426,11 @@ export default function LocalSeoAgencyPage() {
                     <BulletList
                       className="mt-4"
                       items={[
-                        "google business profile optimization",
-                        "local listings and citations (NAP consistency)",
-                        "review capture and response systems",
-                        "service and location pages with schema",
-                        "tracking and reporting tied to calls and leads",
+                        "Google Business Profile optimization",
+                        "Local listings and citations (NAP consistency)",
+                        "Review capture and response systems",
+                        "Service and location pages with schema",
+                        "Tracking and reporting tied to calls and leads",
                       ]}
                     />
                     <p className="mt-5 text-sm text-muted-foreground">
@@ -474,28 +474,28 @@ export default function LocalSeoAgencyPage() {
         </Section>
 
         <FAQSection
-          title="local seo agency faq."
-          subtitle="answers about scope, expectations, and how we work."
+          title="local SEO agency FAQ."
+          subtitle="Answers about scope, expectations, and how we work."
           items={[
             ...faqItems,
             {
-              question: "Do you offer local seo services without a retainer?",
+              question: "Do you offer local SEO services without a retainer?",
               answer:
                 "Sometimes. If you need a one-time cleanup (e.g., listings, duplicates, foundational pages), we can scope a project. Many teams choose ongoing support so reviews, content, and reporting keep compounding.",
             },
           ]}
         />
 
-        <SeoTextSection title="what “local seo agency” should mean in practice">
+        <SeoTextSection title="what “local SEO agency” should mean in practice">
           <p>
-            when someone searches “local seo agency”, they’re usually not looking for theory. they’re looking for a partner who can
-            improve visibility and connect it to calls, bookings, and customers. that requires both on-page clarity and off-page proof:
+            When someone searches “local SEO agency”, they’re usually not looking for theory. They’re looking for a partner who can
+            improve visibility and connect it to calls, bookings, and customers. That requires both on-page clarity and off-page proof:
             accurate listings, steady reviews, useful local pages, and clean technical signals that make crawling and indexing easy.
           </p>
           <p>
-            the scoped deliverables are listed above under{" "}
-            <Link href="#included">local seo services</Link>
-            . if you’re maps-first, explore{" "}
+            The scoped deliverables are listed above under{" "}
+            <Link href="#included">local SEO services</Link>
+            . If you’re maps-first, explore{" "}
             <Link href="/local-listings">local listing optimization</Link>
             .
           </p>
@@ -513,7 +513,7 @@ export default function LocalSeoAgencyPage() {
       <ServiceSchema
         serviceId="local-seo-agency"
         name="Local SEO agency"
-        description="a local seo agency partner for small businesses: listings, reviews, local pages, and reporting tied to real customer actions."
+        description="A local SEO agency partner for small businesses: listings, reviews, local pages, and reporting tied to real customer actions."
         serviceType="Local SEO agency"
         areaServed="United States"
       />

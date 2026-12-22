@@ -2,7 +2,6 @@ import { DisclosurePanel } from '@/components/prism/disclosure-panel'
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import {
   ArrowRight,
-  ArrowUpRight,
   Camera,
   Hammer,
   ListPlus,
@@ -361,9 +360,9 @@ export default function PricingPageClient() {
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                         Read the case study
-                        <ArrowUpRight
+                        <ArrowRight
                           aria-hidden="true"
-                          className="size-4 transition-transform duration-200 group-hover/proof:-translate-y-0.5 group-hover/proof:translate-x-0.5"
+                          className="size-4 transition-transform duration-200 group-hover/proof:translate-x-0.5"
                         />
                       </span>
                     </div>

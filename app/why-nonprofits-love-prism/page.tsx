@@ -287,7 +287,7 @@ export default function NonprofitsPage() {
         />
 
         <FAQSection
-          title="nonprofit faq."
+          title="nonprofit FAQ."
           subtitle="Fundraising, visibility, and platform questions."
           items={segmentFaqItems}
         />

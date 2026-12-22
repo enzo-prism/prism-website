@@ -157,7 +157,9 @@ feels out of reach; the site shows Prism making it temporary: the client's
   - `LightScene` / `LightStill`: the traced prism on the homepage
   - `LightSwitch`, `use-lights`: the lights control
   - `LightField`: header tone over dark sections, pointer position for `caustic`
-  - `LightSpill`: the band of sun behind secondary page heroes
+  - `LightSpill`: the band of sun behind secondary page heroes. It reaches past
+    its hero, so `app/globals.css` positions whatever follows that hero and the
+    light always falls behind the words
   - `PrismIcon` (`icons.tsx`): the icon set, whose strokes redraw when the
     nearest `[data-icon-host]` is hovered or focused
   - `SiteFilm`, `light-frames`: client site recordings and frame sources
@@ -209,7 +211,12 @@ feels out of reach; the site shows Prism making it temporary: the client's
   changes use `text-paper` or `bg-[#fff]`.
 - Surfaces are lit, not outlined: `bg-card` with
   `shadow-[var(--edge-light),var(--shadow-rest)]`. A hairline is for tables
-  and lists only.
+  and lists only. The quiet button is the one exception: it carries a 1px
+  `--input` edge, because a lit surface disappears on a card or in the spill.
+- Numbers are set in the regular figures. `tabular-nums` is remapped in
+  `app/globals.css` because the tabular set in Mona Sans looks like code.
+- On phones the beam in `FinalCta` starts below the buttons, never behind the
+  copy.
 - **The spectrum** is the only brand color, and it is always light: the prism
   scene, the `caustic` a card throws on hover, chart marks, and the four
   service rooms. Never a text fill, a gradient wash or a blurred blob.

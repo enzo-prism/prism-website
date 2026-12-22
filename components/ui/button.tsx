@@ -14,7 +14,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40",
         outline:
-          "caustic bg-card text-foreground shadow-[var(--edge-light),var(--shadow-rest)] hover:-translate-y-0.5",
+          "caustic bg-card text-foreground shadow-[inset_0_0_0_1px_var(--input),var(--shadow-rest)] hover:-translate-y-0.5",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "text-foreground hover:bg-white/[0.06]",

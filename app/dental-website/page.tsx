@@ -80,7 +80,7 @@ const designEssentials = [
       'Accessible patterns (semantic headings, readable type, keyboard support, alt text) so more patients can use your site.',
   },
   {
-    title: 'seo-ready foundations',
+    title: 'SEO-ready foundations',
     description:
       'Clean information architecture, internal links, and schema so Google, and AI assistants like ChatGPT, can understand your services.',
   },
@@ -123,7 +123,7 @@ const treatmentHighlights = [
   },
   {
     icon: <MapPin className="size-5" aria-hidden />,
-    title: 'local seo coverage',
+    title: 'local SEO coverage',
     description:
       'Schema, review profiles, and local landing pages built for high-intent searches like “implants near me”.',
   },

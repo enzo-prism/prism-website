@@ -223,7 +223,7 @@ export default function WaitlistThankYouPage() {
                   >
                     <Gift className="size-[18px]" strokeWidth={1.75} />
                   </span>
-                  <ArrowUpRight aria-hidden="true" className={cornerArrowClassName} />
+                  <ArrowRight aria-hidden="true" className={cornerArrowClassName} />
                 </span>
                 <span className="text-heading mt-6 block max-w-[16ch] text-balance text-foreground">
                   know someone who needs this?
@@ -265,7 +265,7 @@ export default function WaitlistThankYouPage() {
                       Real client websites, live and measured.
                     </span>
                   </span>
-                  <ArrowUpRight aria-hidden="true" className={cornerArrowClassName} />
+                  <ArrowRight aria-hidden="true" className={cornerArrowClassName} />
                 </span>
                 <span
                   aria-hidden="true"
@@ -316,7 +316,7 @@ export default function WaitlistThankYouPage() {
                       See why clients love Prism, in their own words.
                     </span>
                   </span>
-                  <ArrowUpRight aria-hidden="true" className={cornerArrowClassName} />
+                  <ArrowRight aria-hidden="true" className={cornerArrowClassName} />
                 </span>
                 {clientQuote ? (
                   <span className="mt-auto block pt-8">

@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   FileText,
   KeyRound,
@@ -283,9 +282,9 @@ function HeroProof() {
         </span>
         <span className="text-[15px] leading-6 text-muted-foreground">
           {wongClicks.label} for {WONG_CLIENT}
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden="true"
-            className="ml-1 inline size-4 align-[-2px] text-foreground transition-transform duration-200 group-hover/proof:-translate-y-0.5 group-hover/proof:translate-x-0.5"
+            className="ml-1 inline size-4 align-[-2px] text-foreground transition-transform duration-200 group-hover/proof:translate-x-0.5"
           />
         </span>
       </Link>
@@ -502,7 +501,7 @@ export default function WebsiteDesignPage() {
 
         <FinalCta
           location="website design final cta"
-          title="let's design your site."
+          title="let’s design your site."
           href={WEBSITE_WAITLIST_CTA.href}
           headingId="website-design-final-cta-title"
         />

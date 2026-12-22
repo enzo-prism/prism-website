@@ -2,11 +2,7 @@ import { DisclosurePanel } from '@/components/prism/disclosure-panel'
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-} from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 import Footer from '@/components/footer'
 import { SERVICE_STAGES } from '@/components/home/service-stage'
@@ -311,9 +307,9 @@ export default function ServicesPage() {
                 Design, engineering, and marketing for small businesses. One
                 senior team, built to convert.
               </p>
-              <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start">
                 <WaitlistButton location="services hero" size="xl" className="w-full sm:w-auto" />
-                <Button asChild variant="ghost" size="xl" className="w-full sm:w-auto">
+                <Button asChild variant="ghost" size="xl" className="w-full sm:w-auto lg:-ml-6">
                   <TrackedLink href="/pricing" label="compare offers" location="services hero">
                     Compare offers
                     <PrismIcon name="arrow" />
@@ -454,7 +450,7 @@ export default function ServicesPage() {
                     className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-4 text-sm text-foreground/90 transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {link.label}
-                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
+                    <ArrowRight aria-hidden="true" className="size-3.5 text-subtle" />
                   </TrackedLink>
                 </li>
               ))}
@@ -513,7 +509,7 @@ export default function ServicesPage() {
                     className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] text-foreground/90 transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {link.label}
-                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
+                    <ArrowRight aria-hidden="true" className="size-3.5 text-subtle" />
                   </TrackedLink>
                 </li>
               ))}
@@ -575,9 +571,9 @@ export default function ServicesPage() {
                               className="group/case inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             >
                               {caseStudy.label}
-                              <ArrowUpRight
+                              <ArrowRight
                                 aria-hidden="true"
-                                className="size-3.5 transition-transform duration-200 group-hover/case:-translate-y-0.5 group-hover/case:translate-x-0.5"
+                                className="size-3.5 transition-transform duration-200 group-hover/case:translate-x-0.5"
                               />
                             </TrackedLink>
                           </li>
