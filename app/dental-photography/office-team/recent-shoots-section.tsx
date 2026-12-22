@@ -79,14 +79,14 @@ function ShootCarouselCard({ shoot }: { shoot: Shoot }) {
               rel="noreferrer"
               className="group/site inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              visit website
+              Visit website
               <ArrowUpRight
                 className="size-4 text-muted-foreground transition-transform duration-200 group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5"
                 aria-hidden
               />
             </a>
           ) : null}
-          <ArrowLink href={WAITLIST_FOCUS_HREFS.content}>join the waitlist</ArrowLink>
+          <ArrowLink href={WAITLIST_FOCUS_HREFS.content}>Join the waitlist</ArrowLink>
         </div>
       </div>
 
@@ -149,7 +149,7 @@ export default function RecentShootsSection({ shoots }: RecentShootsSectionProps
         id="recent-shoots-title"
         eyebrow="Recent shoots"
         title="see what practices walk away with."
-        description="swipe through the latest office & team sessions. Everything below is already live on websites, listings, and socials."
+        description="Swipe through the latest office & team sessions. Everything below is already live on websites, listings, and socials."
       />
       <div className="mt-12 space-y-8">
         {shoots.map((shoot) => (

@@ -15,19 +15,19 @@ export const metadata: Metadata = buildRouteMetadata({
 // Facts come from the published case study and PTI's own site only.
 const PTI_FAQ = [
   {
-    question: 'where can i find testimonials from practice transitions institute clients?',
+    question: 'Where can I find testimonials from Practice Transitions Institute clients?',
     answer:
-      'pti publishes client testimonials at practicetransitionsinstitute.com/testimonials. prism built that site around pti’s six-stage process so dentists researching a practice transition can see real client stories before a first conversation.',
+      'PTI publishes client testimonials at practicetransitionsinstitute.com/testimonials. Prism built that site around PTI’s six-stage process so dentists researching a practice transition can see real client stories before a first conversation.',
   },
   {
-    question: 'what is pti’s practice transition process?',
+    question: 'What is PTI’s practice transition process?',
     answer:
-      'pti guides dentists through six stages: discovery, valuation, deal navigation, transition support, protection, and next moves.',
+      'PTI guides dentists through six stages: discovery, valuation, deal navigation, transition support, protection, and next moves.',
   },
   {
-    question: 'who leads practice transitions institute?',
+    question: 'Who leads Practice Transitions Institute?',
     answer:
-      'dr. michael njo leads pti, a dental practice transition consultancy based in san mateo, california.',
+      'Dr. Michael Njo leads PTI, a dental practice transition consultancy based in San Mateo, California.',
   },
 ]
 

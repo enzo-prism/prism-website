@@ -63,7 +63,7 @@ export function FinalCta({
           {secondary ? (
             <Link
               href={secondary.href}
-              className="group/secondary inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-4 text-base font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="group/secondary inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] bg-black/45 px-4 text-base font-medium text-foreground backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-ring"
             >
               {secondary.label}
               <PrismIcon

@@ -126,7 +126,7 @@ export default function SeoOnPagePage() {
         </div>
       </Section>
 
-      <SeoSection eyebrow="closing" title="on-page seo is the spine." description={closing}>
+      <SeoSection eyebrow="closing" title="on-page SEO is the spine." description={closing}>
         <Card className="p-6 sm:p-8">
           <BulletList items={closingBullets} />
         </Card>

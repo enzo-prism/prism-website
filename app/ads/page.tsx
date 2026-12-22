@@ -3,7 +3,6 @@ import { OwnerDecision } from '@/components/prism/owner-decision'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  ArrowUpRight,
   ArrowRight,
   BarChart3,
   Clock,
@@ -11,11 +10,11 @@ import {
   Filter,
   FlaskConical,
   LayoutTemplate,
+  type LucideIcon,
   MapPin,
   Rocket,
   Sparkles,
   Target,
-  type LucideIcon,
 } from 'lucide-react'
 
 import BrandLogo, { type BrandLogoKey } from '@/components/brand-logo'
@@ -541,7 +540,7 @@ export default function AdsPage() {
                       location="ads chatgpt"
                     >
                       See the program
-                      <ArrowUpRight aria-hidden="true" />
+                      <ArrowRight aria-hidden="true" />
                     </TrackedLink>
                   </Button>
                 </article>
@@ -650,9 +649,9 @@ export default function AdsPage() {
                       <span className="text-base font-semibold tracking-[-0.02em] text-foreground">
                         {segment.name}
                       </span>
-                      <ArrowUpRight
+                      <ArrowRight
                         aria-hidden="true"
-                        className="mt-1 size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/segment:-translate-y-0.5 group-hover/segment:translate-x-0.5 group-hover/segment:text-foreground"
+                        className="mt-1 size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/segment:translate-x-0.5 group-hover/segment:text-foreground"
                       />
                     </span>
                     <span className="text-pretty text-sm leading-6 text-muted-foreground">
@@ -668,14 +667,14 @@ export default function AdsPage() {
                   className="inline-flex w-fit items-center gap-1.5 rounded-sm text-foreground hover:underline"
                 >
                   Facebook ads for dentists
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link
                   href="/tiktok-ads-for-dentists"
                   className="inline-flex w-fit items-center gap-1.5 rounded-sm text-foreground hover:underline"
                 >
                   TikTok ads for dentists
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </li>
             </ul>

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -83,9 +83,9 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
                     >
                       {DATE_FORMATTER.format(new Date(post.publishedAt))}
                     </time>
-                    <ArrowUpRight
+                    <ArrowRight
                       aria-hidden="true"
-                      className="size-4 text-subtle transition-[transform,color] duration-200 group-hover/lesson:-translate-y-0.5 group-hover/lesson:translate-x-0.5 group-hover/lesson:text-foreground"
+                      className="size-4 text-subtle transition-[transform,color] duration-200 group-hover/lesson:translate-x-0.5 group-hover/lesson:text-foreground"
                     />
                   </span>
                   <span className="space-y-1.5">

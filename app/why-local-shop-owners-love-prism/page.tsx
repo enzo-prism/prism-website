@@ -305,7 +305,7 @@ export default function LocalShopOwnersPage() {
         />
 
         <FAQSection
-          title="local business faq."
+          title="local business FAQ."
           subtitle="Scope, local visibility, and ownership."
           items={segmentFaqItems}
         />

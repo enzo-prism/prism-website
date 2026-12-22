@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { PrismIcon } from '@/components/light/icons'
 import { Reveal } from '@/components/prism/reveal'
@@ -40,9 +40,9 @@ export function WhatPrismBuilds() {
                       {service.homeTitle}
                     </span>
                   </span>
-                  <ArrowUpRight
+                  <ArrowRight
                     aria-hidden="true"
-                    className="size-5 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover/service:-translate-y-0.5 group-hover/service:translate-x-0.5 group-hover/service:text-foreground"
+                    className="size-5 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover/service:translate-x-0.5 group-hover/service:text-foreground"
                   />
                 </TrackedLink>
               </Reveal>

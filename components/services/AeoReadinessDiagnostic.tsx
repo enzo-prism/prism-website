@@ -105,8 +105,8 @@ export function AeoReadinessDiagnostic() {
       aria-labelledby={headingId}
       className="py-12 sm:py-16"
     >
-      <div className="spectrum-rule overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:p-12">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+      <div className="spectrum-rule overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4 min-[360px]:p-6 sm:p-10 lg:p-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
           <div>
             <SectionHeader
               id={headingId}
@@ -164,7 +164,7 @@ export function AeoReadinessDiagnostic() {
             </ul>
           </div>
 
-          <aside className="rounded-2xl border border-white/[0.08] bg-background/70 p-6 lg:sticky lg:top-28">
+          <aside className="rounded-2xl border border-white/[0.08] bg-background/70 p-4 min-[360px]:p-6 lg:sticky lg:top-28">
             <div className="flex items-center justify-between gap-3">
               <Eyebrow>Readiness score</Eyebrow>
               {score > 0 ? (
@@ -228,7 +228,7 @@ export function AeoReadinessDiagnostic() {
                 location="aeo readiness diagnostic"
                 href={AEO_WAITLIST_CTA.href}
                 size="lg"
-                className="w-full justify-center"
+                className="w-full justify-center max-[400px]:px-2"
               />
               <a
                 href="/blog/smb-website-traffic-benchmark-2026"

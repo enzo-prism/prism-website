@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, BookOpen, Home, LayoutGrid } from "lucide-react"
+import { ArrowRight, BookOpen, Home, LayoutGrid } from "lucide-react"
 
 import Footer from "@/components/footer"
 import Navbar from "@/components/navbar"
@@ -152,9 +152,9 @@ export default function NotFound() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2 font-medium text-foreground">
                           {label}
-                          <ArrowUpRight
+                          <ArrowRight
                             aria-hidden="true"
-                            className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/dest:-translate-y-px group-hover/dest:translate-x-px group-hover/dest:text-foreground"
+                            className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/dest:translate-x-px group-hover/dest:text-foreground"
                           />
                         </span>
                         <span className="mt-1 block text-sm leading-6 text-muted-foreground">

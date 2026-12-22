@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 import Footer from '@/components/footer'
 import { LandingHero } from '@/components/landing/landing-hero'
@@ -144,7 +144,7 @@ export default function AIAgentsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="ElevenLabs voice implementation"
-          title="ai voice agents for calls, booking, and follow-up."
+          title="AI voice agents for calls, booking, and follow-up."
           description={
             <>
               Prism builds custom ElevenLabs AI agents for small and medium
@@ -164,7 +164,7 @@ export default function AIAgentsPage() {
               className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               OpenAI growth systems
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              <ArrowRight aria-hidden="true" className="size-3.5" />
             </Link>
           </p>
         </LandingHero>
@@ -174,7 +174,7 @@ export default function AIAgentsPage() {
             <SectionHeader
               id="ai-agents-what-title"
               eyebrow="The agent"
-              title="what is an ElevenLabs ai agent?"
+              title="what is an ElevenLabs AI agent?"
               description="AI agents are intelligent voice assistants that handle real phone conversations. They understand context, answer questions, schedule appointments, transfer calls, and integrate with your existing tools, all with natural-sounding voices that represent your brand."
             />
           </Reveal>
@@ -242,9 +242,9 @@ export default function AIAgentsPage() {
                         </p>
                         <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-foreground">
                           Learn more
-                          <ArrowUpRight
+                          <ArrowRight
                             aria-hidden="true"
-                            className="size-4 transition-transform duration-200 group-hover/case:-translate-y-0.5 group-hover/case:translate-x-0.5"
+                            className="size-4 transition-transform duration-200 group-hover/case:translate-x-0.5"
                           />
                         </span>
                       </Card>
@@ -302,7 +302,7 @@ export default function AIAgentsPage() {
               <SectionHeader
                 id="ai-agents-why-title"
                 eyebrow="Why Prism"
-                title="why build your ai agent with Prism."
+                title="why build your AI agent with Prism."
                 description="Anyone can evaluate a voice platform. Prism brings the strategy, integrations, testing, and ongoing review needed to turn it into a dependable part of the call workflow."
               />
             </Reveal>

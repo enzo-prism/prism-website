@@ -73,7 +73,7 @@ export default function CaseStudyVoice({
                 triggerClassName="block h-auto w-full rounded-[1.25rem] text-left text-foreground hover:text-foreground sm:rounded-[2rem]"
               >
                 <span className="sr-only">Play video: </span>
-                <span className="relative block aspect-video overflow-hidden rounded-[1.25rem] bg-card shadow-[0_40px_80px_-40px_var(--shade)] transition-[border-color,transform] duration-500 ease-out group-hover/play:-translate-y-0.5 group-hover/play:border-white/25 sm:rounded-3xl">
+                <span className="dark relative block aspect-video overflow-hidden rounded-[1.25rem] bg-card shadow-[0_40px_80px_-40px_var(--shade)] transition-[border-color,transform] duration-500 ease-out group-hover/play:-translate-y-0.5 group-hover/play:border-white/25 sm:rounded-3xl">
                   {/* YouTube posters stay a plain img: i.ytimg.com is not an
                       optimized image host, and the frame is already sized. */}
                   <img
@@ -104,7 +104,7 @@ export default function CaseStudyVoice({
                         {clientName}
                       </span>
                     </span>
-                    <span className="dark shrink-0 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[13px] tabular-nums text-white/80 backdrop-blur-md">
+                    <span className="shrink-0 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[13px] tabular-nums text-white/80 backdrop-blur-md">
                       {video.duration}
                     </span>
                   </span>

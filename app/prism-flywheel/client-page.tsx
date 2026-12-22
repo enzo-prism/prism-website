@@ -25,7 +25,7 @@ const techStackItems = [
   },
   {
     category: 'AI Content',
-    title: 'chatgpt + grok + google gemini',
+    title: 'ChatGPT + Grok + Google Gemini',
     description: 'Frontier LLMs for content ideation and semantic search',
   },
   {
@@ -45,7 +45,7 @@ const techStackItems = [
   },
   {
     category: 'Local Presence',
-    title: 'google business + apple + yelp + zocdoc',
+    title: 'Google Business + Apple + Yelp + Zocdoc',
     description:
       'Local SEO and booking integrations for healthcare/brand visibility',
   },
@@ -321,7 +321,7 @@ export default function PrismFlywheelClient() {
             <SectionHeader
               id="flywheel-stack-title"
               eyebrow="Technology stack"
-              title="frontier ai meets practical implementation."
+              title="frontier AI meets practical implementation."
             />
             <PullQuote
               quote="Design is not just what it looks like and feels like. Design is how it works."

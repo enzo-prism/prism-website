@@ -61,7 +61,7 @@ export function FounderVideo({
   return (
     <div
       className={cn(
-        'relative isolate overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_40px_90px_-40px_var(--shade)]',
+        'dark relative isolate overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_40px_90px_-40px_var(--shade)]',
         className,
       )}
       style={{ aspectRatio: `${width} / ${height}` }}

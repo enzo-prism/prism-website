@@ -36,7 +36,7 @@ export default function BeforeAfterPhotographyPage() {
         <LandingHero
           eyebrow="In-practice playbook"
           title="build a before + after system your team can run every day."
-          description="follow this 0 to 100% guide to set up gear, space, scripts, and file workflows so your practice captures pro-grade before-and-afters that wow patients and fuel every marketing touchpoint."
+          description="Follow this 0 to 100% guide to set up gear, space, scripts, and file workflows so your practice captures pro-grade before-and-afters that wow patients and fuel every marketing touchpoint."
           location="before after guide hero"
           hideCta
           showStatus={false}
@@ -48,7 +48,7 @@ export default function BeforeAfterPhotographyPage() {
               href="/dental-photography"
               className="group/all inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              see all dental photography services
+              See all dental photography services
               <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover/all:translate-x-0.5" />
             </Link>
           </div>
@@ -61,7 +61,7 @@ export default function BeforeAfterPhotographyPage() {
             <div className="max-w-2xl">
               <Eyebrow>Team coverage</Eyebrow>
               <h2 id="ba-team-title" className="text-heading mt-5 text-foreground sm:text-[2rem]">
-                let prism capture the office, team, and candid moments.
+                let Prism capture the office, team, and candid moments.
               </h2>
               <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
                 When you need more than before-and-afters, our on-location crew photographs the lobby, ops, and staff so every touchpoint feels cohesive.

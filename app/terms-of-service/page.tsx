@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
                   1. acceptance of terms
                 </h2>
                 <p>
-                  By accessing and using the services provided by prism agency
+                  By accessing and using the services provided by Prism agency
                   ("we," "our," or "us") through our website design-prism.com,
                   you accept and agree to be bound by these Terms of Service
                   ("Terms"). If you do not agree to these Terms, please do not
@@ -119,7 +119,7 @@ export default function TermsOfServicePage() {
                   2. services description
                 </h2>
                 <p>
-                  prism agency provides various digital services including but
+                  Prism agency provides various digital services including but
                   not limited to:
                 </p>
                 <ul>
@@ -365,7 +365,7 @@ export default function TermsOfServicePage() {
                 <p>
                   These Terms shall be governed by and construed in accordance
                   with the laws of the United States and the state in which
-                  prism agency is registered, without regard to conflict of law
+                  Prism agency is registered, without regard to conflict of law
                   principles.
                 </p>
               </section>
@@ -377,7 +377,7 @@ export default function TermsOfServicePage() {
                 <p>
                   These Terms, together with any project agreements or
                   statements of work, constitute the entire agreement between
-                  you and prism agency. Any modifications must be made in
+                  you and Prism agency. Any modifications must be made in
                   writing and signed by both parties.
                 </p>
               </section>
@@ -405,7 +405,7 @@ export default function TermsOfServicePage() {
                 </p>
                 <div className="mt-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 [&_p]:my-1">
                   <p className="font-semibold text-foreground">
-                    prism agency
+                    Prism agency
                   </p>
                   <p>
                     Email:{' '}

@@ -304,7 +304,7 @@ export default function GooglePage() {
                     Eligible new customers can use our referral discount, then
                     confirm that their edition includes each required control.
                   </p>
-                  <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                     <Button asChild size="lg" className="group/cta">
                       <Link href={HIPAA_PATIENT_FORMS_GUIDE}>
                         See the HIPAA setup guide
@@ -353,10 +353,17 @@ export default function GooglePage() {
                     <Card className="flex h-full flex-col gap-2 p-6 transition-[border-color,transform] duration-300 group-hover/learn:-translate-y-0.5 group-hover/learn:border-white/20">
                       <span className="flex items-center justify-between gap-3 text-lg font-semibold tracking-[-0.02em] text-foreground">
                         {link.title}
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:-translate-y-0.5 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
-                        />
+                        {link.external ? (
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:-translate-y-0.5 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
+                          />
+                        ) : (
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
+                          />
+                        )}
                       </span>
                       <span className="text-[15px] leading-7 text-muted-foreground">
                         {link.description}
@@ -371,7 +378,7 @@ export default function GooglePage() {
 
         <FinalCta
           location="google final cta"
-          title="let's build your business on Google."
+          title="let’s build your business on Google."
           description="Whether you're setting up your first business email or scaling a multi-location brand, we'll help you get the most out of Google's tools and ecosystem."
         />
       </main>

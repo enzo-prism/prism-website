@@ -42,31 +42,31 @@ const whatYouGet = [
   {
     title: "dentist-specific offer + angle",
     description:
-      "we choose one offer per campaign (implants consult, invisalign, emergency, whitening) and write the angle patients actually respond to.",
+      "We choose one offer per campaign (implants consult, Invisalign, emergency, whitening) and write the angle patients actually respond to.",
     icon: ClipboardList,
   },
   {
     title: "native creative that earns trust",
     description:
-      "short-form video that looks like real clinic content: team, operatories, patient education, and proof, built for tiktok’s feed.",
+      "Short-form video that looks like real clinic content: team, operatories, patient education, and proof, built for TikTok’s feed.",
     icon: Video,
   },
   {
     title: "landing pages that convert",
     description:
-      "fast pages with clear next steps (call, form, online booking), plus calm explanations that reduce anxiety and confusion.",
+      "Fast pages with clear next steps (call, form, online booking), plus calm explanations that reduce anxiety and confusion.",
     icon: CheckCircle2,
   },
   {
     title: "tracking tied to booked demand",
     description:
-      "see which campaigns bring in phone calls and leads from your website forms.",
+      "See which campaigns bring in phone calls and leads from your website forms.",
     icon: LineChart,
   },
   {
     title: "privacy-aware implementation",
     description:
-      "we build clean tracking and forms that avoid collecting sensitive info you don’t need, and keep measurement aligned with modern privacy expectations.",
+      "We build clean tracking and forms that avoid collecting sensitive info you don’t need, and keep measurement aligned with modern privacy expectations.",
     icon: ShieldCheck,
   },
 ]
@@ -75,72 +75,72 @@ const creativeFrameworks = [
   {
     title: "the 15-second reassurance",
     description:
-      "a doctor or team member explains one fear (“i hate shots”) and the calming solution (sedation options, numbing approach, what to expect).",
+      "A doctor or team member explains one fear (“I hate shots”) and the calming solution (sedation options, numbing approach, what to expect).",
   },
   {
     title: "the ‘what it costs’ context clip",
     description:
-      "transparent ranges with the factors that change price (case complexity, materials, imaging, insurance/financing).",
+      "Transparent ranges with the factors that change price (case complexity, materials, imaging, insurance/financing).",
   },
   {
     title: "the before/after story (no hype)",
     description:
-      "patient-ready outcomes with clear context: who it’s for, timeline, and what the consult covers.",
+      "Patient-ready outcomes with clear context: who it’s for, timeline, and what the consult covers.",
   },
   {
     title: "the ‘dentist reacts’ education loop",
     description:
-      "quick reactions to common myths and viral dental takes, then a simple call to action: book a consult.",
+      "Quick reactions to common myths and viral dental takes, then a simple call to action: book a consult.",
   },
 ]
 
 const setupSteps = [
   {
     step: "audit",
-    description: "we review your current ads, website, and intake flow so we know what’s blocking conversions.",
+    description: "We review your current ads, website, and intake flow so we know what’s blocking conversions.",
   },
   {
     step: "build",
     description:
-      "we set up the campaign structure, creative plan, landing page alignment, and reporting so signal is clean from day one.",
+      "We set up the campaign structure, creative plan, landing page alignment, and reporting so signal is clean from day one.",
   },
   {
     step: "launch + learn",
     description:
-      "we start lean, test multiple hooks fast, and keep spend focused on winners (not vanity metrics).",
+      "We start lean, test multiple hooks fast, and keep spend focused on winners (not vanity metrics).",
   },
   {
     step: "optimize",
     description:
-      "weekly refinements: creative iteration, offer testing, targeting adjustments, and conversion-rate improvements.",
+      "Weekly refinements: creative iteration, offer testing, targeting adjustments, and conversion-rate improvements.",
   },
 ]
 
 const faqItems = [
   {
-    question: "do tiktok ads work for dentists?",
+    question: "Do TikTok ads work for dentists?",
     answer:
-      "they can, especially for practices that pair credible short-form video with a fast landing page and a clear next step. tiktok is rarely “set it and forget it”. creative iteration is the lever.",
+      "They can, especially for practices that pair credible short-form video with a fast landing page and a clear next step. TikTok is rarely “set it and forget it”. Creative iteration is the lever.",
   },
   {
-    question: "what should a dentist advertise on tiktok?",
+    question: "What should a dentist advertise on TikTok?",
     answer:
-      "start with one clear offer: invisalign consults, implants consults, emergency dentistry availability, whitening, or new patient exams (if your unit economics support it). we recommend one offer per campaign so results are measurable.",
+      "Start with one clear offer: Invisalign consults, implants consults, emergency dentistry availability, whitening, or new patient exams (if your unit economics support it). We recommend one offer per campaign so results are measurable.",
   },
   {
-    question: "should we send clicks to a lead form or our website?",
+    question: "Should we send clicks to a lead form or our website?",
     answer:
-      "both can work. lead forms often generate volume quickly, while website traffic can improve lead quality when the page builds trust and answers questions. we test both paths and scale the one that produces booked appointments at the right cost.",
+      "Both can work. Lead forms often generate volume quickly, while website traffic can improve lead quality when the page builds trust and answers questions. We test both paths and scale the one that produces booked appointments at the right cost.",
   },
   {
-    question: "how do you track results for tiktok ads?",
+    question: "How do you track results for TikTok ads?",
     answer:
-      "we track calls and website leads, then connect them to booked consults where possible. the goal is simple reporting that ties spend to outcomes, so you know what to scale.",
+      "We track calls and website leads, then connect them to booked consults where possible. The goal is simple reporting that ties spend to outcomes, so you know what to scale.",
   },
   {
-    question: "how fast can we get campaigns live?",
+    question: "How fast can we get campaigns live?",
     answer:
-      "most practices can launch within 1–2 weeks once access and the offer are confirmed. faster launches are possible if you already have approved creative and a conversion-ready landing page.",
+      "Most practices can launch within 1–2 weeks once access and the offer are confirmed. Faster launches are possible if you already have approved creative and a conversion-ready landing page.",
   },
 ]
 
@@ -168,17 +168,17 @@ const whatConverts = [
   {
     title: "proof-first creative",
     description:
-      "show the office, the team, and the real experience patients are buying, not stock footage.",
+      "Show the office, the team, and the real experience patients are buying, not stock footage.",
   },
   {
     title: "one offer per campaign",
     description:
-      "avoid “general dentistry” ads. pick one consult-worthy offer so results are measurable and scalable.",
+      "Avoid “general dentistry” ads. Pick one consult-worthy offer so results are measurable and scalable.",
   },
   {
     title: "fast path to booking",
     description:
-      "every click should lead to a single next step: call, short form, or online booking. No confusion.",
+      "Every click should lead to a single next step: call, short form, or online booking. No confusion.",
   },
 ]
 
@@ -192,8 +192,8 @@ export default function TikTokAdsForDentistsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Paid social for dental"
-          title="tiktok ads for dentists."
-          description="prism helps dental practices turn short-form video into booked demand with patient-ready creative, fast landing pages, and reporting tied to calls and consults, not vanity metrics."
+          title="TikTok ads for dentists."
+          description="Prism helps dental practices turn short-form video into booked demand with patient-ready creative, fast landing pages, and reporting tied to calls and consults, not vanity metrics."
           location="tiktok ads for dentists hero"
           ctaHref={primaryCta.href}
           ctaLabel={primaryCta.label}
@@ -201,12 +201,12 @@ export default function TikTokAdsForDentistsPage() {
           titleClassName="max-w-[13ch]"
         >
           <Card className="mx-auto max-w-3xl p-6 text-left sm:p-8">
-            <p className="text-eyebrow text-subtle">dentist-first creative + landing pages + tracking, shipped by prism.</p>
+            <p className="text-eyebrow text-subtle">Dentist-first creative + landing pages + tracking, shipped by Prism.</p>
             <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-              already running search? pair this with{" "}
-              <TextLink href="/google/dental-ads">google ads for dentists</TextLink> so you capture both scroll-intent and
-              high-intent searches. prefer meta feed-first demand? see{" "}
-              <TextLink href="/facebook-ads-for-dentists">facebook ads for dentists</TextLink>.
+              Already running search? Pair this with{" "}
+              <TextLink href="/google/dental-ads">Google ads for dentists</TextLink> so you capture both scroll-intent and
+              high-intent searches. Prefer Meta feed-first demand? See{" "}
+              <TextLink href="/facebook-ads-for-dentists">Facebook ads for dentists</TextLink>.
             </p>
           </Card>
         </LandingHero>
@@ -216,8 +216,8 @@ export default function TikTokAdsForDentistsPage() {
             <SectionHeader
               id="tt-converts-title"
               eyebrow="The playbook"
-              title="what converts on tiktok for dental practices."
-              description="dentistry is high-trust. the winners don’t look like ads. They look like calm, credible education with a clear next step."
+              title="what converts on TikTok for dental practices."
+              description="Dentistry is high-trust. The winners don’t look like ads. They look like calm, credible education with a clear next step."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
@@ -227,7 +227,7 @@ export default function TikTokAdsForDentistsPage() {
                   key={item.title}
                   className="-mb-px -mr-px flex flex-col gap-4 border-b border-r border-white/[0.07] p-6 sm:p-8"
                 >
-                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-foreground/25 tabular-nums">
+                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-subtle">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-heading text-foreground">{item.title}</h3>
@@ -245,10 +245,10 @@ export default function TikTokAdsForDentistsPage() {
                 id="tt-get-title"
                 eyebrow="What you get"
                 title="what you get."
-                description="everything needed to run tiktok ads without wasting spend: creative direction, landing page alignment, and clear reporting."
+                description="Everything needed to run TikTok ads without wasting spend: creative direction, landing page alignment, and clear reporting."
               />
               <p className="text-[15px] leading-7 text-muted-foreground">
-                want a broader overview of our multi-channel ads system? see{" "}
+                Want a broader overview of our multi-channel ads system? See{" "}
                 <TextLink href="/ads">paid ads management</TextLink>.
               </p>
             </Reveal>
@@ -275,8 +275,8 @@ export default function TikTokAdsForDentistsPage() {
             <SectionHeader
               id="tt-setup-title"
               eyebrow="Setup"
-              title="how we set up tiktok ads, without guesswork."
-              description="start lean, learn fast, and scale only when the numbers prove it."
+              title="how we set up TikTok ads, without guesswork."
+              description="Start lean, learn fast, and scale only when the numbers prove it."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
@@ -290,7 +290,7 @@ export default function TikTokAdsForDentistsPage() {
               id="tt-frameworks-title"
               eyebrow="Creative frameworks"
               title="creative frameworks dentists can use."
-              description="four repeatable patterns that work because they reduce fear and make the next step obvious."
+              description="Four repeatable patterns that work because they reduce fear and make the next step obvious."
             />
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {creativeFrameworks.map((item, index) => (
@@ -312,7 +312,7 @@ export default function TikTokAdsForDentistsPage() {
               ))}
             </div>
             <p className="mt-8 text-[15px] text-muted-foreground">
-              need better on-site trust signals for these videos to convert? start with{" "}
+              Need better on-site trust signals for these videos to convert? Start with{" "}
               <TextLink href="/dental-website">modern dental websites</TextLink>.
             </p>
           </div>
@@ -325,7 +325,7 @@ export default function TikTokAdsForDentistsPage() {
                 id="tt-proof-title"
                 eyebrow="Proof"
                 title="dental case studies."
-                description="real dental teams. real systems. websites, content, and marketing that compound."
+                description="Real dental teams. Real systems. Websites, content, and marketing that compound."
               />
               <ArrowLink href={secondaryCta.href} className="shrink-0">
                 {secondaryCta.label}
@@ -338,8 +338,8 @@ export default function TikTokAdsForDentistsPage() {
         ) : null}
 
         <FAQSection
-          title="tiktok ads questions."
-          subtitle="what most dentists ask before running tiktok ads."
+          title="TikTok ads questions."
+          subtitle="What most dentists ask before running TikTok ads."
           items={faqItems}
         />
 

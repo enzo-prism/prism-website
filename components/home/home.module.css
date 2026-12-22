@@ -285,7 +285,7 @@
   font-stretch: var(--display-width);
   line-height: 0.95;
   letter-spacing: -0.055em;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .statProof {

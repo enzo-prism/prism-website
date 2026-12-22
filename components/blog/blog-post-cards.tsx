@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { BlogCover } from '@/components/blog/blog-cover'
 import {
@@ -90,7 +90,7 @@ export function BlogGridCard({
           className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[13px] font-medium text-subtle transition-colors group-hover/post:text-foreground"
         >
           Read the post
-          <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover/post:-translate-y-px group-hover/post:translate-x-px" />
+          <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/post:translate-x-px" />
         </span>
       </div>
     </article>

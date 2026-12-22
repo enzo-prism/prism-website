@@ -149,7 +149,9 @@ export default function SiteRebuildDynamicSteps() {
                     </span>
                   </li>
                   <li className="md:flex md:items-start md:gap-2">
-                    <span className="font-medium text-foreground">-E</span>
+                    <span className="mr-1.5 shrink-0 font-mono font-medium text-foreground md:mr-0 md:w-12">
+                      -E
+                    </span>
                     <span className="md:leading-snug">
                       → adds{' '}
                       <code className="rounded-md border border-white/[0.08] bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">

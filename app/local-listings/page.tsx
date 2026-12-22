@@ -17,7 +17,7 @@ import SimpleBlogPostCard from '@/components/simple-blog-post-card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowRight, ArrowUpRight, MapPin, Store } from 'lucide-react'
+import { ArrowRight, MapPin, Store } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FREE_AUDIT_CTA_TEXT } from '@/lib/constants'
@@ -45,30 +45,30 @@ const whatYouGet = [
   {
     title: 'The right details in the right places',
     description:
-      'name, address, phone, website, hours, service area, and categories aligned across platforms.',
+      'Name, address, phone, website, hours, service area, and categories aligned across platforms.',
   },
   {
     title: 'Make it easy to call or visit',
     description:
-      'offers, services, photos, faqs, and action buttons built to drive calls, directions, and bookings.',
+      'Offers, services, photos, FAQs, and action buttons built to drive calls, directions, and bookings.',
   },
   {
     title: 'Services people can understand',
     description:
-      'category tuning, service lists, attributes, and content that improve local relevance.',
+      'Category tuning, service lists, attributes, and content that improve local relevance.',
   },
   {
     title: 'reviews that build trust',
-    description: 'a clear process for requesting honest feedback and reviewing responses.',
+    description: 'A clear process for requesting honest feedback and reviewing responses.',
   },
   {
     title: 'spam cleanup and duplicate removal',
-    description: 'we identify duplicates and submit corrections through each platform.',
+    description: 'We identify duplicates and submit corrections through each platform.',
   },
   {
     title: 'transparent results',
     description:
-      'track calls, messages, directions, and website clicks in plain english.',
+      'Track calls, messages, directions, and website clicks in plain English.',
   },
 ]
 
@@ -86,6 +86,7 @@ const platforms: readonly Platform[] = [
   {
     name: 'Yelp',
     why: 'High-intent local shoppers comparing options.',
+    logoBrands: ['yelp'],
   },
   {
     name: 'Bing Places',
@@ -107,48 +108,48 @@ const rankingLevers = [
   {
     title: 'relevance',
     description:
-      'correct categories, services, and keywords so you match the right searches.',
+      'Correct categories, services, and keywords so you match the right searches.',
   },
   {
     title: 'prominence',
     description:
-      'reviews, photos, and consistent data that build authority over time.',
+      'Reviews, photos, and consistent data that build authority over time.',
   },
   {
     title: 'accurate location details',
     description:
-      'real addresses and service areas, so customers know where you work.',
+      'Real addresses and service areas, so customers know where you work.',
   },
   {
     title: 'engagement',
     description:
-      'posts, q&a, and offers that drive clicks, calls, and bookings.',
+      'Posts, Q&A, and offers that drive clicks, calls, and bookings.',
   },
 ]
 
 const processSteps = [
   {
     step: 'Audit and Plan',
-    description: 'review the listings in your plan, find gaps, and set priorities.',
+    description: 'Review the listings in your plan, find gaps, and set priorities.',
   },
   {
     step: 'Fix and Claim',
-    description: 'claim eligible profiles, request duplicate removal, and submit corrections.',
+    description: 'Claim eligible profiles, request duplicate removal, and submit corrections.',
   },
   {
     step: 'Build to Convert',
     description:
-      'categories, services, photos, faqs, offers, and ctas that turn views into action.',
+      'Categories, services, photos, FAQs, offers, and CTAs that turn views into action.',
   },
   {
     step: 'Review Engine',
     description:
-      'simple requests for honest customer feedback, with responses reviewed before posting.',
+      'Simple requests for honest customer feedback, with responses reviewed before posting.',
   },
   {
     step: 'Maintain and Improve',
     description:
-      'checks and updates at the agreed cadence, including seasonal hours and service changes.',
+      'Checks and updates at the agreed cadence, including seasonal hours and service changes.',
   },
 ]
 
@@ -208,31 +209,31 @@ const audienceSegments = [
   {
     name: 'Dental & medical teams',
     description:
-      'clear practice details, treatment information, and appointment links that help patients decide where to seek care.',
+      'Clear practice details, treatment information, and appointment links that help patients decide where to seek care.',
     href: '/dental-practice-seo-expert',
   },
   {
     name: 'Local shop owners',
     description:
-      'menu, product, and offer updates synced across google, yelp, and apple to turn searches into visits.',
+      'Menu, product, and offer updates synced across Google, Yelp, and Apple to turn searches into visits.',
     href: '/why-local-shop-owners-love-prism',
   },
   {
     name: 'Consulting & professional services',
     description:
-      'thoughtfully managed profiles that reinforce credibility and capture high-intent calls.',
+      'Thoughtfully managed profiles that reinforce credibility and capture high-intent calls.',
     href: '/why-consulting-companies-love-prism',
   },
   {
     name: 'Online community founders',
     description:
-      'event, meetup, and program listings that keep members engaged and invite new ones in.',
+      'Event, meetup, and program listings that keep members engaged and invite new ones in.',
     href: '/why-online-community-founders-love-prism',
   },
   {
     name: 'Nonprofits & education',
     description:
-      'accurate info, volunteer spotlights, and donation ctas that grow awareness in every neighborhood.',
+      'Accurate info, volunteer spotlights, and donation CTAs that grow awareness in every neighborhood.',
     href: '/why-nonprofits-love-prism',
   },
 ]
@@ -317,7 +318,7 @@ export default async function LocalListingsPage() {
             <>
               Need the full plan beyond listings? Work with Prism as your{' '}
               <Link href="/local-seo-agency" className={inlineLink}>
-                local seo agency
+                local SEO agency
               </Link>
               .
             </>
@@ -371,7 +372,7 @@ export default async function LocalListingsPage() {
                         </span>
                       ))
                     ) : (
-                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
+                      <span className="grid shrink-0 place-items-start text-foreground">
                         <MapPin className="size-[18px] text-foreground" aria-hidden="true" />
                       </span>
                     )}
@@ -446,7 +447,7 @@ export default async function LocalListingsPage() {
                 <p className="mt-5 text-sm text-muted-foreground">
                   Dental practice? Read{' '}
                   <Link href="/blog/dental-practice-rank-higher-google-search" className={inlineLink}>
-                    dental practice rank higher in google search
+                    dental practice rank higher in Google search
                   </Link>
                   .
                 </p>
@@ -479,7 +480,7 @@ export default async function LocalListingsPage() {
                             <span className="block text-base font-semibold text-foreground">{segment.name}</span>
                             <span className="mt-1 block text-sm text-muted-foreground">{segment.description}</span>
                           </span>
-                          <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-subtle" />
+                          <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-subtle" />
                         </Link>
                       </li>
                     ))}
@@ -496,14 +497,14 @@ export default async function LocalListingsPage() {
                   </Card>
                   <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <Badge variant="outline">referral program</Badge>
+                      <Badge variant="outline">Referral program</Badge>
                       <p className="mt-2 text-sm text-muted-foreground">
                         Refer a business struggling with listings and earn $100 when they join.
                       </p>
                     </div>
                     <Button asChild variant="outline" size="sm" className="shrink-0">
                       <Link href="/refer">
-                        refer a business
+                        Refer a business
                         <ArrowRight aria-hidden="true" />
                       </Link>
                     </Button>
@@ -525,7 +526,7 @@ export default async function LocalListingsPage() {
               />
               <Button asChild variant="outline" size="lg" className="shrink-0">
                 <Link href="/blog">
-                  browse all articles
+                  Browse all articles
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
@@ -551,7 +552,7 @@ export default async function LocalListingsPage() {
         ) : null}
 
         <FAQSection
-          title="local listings faq."
+          title="local listings FAQ."
           subtitle="Quick answers so you know exactly how we manage and grow every profile."
           items={faqItems}
         />
@@ -578,7 +579,7 @@ export default async function LocalListingsPage() {
       <ServiceSchema
         serviceId="local-listings-service"
         name="Local listing optimization"
-        description="listings, review flows, and reporting that keep brick-and-mortar teams visible everywhere patients search."
+        description="Listings, review flows, and reporting that keep brick-and-mortar teams visible everywhere patients search."
         serviceType="Local SEO"
         areaServed="United States"
         offerDetails={{
