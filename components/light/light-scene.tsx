@@ -5,13 +5,16 @@ import { useEffect, useRef } from 'react'
 import {
   LIGHT_VIEWS,
   lightFrameSrc,
+  lightFrameWidth,
   type LightTime,
   type LightView,
 } from '@/components/light/light-frames'
 import { LIGHT_EVENT } from '@/lib/light'
 
 /** Decoded frames kept in memory around the current one. */
-const WINDOW = 5
+const WINDOW = 4
+/** Decodes running at once, so a fast sweep never queues stale frames. */
+const MAX_DECODES = 4
 const TALL_QUERY = '(max-width: 767px)'
 
 type NavigatorWithConnection = Navigator & {
@@ -55,6 +58,8 @@ export function LightScene() {
     let generation = 0
     let view: LightView = tallQuery.matches ? 'tall' : 'wide'
     let time: LightTime = 'day'
+    // Published frame size in use, chosen from the pixels on this screen.
+    let frameWidth = 0
     let blobs = new Map<number, Blob>()
     let bitmaps = new Map<number, ImageBitmap>()
     let decoding = new Set<number>()
@@ -87,6 +92,7 @@ export function LightScene() {
     const decode = (index: number) => {
       const blob = blobs.get(index)
       if (!blob || bitmaps.has(index) || decoding.has(index)) return
+      if (decoding.size >= MAX_DECODES) return
       decoding.add(index)
       const mine = generation
       createImageBitmap(blob)
@@ -96,17 +102,53 @@ export function LightScene() {
           bitmaps.set(index, bitmap)
           wake()
         })
-        .catch(() => decoding.delete(index))
+        .catch(() => {
+          // Unreadable here: drop it, so the nearest good frame is used.
+          decoding.delete(index)
+          if (mine === generation) blobs.delete(index)
+        })
+    }
+
+    const nearestBitmap = (exact: number) => {
+      let best = -1
+      bitmaps.forEach((_, index) => {
+        if (best < 0 || Math.abs(index - exact) < Math.abs(best - exact)) {
+          best = index
+        }
+      })
+      return best
+    }
+
+    /** The frame size this screen needs, following the still's cover fit. */
+    const neededWidth = () => {
+      const ratio = window.devicePixelRatio || 1
+      const aspect = view === 'wide' ? 1.6 : 0.6
+      return lightFrameWidth(
+        view,
+        Math.max(host.clientWidth, host.clientHeight * aspect) * ratio,
+      )
     }
 
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.75)
+      // One canvas pixel per screen pixel, so the browser never enlarges the
+      // canvas. Only a screen denser than the largest frame gets fewer.
+      const cover = Math.max(
+        host.clientWidth,
+        host.clientHeight * (view === 'wide' ? 1.6 : 0.6),
+      )
+      const widths = LIGHT_VIEWS[view].frameWidths
+      const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        Math.max(1, widths[widths.length - 1] / Math.max(1, cover)),
+      )
       const width = Math.round(host.clientWidth * ratio)
       const height = Math.round(host.clientHeight * ratio)
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width
         canvas.height = height
       }
+      // A bigger window or a denser screen may need the larger frames.
+      if (frameWidth && neededWidth() > frameWidth) void load()
       wake()
     }
 
@@ -120,6 +162,7 @@ export function LightScene() {
       const height = bitmap.height * scale
       const anchorX = view === 'wide' ? 0.72 : 0.5
       const anchorY = view === 'wide' ? 0.42 : 1
+      context.imageSmoothingQuality = 'high'
       context.globalAlpha = alpha
       context.drawImage(
         bitmap,
@@ -132,7 +175,9 @@ export function LightScene() {
 
     const draw = () => {
       const { count } = LIGHT_VIEWS[view]
-      const exact = position * (count - 1)
+      const raw = position * (count - 1)
+      // Whole frames survive the floating point division above.
+      const exact = Math.abs(raw - Math.round(raw)) < 0.001 ? Math.round(raw) : raw
       const low = nearestBlob(Math.floor(exact))
       const high = nearestBlob(Math.min(count - 1, Math.floor(exact) + 1))
       if (low < 0) return false
@@ -150,7 +195,12 @@ export function LightScene() {
       })
       const a = bitmaps.get(low)
       const b = bitmaps.get(high)
-      if (!a && !b) return false
+      if (!a && !b) {
+        // Decoding is behind the sun: hold the closest frame that is ready.
+        const near = bitmaps.get(nearestBitmap(exact))
+        if (near) paint(near, 1)
+        return Boolean(near)
+      }
       paint((a ?? b) as ImageBitmap, 1)
       if (a && b && high !== low) {
         paint(b, Math.min(1, Math.max(0, (exact - low) / (high - low))))
@@ -184,7 +234,14 @@ export function LightScene() {
         canvas.dataset.ready = 'true'
       }
       if (sweepStart || Math.abs(target - position) > 0.0006) wake()
-      else previous = 0
+      else {
+        // Settle exactly on the frame, not a hair into the next one.
+        if (position !== target) {
+          position = target
+          draw()
+        }
+        previous = 0
+      }
     }
 
     function wake() {
@@ -195,6 +252,8 @@ export function LightScene() {
       generation += 1
       const mine = generation
       clearFrames()
+      frameWidth = neededWidth()
+      const width = frameWidth
       ready = false
       delete canvas.dataset.ready
       const { count, still } = LIGHT_VIEWS[view]
@@ -205,7 +264,7 @@ export function LightScene() {
         while (queue.length && !disposed && mine === generation) {
           const index = queue.shift() as number
           try {
-            const response = await fetch(lightFrameSrc(time, view, index))
+            const response = await fetch(lightFrameSrc(time, view, width, index))
             if (!response.ok) continue
             const blob = await response.blob()
             if (disposed || mine !== generation) return
@@ -235,15 +294,29 @@ export function LightScene() {
       const next: LightView = tallQuery.matches ? 'tall' : 'wide'
       if (next === view) return
       view = next
+      // The two sequences differ in length, so start again from a whole frame.
+      sweepStart = 0
+      target = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
+      // The tall scene follows the page, which may already be scrolled.
+      onScroll()
+      position = target
+      frameWidth = 0
       resize()
       void load()
+    }
+
+    // The sun always comes to rest on one traced frame. Stopping between two
+    // would leave their blend on screen, which doubles every edge.
+    const restOn = (value: number) => {
+      const last = LIGHT_VIEWS[view].count - 1
+      return Math.round(Math.min(1, Math.max(0, value)) * last) / last
     }
 
     const onPointer = (event: PointerEvent) => {
       // Some browsers leave the type blank for a mouse.
       if (event.pointerType === 'touch') return
       sweepStart = 0
-      target = Math.min(1, Math.max(0, event.clientX / window.innerWidth))
+      target = restOn(event.clientX / window.innerWidth)
       wake()
     }
     const onScroll = () => {
@@ -252,7 +325,7 @@ export function LightScene() {
       const { count, still } = LIGHT_VIEWS[view]
       const progress = Math.min(1, window.scrollY / Math.max(1, host.clientHeight))
       const rest = still / (count - 1)
-      target = rest + progress * (1 - rest)
+      target = restOn(rest + progress * (1 - rest))
       wake()
     }
 
@@ -264,6 +337,20 @@ export function LightScene() {
     observer.observe(host)
     const sizes = new ResizeObserver(resize)
     sizes.observe(host)
+    // Moving the window to a denser screen changes no CSS size.
+    let densityQuery: MediaQueryList | undefined
+    const watchDensity = () => {
+      densityQuery?.removeEventListener('change', onDensity)
+      densityQuery = window.matchMedia(
+        `(resolution: ${window.devicePixelRatio || 1}dppx)`,
+      )
+      densityQuery.addEventListener('change', onDensity)
+    }
+    function onDensity() {
+      watchDensity()
+      resize()
+    }
+    watchDensity()
 
     section.addEventListener('pointermove', onPointer as EventListener, {
       passive: true,
@@ -284,6 +371,7 @@ export function LightScene() {
       else window.clearTimeout(idle as number)
       observer.disconnect()
       sizes.disconnect()
+      densityQuery?.removeEventListener('change', onDensity)
       section.removeEventListener('pointermove', onPointer as EventListener)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener(LIGHT_EVENT, syncTime)

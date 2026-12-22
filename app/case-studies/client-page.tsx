@@ -168,9 +168,26 @@ function GalleryClosingTile() {
 }
 
 export default function CaseStudiesPage() {
+  const isFeatured = (study: (typeof galleryStudies)[number], index: number) =>
+    Boolean(getVerifiedMetric(study)) && (index === 0 || index === 3)
+  // CaseStudiesList stretches the last tile when a tab holds an odd number.
+  const regularStudies = galleryStudies.filter(
+    (study, index) => !isFeatured(study, index),
+  )
+  const rowSpanners = new Set(
+    [
+      regularStudies,
+      ...new Set(regularStudies.map(getWorkGroup)),
+    ].map((tab) => {
+      const studies = Array.isArray(tab)
+        ? tab
+        : regularStudies.filter((study) => getWorkGroup(study) === tab)
+      return studies.length % 2 === 1 ? studies[studies.length - 1].slug : ''
+    }),
+  )
   const galleryItems = galleryStudies.map((study, index) => {
     const metric = getVerifiedMetric(study)
-    const featured = Boolean(metric) && (index === 0 || index === 3)
+    const featured = isFeatured(study, index)
     return {
       slug: study.slug,
       group: getWorkGroup(study),
@@ -188,6 +205,7 @@ export default function CaseStudiesPage() {
           hasExplainerVideo={Boolean(study.explainerVideo)}
           featured={featured}
           compactOnMobile
+          spansRowOnMobile={rowSpanners.has(study.slug)}
         />
       ),
     }

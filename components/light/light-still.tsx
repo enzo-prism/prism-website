@@ -1,4 +1,8 @@
-import { lightStillSrc, type LightTime } from '@/components/light/light-frames'
+import {
+  lightStillFallbackSrc,
+  lightStillSrcSet,
+  type LightTime,
+} from '@/components/light/light-frames'
 import { cn } from '@/lib/utils'
 
 type LightStillProps = {
@@ -12,10 +16,26 @@ type LightStillProps = {
 export function LightStill({ time, className, priority = false }: LightStillProps) {
   return (
     <picture>
-      <source media="(max-width: 767px)" srcSet={lightStillSrc(time, 'tall')} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- art direction needs <picture>, and the files are already sized WebP */}
+      <source
+        media="(max-width: 767px)"
+        type="image/avif"
+        srcSet={lightStillSrcSet(time, 'tall')}
+        sizes="100vw"
+      />
+      <source
+        media="(max-width: 767px)"
+        srcSet={lightStillFallbackSrc(time, 'tall')}
+      />
+      <source
+        type="image/avif"
+        srcSet={lightStillSrcSet(time, 'wide')}
+        // A 16:10 picture covering a tall window is wider than the window.
+        // (No max() here: Safari before 26.4 ignores it in sizes.)
+        sizes="(max-aspect-ratio: 8/5) 160vh, 100vw"
+      />
+      {/* A plain img: art direction needs <picture>, and the files are already sized. */}
       <img
-        src={lightStillSrc(time, 'wide')}
+        src={lightStillFallbackSrc(time, 'wide')}
         alt=""
         width={1920}
         height={1200}
