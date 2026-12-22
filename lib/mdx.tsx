@@ -118,10 +118,12 @@ export async function renderPost(slug: string, options?: RenderPostOptions) {
   }
 
   try {
-    const [{ default: rehypeSlug }, { default: remarkGfm }] = await Promise.all([
-      import("rehype-slug"),
-      import("remark-gfm"),
-    ])
+    const [{ default: rehypeSlug }, { default: remarkGfm }, { rehypeMdxJsxBlocks }] =
+      await Promise.all([
+        import("rehype-slug"),
+        import("remark-gfm"),
+        import("@/lib/rehype-mdx-jsx-blocks"),
+      ])
     // Use MDXRemote for secure rendering
     return (
       <MDXRemote 
@@ -136,7 +138,7 @@ export async function renderPost(slug: string, options?: RenderPostOptions) {
           blockJS: false,
           mdxOptions: {
             remarkPlugins: [remarkGfm],
-            rehypePlugins: [rehypeSlug],
+            rehypePlugins: [rehypeSlug, rehypeMdxJsxBlocks],
             development: process.env.NODE_ENV === 'development',
             // More forgiving JSX parsing
             jsxImportSource: 'react'

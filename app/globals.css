@@ -1596,6 +1596,25 @@ select {
   transition: none;
 }
 
+/* Any section a link can point at stops below the sticky header, not under
+   it. `scroll-mt-*` on an element still wins. */
+@layer base {
+  :where(main [id]) {
+    scroll-margin-block-start: var(--prism-header-height, 64px);
+  }
+}
+
+/* A bigger touch area for a standalone text link, without moving anything. */
+@utility tap-area {
+  position: relative;
+
+  &::after {
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+    content: '';
+  }
+}
+
 main :focus-visible {
   scroll-margin-block-start: calc(var(--prism-header-height, 64px) + 1rem);
 }

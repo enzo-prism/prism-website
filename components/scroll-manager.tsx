@@ -25,33 +25,18 @@ export default function ScrollManager() {
       })
     }
 
-    // Optimize for different screen sizes
+    // Never set `scroll-behavior: smooth` on the page: route changes and the
+    // back button scroll the same element, so on phones every tapped link
+    // opened far down the next page and slid to its place.
     const mediaQuery = window.matchMedia("(max-width: 768px)")
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const handleMobileChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        // Mobile optimizations
-        document.body.classList.add("mobile-optimized")
-        // Only apply smooth scroll on mobile, never for reduced-motion users
-        // and not on desktop Safari
-        if (!isSafariDesktop && !prefersReducedMotion.matches) {
-          document.documentElement.style.setProperty("scroll-behavior", "smooth")
-        }
-      } else {
-        // Desktop optimizations
-        document.body.classList.remove("mobile-optimized")
-        document.documentElement.style.removeProperty("scroll-behavior")
-        document.documentElement.classList.remove("scroll-smooth")
-        document.body.style.removeProperty("scroll-behavior")
-      }
+    const markMobile = () => {
+      document.body.classList.toggle("mobile-optimized", mediaQuery.matches)
     }
+    mediaQuery.addEventListener("change", markMobile)
+    markMobile()
 
-    mediaQuery.addListener(handleMobileChange)
-    handleMobileChange(mediaQuery as any) // Initial check
-
-    // Cleanup
     return () => {
-      mediaQuery.removeListener(handleMobileChange)
+      mediaQuery.removeEventListener("change", markMobile)
     }
   }, [])
 

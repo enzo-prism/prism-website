@@ -161,7 +161,7 @@ export default function AIAgentsPage() {
             Already using OpenAI tools? Explore{' '}
             <Link
               href="/openai"
-              className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="tap-area inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               OpenAI growth systems
               <ArrowRight aria-hidden="true" className="size-3.5" />

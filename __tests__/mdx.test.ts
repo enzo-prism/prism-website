@@ -8,6 +8,11 @@ jest.mock('remark-gfm', () => ({
   default: () => (tree: unknown) => tree,
 }), { virtual: true })
 
+// Its dependencies are ES modules only; rehype-mdx-jsx-blocks.test.ts covers it.
+jest.mock('@/lib/rehype-mdx-jsx-blocks', () => ({
+  rehypeMdxJsxBlocks: () => (tree: unknown) => tree,
+}))
+
 import BlogPostPage, { generateMetadata } from '../app/blog/[slug]/page'
 import { renderPost } from '../lib/mdx'
 import { getAllPosts, getPost } from '../lib/mdx-data'

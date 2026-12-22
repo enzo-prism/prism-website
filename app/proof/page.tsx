@@ -194,7 +194,7 @@ export default function ProofPage() {
           description="Turn one short patient story into case studies, clips, schema, and search proof."
           location="proof hero"
           ctaHref={WAITLIST_CTA.href}
-          secondary={{ label: 'See sample assets', href: '/case-studies', trackingLabel: 'see sample assets' }}
+          secondary={{ label: 'See the case studies', href: '/case-studies', trackingLabel: 'see the case studies' }}
         >
           <div className="mx-auto max-w-5xl">
             <Card className="relative overflow-hidden p-5 text-left sm:p-8">
@@ -414,7 +414,7 @@ export default function ProofPage() {
         <FinalCta
           location="proof final cta"
           title="turn patient moments into momentum."
-          secondary={{ label: 'See sample assets', href: '/case-studies' }}
+          secondary={{ label: 'See the case studies', href: '/case-studies' }}
         />
       </main>
       <Footer />

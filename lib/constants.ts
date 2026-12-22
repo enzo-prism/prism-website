@@ -155,5 +155,3 @@ export const NAV_MENU_SERVICE_ITEMS: NavServiceItem[] = [
   ...NAV_SERVICE_ITEMS.filter((item) => item.icon !== 'aeo'),
 ]
 
-/** @deprecated Contact lives in the footer. Kept for any leftover imports. */
-export const CONTACT_NAV_ITEM: NavItem = { label: 'contact', href: '/contact' }

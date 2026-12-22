@@ -61,7 +61,7 @@ Use overrides sparingly. The default workflow is:
 - Only add `seoTitle` or `seoDescription` when the rendered snippet is weak, duplicated, clipped, or misses the real search intent.
 - Keep overrides aligned with the visible article promise; avoid writing search snippets that oversell or materially diverge from the post itself.
 
-Headings (H2/H3) are assigned stable anchor IDs during MDX rendering (`rehype-slug`), and `lib/mdx-toc.ts` parses the MDX source to build the table of contents.
+Headings (H2/H3) are assigned stable anchor IDs during MDX rendering (`rehype-slug`), and `lib/mdx-toc.ts` parses the MDX source to build the table of contents. Headings written as JSX (`<h2 className="…">`) get matching IDs from `lib/rehype-mdx-jsx-blocks.ts`, which also unwraps paragraphs nested inside JSX paragraphs and headings. That nesting is invalid HTML and broke hydration for the whole article.
 
 ---
 
@@ -124,57 +124,19 @@ Outbound link behavior is enforced in `components/mdx-components.tsx` so all Mar
 
 ## Outbound link enrichment for blog posts
 
-To add outbound references without editing each `.mdx` file, outbound-link injection now runs in the blog rendering pipeline:
+Product and company names in a post link to that product's own site without editing each `.mdx` file:
 
-- `lib/blog-inline-link-rules.ts` defines resolver data:
-  - `OutboundLinkRule`
-  - `BlogOutboundLinkProfile`
-  - `getOutboundLinkRulesForPost({ slug, category, title, content })`
-- `lib/blog-inline-link-injector.ts` performs safe text-only injection with:
-  - protection for code blocks, inline code, existing markdown links, and inline HTML
-  - boundary-aware phrase matching
-  - max-link caps (default 6)
-  - candidate scoring across the full line, with context-aware disambiguation for short terms
-  - dedupe by paragraph anchor and overlap avoidance
-- `app/blog/[slug]/page.tsx` resolves a profile for each post and injects links into the MDX string before passing it into `renderPost(...)`.
-- `components/blog-post-layout.tsx` receives the rendered post and keeps section logic unchanged.
+- `lib/blog-inline-link-rules.ts` holds the rules. `getOutboundLinkRulesForPost({ slug })` returns the post's own rules (`SLUG_RULES`) followed by `NAMED_DESTINATION_RULES`.
+- `lib/blog-inline-link-injector.ts` adds the links to the MDX string. It leaves code, existing links, bare URLs, HTML tags, and headings alone, matches whole words only, links each name once, and stops at six links per post.
+- `app/blog/[slug]/page.tsx` runs it before `renderPost(...)`.
 
-Resolver behavior:
-1. Slug-level overrides
-2. Category-level defaults
-3. Global defaults
+**The words a reader taps must name the place they land.** Until 2026-12-22, everyday words such as "business", "lead", and "design" linked to generic articles, which sent readers off the post for no reason. Do not add topic words, categories, or "related" variants. `__tests__/blog-inline-links.test.ts` guards this.
 
-Injected links use:
-- `target="_blank"`
-- `rel="noopener noreferrer"`
-- `className="blog-inline-link"` for styling
+Injected links open in a new tab and use `className="blog-inline-link"`.
 
-A link-quality validation script is available:
+`pnpm validate:blog-links` checks every post for duplicate phrases, unbalanced markup, and outside URLs that do not answer. It needs network access.
 
-- `pnpm validate:blog-links` runs `scripts/validate-blog-links.ts`
-- checks link counts per post
-- checks for duplicate injected phrases and unbalanced anchor markup
-- checks resolver URLs for HTTP status
-
-## Autolink scoring and disambiguation
-
-The ranking model in `lib/blog-inline-link-injector.ts` can be tuned by editing these values:
-
-- `SHORT_TERM_CONTEXT_WINDOW` (`lib/blog-inline-link-injector.ts`): context window around a short match used for keyword hint checks.
-- `DEFAULT_MIN_SCORE`: global floor below which candidate links are skipped.
-- `SHORT_TERM_CONTEXT_HINTS`: per-phrase context tokens that help prevent false positives for ambiguous short terms.
-
-Current short-term context gating is enabled for `ai` (including `gpt`, `claude`, `chatgpt`, `agent`, etc.) so generic "AI"/"Agents"-style matches only score high when surrounding copy indicates AI tooling context.
-
-For rule-level disambiguation, use precise variants in `lib/blog-inline-link-rules.ts` and avoid extremely broad variants (for example, the generic `agents` variant was replaced with `AI agents` to reduce accidental matches).
-
-When adjusting precision:
-
-1. Start by reducing broad variants in `AI_RULES` and similar pools.
-2. Then tighten `DEFAULT_MIN_SCORE` and/or expand `SHORT_TERM_CONTEXT_HINTS`.
-3. Keep `validate:blog-links` passing after rule edits to avoid silent coverage/regression issues.
-
-This keeps editorial copy untouched while making outbound references consistent across all posts.
+Links to Prism's own pages are written as paths (`/aeo`), and `toSiteHref` in `components/mdx-components.tsx` turns any full design-prism.com URL into one, so readers stay in the same tab.
 
 ---
 

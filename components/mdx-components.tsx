@@ -56,6 +56,12 @@ const CTAButton = ({
   )
 }
 
+/** Posts often link Prism by its full address: keep those in this tab. */
+export const toSiteHref = (href: string) => {
+  const own = /^https?:\/\/(?:www\.)?design-prism\.com(?=[/?#]|$)/i
+  return own.test(href) ? href.replace(own, "") || "/" : href
+}
+
 const isExternalUrl = (href?: string) => /^https?:\/\//i.test(href ?? "")
 
 const toPlainText = (node: ReactNode): string => {
@@ -76,12 +82,13 @@ const toPlainText = (node: ReactNode): string => {
 }
 
 const MDXAnchor = ({
-  href = "",
+  href: rawHref = "",
   children,
   target,
   rel,
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement>) => {
+  const href = toSiteHref(rawHref)
   const external = isExternalUrl(href)
   const explicitAriaLabel = (props as { "aria-label"?: string })["aria-label"]
   const computedLabel =

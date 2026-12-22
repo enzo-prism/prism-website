@@ -100,7 +100,7 @@ const HERO_BRANDS = [
 ] as const
 
 const linkClassName =
-  'inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'tap-area inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 export default function GooglePage() {
   return (

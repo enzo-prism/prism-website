@@ -420,7 +420,7 @@ export default function WebsiteDesignPage() {
             />
             <Link
               href="/blog/website-traffic-no-inquiries"
-              className="mt-4 inline-block text-sm text-foreground underline underline-offset-4"
+              className="tap-area mt-4 inline-block text-sm text-foreground underline underline-offset-4"
             >
               Getting traffic but no inquiries? Check the path.
             </Link>

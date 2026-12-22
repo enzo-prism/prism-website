@@ -7,8 +7,8 @@
  * Facts come from YouTube itself (oEmbed title and channel, the watch page's
  * publish date), checked 2026-11-18. Third-party videos keep their real
  * channel as creator; only the design prism channel is credited to Prism.
- * `Mst4hreQYl0` (generate-thousands-leads-without-more-ads) is left out: the
- * watch page asks for a sign-in, so its title and date could not be checked.
+ * `Mst4hreQYl0` (generate-thousands-leads-without-more-ads) is left out: its
+ * owner blocks playback on other sites, so the post links to it instead.
  */
 
 export type BlogVideo = {

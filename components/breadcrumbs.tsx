@@ -44,7 +44,7 @@ export default function Breadcrumbs({
         <div className="inline-flex min-w-max items-center pr-1">
           <Link
             href="/"
-            className="flex min-h-10 shrink-0 items-center rounded-sm text-current opacity-85 transition-[color,opacity] hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="-mr-1.5 flex min-h-10 shrink-0 items-center rounded-sm pr-1.5 text-current opacity-85 transition-[color,opacity] hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             aria-label="home"
           >
             <Home size={15} strokeWidth={1.75} aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function Breadcrumbs({
                 ) : (
                   <Link
                     href={item.url}
-                    className="whitespace-nowrap rounded-sm text-current opacity-85 transition-[color,opacity] hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="-mx-1.5 inline-flex min-h-10 items-center whitespace-nowrap rounded-sm px-1.5 text-current opacity-85 transition-[color,opacity] hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {item.name}
                   </Link>
