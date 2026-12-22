@@ -294,6 +294,10 @@ export function LightScene() {
       const next: LightView = tallQuery.matches ? 'tall' : 'wide'
       if (next === view) return
       view = next
+      // The two sequences differ in length, so start again from a whole frame.
+      sweepStart = 0
+      target = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
+      position = target
       frameWidth = 0
       resize()
       void load()
@@ -331,6 +335,20 @@ export function LightScene() {
     observer.observe(host)
     const sizes = new ResizeObserver(resize)
     sizes.observe(host)
+    // Moving the window to a denser screen changes no CSS size.
+    let densityQuery: MediaQueryList | undefined
+    const watchDensity = () => {
+      densityQuery?.removeEventListener('change', onDensity)
+      densityQuery = window.matchMedia(
+        `(resolution: ${window.devicePixelRatio || 1}dppx)`,
+      )
+      densityQuery.addEventListener('change', onDensity)
+    }
+    function onDensity() {
+      watchDensity()
+      resize()
+    }
+    watchDensity()
 
     section.addEventListener('pointermove', onPointer as EventListener, {
       passive: true,
@@ -351,6 +369,7 @@ export function LightScene() {
       else window.clearTimeout(idle as number)
       observer.disconnect()
       sizes.disconnect()
+      densityQuery?.removeEventListener('change', onDensity)
       section.removeEventListener('pointermove', onPointer as EventListener)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener(LIGHT_EVENT, syncTime)
