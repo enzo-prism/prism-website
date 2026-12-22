@@ -207,6 +207,16 @@ const DESKTOP_RECIPES = {
     dismissSelectors: ['.header-container button:has-text("Close")'],
     settleMs: 800,
   },
+  'michael-njo-dds': {
+    dismissButtons: [/^decline$/i],
+    reducedMotion: 'reduce',
+    settleMs: 2500,
+  },
+  'we-are-saplings': {
+    // The bear slides in from the edge; reduced motion shows it in place.
+    reducedMotion: 'reduce',
+    settleMs: 9000,
+  },
   'mataria-dental-group': {
     waitForVideo: true,
     // 1s in: the lobby art wall, nav loaded, headline legible (2026-10-12).
@@ -408,6 +418,7 @@ async function captureOne(browser, entry) {
   if (!skipDesktop) {
     const desktopCtx = await browser.newContext({
       colorScheme: DESKTOP_RECIPES[entry.slug]?.colorScheme ?? 'light',
+      reducedMotion: DESKTOP_RECIPES[entry.slug]?.reducedMotion ?? 'no-preference',
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor: 2,
       userAgent:

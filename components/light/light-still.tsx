@@ -29,7 +29,8 @@ export function LightStill({ time, className, priority = false }: LightStillProp
       <source
         type="image/avif"
         srcSet={lightStillSrcSet(time, 'wide')}
-        sizes="100vw"
+        // A 16:10 picture covering a tall window is wider than the window.
+        sizes="max(100vw, 160svh)"
       />
       {/* A plain img: art direction needs <picture>, and the files are already sized. */}
       <img

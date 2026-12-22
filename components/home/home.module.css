@@ -55,6 +55,15 @@
   }
 }
 
+/* Tablets: the headline is as wide as the room, so the scene stands below it
+   instead of behind it. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero > .light {
+    top: 32%;
+    mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 82%, transparent);
+  }
+}
+
 /* Phones: the scene is a portrait picture standing on the bottom edge, and
    its top dissolves into the page behind the words. */
 @media (max-width: 767px) {
