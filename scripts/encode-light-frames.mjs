@@ -68,7 +68,8 @@ async function worker() {
     const [from, width, to, avif] = job
     const { width: native } = await sharp(from).metadata()
     if (native < width) throw new Error(`${from} is ${native}px, needs ${width}px`)
-    const image = sharp(from).resize({ width, kernel: 'lanczos3' })
+    // Blender writes an opaque alpha channel; left in, AVIF decodes it too.
+    const image = sharp(from).removeAlpha().resize({ width, kernel: 'lanczos3' })
     await (avif ? image.avif(avif) : image.webp({ quality: 90 })).toFile(to)
   }
 }
