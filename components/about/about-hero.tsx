@@ -11,22 +11,22 @@ export function AboutHero() {
   return (
     <section
       aria-labelledby="about-title"
-      className="relative isolate overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24"
+      className="relative isolate overflow-hidden pb-12 pt-8 sm:pb-28 sm:pt-20 lg:pt-24"
     >
 
-      <div className="prism-container grid items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+      <div className="prism-container grid items-center gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <div className="flex flex-col items-start">
           <h1
             id="about-title"
-            className="text-display max-w-[8ch] text-balance pb-2 [--rise-delay:80ms] max-sm:text-[3.4rem]"
+            className="text-display max-w-[8ch] text-balance pb-2 [--rise-delay:80ms] max-sm:text-[min(13.9vw,3.4rem)]"
           >
             built by Enzo Sison.
           </h1>
-          <p className="prism-rise text-lead mt-6 max-w-[32rem] text-pretty text-muted-foreground [--rise-delay:160ms]">
+          <p className="prism-rise text-lead mt-4 max-w-[32rem] sm:mt-6 text-pretty text-muted-foreground [--rise-delay:160ms]">
             Ex-Apple intern (CarPlay, Find My, AirPlay). Cal Poly engineer.
             Leading Prism while pole vaulting toward LA 2028.
           </p>
-          <div className="prism-rise mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center [--rise-delay:240ms]">
+          <div className="prism-rise mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:items-center [--rise-delay:240ms]">
             <WaitlistButton location="about hero" size="xl" />
             <ScrollToTimelineButton />
           </div>

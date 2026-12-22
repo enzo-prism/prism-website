@@ -9,7 +9,7 @@ import { GlobalSchemaGraph } from "@/components/schema-markup"
 import { BLOG_FEED_ALTERNATE } from "@/lib/seo/rules"
 import RuntimeClientShell from "@/components/runtime-client-shell"
 import SkipToContent from "@/components/skip-to-content"
-import { LIGHT_SCRIPT } from "@/lib/light"
+import { DAY_THEME_COLORS, LIGHT_SCRIPT } from "@/lib/light"
 import { LightField } from "@/components/light/light-field"
 import { LoopVisibility } from "@/components/prism/loop-visibility"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -109,7 +109,7 @@ export default function RootLayout({
         {/* Paint the floor before the stylesheets arrive, then apply the
           visitor's saved light (components/light/light-switch.tsx) before the
           first frame, so neither state ever flashes the other. */}
-        <style>{`html{background-color:#e4e7ec;color-scheme:light}html.dark{background-color:#050607;color-scheme:dark}`}</style>
+        <style>{`html{background-color:#e4e7ec;color-scheme:light}@media(max-width:767px){html:not(.dark){background-color:#f3f5f8}}html.dark{background-color:#050607;color-scheme:dark}`}</style>
         <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
         {IS_ANALYTICS_ENABLED && (
           <>
@@ -198,7 +198,15 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="format-detection" content="telephone=no" />
-        <meta name="theme-color" content="#e4e7ec" />
+        {DAY_THEME_COLORS.map(({ media, color }) => (
+          <meta
+            key={media}
+            name="theme-color"
+            media={media}
+            content={color}
+            data-day={color}
+          />
+        ))}
         {/* YouTube Embed Handler */}
         {/* YouTube embeds are now handled natively with iframe - no custom JavaScript needed */}
         {/* Preconnect to Cloudinary for faster image/video loading */}

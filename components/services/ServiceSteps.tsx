@@ -43,7 +43,7 @@ export function ServiceSteps({
 
   return (
     <Section aria-labelledby={headingId} className={className}>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+      <div className="grid gap-9 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div className="lg:sticky lg:top-[calc(var(--prism-header-height,64px)+4rem)] lg:self-start">
           <SectionHeader
             id={headingId}
@@ -68,14 +68,14 @@ export function ServiceSteps({
           {steps.map((step) => (
             <li key={step.title} className={styles.step}>
               <span aria-hidden="true" className={styles.dot} />
-              <h3 className="text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.25rem]">
+              <h3 className="text-[1.5rem] font-semibold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.25rem]">
                 {step.title}
               </h3>
-              <p className="mt-3 max-w-[44ch] text-pretty text-[17px] leading-relaxed text-muted-foreground">
+              <p className="mt-2 max-w-[44ch] sm:mt-3 text-pretty text-[17px] leading-relaxed text-muted-foreground">
                 {step.body}
               </p>
               {step.detail ? (
-                <p className="mt-3 text-[15px] text-subtle">{step.detail}</p>
+                <p className="mt-2 text-[15px] text-subtle sm:mt-3">{step.detail}</p>
               ) : null}
             </li>
           ))}

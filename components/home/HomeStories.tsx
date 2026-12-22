@@ -18,17 +18,22 @@ const SELLS_TO_LABEL: Record<HomepageStory['sellsTo'], string> = {
 }
 
 /** Each tile stands on a ground taken from the client's own site. */
-const LOOKS: Record<string, { ground: string; glow: string; film?: string }> = {
+const LOOKS: Record<
+  string,
+  { ground: string; glow: string; film?: string; phoneFilm?: string }
+> = {
   'exquisite-dentistry': { ground: '#2a2318', glow: '#b8935a' },
   'olympic-bootworks': {
     ground: '#0f2747',
     glow: '#3f7fd0',
     film: '/case-studies/olympic-bootworks-desktop.mp4',
+    phoneFilm: '/case-studies/olympic-bootworks-mobile.mp4',
   },
   'mach-1': {
     ground: '#1c1338',
     glow: '#7a5cf0',
     film: '/case-studies/mach-1/site-film-desktop.mp4',
+    phoneFilm: '/case-studies/mach-1/site-film-mobile.mp4',
   },
 }
 
@@ -103,6 +108,33 @@ function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
   )
 }
 
+/** Below md: the client's phone site, at reading size. */
+function StoryPocket({ story }: { story: HomepageStory }) {
+  const film = LOOKS[story.slug]?.phoneFilm
+  const poster = `/case-studies/${story.slug}-home-mobile.jpg`
+  const alt = `${story.company} website on a phone`
+  return (
+    <div className={styles.pocket}>
+      {film ? (
+        <SiteFilm
+          src={film}
+          poster={poster}
+          alt={alt}
+          label={`${story.company} phone site film`}
+          width={780}
+          height={1688}
+          sizes="272px"
+          // Fills the pocket: a film taller than it would never count as on
+          // screen, and touch plays it only when it is.
+          className="h-full"
+        />
+      ) : (
+        <Image src={poster} alt={alt} width={780} height={1688} sizes="272px" />
+      )}
+    </div>
+  )
+}
+
 function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
   const look = LOOKS[story.slug]
   return (
@@ -127,14 +159,14 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
             <p className={styles.impossible}>{keepCompounds(story.impossible)}</p>
           </div>
           <div className={styles.tileFoot}>
-            <p className="max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80">
+            <p className={cn(styles.now, 'max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80')}>
               {story.now}
             </p>
             <TrackedLink
               href={`/case-studies/${story.slug}`}
               label={`read the ${story.company} case study`}
               location="homepage stories"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
+              className="mt-2 inline-flex md:mt-5 min-h-11 items-center gap-2 text-base font-medium after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
             >
               Read the case study
               <span className="sr-only">: {story.company}</span>
@@ -146,6 +178,7 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
           </div>
         </div>
         <StoryMedia story={story} wide={wide} />
+        <StoryPocket story={story} />
       </div>
     </article>
   )
@@ -166,7 +199,7 @@ export default function HomeStories() {
       className="relative scroll-mt-[var(--prism-header-height,64px)] pb-16 pt-14 sm:pb-24 sm:pt-20"
     >
       <div className="prism-container">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3 md:flex-row md:gap-6 md:items-end md:justify-between">
           <SectionHeader
             id="home-stories-title"
             title={title}

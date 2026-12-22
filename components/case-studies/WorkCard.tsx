@@ -13,6 +13,8 @@ export type WorkCardProps = {
   location: string
   description?: string
   screenshotSrc?: string
+  /** The client's phone site: compact tiles show it below 640px. */
+  mobileScreenshotSrc?: string
   host?: string
   /** Verified, source-attributed metric. Only pass published values. */
   metric?: CaseStudyResultMetric
@@ -42,6 +44,7 @@ export function WorkCard({
   location,
   description,
   screenshotSrc,
+  mobileScreenshotSrc,
   metric,
   hasExplainerVideo = false,
   featured = false,
@@ -51,6 +54,8 @@ export function WorkCard({
   className,
 }: WorkCardProps) {
   const compact = compactOnMobile && !featured
+  // A tile that spans the row is wide enough for the desktop page.
+  const phoneShot = compact && !spansRowOnMobile ? mobileScreenshotSrc : undefined
   const place = [industry, location].filter(Boolean).join(', ')
 
   return (
@@ -62,7 +67,21 @@ export function WorkCard({
         className,
       )}
     >
-      <div className={styles.window} data-featured={featured}>
+      <div
+        className={styles.window}
+        data-featured={featured}
+        data-phone={phoneShot ? '' : undefined}
+      >
+        {phoneShot ? (
+          <Image
+            src={phoneShot}
+            alt={`${client} website on a phone, built by Prism`}
+            width={780}
+            height={1688}
+            sizes="46vw"
+            className={cn(styles.shot, styles.phoneShot)}
+          />
+        ) : null}
         {screenshotSrc ? (
           <Image
             src={screenshotSrc}
@@ -133,7 +152,12 @@ export function WorkCard({
               {metric.label}
             </p>
             {metric.sourceName ? (
-              <p className="mt-1.5 text-[13px] leading-snug text-subtle">
+              <p
+                className={cn(
+                  'mt-1.5 text-[13px] leading-snug text-subtle',
+                  compact && 'max-sm:hidden',
+                )}
+              >
                 {[metric.sourceName, metric.dateRange].filter(Boolean).join(', ')}
               </p>
             ) : null}

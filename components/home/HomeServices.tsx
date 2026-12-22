@@ -7,19 +7,23 @@ import { SERVICE_STAGES } from '@/components/home/service-stage'
 import { PrismIcon } from '@/components/light/icons'
 import { Section, SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
-import { PRISM_SERVICES, PRISM_SERVICE_BANDS } from '@/lib/services'
+import {
+  PRISM_SERVICES,
+  PRISM_SERVICE_BANDS,
+  PRISM_SERVICE_GROUNDS,
+} from '@/lib/services'
 
 const LOCATION = 'homepage services'
 
 /**
  * The four services as four big names. On desktop they share one stage and
- * the picture follows the pointer or the keyboard; on phones each name
- * carries its own picture.
+ * the picture follows the pointer or the keyboard; on phones each one is a
+ * card in its own room, in one swipe row.
  */
 export default function HomeServices() {
   return (
     <Section id="services" aria-labelledby="home-services-title">
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-3 sm:gap-5 md:flex-row md:items-end md:justify-between">
         <SectionHeader
           id="home-services-title"
           title={HOMEPAGE_SERVICES.title}
@@ -53,7 +57,10 @@ export default function HomeServices() {
                 data-icon-host=""
                 data-service-band={service.id}
                 style={
-                  { '--band': PRISM_SERVICE_BANDS[service.id] } as CSSProperties
+                  {
+                    '--band': PRISM_SERVICE_BANDS[service.id],
+                    '--ground': PRISM_SERVICE_GROUNDS[service.id],
+                  } as CSSProperties
                 }
                 className={styles.row}
               >

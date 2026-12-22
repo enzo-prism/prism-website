@@ -44,7 +44,7 @@ export const SpotlightCard = forwardRef<HTMLDivElement, SpotlightCardProps>(
         data-slot="card"
         onPointerMove={handlePointerMove}
         className={cn(
-          'prism-spotlight overflow-hidden rounded-2xl bg-card text-card-foreground shadow-[var(--edge-light)] transition-colors duration-300 ',
+          'prism-spotlight overflow-hidden rounded-2xl bg-card text-card-foreground shadow-[var(--edge-light)] max-md:shadow-[var(--edge-light),var(--shadow-rest)] transition-colors duration-300 ',
           beam && 'prism-beam',
           className,
         )}

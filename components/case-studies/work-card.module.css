@@ -35,6 +35,25 @@
   font-weight: 500;
 }
 
+.phoneShot {
+  display: none;
+}
+
+/* Half-width tiles on phones: the client's phone site, tall enough to read. */
+@media (max-width: 639px) {
+  .window[data-phone] {
+    aspect-ratio: 4 / 5;
+  }
+
+  .window[data-phone] > .shot {
+    display: none;
+  }
+
+  .window[data-phone] > .phoneShot {
+    display: block;
+  }
+}
+
 @media (min-width: 768px) {
   .window[data-featured='true'] {
     aspect-ratio: 2.35 / 1;

@@ -49,7 +49,7 @@ export default function CaseStudyIndex() {
         ))}
       </nav>
 
-      <div className="mt-10 flex flex-col gap-12">
+      <div className="mt-8 flex flex-col gap-9 sm:mt-10 sm:gap-12">
         {groups.map((group) => (
           <div key={group.key}>
             <h3
@@ -62,7 +62,7 @@ export default function CaseStudyIndex() {
                 (no sideways scroll, nothing clipped); md+ is a plain table.
                 Explicit roles keep the table semantics when the display
                 changes. */}
-            <div className="mt-4 rounded-2xl border border-white/[0.08] md:overflow-x-auto">
+            <div className="mt-4 rounded-2xl border border-white/[0.08] max-md:bg-card md:overflow-x-auto">
               <table
                 role="table"
                 className="block w-full text-left text-[14px] leading-6 md:table md:min-w-[44rem]"
@@ -119,7 +119,7 @@ export default function CaseStudyIndex() {
                         data-industry={study.industry}
                         data-location={study.location}
                         className={
-                          'relative grid gap-1 px-4 py-4 align-top md:table-row md:p-0 ' +
+                          'relative flex flex-wrap gap-x-1.5 gap-y-0.5 px-4 py-3.5 align-top md:table-row md:p-0 ' +
                           (index > 0
                             ? 'border-t border-white/[0.06]'
                             : 'md:border-t md:border-white/[0.06]')
@@ -128,7 +128,7 @@ export default function CaseStudyIndex() {
                         <th
                           role="rowheader"
                           scope="row"
-                          className="block text-[16px] font-medium text-foreground md:table-cell md:px-4 md:py-3 md:text-[14px]"
+                          className="block w-full text-[16px] font-medium text-foreground md:table-cell md:w-auto md:px-4 md:py-3 md:text-[14px]"
                         >
                           <Link
                             href={`/case-studies/${study.slug}`}
@@ -145,7 +145,7 @@ export default function CaseStudyIndex() {
                         </td>
                         <td
                           role="cell"
-                          className="block text-subtle md:table-cell md:px-4 md:py-3 md:text-muted-foreground"
+                          className="block text-subtle max-md:before:mr-1.5 max-md:before:content-['·'] md:table-cell md:px-4 md:py-3 md:text-muted-foreground"
                         >
                           {study.location}
                         </td>
@@ -160,7 +160,7 @@ export default function CaseStudyIndex() {
                           className={
                             'block md:table-cell md:px-4 md:py-3 md:text-muted-foreground ' +
                             (results.length > 0
-                              ? 'mt-1 text-foreground/85 md:mt-0'
+                              ? 'w-full text-foreground/85 md:w-auto'
                               : 'max-md:hidden')
                           }
                         >

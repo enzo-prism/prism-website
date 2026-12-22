@@ -6,6 +6,7 @@ import {
   type LoveClientNote,
 } from '@/components/home/love/love-wall'
 import { PrismIcon } from '@/components/light/icons'
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
@@ -28,7 +29,7 @@ export default function HomeLove() {
   return (
     <Section id="love" aria-labelledby="home-love-title">
       <div className={styles.love}>
-        <div className="flex flex-col items-start justify-between gap-8">
+        <div className="flex flex-col items-start justify-between gap-3 md:gap-8">
           <SectionHeader
             id="home-love-title"
             title={HOMEPAGE_TESTIMONIALS.title}
@@ -60,7 +61,12 @@ export default function HomeLove() {
         ) : null}
       </div>
 
-      <ul aria-label="Client notes" className={styles.notes}>
+      <PhoneRail
+        as="ul"
+        aria-label="Client notes"
+        wrapperClassName={styles.notes}
+        className={styles.notesGrid}
+      >
         {railClientNotes.map((note, index) => (
           <Reveal as="li" key={note.key} delay={index * 70}>
             <figure className={styles.note}>
@@ -71,7 +77,7 @@ export default function HomeLove() {
             </figure>
           </Reveal>
         ))}
-      </ul>
+      </PhoneRail>
     </Section>
   )
 }

@@ -10,6 +10,7 @@ import { Section, SectionHeader } from '@/components/prism/section'
 import Link from '@/components/intent-link'
 import { CASE_STUDIES } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
+import { cn } from '@/lib/utils'
 
 const formerSlugs = new Set<string>(FORMER_CLIENT_SLUGS)
 /** Every published client site has a capture named after its slug. */
@@ -38,11 +39,11 @@ export default function HomeNumbers() {
         titleClassName="max-w-none"
       />
 
-      <ul className="mt-12 sm:mt-16">
+      <ul className={cn('mt-7 sm:mt-16', styles.stats)}>
         {HOMEPAGE_NUMBERS.stats.map((stat, index) => {
           const growth = change(stat.value)
           return (
-            <Reveal as="li" key={stat.label}>
+            <Reveal as="li" key={stat.label} className="min-w-0">
               <Link href={stat.href} data-home-stat="" className={styles.stat}>
                 <HomeCountUp value={stat.value} className={styles.statValue} />
                 <span className={styles.statProof} aria-hidden="true">
@@ -70,10 +71,10 @@ export default function HomeNumbers() {
                   ) : null}
                 </span>
                 <span className={styles.statText}>
-                  <span className="text-[17px] font-medium leading-snug">
+                  <span className="text-[15px] font-medium leading-snug sm:text-[17px]">
                     {stat.label}
                   </span>{' '}
-                  <span className="text-[15px] text-subtle">{stat.source}</span>
+                  <span className="text-[13px] text-subtle sm:text-[15px]">{stat.source}</span>
                 </span>
                 <PrismIcon name="arrow" className={styles.statArrow} />
               </Link>

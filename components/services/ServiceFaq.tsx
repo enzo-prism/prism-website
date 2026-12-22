@@ -33,7 +33,7 @@ export function ServiceFaq({
 
   return (
     <Section aria-labelledby={headingId}>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+      <div className="grid gap-7 md:gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeader
             id={headingId}

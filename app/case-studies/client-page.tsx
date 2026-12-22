@@ -200,6 +200,7 @@ export default function CaseStudiesPage() {
           location={study.location}
           description={study.description}
           screenshotSrc={getDesktopShot(study.slug)}
+          mobileScreenshotSrc={getMobileShot(study.slug)}
           host={getHostLabel(study.websiteUrl)}
           metric={metric}
           hasExplainerVideo={Boolean(study.explainerVideo)}
@@ -218,18 +219,18 @@ export default function CaseStudiesPage() {
         <section
           id="case-studies-hero"
           aria-labelledby="work-hero-title"
-          className="relative isolate overflow-x-clip pt-12 sm:pt-20"
+          className="relative isolate overflow-x-clip pt-6 sm:pt-20"
         >
 
           <div className="prism-container">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
               <div className="lg:col-span-7">
                 <div className="prism-rise">
                   <WaitlistStatus />
                 </div>
                 <h1
                   id="work-hero-title"
-                  className="prism-rise text-display mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:80ms]"
+                  className="prism-rise text-display mt-5 max-w-[12ch] sm:mt-8 text-balance pb-2 [--rise-delay:80ms]"
                 >
                   real businesses.{' '}
                   <span className="">
@@ -239,7 +240,7 @@ export default function CaseStudiesPage() {
                 <p className="prism-rise text-lead mt-5 max-w-[40ch] text-pretty text-muted-foreground [--rise-delay:160ms]">
                   Follow a booking, a product inquiry or a practice handoff from the first click.
                 </p>
-                <div className="prism-rise mt-9 flex flex-col gap-3 sm:flex-row [--rise-delay:240ms]">
+                <div className="prism-rise mt-6 flex sm:mt-9 flex-col gap-3 sm:flex-row [--rise-delay:240ms]">
                   <WaitlistButton location="case studies hero" size="xl" />
                   <Button asChild variant="outline" size="xl">
                     <a href="#case-studies-list">
@@ -251,7 +252,7 @@ export default function CaseStudiesPage() {
               </div>
 
               <div className="prism-rise lg:col-span-5 [--rise-delay:320ms]">
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-8">
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:gap-8">
                   <LedgerCell
                     label="Client stories"
                     value={String(ledger.stories)}
@@ -285,7 +286,7 @@ export default function CaseStudiesPage() {
           </div>
 
           {railStudies.length > 0 ? (
-            <div aria-hidden="true" className="relative mt-16 sm:mt-24">
+            <div aria-hidden="true" className="relative mt-10 sm:mt-24">
               <Marquee duration={90} gap="1.25rem" pauseOnHover={false}>
                 {railStudies.map((study) => (
                   <div key={study.slug} className="w-[164px] shrink-0 sm:w-[232px]">
@@ -303,7 +304,7 @@ export default function CaseStudiesPage() {
 
           <ClientLogoRail
             label="Loved by B2B and consumer brands"
-            className="pt-14 sm:pt-16"
+            className="pt-10 sm:pt-16"
           />
         </section>
 
@@ -319,7 +320,7 @@ export default function CaseStudiesPage() {
             />
           </Reveal>
 
-          <div className="mt-12 sm:mt-14">
+          <div className="mt-7 sm:mt-14">
             <CaseStudiesList
               filters={filters}
               items={galleryItems}

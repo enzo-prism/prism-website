@@ -108,7 +108,7 @@ export function ServiceHero({
           </div>
         </div>
 
-        <div className={cn('prism-rise relative mt-12 sm:mt-16', styles.visual)} style={rise(300)}>
+        <div className={cn('prism-rise relative mt-8 sm:mt-16', styles.visual)} style={rise(300)}>
           {visual}
         </div>
 

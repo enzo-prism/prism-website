@@ -34,20 +34,20 @@ export function ProofMetricCard({
     <SpotlightCard
       beam={beam}
       className={cn(
-        'group/metric relative flex flex-col p-7 sm:p-8',
+        'group/metric relative flex flex-col p-5 sm:p-8',
         className,
       )}
     >
       <p className="text-eyebrow text-subtle">{client}</p>
-      <p className="mt-8 text-[clamp(3.5rem,2.6rem+3vw,5.5rem)] font-semibold leading-none tracking-[-0.06em] text-foreground">
+      <p className="mt-4 text-[clamp(3.5rem,2.6rem+3vw,5.5rem)] font-semibold leading-none tracking-[-0.06em] sm:mt-8 text-foreground">
         <HomeCountUp value={value} />
       </p>
-      <p className="mt-5 max-w-[34ch] text-pretty text-[15px] leading-7 text-muted-foreground">
+      <p className="mt-3 max-w-[34ch] sm:mt-5 text-pretty text-[15px] leading-7 text-muted-foreground">
         {label}
       </p>
-      <div className="mt-auto flex flex-col gap-4 pt-8">
+      <div className="mt-auto flex flex-col gap-3 pt-5 sm:gap-4 sm:pt-8">
         {sourceName ? (
-          <p className="border-t border-white/[0.08] pt-4 text-[13px] leading-5 text-subtle">
+          <p className="border-t border-white/[0.08] pt-3 text-[13px] sm:pt-4 leading-5 text-subtle">
             Source: {sourceName}
             {dateRange ? (
               <>

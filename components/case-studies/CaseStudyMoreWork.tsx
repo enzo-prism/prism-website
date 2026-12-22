@@ -7,6 +7,7 @@ import {
   getRelatedWork,
   getVerifiedMetric,
 } from '@/components/case-studies/work-index'
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
@@ -27,7 +28,7 @@ export default function CaseStudyMoreWork({
   return (
     <Section aria-labelledby="case-study-more-work-title" className="py-12 sm:py-16">
       <Reveal>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6 sm:justify-between">
           <SectionHeader
             id="case-study-more-work-title"
             eyebrow="More work"
@@ -48,7 +49,11 @@ export default function CaseStudyMoreWork({
         </div>
       </Reveal>
 
-      <ul className="mt-10 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <PhoneRail
+        as="ul"
+        wrapperClassName="mt-6 md:mt-12"
+        className="md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-3"
+      >
         {related.map((study, index) => (
           <Reveal
             as="li"
@@ -68,7 +73,7 @@ export default function CaseStudyMoreWork({
             />
           </Reveal>
         ))}
-      </ul>
+      </PhoneRail>
     </Section>
   )
 }

@@ -13,7 +13,7 @@ const toHeadingName = (name: string) =>
 export function WhatPrismBuilds() {
   return (
     <Section aria-labelledby="what-prism-builds-title">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <SectionHeader
           id="what-prism-builds-title"
           title="what Prism builds."

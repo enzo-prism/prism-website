@@ -624,7 +624,7 @@ export default function AeoPage() {
         />
 
         <Section aria-labelledby="aeo-shift-title">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
             <Reveal>
               <SectionHeader
                 id="aeo-shift-title"
@@ -637,18 +637,18 @@ export default function AeoPage() {
               <SearchVersusAnswer />
             </Reveal>
           </div>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:mt-16 md:grid-cols-3">
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:mt-16 md:grid-cols-3">
             {SHIFT_STATS.map((stat, index) => (
               <Reveal
                 as="li"
                 key={stat.value}
                 delay={index * 70}
-                className="flex flex-col bg-background p-6 sm:p-7"
+                className="flex flex-col bg-background p-5 sm:p-7"
               >
                 <p className="text-[clamp(2.25rem,1.8rem+1.6vw,3.25rem)] font-semibold leading-none tracking-[-0.05em] text-foreground tabular-nums">
                   {stat.value}
                 </p>
-                <p className="mb-6 mt-4 max-w-[34ch] text-pretty text-[15px] leading-7 text-muted-foreground">
+                <p className="mb-4 mt-2.5 max-w-[34ch] sm:mb-6 sm:mt-4 text-pretty text-[15px] leading-7 text-muted-foreground">
                   {stat.label}
                 </p>
                 <p className="mt-auto border-t border-white/[0.08] pt-4 font-mono text-[13px] leading-5 text-subtle">
@@ -681,7 +681,7 @@ export default function AeoPage() {
             />
           </Reveal>
           <Reveal delay={80}>
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.08] sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.08] sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
               {ENGINES.map((engine) => {
                 const Icon = engine.icon
                 return (
@@ -690,7 +690,7 @@ export default function AeoPage() {
                   // name and the body.
                   <li
                     key={engine.name}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-4 gap-y-3 bg-card p-5 transition-colors hover:bg-popover sm:gap-y-4 sm:p-7"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-3 gap-y-2 bg-card p-4 transition-colors hover:bg-popover sm:gap-x-4 sm:gap-y-4 sm:p-7"
                   >
                     <span className="col-start-1 row-start-1 grid shrink-0 place-items-start text-foreground [&_svg]:!size-7 sm:size-11">
                       {engine.brand ? (
@@ -714,7 +714,7 @@ export default function AeoPage() {
                     <span className="col-span-2 col-start-1 row-start-3 justify-self-start rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[13px] text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-self-end">
                       {engine.reads}
                     </span>
-                    <p className="col-span-2 col-start-1 row-start-2 text-pretty text-[15px] leading-7 text-muted-foreground sm:row-start-3">
+                    <p className="col-span-2 col-start-1 row-start-2 text-pretty text-[15px] leading-6 text-muted-foreground sm:row-start-3 sm:leading-7">
                       {engine.body}
                     </p>
                   </li>
@@ -733,7 +733,7 @@ export default function AeoPage() {
 
         <Section aria-labelledby="aeo-own-site-title">
           <Reveal>
-            <div className="relative isolate grid gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
+            <div className="relative isolate grid gap-8 sm:gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-8 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
               <SectionHeader
                 id="aeo-own-site-title"
                 eyebrow="Proof"
@@ -784,7 +784,7 @@ export default function AeoPage() {
         </Section>
 
         <Section aria-labelledby="aeo-honesty-title">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
             <Reveal>
               <SectionHeader
                 id="aeo-honesty-title"
@@ -850,7 +850,7 @@ export default function AeoPage() {
         <AeoReadinessDiagnostic />
 
         <Section aria-labelledby="aeo-playbooks-title">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
             <Reveal>
               <SectionHeader
                 id="aeo-playbooks-title"

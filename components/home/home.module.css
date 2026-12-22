@@ -64,22 +64,36 @@
   }
 }
 
-/* Phones: the scene is a portrait picture standing on the bottom edge, and
-   its top dissolves into the page behind the words. */
+/* Phones: words first, then the prism, whole and uncovered. The portrait
+   frame is exactly as wide as the phone, so its prism starts 80vw above the
+   foot at every size and the copy above it only has to leave that room. It is
+   measured in vw, not svh, because Safari's bars take a third of the screen. */
 @media (max-width: 767px) {
   .hero {
-    min-height: max(41rem, 100svh);
+    min-height: 0;
+  }
+
+  .heroInner {
+    /* Fixed, not the measured header: that grows by its 1px edge on scroll,
+       and the words would move with it. */
+    padding-top: 4.25rem;
+    padding-bottom: 84vw;
   }
 
   .light {
-    top: auto;
-    height: min(166.7vw, 86%);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 90%, transparent);
+    inset: auto 0 -32vw;
+    height: 166.7vw;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 58%, transparent 80%);
+  }
+
+  /* The traced floor is a step darker than the phone's paper. */
+  :global(html:not(.dark)) .hero .light :global(:is(.light-still, .light-canvas)) {
+    filter: brightness(1.07);
   }
 
   /* At night the beam is bright enough to cross out the words over it. */
   :global(.dark) .light {
-    mask-image: linear-gradient(to bottom, transparent 32%, #000 54%, #000 90%, transparent);
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 42%, #000 62%, transparent 80%);
   }
 
   .light :global(.light-still) {
@@ -205,6 +219,78 @@
   .tile:hover .capture {
     transform: translate3d(0, -62%, 0);
     transition: transform 7s linear;
+  }
+}
+
+/* Phones show the client's phone site, at a size you can read, standing in
+   the tile. The tiles stick under the header and the next one slides over. */
+.pocket {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .tiles {
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .media {
+    display: none;
+  }
+
+  .tileClip {
+    grid-template-rows: auto 1fr;
+    background:
+      radial-gradient(110% 60% at 50% 100%, color-mix(in oklab, var(--glow) 72%, transparent), transparent 74%),
+      var(--ground);
+  }
+
+  .tileCopy {
+    gap: 0;
+    padding: 1.375rem 1.375rem 0;
+  }
+
+  .impossible {
+    margin-top: 1rem;
+    max-width: none;
+    font-size: min(7.7vw, 2.4rem);
+  }
+
+  .now {
+    display: none;
+  }
+
+  .pocket {
+    position: relative;
+    display: block;
+    align-self: end;
+    width: min(68%, 17rem);
+    height: 19.5rem;
+    margin: 0.75rem auto 0;
+    overflow: hidden;
+    border: 5px solid #08090c;
+    border-bottom: 0;
+    border-radius: 2.1rem 2.1rem 0 0;
+    background: #08090c;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 16%),
+      0 -10px 60px -10px color-mix(in oklab, var(--glow) 60%, transparent);
+  }
+
+  .pocket img,
+  .pocket video {
+    border-radius: 1.8rem 1.8rem 0 0;
+  }
+
+  .pocket > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 640px) {
+  .tiles > * {
+    position: sticky;
+    top: calc(var(--prism-header-height, 64px) + 0.5rem);
   }
 }
 
@@ -377,15 +463,83 @@
   }
 }
 
+/* Phones: four cards, two by two, so all the proof fits one screen. */
 @media (max-width: 767px) {
-  .statValue {
-    grid-column: 1 / -1;
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
   }
 
-  .stills {
-    max-width: 100%;
+  .stat {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     overflow: hidden;
-    padding-block: 4px;
+    border-radius: var(--radius-3xl);
+    background: var(--card);
+    box-shadow: var(--edge-light), var(--shadow-rest);
+    padding: 1.125rem;
+    transition: scale var(--dur-press) var(--ease-out);
+  }
+
+  .stat:active {
+    scale: 0.97;
+  }
+
+  .stat::before,
+  .stat::after {
+    display: none;
+  }
+
+  .statValue {
+    font-size: min(12.2vw, 4rem);
+  }
+
+  .statProof {
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+  }
+
+  .statProof:empty {
+    display: flex;
+  }
+
+  .bar {
+    width: 100%;
+    height: 0.625rem;
+  }
+
+  .statText {
+    margin-top: auto;
+  }
+
+  .statArrow {
+    display: none;
+  }
+
+  /* Five stills share the card's own width, whatever it is. */
+  .stills {
+    width: 100%;
+    margin-top: 0.625rem;
+  }
+
+  .stills img {
+    width: 2.75rem;
+    height: 1.8rem;
+    margin-right: calc((100% - 2.75rem) / 4 - 2.75rem);
+    box-shadow: 0 0 0 2px var(--card);
+  }
+
+  .stills img:nth-child(5) {
+    margin-right: 0;
+  }
+
+  .stills img:nth-child(n + 6) {
+    display: none;
   }
 }
 
@@ -421,9 +575,14 @@
 }
 
 .notes {
-  display: grid;
-  gap: 2rem;
   margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .notesGrid {
+    display: grid;
+    gap: 2rem;
+  }
 }
 
 .note {
@@ -473,13 +632,40 @@
   padding: 1.5rem;
 }
 
+@media (max-width: 767px) {
+  .love {
+    gap: 1.75rem;
+  }
+
+  .direct {
+    gap: 2rem;
+  }
+
+  .notes {
+    margin-top: 2rem;
+  }
+
+  .portrait {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .portrait img {
+    min-height: 0;
+  }
+
+  .update {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .love {
     grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
     gap: 4rem;
   }
 
-  .notes {
+  .notesGrid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
   }
@@ -504,6 +690,42 @@
   display: grid;
   gap: 2.75rem;
   margin-top: 4rem;
+}
+
+.stepIcon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Phones: one card, three rows, the icon beside the words. */
+@media (max-width: 767px) {
+  .steps {
+    gap: 0;
+    margin-top: 1.75rem;
+    border-radius: var(--radius-3xl);
+    background: var(--card);
+    box-shadow: var(--edge-light), var(--shadow-rest);
+    padding-inline: 1.25rem;
+  }
+
+  .steps > li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .stepIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    grid-row: 1 / 3;
+  }
 }
 
 @media (min-width: 768px) {
@@ -531,6 +753,17 @@
   display: flex;
   flex-direction: column;
   padding-block: clamp(6rem, 14svh, 9rem) 4rem;
+}
+
+/* Phones keep the closing prism clear of the words, like the hero. */
+@media (max-width: 767px) {
+  .finaleStage {
+    min-height: 0;
+  }
+
+  .finaleCopy {
+    padding-block: 4.5rem 84vw;
+  }
 }
 
 .finaleDay,

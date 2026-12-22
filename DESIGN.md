@@ -217,6 +217,11 @@ feels out of reach; the site shows Prism making it temporary: the client's
   `app/globals.css` because the tabular set in Mona Sans looks like code.
 - On phones the beam in `FinalCta` starts below the buttons, never behind the
   copy.
+- Phones get a brighter day: below `md` the paper is `#f3f5f8` and cards are
+  white with a tighter shadow, because the desktop's cool grey reads as dull on
+  a small bright screen. `lib/light.ts` gives the browser bar
+  the matching color at each width.
+  Night is unchanged.
 - **The spectrum** is the only brand color, and it is always light: the prism
   scene, the `caustic` a card throws on hover, chart marks, and the four
   service rooms. Never a text fill, a gradient wash or a blurred blob.
@@ -334,6 +339,25 @@ screen (the hero, an inline invitation, the closing band, the footer), on
 `/waitlist*`, and while the menu is open, so a screen never shows the same
 action twice. Buttons and tiles press with a short scale (`active:scale-[0.97]`
 over `--dur-press`), off under reduced motion.
+
+The phone has its own compositions, not the desktop stacked in one column
+(2026-12-22):
+
+- Display type is sized in `vw`, so a headline fills the screen at 320 and at
+  430. The primary action in a hero or closing band is full width.
+- `PhoneRail` (`components/prism/phone-rail.tsx`) turns a set of equal cards
+  into one swipe row below `md`, with the next card showing at the edge and a
+  spectrum line that follows the scroll. From `md` it is the caller's grid.
+  Use it for three or more cards; keep one lead card or numbers in the flow.
+- The portrait prism is as wide as the phone and measured in `vw`. Its prism
+  starts about 80vw above the foot of the section, and the section reserves
+  84vw (`phone-scene-foot`), so words and buttons never cross it.
+- Client work is shown as the client's phone site. The homepage stories stand
+  it in the tile and stick under the header as the next one slides over; the
+  work gallery's half-width tiles crop the phone capture, not the desktop one.
+- With no hover, light rests on: the primary button keeps its caustic and
+  icons keep their colored ray.
+- Sections are `py-14` on phones, cards 20 to 24px inside.
 
 ### Visual-first progressive disclosure
 

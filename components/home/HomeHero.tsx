@@ -27,7 +27,7 @@ export default function HomeHero() {
       <div className={`prism-container ${styles.heroInner}`}>
         <div className={styles.heroCopy}>
           <WaitlistStatus className="min-h-11" />
-          <h1 id="home-hero-title" className="text-hero mt-4 sm:mt-6">
+          <h1 id="home-hero-title" className="text-hero mt-2 sm:mt-6">
             <span className="block whitespace-nowrap">
               {HOMEPAGE_HERO.titleLead}
             </span>{' '}
@@ -35,20 +35,21 @@ export default function HomeHero() {
               {HOMEPAGE_HERO.titleAccent}
             </span>
           </h1>
-          <p className="text-lead mt-4 max-w-[32ch] text-pretty text-muted-foreground sm:mt-6">
+          <p className="text-lead mt-3 max-w-[32ch] text-pretty text-muted-foreground sm:mt-6">
             {HOMEPAGE_HERO.subheading}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
+          <div className="mt-6 flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
             <WaitlistButton
               label={HOMEPAGE_HERO.primaryCta.label}
               location="homepage hero"
               size="xl"
+              className="max-md:w-full"
             />
             <TrackedAnchor
               href={HOMEPAGE_HERO.secondaryCta.href}
               label="see the work"
               location="homepage hero"
-              className="group/work inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-1 text-base sm:px-4 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="group/work inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-4 text-base max-md:w-full max-md:justify-center font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {HOMEPAGE_HERO.secondaryCta.label}
               <PrismIcon

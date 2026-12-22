@@ -132,7 +132,7 @@ export function LandingHero({
         </div>
 
         {children ? (
-          <div className="prism-rise relative mt-12 sm:mt-16" style={rise(300)}>
+          <div className="prism-rise relative mt-8 sm:mt-16" style={rise(300)}>
             {children}
           </div>
         ) : null}
