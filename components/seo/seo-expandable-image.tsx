@@ -33,8 +33,8 @@ export function SeoExpandableImage({
 }: SeoExpandableImageProps) {
   const frameClasses =
     padding === "none"
-      ? "overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] transition-colors duration-300 group-"
-      : "overflow-hidden rounded-2xl bg-card p-2 shadow-[var(--edge-light)] transition-colors duration-300 group-sm:p-2.5"
+      ? "overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] transition-colors duration-300"
+      : "overflow-hidden rounded-2xl bg-card p-2 shadow-[var(--edge-light)] transition-colors duration-300 sm:p-2.5"
 
   return (
     <Dialog>
