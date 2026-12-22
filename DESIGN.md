@@ -283,7 +283,8 @@ still is in the server HTML and is the finished picture. `LightScene` loads
 the frames when the page is idle and lets the visitor move the sun, with the
 pointer on desktop and by scrolling on phones. It opens with one short sweep
 and never loops, so there is nothing to pause. Reduced motion, Save-Data and
-no JS keep the still. The scene is decorative and is not the Prism mark.
+no JS keep the still. Frames are published at the pixels a retina screen needs
+(2880 px wide, stills to 3840) and are never enlarged. The scene is decorative and is not the Prism mark.
 
 `LightSwitch` in the header and footer turns the lights off. The change opens
 as a circle from the control (View Transitions) and is remembered in `localStorage`. An
