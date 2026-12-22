@@ -134,7 +134,7 @@ export default function PodcastPage() {
           </section>
         </noscript>
         <PodcastClientPage />
-        <SeoTextSection title="about the prism podcast">
+        <SeoTextSection title="about the Prism podcast">
           <p>
             Candid conversations with founders and operators about what actually works: pricing, hiring,
             positioning, and growth. Zero fluff, actionable lessons you can apply to your team this week.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { Section } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
@@ -51,9 +51,9 @@ export function OwnerDecision({
                     className="ray-link group/link inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground"
                   >
                     {link.label}
-                    <ArrowUpRight
+                    <ArrowRight
                       aria-hidden="true"
-                      className="size-3.5 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-foreground"
+                      className="size-3.5 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/link:translate-x-0.5 group-hover/link:text-foreground"
                     />
                   </TrackedLink>
                 ))}
@@ -74,9 +74,9 @@ export function OwnerDecision({
                   className="ray-link group/link inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground"
                 >
                   {link.label}
-                  <ArrowUpRight
+                  <ArrowRight
                     aria-hidden="true"
-                    className="size-3.5 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-foreground"
+                    className="size-3.5 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/link:translate-x-0.5 group-hover/link:text-foreground"
                   />
                 </TrackedLink>
               ))}

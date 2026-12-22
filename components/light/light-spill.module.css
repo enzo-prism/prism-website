@@ -19,7 +19,9 @@
   top: -30%;
   right: -12%;
   width: 36rem;
-  height: 170%;
+  /* Tall enough that the turned box's lower end stays below the clipped edge on
+     wide screens; shorter and its corner shows as a hard diagonal. */
+  height: 260%;
   transform: rotate(34deg);
   transform-origin: 100% 0;
 }

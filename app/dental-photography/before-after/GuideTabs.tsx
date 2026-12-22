@@ -260,7 +260,7 @@ export default function GuideTabs() {
 
   const overviewItems = useMemo(
     () => [
-      { label: "equipment budget estimate (not prism service pricing)", value: content.budget },
+      { label: "equipment budget estimate (not Prism service pricing)", value: content.budget },
       { label: "goal", value: content.goal }
     ],
     [content]

@@ -171,7 +171,7 @@ export default function CustomEmailDentalPage() {
           secondary={{ label: "See case studies", href: "/case-studies" }}
         >
           <div className="grid max-w-3xl gap-3 text-left sm:grid-cols-2">
-            <Card className="p-5 opacity-70">
+            <Card className="p-5">
               <p className="text-eyebrow text-subtle">Before</p>
               <p className="mt-3 flex items-center gap-2.5 text-[14px] text-muted-foreground">
                 <Mail aria-hidden="true" className="size-4 shrink-0 text-subtle" />

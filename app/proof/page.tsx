@@ -231,7 +231,7 @@ export default function ProofPage() {
             <SectionHeader
               id="proof-why-title"
               eyebrow="why it works"
-              title="why prism proof works."
+              title="why Prism proof works."
               description="Patients trust patients. Proof gives them a real person to listen to before they choose you."
             />
           </Reveal>

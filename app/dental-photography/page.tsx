@@ -124,7 +124,7 @@ export default function DentalPhotographyPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Dental photography"
-          title="pro photos that make every prism deliverable hit harder."
+          title="pro photos that make every Prism deliverable hit harder."
           description="we shoot cinematic photos inside your practice so websites feel bespoke, ads look premium, local listings stay fresh, and social media never runs out of material."
           location="dental photography hero"
           ctaHref={WAITLIST_FOCUS_HREFS.content}

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { ArrowRight, ArrowUpRight, FileSearch, MapPin, Sparkles, Stethoscope } from "lucide-react"
+import { ArrowRight, FileSearch, MapPin, Sparkles, Stethoscope } from "lucide-react"
 
 import { BulletList } from "@/components/landing/seo/bullet-list"
 import { LinkPills } from "@/components/landing/seo/link-pills"
@@ -125,7 +125,7 @@ export default async function SeoPage() {
     {
       icon: FileSearch,
       eyebrow: "audit",
-      title: "seo audit service",
+      title: "SEO audit service",
       description: "Not sure what is holding your rankings back? Start with a full audit and a prioritized plan.",
       body: "Our SEO audit reviews technical health, on-page intent, internal linking, schema, and trust signals, then ranks the fixes by impact so you know what to do first.",
       bullets: [
@@ -143,7 +143,7 @@ export default async function SeoPage() {
     {
       icon: MapPin,
       eyebrow: "local",
-      title: "local seo services for small businesses",
+      title: "local SEO services for small businesses",
       description: "Looking for local SEO services? The goal is to show up when customers search nearby, and make it easy for them to call or book.",
       body: "Local visibility is a system: listings, reviews, local pages, and a clean technical structure. Prism runs the whole system and reports on it.",
       bullets: [
@@ -159,8 +159,8 @@ export default async function SeoPage() {
     },
     {
       icon: Sparkles,
-      eyebrow: "ai",
-      title: "ai seo services",
+      eyebrow: "AI",
+      title: "AI SEO services",
       description: "AI Overviews and assistants are changing how buyers discover businesses. The goal is to be easy to cite, easy to corroborate, and easy to choose.",
       body: null,
       bullets: [
@@ -218,7 +218,7 @@ export default async function SeoPage() {
       <SeoSection
         id="seo-founder-vsl"
         eyebrow="hear from our founder"
-        title="seo is not about tricks."
+        title="SEO is not about tricks."
         description="Enzo on becoming the clear answer when buyers are ready to choose, and on the foundation that makes it possible."
       >
         <VideoPlayer
@@ -245,7 +245,7 @@ export default async function SeoPage() {
 
       <SeoSection
         layout="stack"
-        eyebrow="how seo works today"
+        eyebrow="how SEO works today"
         title="search engines don’t read. they score."
         description="Every algorithm is trying to work out whether your page is the right answer, whether you’re trustworthy, and whether real people engage."
       >
@@ -279,7 +279,7 @@ export default async function SeoPage() {
         <Reveal>
           <SectionHeader
             id="seo-modes-title"
-            eyebrow="seo, aeo, geo"
+            eyebrow="SEO, AEO, GEO"
             title="one foundation, three kinds of search."
             description="People now search in Google, read AI Overviews, and ask assistants like ChatGPT. The same groundwork serves all three."
           />
@@ -354,12 +354,12 @@ export default async function SeoPage() {
                 {[
                   {
                     preview: onPagePreview,
-                    label: "on-page seo",
+                    label: "on-page SEO",
                     copy: "Structure, content, and speed on your own domain.",
                   },
                   {
                     preview: offPagePreview,
-                    label: "off-page seo",
+                    label: "off-page SEO",
                     copy: "Listings, links, reviews, and proof across the web.",
                   },
                 ].map(({ preview, label, copy }, index) => (
@@ -379,8 +379,8 @@ export default async function SeoPage() {
             <div className="border-t border-white/[0.08] pt-10">
               <SectionHeader
                 id="seo-build-title"
-                eyebrow="how prism builds"
-                title="seo is baked into every build."
+                eyebrow="how Prism builds"
+                title="SEO is baked into every build."
               />
               <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
                 {buildStages.map((stage, index) => (
@@ -475,7 +475,7 @@ export default async function SeoPage() {
             <SectionHeader
               id="seo-blog-title"
               eyebrow="from the blog"
-              title="seo playbooks."
+              title="SEO playbooks."
               description="Practical breakdowns on showing up in AI search, tightening local signals, and protecting traffic."
             />
             <Button asChild variant="outline" size="lg" className="shrink-0">
@@ -510,7 +510,7 @@ export default async function SeoPage() {
           <SectionHeader
             id="seo-cases-title"
             eyebrow="case studies"
-            title="seo wins in the wild."
+            title="SEO wins in the wild."
             description="Real client sites, with the Search Console results we can publish."
           />
           <Button asChild variant="outline" size="lg" className="shrink-0">
@@ -552,9 +552,9 @@ export default async function SeoPage() {
                     <p className="mt-4 flex-1 text-sm leading-6 text-muted-foreground">{study.summary}</p>
                     <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                       View case study
-                      <ArrowUpRight
+                      <ArrowRight
                         aria-hidden="true"
-                        className="size-4 transition-transform duration-200 group-hover/case:-translate-y-0.5 group-hover/case:translate-x-0.5"
+                        className="size-4 transition-transform duration-200 group-hover/case:translate-x-0.5"
                       />
                     </span>
                   </div>
@@ -565,7 +565,7 @@ export default async function SeoPage() {
         </div>
       </Section>
 
-      <SeoSection id="seo-questions" eyebrow="common questions" title="before you invest in seo.">
+      <SeoSection id="seo-questions" eyebrow="common questions" title="before you invest in SEO.">
         <FaqList items={seoQuestions} name="seo-questions" />
         <p className="text-sm leading-7 text-muted-foreground">
           Start with an{" "}

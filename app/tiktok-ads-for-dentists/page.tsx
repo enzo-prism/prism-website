@@ -192,7 +192,7 @@ export default function TikTokAdsForDentistsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Paid social for dental"
-          title="tiktok ads for dentists."
+          title="TikTok ads for dentists."
           description="prism helps dental practices turn short-form video into booked demand with patient-ready creative, fast landing pages, and reporting tied to calls and consults, not vanity metrics."
           location="tiktok ads for dentists hero"
           ctaHref={primaryCta.href}
@@ -216,7 +216,7 @@ export default function TikTokAdsForDentistsPage() {
             <SectionHeader
               id="tt-converts-title"
               eyebrow="The playbook"
-              title="what converts on tiktok for dental practices."
+              title="what converts on TikTok for dental practices."
               description="dentistry is high-trust. the winners don’t look like ads. They look like calm, credible education with a clear next step."
             />
           </Reveal>
@@ -227,7 +227,7 @@ export default function TikTokAdsForDentistsPage() {
                   key={item.title}
                   className="-mb-px -mr-px flex flex-col gap-4 border-b border-r border-white/[0.07] p-6 sm:p-8"
                 >
-                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-foreground/25 tabular-nums">
+                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-subtle">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-heading text-foreground">{item.title}</h3>
@@ -275,7 +275,7 @@ export default function TikTokAdsForDentistsPage() {
             <SectionHeader
               id="tt-setup-title"
               eyebrow="Setup"
-              title="how we set up tiktok ads, without guesswork."
+              title="how we set up TikTok ads, without guesswork."
               description="start lean, learn fast, and scale only when the numbers prove it."
             />
           </Reveal>
@@ -338,8 +338,8 @@ export default function TikTokAdsForDentistsPage() {
         ) : null}
 
         <FAQSection
-          title="tiktok ads questions."
-          subtitle="what most dentists ask before running tiktok ads."
+          title="TikTok ads questions."
+          subtitle="what most dentists ask before running TikTok ads."
           items={faqItems}
         />
 

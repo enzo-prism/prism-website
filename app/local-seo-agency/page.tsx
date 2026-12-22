@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card"
 import { HowToSchema, ServiceSchema } from "@/components/schema-markup"
 import { FREE_AUDIT_CTA_TEXT } from "@/lib/constants"
 import {
-  ArrowUpRight,
+  ArrowRight,
   Ban,
   BarChart3,
   ClipboardList,
@@ -98,7 +98,7 @@ const processSteps = [
 // Merged from the retired /local-seo-services page (2026-11-09).
 const whatYouGet = [
   {
-    title: "google business profile + map-pack lift",
+    title: "Google Business Profile + map-pack lift",
     description: "categories, services, photos, posts, and signals that improve relevance and drive clicks, calls, and directions.",
   },
   {
@@ -114,7 +114,7 @@ const whatYouGet = [
     description: "service and location pages built like clear answers, with schema, internal links, and conversion-ready layouts.",
   },
   {
-    title: "technical + on-page seo cleanup",
+    title: "technical + on-page SEO cleanup",
     description: "indexing hygiene, canonical consistency, structured data, and page experience improvements that keep the foundation clean.",
   },
   {
@@ -212,19 +212,19 @@ export default function LocalSeoAgencyPage() {
     {
       icon: ClipboardList,
       lead: "Want a deliverables checklist? See",
-      label: "what local seo services include",
+      label: "what local SEO services include",
       href: "#included",
     },
     {
       icon: Stethoscope,
       lead: "Dental practice? Start with",
-      label: "seo for dentists",
+      label: "SEO for dentists",
       href: "/dental-practice-seo-expert",
     },
     {
       icon: Wrench,
       lead: "Need a baseline first? Start with our",
-      label: "seo audit service",
+      label: "SEO audit service",
       href: "/seo/audit",
     },
   ]
@@ -234,8 +234,8 @@ export default function LocalSeoAgencyPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
-          eyebrow="local seo agency"
-          title="a local seo agency partner for small businesses."
+          eyebrow="local SEO agency"
+          title="a local SEO agency partner for small businesses."
           titleClassName="max-w-[17ch]"
           description="Google Maps, clean listings, steady reviews, and local pages tied to calls."
           location="local seo agency hero"
@@ -273,7 +273,7 @@ export default function LocalSeoAgencyPage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
             <div>
               <Reveal>
-                <SectionHeader id="agency-results-title" eyebrow="case studies" title="local seo results." />
+                <SectionHeader id="agency-results-title" eyebrow="Case studies" title="local SEO results." />
               </Reveal>
               <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {relatedCaseStudies.map((study, index) => (
@@ -299,7 +299,7 @@ export default function LocalSeoAgencyPage() {
               </div>
             </div>
             <Reveal delay={120}>
-              <p className="text-eyebrow text-subtle">from the blog</p>
+              <p className="text-eyebrow text-subtle">From the blog</p>
               <h2 className="text-heading mt-4 text-foreground">agency selection guides</h2>
               <ul className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {relatedPosts.map((post) => (
@@ -309,16 +309,16 @@ export default function LocalSeoAgencyPage() {
                       className="group/post flex min-h-14 items-center justify-between gap-4 rounded-sm text-[15px] font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       {post.title}
-                      <ArrowUpRight
+                      <ArrowRight
                         aria-hidden="true"
-                        className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/post:-translate-y-0.5 group-hover/post:translate-x-0.5 group-hover/post:text-foreground"
+                        className="size-4 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover/post:translate-x-0.5 group-hover/post:text-foreground"
                       />
                     </Link>
                   </li>
                 ))}
               </ul>
               <TextLink href="/blog" className="mt-4">
-                browse all posts
+                Browse all posts
               </TextLink>
             </Reveal>
           </div>
@@ -328,7 +328,7 @@ export default function LocalSeoAgencyPage() {
           <Reveal>
             <SectionHeader
               id="agency-included-title"
-              eyebrow="local seo services"
+              eyebrow="local SEO services"
               title="what you get."
               description="Six pillars across maps, search, and AI answers."
             />
@@ -365,7 +365,7 @@ export default function LocalSeoAgencyPage() {
                 <SectionHeader
                   id="agency-partner-title"
                   eyebrow="working together"
-                  title="what it’s like to work with prism."
+                  title="what it’s like to work with Prism."
                 />
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {agencyPillars.map((item, index) => (
@@ -474,7 +474,7 @@ export default function LocalSeoAgencyPage() {
         </Section>
 
         <FAQSection
-          title="local seo agency faq."
+          title="local SEO agency FAQ."
           subtitle="answers about scope, expectations, and how we work."
           items={[
             ...faqItems,
@@ -486,7 +486,7 @@ export default function LocalSeoAgencyPage() {
           ]}
         />
 
-        <SeoTextSection title="what “local seo agency” should mean in practice">
+        <SeoTextSection title="what “local SEO agency” should mean in practice">
           <p>
             when someone searches “local seo agency”, they’re usually not looking for theory. they’re looking for a partner who can
             improve visibility and connect it to calls, bookings, and customers. that requires both on-page clarity and off-page proof:

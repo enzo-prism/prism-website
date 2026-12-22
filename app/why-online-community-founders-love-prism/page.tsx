@@ -261,7 +261,7 @@ export default function CommunityFoundersPage() {
         />
 
         <FAQSection
-          title="community growth faq."
+          title="community growth FAQ."
           subtitle="Questions founders ask about onboarding and retention."
           items={segmentFaqItems}
         />

@@ -64,12 +64,12 @@ const whatYouGet = [
       "clear service explanations, financing and insurance expectations, and the right next step so visitors can call, send an inquiry, or book an appointment.",
   },
   {
-    title: "maps + google business profile plan",
+    title: "maps + Google Business Profile plan",
     description:
       "categories, services, attributes, photos, posts, and q&a aligned so your listings reinforce your website, and your website reinforces your listings.",
   },
   {
-    title: "technical seo backlog + implementation",
+    title: "technical SEO backlog + implementation",
     description:
       "speed, clean indexation, internal linking, schema, and canonical hygiene so engines can crawl, understand, and trust your practice.",
   },
@@ -267,7 +267,7 @@ export default function DentalPracticeSeoExpertPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Dentist SEO"
-          title="dentist seo."
+          title="dentist SEO."
           description="dentist seo (seo for dentists) helps your practice show up when nearby patients search in google maps (the local pack), organic results, and ai-powered search."
           location="dentist seo hero"
           ctaHref={primaryCta.href}
@@ -310,7 +310,7 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-maps-title"
               eyebrow="Google Maps"
-              title="dentist seo: how google decides who shows up."
+              title="dentist SEO: how Google decides who shows up."
               description="local rankings are a scoring system built around three signals: relevance, distance, and prominence. dentist seo makes those signals unambiguous, with clean listings, strong reviews, and pages that corroborate what you do and where you do it."
               titleClassName="max-w-[20ch]"
             />
@@ -348,7 +348,7 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-includes-title"
               eyebrow="Deliverables"
-              title="what dentist seo includes."
+              title="what dentist SEO includes."
               description="dental seo is two systems working together: maps trust + website clarity. no tricks, just a repeatable process that makes your practice easier to understand, easier to trust, and easier to choose. these are the core dentist seo deliverables we ship."
             />
           </Reveal>
@@ -444,7 +444,7 @@ export default function DentalPracticeSeoExpertPage() {
               <SectionHeader
                 id="dseo-engagement-title"
                 eyebrow="Engagement options"
-                title="dentist seo, your way."
+                title="dentist SEO, your way."
                 description="hire prism for consulting-only, consultant-led implementation, or full done-for-you delivery. The same roadmap either way, just different levels of hands-on execution."
               />
               <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
@@ -469,6 +469,7 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-searches-title"
               eyebrow="High-intent searches"
+              align="center"
               title="rank for the treatments that pay."
               description="we build around service lines and local intent, so search engines connect the dots and patients find the exact page they need."
             />
@@ -491,7 +492,7 @@ export default function DentalPracticeSeoExpertPage() {
             <SectionHeader
               id="dseo-process-title"
               eyebrow="The process"
-              title="how prism runs dentist seo."
+              title="how Prism runs dentist SEO."
               description="start with clarity, then earn trust. that’s how you get durable rankings and steady patient demand."
             />
           </Reveal>
@@ -546,7 +547,7 @@ export default function DentalPracticeSeoExpertPage() {
 
         <DentalFaq
           idPrefix="dentist-seo"
-          title="dentist seo questions."
+          title="dentist SEO questions."
           description="what most dentists want to know before hiring an seo partner."
           items={faqItems}
         />

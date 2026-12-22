@@ -273,7 +273,7 @@ export default function ConsultingCompaniesPage() {
         />
 
         <FAQSection
-          title="consulting marketing faq."
+          title="consulting marketing FAQ."
           subtitle="Positioning, proof, and collaboration."
           items={segmentFaqItems}
         />

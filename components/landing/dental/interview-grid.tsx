@@ -72,7 +72,7 @@ export function InterviewGrid({ interviews, location }: InterviewGridProps) {
               title={`${interview.name} interview`}
               description={`${interview.name}, ${interview.role}, in conversation with Enzo.`}
               location={location}
-              triggerClassName="group/play relative block h-full w-full overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] text-left text-foreground hover:text-foreground"
+              triggerClassName="dark group/play relative block h-full w-full overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] text-left text-foreground hover:text-foreground"
             >
               <span
                 className={cn(
@@ -101,7 +101,7 @@ export function InterviewGrid({ interviews, location }: InterviewGridProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'dark absolute grid place-items-center rounded-full border border-white/25 bg-black/55 text-foreground backdrop-blur-md transition-transform duration-200 group-hover/play:scale-105',
+                    'absolute grid place-items-center rounded-full border border-white/25 bg-black/55 text-foreground backdrop-blur-md transition-transform duration-200 group-hover/play:scale-105',
                     featured
                       ? 'right-4 top-4 size-12 sm:right-5 sm:top-5 sm:size-14'
                       : 'right-3 top-3 size-9',
@@ -132,7 +132,7 @@ export function InterviewGrid({ interviews, location }: InterviewGridProps) {
                   </span>
                   <span
                     className={cn(
-                      'text-white/70',
+                      'text-paper/75',
                       featured
                         ? 'text-sm sm:text-[15px]'
                         : 'hidden text-[13px] sm:block',

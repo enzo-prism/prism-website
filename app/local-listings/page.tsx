@@ -17,7 +17,7 @@ import SimpleBlogPostCard from '@/components/simple-blog-post-card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ArrowRight, ArrowUpRight, MapPin, Store } from 'lucide-react'
+import { ArrowRight, MapPin, Store } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FREE_AUDIT_CTA_TEXT } from '@/lib/constants'
@@ -86,6 +86,7 @@ const platforms: readonly Platform[] = [
   {
     name: 'Yelp',
     why: 'High-intent local shoppers comparing options.',
+    logoBrands: ['yelp'],
   },
   {
     name: 'Bing Places',
@@ -214,7 +215,7 @@ const audienceSegments = [
   {
     name: 'Local shop owners',
     description:
-      'menu, product, and offer updates synced across google, yelp, and apple to turn searches into visits.',
+      'menu, product, and offer updates synced across Google, Yelp, and Apple to turn searches into visits.',
     href: '/why-local-shop-owners-love-prism',
   },
   {
@@ -371,7 +372,7 @@ export default async function LocalListingsPage() {
                         </span>
                       ))
                     ) : (
-                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
+                      <span className="grid shrink-0 place-items-start text-foreground">
                         <MapPin className="size-[18px] text-foreground" aria-hidden="true" />
                       </span>
                     )}
@@ -479,7 +480,7 @@ export default async function LocalListingsPage() {
                             <span className="block text-base font-semibold text-foreground">{segment.name}</span>
                             <span className="mt-1 block text-sm text-muted-foreground">{segment.description}</span>
                           </span>
-                          <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-subtle" />
+                          <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-subtle" />
                         </Link>
                       </li>
                     ))}
@@ -525,7 +526,7 @@ export default async function LocalListingsPage() {
               />
               <Button asChild variant="outline" size="lg" className="shrink-0">
                 <Link href="/blog">
-                  browse all articles
+                  Browse all articles
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
@@ -551,7 +552,7 @@ export default async function LocalListingsPage() {
         ) : null}
 
         <FAQSection
-          title="local listings faq."
+          title="local listings FAQ."
           subtitle="Quick answers so you know exactly how we manage and grow every profile."
           items={faqItems}
         />

@@ -98,7 +98,7 @@ const whatYouGet = [
 
 const captureOptions = [
   {
-    title: "meta lead forms",
+    title: "Meta lead forms",
     description:
       "best when you need speed and mobile completion. we qualify leads with the right questions and connect submissions to your follow-up system.",
     bestFor: "emergency, specials, fast response teams",
@@ -202,7 +202,7 @@ export default function FacebookAdsForDentistsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Paid social for dental"
-          title="facebook ads for dentists."
+          title="Facebook ads for dentists."
           description={
             <>
               prism helps dental practices turn Facebook &amp; Instagram (Meta) ads into booked demand with offer-first
@@ -243,7 +243,7 @@ export default function FacebookAdsForDentistsPage() {
             <SectionHeader
               id="fb-converts-title"
               eyebrow="The playbook"
-              title="what converts on facebook for dental practices."
+              title="what converts on Facebook for dental practices."
               description="dentistry is high-trust. the winners don’t look like ads. They look like calm, credible education with a clear next step."
             />
           </Reveal>
@@ -254,7 +254,7 @@ export default function FacebookAdsForDentistsPage() {
                   key={item.title}
                   className="-mb-px -mr-px flex flex-col gap-4 border-b border-r border-white/[0.07] p-6 sm:p-8"
                 >
-                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-foreground/25 tabular-nums">
+                  <span className="text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-subtle">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-heading text-foreground">{item.title}</h3>
@@ -333,7 +333,7 @@ export default function FacebookAdsForDentistsPage() {
             <SectionHeader
               id="fb-setup-title"
               eyebrow="Setup"
-              title="how we set up meta campaigns, without guesswork."
+              title="how we set up Meta campaigns, without guesswork."
               description="start lean, learn fast, and scale only when lead quality and cost prove it."
             />
           </Reveal>
@@ -362,8 +362,8 @@ export default function FacebookAdsForDentistsPage() {
         ) : null}
 
         <FAQSection
-          title="facebook ads questions."
-          subtitle="what most dentists ask before running facebook and instagram ads."
+          title="Facebook ads questions."
+          subtitle="what most dentists ask before running Facebook and Instagram ads."
           items={faqItems}
         />
 

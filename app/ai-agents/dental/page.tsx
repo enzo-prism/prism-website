@@ -145,12 +145,12 @@ const relatedServices = [
     href: '/dental-website',
   },
   {
-    label: 'dental seo',
+    label: 'dental SEO',
     description: 'local search work aimed at high-intent patients',
     href: '/dental-practice-seo-expert',
   },
   {
-    label: 'facebook ads',
+    label: 'Facebook ads',
     description: 'targeted campaigns aimed at new patient inquiries',
     href: '/facebook-ads-for-dentists',
   },
@@ -168,7 +168,7 @@ export default function DentalAIAgentsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="AI voice agents for dental practices"
-          title="an ai receptionist for routine calls and careful handoffs."
+          title="an AI receptionist for routine calls and careful handoffs."
           description="prism builds custom elevenlabs ai agents for dental practices. extend phone coverage, handle approved scheduling and administrative workflows, and route clinical or sensitive questions to your team."
           location="dental ai agents hero"
           ctaHref="/waitlist"
@@ -201,7 +201,7 @@ export default function DentalAIAgentsPage() {
             <SectionHeader
               id="agent-handles-title"
               eyebrow="Built for dental workflows"
-              title="what your dental ai agent handles."
+              title="what your dental AI agent handles."
               description="every feature is designed around the calls your front desk fields daily: scheduling, insurance, intake, and after-hours triage."
             />
           </Reveal>
@@ -229,7 +229,7 @@ export default function DentalAIAgentsPage() {
               <SectionHeader
                 id="agent-case-title"
                 eyebrow="The business case"
-                title="the operating case for an ai receptionist."
+                title="the operating case for an AI receptionist."
                 description="the business case depends on your call volume, staffing, integrations, and conversion baseline. prism measures coverage, handoffs, and booked outcomes instead of promising a universal return."
               />
             </Reveal>
@@ -287,7 +287,7 @@ export default function DentalAIAgentsPage() {
             <SectionHeader
               id="agent-related-title"
               eyebrow="The full dental growth stack"
-              title="pair your ai agent with prism’s dental services."
+              title="pair your AI agent with Prism’s dental services."
               description="ai phone agents work best when every touchpoint (your website, ads, seo, and follow-up) is working together."
             />
           </Reveal>

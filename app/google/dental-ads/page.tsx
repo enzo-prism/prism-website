@@ -232,7 +232,7 @@ export default function GoogleDentalAdsPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="Prism × Google Ads for dentists"
-          title="prism + google ads: growing dental practices with precision."
+          title="Prism + Google Ads: growing dental practices with precision."
           description="Policy-aware Google Ads, dedicated landing pages, and call tracking for dental practices."
           location="google dental ads hero"
           ctaHref={GET_FREE_AUDIT_HREF}
@@ -463,7 +463,7 @@ export default function GoogleDentalAdsPage() {
               <SectionHeader
                 id="gda-faq-title"
                 eyebrow="FAQ"
-                title="dental google ads questions, answered."
+                title="dental Google Ads questions, answered."
                 description="Policy rules, test budgets, conversion tracking, and how Prism scopes dental search campaigns."
                 titleClassName="max-w-[14ch]"
               />
@@ -475,7 +475,7 @@ export default function GoogleDentalAdsPage() {
         <FinalCta
           location="google dental ads final cta"
           href={GET_FREE_AUDIT_HREF}
-          title="let’s grow your dental practice with google ads."
+          title="let’s grow your dental practice with Google Ads."
           description="Join the waitlist for a campaign and tracking review. Results vary by market and budget."
           secondary={{ label: 'See case studies', href: '/case-studies' }}
         />

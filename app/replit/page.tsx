@@ -204,10 +204,17 @@ export default async function ReplitPage() {
                         <Card className="flex h-full flex-col gap-2 p-6 transition-[border-color,transform] duration-300 group-hover/learn:-translate-y-0.5 group-hover/learn:border-white/20">
                           <span className="flex items-center justify-between gap-3 text-lg font-semibold tracking-[-0.02em] text-foreground">
                             {channel.title}
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:-translate-y-0.5 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
-                            />
+                            {isExternal ? (
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:-translate-y-0.5 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
+                              />
+                            ) : (
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/learn:translate-x-0.5 group-hover/learn:text-foreground"
+                              />
+                            )}
                           </span>
                           <span className="text-[15px] leading-7 text-muted-foreground">
                             {channel.description}
@@ -288,7 +295,7 @@ export default async function ReplitPage() {
         </Section>
 
         <Section aria-label="Replit partnership and work">
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Reveal className="h-full">
               <Card className="flex h-full flex-col p-6 sm:p-10">
                 <p className="text-eyebrow text-subtle">

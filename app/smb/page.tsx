@@ -25,7 +25,7 @@ export default function SMBPage() {
       <Navbar />
       <main className="flex-1" id="main-content" tabIndex={-1}>
         <SMBClientPage />
-        <SeoTextSection title="small business ai setup">
+        <SeoTextSection title="small business AI setup">
           <p>
             We implement practical AI into small business workflows: lead
             handling, support replies, content drafting, and measurement. Our

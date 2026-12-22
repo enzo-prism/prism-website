@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 import { BrowserFrame } from '@/components/prism/browser-frame'
 import { DisclosurePanel } from '@/components/prism/disclosure-panel'
@@ -483,16 +483,16 @@ export function WhyCaseStudies({
             className="group/all inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             See every case study
-            <ArrowUpRight
+            <ArrowRight
               aria-hidden="true"
-              className="size-4 transition-transform duration-200 group-hover/all:-translate-y-0.5 group-hover/all:translate-x-0.5"
+              className="size-4 transition-transform duration-200 group-hover/all:translate-x-0.5"
             />
           </TrackedLink>
         </Reveal>
       </div>
       <div
         className={cn(
-          'mt-12 grid gap-4 sm:mt-14 md:grid-cols-2',
+          'mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2',
           resolved.length >= 3 && 'lg:grid-cols-3',
         )}
       >
@@ -543,9 +543,9 @@ export function WhyCaseStudies({
                     ) : null}
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-foreground">
                       Read the case study
-                      <ArrowUpRight
+                      <ArrowRight
                         aria-hidden="true"
-                        className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/cs:-translate-y-0.5 group-hover/cs:translate-x-0.5 group-hover/cs:text-foreground"
+                        className="size-4 text-subtle transition-[color,transform] duration-200 group-hover/cs:translate-x-0.5 group-hover/cs:text-foreground"
                       />
                     </span>
                   </div>

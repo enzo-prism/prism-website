@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 import { BrowserFrame } from '@/components/prism/browser-frame'
 import { InlineWaitlistCta } from '@/components/prism/inline-waitlist-cta'
@@ -83,7 +83,7 @@ export function WebsiteDesignWorkRail() {
               location="website design work"
             >
               Browse case studies
-              <ArrowUpRight aria-hidden="true" />
+              <ArrowRight aria-hidden="true" />
             </TrackedLink>
           </Button>
         </Reveal>

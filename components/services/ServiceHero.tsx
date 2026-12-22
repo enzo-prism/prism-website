@@ -92,9 +92,9 @@ export function ServiceHero({
             <p className="text-lead max-w-[40ch] text-pretty text-foreground/85">
               {description}
             </p>
-            <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:flex-col lg:items-start">
               <WaitlistButton location={location} href={ctaHref} size="xl" />
-              <Button asChild size="xl" variant="ghost">
+              <Button asChild size="xl" variant="ghost" className="lg:-ml-6">
                 <TrackedLink
                   href={secondary.href}
                   label={secondary.trackingLabel}

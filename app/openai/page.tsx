@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 import BrandLogo from '@/components/brand-logo'
 import Footer from '@/components/footer'
@@ -111,7 +111,7 @@ export default function OpenAIPage() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <LandingHero
           eyebrow="OpenAI implementation"
-          title="practical ai systems built around your business."
+          title="practical AI systems built around your business."
           description="Prism is an independent agency that implements workflows with supported OpenAI products and APIs. We build the content, automations, and controls. OpenAI controls its products, search results, model behavior, and access."
           location="openai hero"
           secondary={{
@@ -127,7 +127,7 @@ export default function OpenAIPage() {
             or{' '}
             <Link href="/services" className={inlineLinkClassName}>
               all services
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              <ArrowRight aria-hidden="true" className="size-3.5" />
             </Link>
           </p>
         </LandingHero>
@@ -179,7 +179,7 @@ export default function OpenAIPage() {
               <SectionHeader
                 id="openai-discovery-title"
                 eyebrow="AI discovery"
-                title="preparing for ai discovery."
+                title="preparing for AI discovery."
                 description="We keep your public information accurate and machine-readable. That improves discoverability, but no agency can guarantee inclusion, ranking, or citation in an AI response."
               />
             </Reveal>
@@ -250,7 +250,7 @@ export default function OpenAIPage() {
             <SectionHeader
               id="openai-workflow-title"
               eyebrow="Workflow"
-              title="our human + ai workflow."
+              title="our human + AI workflow."
               description="Every engagement blends OpenAI systems with Prism strategists so you get the velocity of automation and the judgment of a seasoned team."
             />
           </Reveal>

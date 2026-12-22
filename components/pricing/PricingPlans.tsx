@@ -90,7 +90,7 @@ export function PricingPlans({ plans }: { plans: readonly PricingPlan[] }) {
                     href={plan.cta.href}
                     label={plan.cta.label}
                     variant={plan.featured ? 'default' : 'outline'}
-                    className="w-full px-3"
+                    className="w-full px-3 xl:max-2xl:px-2 xl:max-2xl:text-[14px]"
                   />
                   {plan.explore ? (
                     <TrackedLink
