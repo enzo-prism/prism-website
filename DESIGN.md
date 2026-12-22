@@ -254,7 +254,9 @@ feels out of reach; the site shows Prism making it temporary: the client's
 - Radius: controls 10px, cards 14px (`rounded-2xl`), panels 20px
   (`rounded-3xl`). Pills are for avatars and dots only.
 - Mobile first: 16px side gutters minimum, no horizontal scroll, tap targets
-  at least 44px. Full-height layouts use `svh`, never `100vh`. Wide tables
+  at least 44px. A standalone text link that has to stay small on screen takes
+  `tap-area`, which adds 12px above and below and 8px at each side to what a
+  finger can hit without moving anything. Full-height layouts use `svh`, never `100vh`. Wide tables
   become stacked cards below `md`.
 
 ## Components and patterns

@@ -1610,7 +1610,7 @@ select {
 
   &::after {
     position: absolute;
-    inset: -0.625rem -0.5rem;
+    inset: -0.75rem -0.5rem;
     content: '';
   }
 }
