@@ -150,7 +150,10 @@ export function AppBento() {
                   {DEMO_LEADS.october.count - DEMO_LEADS.october.previous} more
                   inquiries in October
                 </span>
-                <span className={cn(styles.bentoChip, 'text-spectrum-green')}>
+                <span className={cn(
+                    styles.bentoChip,
+                    'text-spectrum-green max-md:text-[color-mix(in_oklch,var(--spectrum-green)_55%,var(--foreground))]',
+                  )}>
                   <TrendingUp aria-hidden="true" className="size-3.5" />
                   Up {DEMO_LEADS.october.change}
                 </span>

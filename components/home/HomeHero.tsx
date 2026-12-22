@@ -35,10 +35,10 @@ export default function HomeHero() {
               {HOMEPAGE_HERO.titleAccent}
             </span>
           </h1>
-          <p className="text-lead mt-3 max-w-[32ch] text-pretty text-muted-foreground sm:mt-6">
+          <p className="text-lead mt-4 max-w-[32ch] text-pretty text-muted-foreground sm:mt-6">
             {HOMEPAGE_HERO.subheading}
           </p>
-          <div className="mt-6 flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
+          <div className="mt-5 flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
             <WaitlistButton
               label={HOMEPAGE_HERO.primaryCta.label}
               location="homepage hero"

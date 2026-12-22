@@ -214,7 +214,7 @@ function PageAnatomy() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 text-[13px] text-subtle">
+      <figcaption className="mt-4 text-[13px] text-subtle max-md:mt-6 max-md:text-foreground">
         Illustrative page layout
       </figcaption>
     </figure>

@@ -53,7 +53,7 @@ export function AboutHero() {
                   <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">
                     Enzo Sison
                   </span>
-                  <span className="text-[13px] text-muted-foreground">
+                  <span className="text-[13px] text-muted-foreground max-md:text-foreground/85">
                     Founder, Prism · since May 2023
                   </span>
                 </span>

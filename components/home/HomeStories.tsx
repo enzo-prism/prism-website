@@ -148,11 +148,11 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
       <div className={styles.tileClip}>
         <div className={styles.tileCopy}>
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 sm:gap-x-6 gap-y-1">
               <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
                 {story.company}
               </h3>
-              <p className="text-[15px] text-muted-foreground">
+              <p className="text-[14px] text-muted-foreground sm:text-[15px]">
                 {SELLS_TO_LABEL[story.sellsTo]}
               </p>
             </div>

@@ -11,6 +11,15 @@
   background: var(--ground);
 }
 
+/* The stock dark grays are tuned for black, not for a lit color. On phones the
+   ray crosses the words, so quiet text here is a softened white instead. */
+@media (max-width: 767px) {
+  .room {
+    --muted-foreground: rgb(255 255 255 / 86%);
+    --subtle-foreground: rgb(255 255 255 / 80%);
+  }
+}
+
 /* The ray: a soft body, a bright core, and the pool it leaves on the floor. */
 .ray {
   position: absolute;
