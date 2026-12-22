@@ -261,8 +261,14 @@ async function snapshotHomeSection(
   }
   await section.scrollIntoViewIfNeeded()
 
+  // Only wait for images this width shows: a lazy image that is display: none
+  // never loads, so its decode() would never settle.
   await section.locator('img').evaluateAll((images) =>
-    Promise.all(images.map((image) => (image as HTMLImageElement).decode())),
+    Promise.all(
+      images
+        .filter((image) => image.getClientRects().length > 0)
+        .map((image) => (image as HTMLImageElement).decode()),
+    ),
   )
   await stabilizePage(page)
   await expectLockedRouteSnapshotSurface(page)
