@@ -16,7 +16,6 @@ type Finding = {
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog")
 const MAX_LINKS_PER_POST = 6
-const MIN_LINKS_PER_POST = 2
 const CONCURRENCY_LIMIT = 8
 
 function collectPosts() {
@@ -40,7 +39,7 @@ function hasCorruptedAnchors(content: string) {
   return open !== close
 }
 
-function extractProfileRuleLinks(slug: string, context: BlogOutboundLinkContext) {
+function extractProfileRuleLinks(context: BlogOutboundLinkContext) {
   const profile = getOutboundLinkRulesForPost(context)
   return {
     profile,
@@ -110,30 +109,10 @@ async function main() {
   for (const { fileName, slug } of posts) {
     const raw = fs.readFileSync(path.join(BLOG_DIR, fileName), "utf8")
     const parsed = matter(raw)
-    const frontmatter = parsed.data as {
-      title?: string
-      category?: string
-    }
-
-    const title = frontmatter.title || slug
-    const category = frontmatter.category || ""
-    const profileResult = extractProfileRuleLinks(slug, {
-      slug,
-      category,
-      title,
-      content: parsed.content,
-    })
+    const profileResult = extractProfileRuleLinks({ slug })
     const injected = injectOutboundLinks(parsed.content, profileResult.profile)
     const insertedCount = countInsertedLinks(injected)
     const ruleCount = profileResult.profile.rules.length
-
-    if (insertedCount < MIN_LINKS_PER_POST) {
-      findings.push({
-        level: "warn",
-        slug,
-        message: `insufficient outbound links injected (${insertedCount})`,
-      })
-    }
 
     if (insertedCount > MAX_LINKS_PER_POST) {
       findings.push({

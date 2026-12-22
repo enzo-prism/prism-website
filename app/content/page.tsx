@@ -307,7 +307,7 @@ export default function ContentOsPage() {
                   description={`${SOCIAL_PROOF.combinedAudience} followers and subscribers across YouTube, Instagram, and TikTok.`}
                 />
                 <details className="mt-4 max-w-[52ch]">
-                  <summary className="cursor-pointer list-none text-[13px] text-subtle hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
+                  <summary className="tap-area cursor-pointer list-none text-[13px] text-subtle hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
                     Sources &amp; methodology
                   </summary>
                   <p className="mt-2 text-[13px] leading-5 text-subtle">

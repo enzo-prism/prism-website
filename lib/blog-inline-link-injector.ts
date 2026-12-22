@@ -17,26 +17,7 @@ type ScoredRule = OutboundLinkRule & {
   confidence: "high" | "medium"
 }
 
-const SHORT_TERM_CONTEXT_WINDOW = 90
 const DEFAULT_MIN_SCORE = 35
-
-const SHORT_TERM_CONTEXT_HINTS: Record<string, string[]> = {
-  ai: [
-    "artificial",
-    "intelligence",
-    "chatgpt",
-    "claude",
-    "anthropic",
-    "openai",
-    "codex",
-    "agentic",
-    "agent",
-    "coding",
-    "gpt",
-    "llm",
-    "app",
-  ],
-}
 
 function normalizeForSearch(value: string) {
   return value.toLowerCase().trim()
@@ -63,34 +44,18 @@ function confidenceWeight(confidence: "high" | "medium") {
   return confidence === "high" ? 45 : 30
 }
 
-function hasContextHint(text: string, start: number, end: number, phrase: string) {
-  const key = normalizeForSearch(phrase)
-  const hints = SHORT_TERM_CONTEXT_HINTS[key]
-  if (!hints?.length) return true
-
-  const windowStart = Math.max(0, start - SHORT_TERM_CONTEXT_WINDOW)
-  const windowEnd = Math.min(text.length, end + SHORT_TERM_CONTEXT_WINDOW)
-  const window = text.slice(windowStart, windowEnd).toLowerCase()
-
-  return hints.some((hint) => window.includes(` ${hint} `) || window.includes(`${hint} `))
-}
-
 function scoreMatch({
   phrase,
   confidence,
   isCanonical,
   matchText,
-  normalizedText,
   start,
-  end,
 }: {
   phrase: string
   confidence: "high" | "medium"
   isCanonical: boolean
   matchText: string
-  normalizedText: string
   start: number
-  end: number
 }) {
   let score = confidenceWeight(confidence)
   const phraseLength = phrase.length
@@ -101,10 +66,6 @@ function scoreMatch({
   if (/^[A-Z]{2,4}$/.test(matchText)) score += 8
   if (phraseLength > 0) {
     score += Math.max(0, (phraseLength - 3) * 0.8)
-  }
-
-  if (phraseLength <= 3 && !hasContextHint(normalizedText, start, end, phrase)) {
-    score -= 32
   }
 
   if (start < 80) score += 2
@@ -151,9 +112,7 @@ function collectCandidatesForRule(
             confidence: rule.confidence ?? "medium",
             isCanonical,
             matchText,
-            normalizedText,
             start,
-            end,
           }),
         })
       }
@@ -250,8 +209,10 @@ function buildLinkNode(href: string, matchText: string, phrase: string, index: n
 }
 
 function splitProtectedSegments(content: string) {
+  // JSX headings and bare URLs stay whole: a link inside a heading changes its
+  // id, and a product name inside a URL is part of that URL.
   const protectedPattern =
-    /```[\s\S]*?```|<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\)|`[^`]*`/gi
+    /<(h[1-6])\b[^>]*>[\s\S]*?<\/\1>|https?:\/\/[^\s<>)]+|```[\s\S]*?```|<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|!\[[^\]]*\]\([^)]+\)|\[[^\]]+\]\([^)]+\)|`[^`]*`/gi
 
   const segments: Array<{ type: "text" | "protected"; value: string }> = []
   let cursor = 0
@@ -278,7 +239,6 @@ export function injectOutboundLinks(content: string, profile: BlogOutboundLinkPr
 
   const maxLinks = Math.max(1, Math.min(profile.maxLinks ?? 6, 8))
   const filteredRules = profile.rules
-    .slice(0, maxLinks * 2)
     .filter((rule) => profile.skipIfNotHighConfidence ? rule.confidence === "high" : true)
     .map((rule) => ({
       ...rule,

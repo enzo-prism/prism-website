@@ -266,12 +266,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound()
   const { frontmatter } = post
   const outboundProfile: BlogOutboundLinkProfile =
-    getOutboundLinkRulesForPost({
-      slug,
-      category: frontmatter.category,
-      title: frontmatter.title,
-      content: post.content,
-    })
+    getOutboundLinkRulesForPost({ slug })
   const enrichedContent = injectOutboundLinks(post.content, outboundProfile)
   const updatedDate = frontmatter.openGraph?.modifiedTime
   const publishedDate = frontmatter.openGraph?.publishedTime || frontmatter.date

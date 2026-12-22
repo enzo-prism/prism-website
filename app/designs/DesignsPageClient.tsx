@@ -413,7 +413,7 @@ export default function DesignsPageClient() {
                     setCurrentSlide(index)
                     api?.scrollTo(index)
                   }}
-                  className="group/dot grid size-6 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/dot grid h-10 w-6 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   aria-label={`Go to slide ${index + 1}`}
                   aria-current={currentSlide === index ? 'true' : undefined}
                 >

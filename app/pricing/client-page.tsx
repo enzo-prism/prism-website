@@ -524,7 +524,7 @@ export default function PricingPageClient() {
         title="one clear scope before work starts."
         links={[
           { label: "Dental website cost examples", href: "/blog/dental-website-cost-guide-2026" },
-          { label: "Meet the team", href: "/about" },
+          { label: "How we work", href: "/about" },
           { label: "In-house vs agency guide", href: "/blog/who-prism-is-for" },
         ]}
       />

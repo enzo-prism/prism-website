@@ -24,7 +24,6 @@ const INSTAGRAM_TOPICS = [
 export default function ThanksCallPageClient() {
   const handleInstagramClick = () => {
     trackCTAClick('Join Instagram Community', 'thanks_call_page')
-    window.open(INSTAGRAM_URL, '_blank')
   }
 
   const handleHomeClick = () => {
@@ -39,12 +38,19 @@ export default function ThanksCallPageClient() {
       description="We're excited to connect. While you wait, join the Prism community on Instagram for design inspiration, behind-the-scenes content, and tips to grow your business."
     >
       <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-        <Button size="lg" className="group/cta" onClick={handleInstagramClick}>
-          Join our community
-          <ArrowUpRight
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
-          />
+        <Button asChild size="lg" className="group/cta">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleInstagramClick}
+          >
+            Join us on Instagram
+            <ArrowUpRight
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+            />
+          </a>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href="/" onClick={handleHomeClick}>

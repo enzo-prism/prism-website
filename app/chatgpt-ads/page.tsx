@@ -262,7 +262,7 @@ export default async function ChatGptAdsPage({
                 performance data such as total views and clicks.
               </p>
               <a
-                className="inline-flex shrink-0 items-center gap-1.5 font-medium text-background transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
+                className="tap-area inline-flex shrink-0 items-center gap-1.5 font-medium text-background transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/70"
                 href="https://developers.openai.com/ads"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -34,9 +34,6 @@ export default function ThanksPageClient() {
       BOOKING_URL,
     )
     confetti()
-    setTimeout(() => {
-      window.open(BOOKING_URL, '_blank')
-    }, 500)
   }
 
   return (
@@ -47,13 +44,21 @@ export default function ThanksPageClient() {
       description="We're excited to start working on your project. The next step is to schedule your kickoff call so we can get started right away."
     >
       <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-        <Button size="lg" className="group/cta" onClick={handleScheduleClick}>
-          <Calendar aria-hidden="true" />
-          Book your kickoff call
-          <ArrowRight
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
-          />
+        {/* A real link: Safari blocks a window opened after a delay. */}
+        <Button asChild size="lg" className="group/cta">
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleScheduleClick}
+          >
+            <Calendar aria-hidden="true" />
+            Book your kickoff call
+            <ArrowRight
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
+            />
+          </a>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link

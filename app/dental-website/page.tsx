@@ -531,9 +531,9 @@ export default function DentalWebsitePage() {
             description="Count the locations, treatment pages, booking systems and old URLs that need to move. Compare the build fee and ongoing costs over the same period."
           />
           <div className="mt-5 flex flex-wrap gap-5">
-            <TextLink href="/blog/dental-website-cost-guide-2026">Compare dental website costs</TextLink>
-            <TextLink href="/blog/dentist-website-design-checklist">Check the site before launch</TextLink>
-            <TextLink href="/case-studies/family-first-smile-care">Family First booking example</TextLink>
+            <TextLink href="/blog/dental-website-cost-guide-2026" className="tap-area">Compare dental website costs</TextLink>
+            <TextLink href="/blog/dentist-website-design-checklist" className="tap-area">Check the site before launch</TextLink>
+            <TextLink href="/case-studies/family-first-smile-care" className="tap-area">Family First booking example</TextLink>
           </div>
         </Section>
 
