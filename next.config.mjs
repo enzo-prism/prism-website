@@ -37,7 +37,8 @@ images: {
   // original format. Order only; quality values and sizes are unchanged.
   formats: ['image/avif', 'image/webp'], // Enable modern image formats
   qualities: [75, 90],
-  deviceSizes: [640, 1080, 1440, 1920], // Responsive breakpoints
+  // 2560 keeps full-width captures sharp on retina screens.
+  deviceSizes: [640, 1080, 1440, 1920, 2560],
   imageSizes: [64, 128, 256, 384], // Icon sizes
   minimumCacheTTL: 31536000, // 1 year cache for optimized images
   dangerouslyAllowSVG: true,

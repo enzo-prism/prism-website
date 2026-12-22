@@ -24,6 +24,8 @@ export type WorkCardProps = {
    * chrome and title, industry only. Featured cards keep the full layout.
    */
   compactOnMobile?: boolean
+  /** The last tile of an odd row spans both phone columns: load it larger. */
+  spansRowOnMobile?: boolean
   headingLevel?: 'h2' | 'h3'
   className?: string
 }
@@ -44,6 +46,7 @@ export function WorkCard({
   hasExplainerVideo = false,
   featured = false,
   compactOnMobile = false,
+  spansRowOnMobile = false,
   headingLevel: Heading = 'h3',
   className,
 }: WorkCardProps) {
@@ -69,7 +72,7 @@ export function WorkCard({
             sizes={
               featured
                 ? '(min-width: 1024px) 800px, 92vw'
-                : compact
+                : compact && !spansRowOnMobile
                   ? '(min-width: 1024px) 400px, 46vw'
                   : '(min-width: 1024px) 400px, 92vw'
             }
