@@ -21,11 +21,7 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
     <div className="space-y-14">
       {featured ? (
         <section aria-labelledby="library-featured-title">
-          <div className="prism-beam relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_80%_at_100%_0%,oklch(0.63_0.19_295/14%),transparent_70%)]"
-            />
+          <div className="prism-beam relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">
                 <span className="prism-live-dot" aria-hidden="true" />
@@ -34,7 +30,7 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
               {featured.editorial?.group ? (
                 <Badge variant="outline">{featured.editorial.group}</Badge>
               ) : null}
-              <span className="text-xs text-subtle">Rotates daily</span>
+              <span className="text-[13px] text-subtle">Rotates daily</span>
             </div>
             <p className="mt-8 text-sm font-medium text-muted-foreground">
               {featured.editorial?.speaker?.name ?? "Prism Library"}
@@ -68,7 +64,7 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
           <h2 id="library-all-title" className="text-heading text-foreground">
             every lesson.
           </h2>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+          <span className="text-[13px] text-subtle">
             {posts.length} posts
           </span>
         </div>
@@ -78,12 +74,12 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
               <li key={post.slug}>
                 <Link
                   href={`/library/${post.slug}`}
-                  className="group/lesson flex h-full flex-col gap-4 rounded-2xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/lesson flex h-full flex-col gap-4 rounded-2xl bg-card p-5 shadow-[var(--edge-light)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <span className="flex items-center justify-between gap-3">
                     <time
                       dateTime={post.publishedAt}
-                      className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"
+                      className="text-[13px] text-subtle"
                     >
                       {DATE_FORMATTER.format(new Date(post.publishedAt))}
                     </time>
@@ -103,7 +99,7 @@ export default function LibraryClient({ posts, featured }: LibraryClientProps) {
                     ) : null}
                   </span>
                   {!post.curated ? (
-                    <span className="mt-auto text-xs font-medium text-subtle">
+                    <span className="mt-auto text-[13px] font-medium text-subtle">
                       Needs curation
                     </span>
                   ) : null}

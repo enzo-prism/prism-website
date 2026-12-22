@@ -174,14 +174,13 @@ export default function DentalAIAgentsPage() {
           ctaHref="/waitlist"
           ctaLabel={FREE_AUDIT_CTA_TEXT}
           secondary={{ label: 'See all AI agent services', href: '/ai-agents' }}
-          glow="blue"
           titleClassName="max-w-[17ch]"
         >
           <Callout
             tone="warn"
             title="protected health information"
             icon={<ShieldCheck className="size-4" aria-hidden />}
-            className="mx-auto max-w-3xl text-left"
+            className="max-w-3xl text-left"
           >
             <p>
               PHI is submitted to ElevenLabs only when the practice is an
@@ -212,7 +211,7 @@ export default function DentalAIAgentsPage() {
               return (
                 <Reveal key={item.title} delay={(index % 3) * 70}>
                   <Card className="flex h-full flex-col p-6 transition-colors hover:border-white/[0.16]">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon className="size-[18px] text-foreground" aria-hidden />
                     </span>
                     <h3 className="mt-6 text-[17px] font-semibold tracking-[-0.02em] text-foreground">{item.title}</h3>
@@ -235,7 +234,7 @@ export default function DentalAIAgentsPage() {
               />
             </Reveal>
             <Reveal delay={120}>
-              <ul className="spectrum-rule grid grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-card sm:grid-cols-2">
+              <ul className="spectrum-rule grid grid-cols-1 overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:grid-cols-2">
                 {impactStats.map((item) => (
                   <li
                     key={item.stat}
@@ -254,8 +253,7 @@ export default function DentalAIAgentsPage() {
         </Section>
 
         <Section aria-labelledby="agent-tools-title">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 sm:px-12 sm:py-16">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
               <SectionHeader
                 id="agent-tools-title"

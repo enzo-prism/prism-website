@@ -1,20 +1,13 @@
 'use client'
 
-import Image from 'next/image'
 import Link from '@/components/intent-link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Camera,
-  LayoutTemplate,
-  Megaphone,
-  MessageSquareQuote,
-} from 'lucide-react'
 
 import Breadcrumbs from '@/components/breadcrumbs'
+import { PrismIcon } from '@/components/light/icons'
+import { LightSwitch } from '@/components/light/light-switch'
 import { MobileActionBar } from '@/components/prism/mobile-action-bar'
 import { PrismLogo } from '@/components/prism/prism-logo'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
@@ -38,7 +31,7 @@ import {
   WAITLIST_CTA,
   type WaitlistFocus,
 } from '@/lib/waitlist'
-import { PRISM_SERVICE_BANDS } from '@/lib/services'
+import { PRISM_SERVICE_BANDS, PRISM_SERVICES } from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { trackNavigation } from '@/utils/analytics'
 
@@ -51,12 +44,13 @@ const PROJECT_CTA_LABEL = 'Tell us about your business'
 const MOBILE_NAV_ID = 'mobile-site-nav'
 const DESKTOP_NAV_BREAKPOINT = 1024
 
-const SERVICE_ICONS: Record<NavServiceItem['icon'], typeof LayoutTemplate> = {
-  website: LayoutTemplate,
-  content: Camera,
-  ads: Megaphone,
-  aeo: MessageSquareQuote,
-}
+/** One shape for every header link, so Services matches its neighbours. */
+const HEADER_LINK =
+  'relative inline-flex h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-transparent px-3.5 text-[15px] font-medium transition-colors duration-(--dur-ui) hover:bg-white/[0.06] hover:text-foreground focus:bg-transparent focus-visible:bg-white/[0.06] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
+const HEADER_LINK_ACTIVE =
+  'bg-white/[0.06] text-foreground hover:bg-white/[0.09] focus:bg-white/[0.06]'
+const MENU_LINK =
+  'rounded-[var(--radius-control)] transition-colors duration-(--dur-ui) hover:bg-white/[0.06] focus:bg-transparent focus-visible:bg-white/[0.06] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50'
 
 const SERVICE_WAITLIST_CONTEXT: ReadonlyArray<{
   path: string
@@ -119,15 +113,19 @@ function DesktopLink({
   const active = isNavItemActive(pathname, item.href)
   return (
     <NavigationMenuItem>
-      <NavigationMenuLink asChild active={active}>
+      {/* Classes go on NavigationMenuLink: it merges them over the stock ones. */}
+      <NavigationMenuLink
+        asChild
+        active={active}
+        className={cn(
+          HEADER_LINK,
+          active ? HEADER_LINK_ACTIVE : 'text-foreground/75',
+        )}
+      >
         <Link
           href={item.href}
           aria-current={active ? 'page' : undefined}
           onClick={() => onNavigate(item.label, item.href)}
-          className={cn(
-            'inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
-            active ? 'text-foreground' : 'text-muted-foreground',
-          )}
         >
           {item.label}
         </Link>
@@ -146,109 +144,100 @@ function ServicesMenu({
   onNavigate: (label: string, href: string) => void
 }) {
   const active = isServicesActive(pathname)
+  const pressedWith = useRef<string | null>(null)
   return (
     <NavigationMenuItem>
       <NavigationMenuTrigger
-        className={cn(active && 'text-foreground')}
+        className={cn(
+          HEADER_LINK,
+          'pr-3 data-[state=open]:bg-white/[0.06] data-[state=open]:focus:bg-white/[0.06]',
+          // Keeps the menu open while the pointer crosses the gap below the bar.
+          "data-[state=open]:after:absolute data-[state=open]:after:inset-x-0 data-[state=open]:after:top-full data-[state=open]:after:h-6 data-[state=open]:after:content-['']",
+          active ? HEADER_LINK_ACTIVE : 'text-foreground/75',
+        )}
         data-active={active ? 'true' : undefined}
+        onPointerDown={(event) => {
+          pressedWith.current = event.pointerType
+        }}
+        onClick={(event) => {
+          // Hover already opened it: a mouse click must not snap it shut. The
+          // press says which pointer it was; Safari calls a tap's click "mouse".
+          const pointer = pressedWith.current
+          pressedWith.current = null
+          if (pointer === 'mouse' && event.currentTarget.dataset.state === 'open')
+            event.preventDefault()
+        }}
       >
         Services
       </NavigationMenuTrigger>
       {/* pr-2 evens out the stock content padding (p-2 pr-2.5). */}
-      <NavigationMenuContent className="max-h-[calc(100dvh-var(--prism-header-height)-env(safe-area-inset-bottom)-0.5rem)] overflow-y-auto overscroll-contain pr-2">
-        <div className="grid w-[min(92vw,640px)] grid-cols-[1.35fr_1fr] gap-2 p-1.5">
-          {/* The four services are equal tiles that share the featured
-              card's height; "All services" keeps its natural height. */}
-          <ul className="flex flex-col gap-1.5">
-            {NAV_MENU_SERVICE_ITEMS.map((item) => {
-              const Icon = SERVICE_ICONS[item.icon]
-              return (
-                <li key={item.href} className="flex-1">
-                  <NavigationMenuLink asChild>
-                    <Link
-                      href={item.href}
-                      onClick={() => onNavigate(item.label, item.href)}
-                      className="group/item flex h-full items-center gap-3.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 transition-colors hover:border-white/[0.14] hover:bg-white/[0.05]"
-                    >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground transition-colors group-hover/item:border-white/20">
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <span className="flex min-w-0 flex-col gap-0.5">
-                        <span className="text-sm font-medium text-foreground">
-                          {item.label}
-                        </span>
-                        <span className="text-pretty text-[13px] leading-snug text-muted-foreground">
-                          {item.description}
-                        </span>
-                      </span>
-                    </Link>
-                  </NavigationMenuLink>
-                </li>
-              )
-            })}
-            <li>
-              <NavigationMenuLink asChild>
+      <NavigationMenuContent className="max-h-[calc(100dvh-var(--prism-header-height)-env(safe-area-inset-bottom)-1.5rem)] overflow-y-auto overscroll-contain pr-2">
+        <ul className="grid w-[min(92vw,560px)] grid-cols-2 gap-1 p-1">
+          {NAV_MENU_SERVICE_ITEMS.map((item) => (
+            <li key={item.href}>
+              <NavigationMenuLink
+                asChild
+                active={isNavItemActive(pathname, item.href)}
+                className={cn(
+                  MENU_LINK,
+                  'h-full flex-col items-start gap-0 p-4',
+                  isNavItemActive(pathname, item.href) && HEADER_LINK_ACTIVE,
+                )}
+              >
                 <Link
-                  href="/services"
-                  onClick={() => onNavigate('All services', '/services')}
-                  className="group/all flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+                  href={item.href}
+                  data-icon-host=""
+                  aria-current={
+                    isNavItemActive(pathname, item.href) ? 'page' : undefined
+                  }
+                  onClick={() => onNavigate(item.label, item.href)}
                 >
-                  All services
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5"
+                  <PrismIcon
+                    name={item.icon}
+                    lit={PRISM_SERVICE_BANDS[item.icon]}
+                    className="!size-7 text-foreground"
                   />
+                  <span className="mt-4 text-[17px] font-semibold tracking-[-0.02em] text-foreground">
+                    {item.label}
+                  </span>
+                  <span className="mt-1.5 text-pretty text-[15px] leading-snug text-muted-foreground">
+                    {item.description}
+                  </span>
                 </Link>
               </NavigationMenuLink>
             </li>
-          </ul>
-          <NavigationMenuLink asChild>
+          ))}
+        </ul>
+        <div className="mt-1 flex items-center justify-between gap-2 border-t border-border p-1 pt-2">
+          <NavigationMenuLink
+            asChild
+            className={cn(
+              MENU_LINK,
+              'min-h-11 gap-2 px-4 text-[15px] font-medium text-foreground',
+            )}
+          >
+            <Link
+              href="/services"
+              onClick={() => onNavigate('All services', '/services')}
+            >
+              All services
+              <PrismIcon name="arrow" className="!size-[18px]" />
+            </Link>
+          </NavigationMenuLink>
+          <NavigationMenuLink
+            asChild
+            className={cn(
+              MENU_LINK,
+              'min-h-11 gap-2.5 px-4 text-[15px] text-muted-foreground hover:text-foreground',
+            )}
+          >
             <Link
               href={waitlistHref}
               onClick={() => onNavigate('Services menu waitlist', waitlistHref)}
-              // items-stretch and gap-0 undo the link primitive's
-              // items-center and gap-1.5: the card reads left-aligned, spaced
-              // only by its own margins.
-              className="group/feature relative flex flex-col items-stretch justify-end gap-0 overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_100%_0%,oklch(0.66_0.16_258/28%),transparent_55%),radial-gradient(90%_80%_at_0%_100%,oklch(0.66_0.21_29/22%),transparent_60%)] p-5"
             >
-              <span
-                aria-hidden="true"
-                className="bg-noise absolute inset-0 opacity-[0.12]"
-              />
-              <span
-                aria-hidden="true"
-                className="relative -mx-1 mb-5 block overflow-hidden rounded-lg border border-white/10 bg-popover shadow-[0_20px_40px_-20px_oklch(0_0_0/90%)] transition-transform duration-500 group-hover/feature:-translate-y-0.5"
-              >
-                <span className="flex h-4 items-center gap-1 border-b border-white/[0.06] px-2">
-                  <span className="size-1 rounded-full bg-white/20" />
-                  <span className="size-1 rounded-full bg-white/20" />
-                  <span className="size-1 rounded-full bg-white/20" />
-                </span>
-                <Image
-                  src="/case-studies/exquisite-dentistry-home-desktop.jpg"
-                  alt=""
-                  width={2880}
-                  height={1800}
-                  sizes="240px"
-                  className="block h-auto w-full"
-                />
-              </span>
-              <span className="relative inline-flex items-center gap-2 text-[13px] text-muted-foreground">
-                <span className="prism-live-dot" aria-hidden="true" />
-                Fully booked
-              </span>
-              <span className="relative mt-3 text-lg font-semibold leading-tight tracking-[-0.03em] text-foreground">
-                get on the list for <WaitlistIntakeMonth />.
-              </span>
-              <span className="relative mt-2 text-pretty text-[13px] leading-snug text-muted-foreground">
-                We open new spots every month. Waitlist members get first pick.
-              </span>
-              <span className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                {PROJECT_CTA_LABEL}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition-transform duration-200 group-hover/feature:translate-x-0.5"
-                />
+              <span className="prism-live-dot" aria-hidden="true" />
+              <span>
+                Waitlist open for <WaitlistIntakeMonth />
               </span>
             </Link>
           </NavigationMenuLink>
@@ -407,18 +396,14 @@ export default function Navbar() {
     setIsMobileMenuOpen(false)
   }
 
-  const solid = isScrolled || isMobileMenuOpen || !isHome
+  const solid = isScrolled || isMobileMenuOpen
 
   const mobilePanel = isMobileMenuOpen ? (
     <div
       ref={mobilePanelRef}
       id={MOBILE_NAV_ID}
-      className="fixed inset-x-0 bottom-0 top-[var(--prism-header-height)] z-[60] overflow-y-auto overscroll-contain border-t border-white/[0.06] bg-background [-webkit-overflow-scrolling:touch] motion-safe:animate-[nav-panel-in_var(--dur-sheet)_var(--ease-drawer)_both] lg:hidden"
+      className="fixed inset-x-0 bottom-0 top-[var(--prism-header-height)] z-[60] overflow-y-auto overscroll-contain bg-background [-webkit-overflow-scrolling:touch] motion-safe:animate-[nav-panel-in_var(--dur-sheet)_var(--ease-drawer)_both] lg:hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(80%_100%_at_50%_0%,oklch(1_0_0/5%),transparent)]"
-      />
       <nav
         aria-label="Mobile"
         className="prism-container relative flex min-h-full flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4"
@@ -427,30 +412,27 @@ export default function Navbar() {
           {NAV_ITEMS.map((item) => {
             const active = isNavItemActive(pathname, item.href)
             return (
-              <li key={item.href} className="border-b border-white/[0.06]">
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => handleNavigate(item.label, item.href)}
                   className={cn(
-                    'flex min-h-14 items-center justify-between gap-3 py-3 text-2xl font-semibold tracking-[-0.03em] transition-colors [@media(max-height:500px)]:min-h-11 [@media(max-height:500px)]:text-xl',
+                    'flex h-full min-h-14 items-center justify-between gap-3 py-2 text-[2rem] font-semibold leading-none tracking-[-0.045em] [font-stretch:var(--display-width)] transition-colors [@media(max-height:700px)]:min-h-12 [@media(max-height:500px)]:min-h-11 [@media(max-height:500px)]:text-xl',
                     active
                       ? 'text-foreground'
                       : 'text-foreground/80 hover:text-foreground',
                   )}
                 >
                   {item.label}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-5 text-subtle-foreground"
-                  />
+                  <PrismIcon name="arrow" className="size-6 text-subtle-foreground" />
                 </Link>
               </li>
             )
           })}
         </ul>
 
-        <p className="mt-8 text-eyebrow text-subtle">Services</p>
+        <p className="mt-8 text-eyebrow text-subtle [@media(max-height:700px)]:mt-5">Services</p>
         <ul className="mt-3 grid grid-cols-2 gap-2">
           {NAV_MENU_SERVICE_ITEMS.map((item) => {
             const active = isNavItemActive(pathname, item.href)
@@ -461,17 +443,15 @@ export default function Navbar() {
                   aria-current={active ? 'page' : undefined}
                   onClick={() => handleNavigate(item.label, item.href)}
                   className={cn(
-                    'flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-medium text-foreground transition-[background-color,border-color,scale] duration-(--dur-press) ease-(--ease-out) active:scale-[0.97]',
+                    'flex h-full min-h-14 items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2.5 text-[15px] font-medium leading-tight text-foreground transition-[background-color,border-color,scale] duration-(--dur-press) ease-(--ease-out) active:scale-[0.97]',
                     active
-                      ? 'border-white/25 bg-white/[0.08]'
-                      : 'border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06]',
+                      ? 'bg-white/[0.12]'
+                      : 'bg-card shadow-[var(--edge-light),var(--shadow-rest)]',
                   )}
                 >
-                  {/* Each service carries its own band (lib/services.ts). */}
-                  <span
-                    aria-hidden="true"
-                    className="h-4 w-1 shrink-0 rounded-full"
-                    style={{ background: PRISM_SERVICE_BANDS[item.icon] }}
+                  <PrismIcon
+                    name={item.icon}
+                    lit={PRISM_SERVICE_BANDS[item.icon]}
                   />
                   {item.label}
                 </Link>
@@ -484,20 +464,17 @@ export default function Navbar() {
             <Link
               href="/services"
               onClick={() => handleNavigate('All services', '/services')}
-              className="group/all flex min-h-12 items-center justify-between gap-2.5 rounded-xl border border-white/[0.08] px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              className="group/all flex min-h-12 items-center justify-between gap-2.5 rounded-[var(--radius-control)] px-3.5 py-2.5 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
             >
               All services
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 transition-transform duration-200 group-hover/all:translate-x-0.5"
-              />
+              <PrismIcon name="arrow" className="size-5" />
             </Link>
           </li>
         </ul>
 
-        <div className="mt-auto pt-10">
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5">
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="mt-auto pt-10 [@media(max-height:700px)]:pt-5">
+          <div>
+            <p className="flex items-center gap-2.5 text-[15px] text-muted-foreground">
               <span className="prism-live-dot" aria-hidden="true" />
               <span>
                 {activeService ? (
@@ -515,10 +492,10 @@ export default function Navbar() {
             <Link
               href={waitlistHref}
               onClick={() => handleNavigate(PROJECT_CTA_LABEL, waitlistHref)}
-              className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className="mt-4 inline-flex h-13 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-primary text-base font-medium text-primary-foreground"
             >
               {PROJECT_CTA_LABEL}
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <PrismIcon name="arrow" className="size-5" />
             </Link>
           </div>
         </div>
@@ -530,6 +507,7 @@ export default function Navbar() {
     <>
       <header
         ref={headerRef}
+        data-site-header=""
         data-solid={solid ? 'true' : 'false'}
         // No overflow clip on the header: Safari applies `overflow-x: clip`
         // to both axes once the Services panel is composited, slicing the
@@ -538,18 +516,21 @@ export default function Navbar() {
         className={cn(
           'z-50 w-full border-b text-foreground transition-[background-color,border-color,backdrop-filter] duration-300',
           isHome || isMobileMenuOpen ? 'fixed inset-x-0 top-0' : 'sticky top-0',
-          solid
-            ? 'nav-blur border-white/[0.07] bg-background/75 backdrop-blur-xl backdrop-saturate-150'
-            : 'border-transparent bg-transparent',
+          isMobileMenuOpen
+            ? // Opaque, so bar and panel read as one sheet.
+              'border-transparent bg-background'
+            : isScrolled
+              ? 'nav-blur border-white/[0.07] bg-[color-mix(in_oklab,var(--background)_var(--header-fill),transparent)] backdrop-blur-xl'
+              : 'border-transparent bg-transparent',
         )}
       >
         <div data-navbar-chrome className="pt-[env(safe-area-inset-top,0px)]">
-          <div className="prism-container flex h-16 min-w-0 flex-nowrap items-center justify-between gap-4">
+          <div className="prism-container flex h-16 min-w-0 flex-nowrap items-center justify-between gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]">
             <Link
               href="/"
               aria-label="Prism home"
               onClick={() => handleNavigate('Logo', '/')}
-              className="group/logo -m-1 shrink-0 rounded-xl p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group/logo -mx-1.5 inline-flex h-11 shrink-0 items-center justify-self-start rounded-xl px-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <PrismLogo />
             </Link>
@@ -581,11 +562,12 @@ export default function Navbar() {
               </NavigationMenuList>
             </NavigationMenu>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1 justify-self-end md:gap-2">
+              <LightSwitch />
               {isWaitlistRoute ? (
                 <span
                   data-testid="navbar-status"
-                  className="hidden h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 text-[13px] text-muted-foreground sm:inline-flex"
+                  className="hidden h-11 items-center gap-2 whitespace-nowrap px-2 text-[15px] text-muted-foreground sm:inline-flex lg:pr-0"
                 >
                   <span className="prism-live-dot" aria-hidden="true" />
                   <span>
@@ -601,7 +583,11 @@ export default function Navbar() {
                   data-testid="navbar-cta"
                   // Phones get the bottom action bar instead: the header stays
                   // logo + menu so one idea fits each screen.
-                  className="group/cta hidden h-10 items-center gap-2 rounded-full bg-primary pl-3.5 pr-4 text-sm font-medium text-primary-foreground shadow-[0_1px_0_0_oklch(1_0_0/40%)_inset,0_8px_24px_-12px_oklch(1_0_0/50%)] transition-[background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97] md:inline-flex"
+                  className={cn(
+                    'caustic group/cta hidden h-11 items-center gap-2.5 whitespace-nowrap rounded-[var(--radius-control)] bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-[scale] duration-(--dur-ui) ease-(--ease-out) focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97] lg:inline-flex',
+                    // The open menu carries the same button.
+                    !isMobileMenuOpen && 'md:inline-flex',
+                  )}
                 >
                   <span className="prism-live-dot" aria-hidden="true" />
                   <span>{PROJECT_CTA_LABEL}</span>
@@ -617,18 +603,18 @@ export default function Navbar() {
                   restoreFocusAfterCloseRef.current = true
                   setIsMobileMenuOpen((open) => !open)
                 }}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-foreground transition-[background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:bg-white/[0.08] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.94] lg:hidden"
+                className="-mr-3 inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-foreground transition-[background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:bg-white/[0.08] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.94] lg:hidden"
               >
-                <span aria-hidden="true" className="relative block h-3 w-4">
+                <span aria-hidden="true" className="relative block h-3 w-5">
                   <span
                     className={cn(
-                      'absolute left-0 h-[1.5px] w-4 rounded-full bg-current motion-safe:transition-transform duration-200',
+                      'absolute left-0 h-[1.75px] w-5 rounded-full bg-current motion-safe:transition-transform duration-200',
                       isMobileMenuOpen ? 'top-[5px] rotate-45' : 'top-0.5',
                     )}
                   />
                   <span
                     className={cn(
-                      'absolute left-0 h-[1.5px] w-4 rounded-full bg-current motion-safe:transition-transform duration-200',
+                      'absolute left-0 h-[1.75px] w-5 rounded-full bg-current motion-safe:transition-transform duration-200',
                       isMobileMenuOpen ? 'top-[5px] -rotate-45' : 'top-[8.5px]',
                     )}
                   />

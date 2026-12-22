@@ -87,7 +87,7 @@ const SHIFT_STATS = [
 
 function SearchVersusAnswer() {
   return (
-    <figure className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card">
+    <figure className="overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
       <div className="grid md:grid-cols-2">
         <div className="flex flex-col gap-4 border-b border-white/[0.06] p-6 sm:p-8 md:border-b-0 md:border-r">
           <p className="text-eyebrow text-subtle">Then · a page of links</p>
@@ -103,7 +103,7 @@ function SearchVersusAnswer() {
                 />
                 <span
                   className={cn(
-                    'font-mono text-[10px] leading-none',
+                    'font-mono text-[13px] leading-none',
                     index === 3 ? 'text-muted-foreground' : 'text-subtle/70',
                   )}
                 >
@@ -118,10 +118,6 @@ function SearchVersusAnswer() {
           </p>
         </div>
         <div className="relative isolate flex flex-col gap-4 p-6 sm:p-8">
-          <div
-            aria-hidden="true"
-            className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-spectrum-violet/15 blur-3xl"
-          />
           <p className="text-eyebrow text-subtle">Now · one answer</p>
           <div className="rounded-2xl border border-white/[0.08] bg-background/60 p-4 sm:p-5">
             <p className="text-pretty text-[15px] leading-7 text-muted-foreground">
@@ -134,7 +130,7 @@ function SearchVersusAnswer() {
                 (source) => (
                   <li
                     key={source}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    className="rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[13px] text-muted-foreground"
                   >
                     {source}
                   </li>
@@ -148,7 +144,7 @@ function SearchVersusAnswer() {
           </p>
         </div>
       </div>
-      <figcaption className="border-t border-white/[0.06] px-6 py-3 font-mono text-[11px] text-subtle sm:px-8">
+      <figcaption className="border-t border-white/[0.06] px-6 py-3 font-mono text-[13px] text-subtle sm:px-8">
         Illustration
       </figcaption>
     </figure>
@@ -189,11 +185,11 @@ function QuestionStages() {
   return (
     <div className="border-t border-white/[0.06] px-6 pb-6 pt-5 sm:px-7 sm:pb-7">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[11px] text-subtle">Asked on</span>
+        <span className="mr-1 font-mono text-[13px] text-subtle">Asked on</span>
         {ASKED_ON.map((engine) => (
           <span
             key={engine.label}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] py-0.5 pl-1 pr-2.5 text-[12px] text-muted-foreground"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] py-0.5 pl-1 pr-2.5 text-[13px] text-muted-foreground"
           >
             <span className="grid size-5 place-items-center rounded-full bg-white/[0.06]">
               <BrandLogo
@@ -213,7 +209,7 @@ function QuestionStages() {
             key={group.stage}
             className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-background/50 p-3"
           >
-            <p className="flex items-center justify-between font-mono text-[11px] text-subtle">
+            <p className="flex items-center justify-between font-mono text-[13px] text-subtle">
               {group.stage}
               <span>{String(groupIndex + 1).padStart(2, '0')}</span>
             </p>
@@ -236,7 +232,7 @@ function AnswerFirstPage() {
   return (
     <div className="px-6 pb-6 sm:px-7 sm:pb-7">
       <div className="rounded-xl border border-white/[0.08] bg-background/60 p-4">
-        <p className="font-mono text-[10px] text-subtle">
+        <p className="font-mono text-[13px] text-subtle">
           yourbusiness.com/invisalign
         </p>
         <p className="mt-2 text-[14px] font-medium leading-snug text-foreground">
@@ -249,7 +245,7 @@ function AnswerFirstPage() {
         <span className="mt-3 block h-1.5 w-[86%] rounded-full bg-white/[0.08]" />
         <span className="mt-2 block h-1.5 w-[58%] rounded-full bg-white/[0.08]" />
       </div>
-      <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+      <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13px] text-subtle">
         <Check className="size-3" strokeWidth={2.2} />
         Answer in the first sentence
       </p>
@@ -262,7 +258,7 @@ const CRAWLER_RULES = ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot']
 function CrawlerRules() {
   return (
     <div className="px-6 pb-6 sm:px-7 sm:pb-7">
-      <pre className="overflow-hidden rounded-xl border border-white/[0.08] bg-background/70 p-4 font-mono text-[12px] leading-6">
+      <pre className="overflow-hidden rounded-xl border border-white/[0.08] bg-background/70 p-4 font-mono text-[13px] leading-6">
         <span className="text-subtle"># robots.txt</span>
         {CRAWLER_RULES.map((bot) => (
           <span key={bot} className="block">
@@ -278,7 +274,7 @@ function CrawlerRules() {
         {['Server-rendered', 'Schema', 'Sitemaps'].map((chip) => (
           <span
             key={chip}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+            className="rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[13px] text-muted-foreground"
           >
             {chip}
           </span>
@@ -304,7 +300,7 @@ function ListingsMatch() {
           className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[13px] text-muted-foreground"
         >
           {listing}
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-subtle">
             <Check className="size-3" strokeWidth={2.2} />
             Matches
           </span>
@@ -329,8 +325,8 @@ function AiReferrals() {
           key={referrer}
           className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[13px] text-muted-foreground"
         >
-          <span className="font-mono text-[12px]">{referrer}</span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+          <span className="font-mono text-[13px]">{referrer}</span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-subtle">
             <span className="size-1.5 rounded-full bg-foreground/60" />
             AI visit
           </span>
@@ -347,7 +343,6 @@ const WHAT_YOU_GET: readonly ServiceBentoItem[] = [
     body: 'Buyer questions tested across every major AI engine.',
     className: 'md:col-span-4',
     visual: <QuestionStages />,
-    beam: true,
   },
   {
     icon: TextQuote,
@@ -599,13 +594,12 @@ export default function AeoPage() {
       <Navbar />
       <main className="flex-1" id="main-content" tabIndex={-1}>
         <ServiceHero
-          layout="split"
           title={
             <>
               <span className="block">they ask AI. </span>
               <span className="block">
                 be the{' '}
-                <span className="text-spectrum">
+                <span className="">
                   answer.
                 </span>
               </span>
@@ -626,7 +620,6 @@ export default function AeoPage() {
             trackingLabel: 'see answer engines',
           }}
           visual={<AeoHeroVisual />}
-          glow="violet"
           band="aeo"
         />
 
@@ -658,7 +651,7 @@ export default function AeoPage() {
                 <p className="mb-6 mt-4 max-w-[34ch] text-pretty text-[15px] leading-7 text-muted-foreground">
                   {stat.label}
                 </p>
-                <p className="mt-auto border-t border-white/[0.08] pt-4 font-mono text-[11px] leading-5 text-subtle">
+                <p className="mt-auto border-t border-white/[0.08] pt-4 font-mono text-[13px] leading-5 text-subtle">
                   <a className="underline underline-offset-2" href={stat.url}>{stat.source}</a>
                   <br />
                   {stat.date}
@@ -669,6 +662,7 @@ export default function AeoPage() {
         </Section>
 
         <ServiceBento
+          band="aeo"
           idPrefix="aeo"
           title="what it takes to be the answer."
           items={WHAT_YOU_GET}
@@ -698,7 +692,7 @@ export default function AeoPage() {
                     key={engine.name}
                     className="grid grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-4 gap-y-3 bg-card p-5 transition-colors hover:bg-popover sm:gap-y-4 sm:p-7"
                   >
-                    <span className="col-start-1 row-start-1 grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground sm:size-11">
+                    <span className="col-start-1 row-start-1 grid shrink-0 place-items-start text-foreground [&_svg]:!size-7 sm:size-11">
                       {engine.brand ? (
                         <BrandLogo
                           brand={engine.brand}
@@ -717,7 +711,7 @@ export default function AeoPage() {
                     <h3 className="col-start-2 row-start-1 text-lg font-semibold tracking-[-0.02em] text-foreground sm:col-span-2 sm:col-start-1 sm:row-start-2 sm:mt-2">
                       {engine.name}
                     </h3>
-                    <span className="col-span-2 col-start-1 row-start-3 justify-self-start rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-self-end">
+                    <span className="col-span-2 col-start-1 row-start-3 justify-self-start rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 font-mono text-[13px] text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-self-end">
                       {engine.reads}
                     </span>
                     <p className="col-span-2 col-start-1 row-start-2 text-pretty text-[15px] leading-7 text-muted-foreground sm:row-start-3">
@@ -731,6 +725,7 @@ export default function AeoPage() {
         </Section>
 
         <ServiceSteps
+          band="aeo"
           idPrefix="aeo"
           title="ask, fix, ask again."
           steps={STEPS}
@@ -738,15 +733,7 @@ export default function AeoPage() {
 
         <Section aria-labelledby="aeo-own-site-title">
           <Reveal>
-            <div className="relative isolate grid gap-12 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 -z-10 opacity-60"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-24 top-1/2 -z-10 size-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.63_0.19_295/20%),transparent)] blur-2xl"
-              />
+            <div className="relative isolate grid gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
               <SectionHeader
                 id="aeo-own-site-title"
                 eyebrow="Proof"
@@ -761,7 +748,7 @@ export default function AeoPage() {
                     <span className="size-2 rounded-full bg-white/15" />
                     <span className="size-2 rounded-full bg-white/15" />
                   </span>
-                  <span className="ml-1 font-mono text-[12px] text-muted-foreground">
+                  <span className="ml-1 font-mono text-[13px] text-muted-foreground">
                     design-prism.com
                   </span>
                 </div>
@@ -773,7 +760,7 @@ export default function AeoPage() {
                         className="flex items-start gap-4 px-4 py-4 transition-colors hover:bg-white/[0.03] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:px-5"
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[12px] text-subtle">
+                          <span className="block font-mono text-[13px] text-subtle">
                             {file.path}
                           </span>
                           <span className="mt-1 block text-[15px] font-medium text-foreground">
@@ -829,7 +816,7 @@ export default function AeoPage() {
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04]"
+                            className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]"
                           >
                             <Icon
                               className={cn(
@@ -882,7 +869,7 @@ export default function AeoPage() {
                       className="group/post flex items-start gap-5 py-6 transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="block font-mono text-[11px] text-subtle">
+                        <span className="block font-mono text-[13px] text-subtle">
                           {post.date}
                         </span>
                         <span className="mt-2 block text-lg font-semibold tracking-[-0.02em] text-foreground transition-colors group-hover/post:text-foreground/80">

@@ -9,8 +9,8 @@ type InitialsAvatarProps = {
 }
 
 const sizeClasses = {
-  sm: 'size-7 text-[11px]',
-  md: 'size-9 text-xs',
+  sm: 'size-7 text-[13px]',
+  md: 'size-9 text-[13px]',
   lg: 'size-11 text-sm',
 } as const
 
@@ -44,7 +44,7 @@ export function InitialsAvatar({
       aria-hidden="true"
       data-slot="avatar"
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] font-semibold text-muted-foreground',
+        'inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-white/[0.06] font-semibold text-muted-foreground',
         sizeClasses[size],
         className,
       )}

@@ -1,78 +1,99 @@
-import Link from 'next/link'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import Image from 'next/image'
 
+import styles from './home.module.css'
 import HomeCountUp from '@/components/home/HomeCountUp'
 import { HOMEPAGE_NUMBERS } from '@/components/home/homepage-content'
+import { PrismIcon } from '@/components/light/icons'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
+import Link from '@/components/intent-link'
+import { CASE_STUDIES } from '@/lib/case-study-data'
+import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
+
+const formerSlugs = new Set<string>(FORMER_CLIENT_SLUGS)
+/** Every published client site has a capture named after its slug. */
+const SITE_STILLS = CASE_STUDIES.filter(
+  (study) => !formerSlugs.has(study.slug),
+).slice(0, 9)
+
+/** "+27%" as 0.27; anything that is not a verified change has no bar. */
+function change(value: string) {
+  const match = /^\+(\d+(?:\.\d+)?)%$/.exec(value)
+  return match ? Number(match[1]) / 100 : null
+}
 
 /**
- * Verified results band: two client search results, connected client
- * traffic, and the live client roster. Every value resolves from
- * lib/proof-metrics.ts or a verified case-study metric, with the sources
- * printed underneath.
+ * Verified results, one line each. A year-over-year change is drawn to scale:
+ * last year in ink, the growth in light. Every value resolves from
+ * lib/proof-metrics.ts or a verified case-study metric.
  */
 export default function HomeNumbers() {
   return (
     <Section id="numbers" aria-labelledby="home-numbers-title">
-      <Reveal>
-        <SectionHeader
-          id="home-numbers-title"
-          eyebrow={HOMEPAGE_NUMBERS.eyebrow}
-          title={HOMEPAGE_NUMBERS.title}
-          description={HOMEPAGE_NUMBERS.description}
-          align="center"
-        />
-      </Reveal>
+      <SectionHeader
+        id="home-numbers-title"
+        title={HOMEPAGE_NUMBERS.title}
+        description={HOMEPAGE_NUMBERS.description}
+        titleClassName="max-w-none"
+      />
 
-      <Reveal delay={120} className="mt-14 sm:mt-16">
-        <ul className="spectrum-rule grid grid-cols-2 overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] lg:grid-cols-4">
-          {HOMEPAGE_NUMBERS.stats.map((stat, index) => (
-            <li
-              key={stat.label}
-              className={[
-                'border-white/[0.07]',
-                index % 2 === 0 ? 'border-r' : '',
-                index < 2 ? 'border-b lg:border-b-0' : '',
-                index === 1 ? 'lg:border-r' : '',
-              ].join(' ')}
-            >
-              <Link
-                data-home-stat=""
-                href={stat.href}
-                className="group/stat prism-stat-link"
-              >
-                <HomeCountUp
-                  value={stat.value}
-                  className="text-[clamp(2.5rem,1.4rem+3.6vw,5rem)] font-semibold leading-none tracking-[-0.06em] text-foreground tabular-nums"
-                />
-                <span className="text-pretty text-[13px] leading-snug text-muted-foreground sm:text-[14px]">
-                  {stat.label}
-                </span>{' '}
-                <span className="mt-auto pt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-subtle">
-                  {stat.source}
+      <ul className="mt-12 sm:mt-16">
+        {HOMEPAGE_NUMBERS.stats.map((stat, index) => {
+          const growth = change(stat.value)
+          return (
+            <Reveal as="li" key={stat.label}>
+              <Link href={stat.href} data-home-stat="" className={styles.stat}>
+                <HomeCountUp value={stat.value} className={styles.statValue} />
+                <span className={styles.statProof} aria-hidden="true">
+                  {growth !== null ? (
+                    <span
+                      className={styles.bar}
+                      style={{ '--growth': growth } as CSSProperties}
+                    >
+                      <span className={styles.barBase} />
+                      <span className={styles.barLight} />
+                    </span>
+                  ) : index === HOMEPAGE_NUMBERS.stats.length - 1 ? (
+                    <span className={styles.stills}>
+                      {SITE_STILLS.map((study) => (
+                        <Image
+                          key={study.slug}
+                          src={`/case-studies/${study.slug}-home-desktop.jpg`}
+                          alt=""
+                          width={160}
+                          height={100}
+                          sizes="96px"
+                        />
+                      ))}
+                    </span>
+                  ) : null}
                 </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="absolute right-5 top-5 size-4 text-subtle transition-[color,transform] duration-200 group-hover/stat:translate-x-0.5 group-hover/stat:text-foreground sm:right-7 sm:top-8"
-                />
+                <span className={styles.statText}>
+                  <span className="text-[17px] font-medium leading-snug">
+                    {stat.label}
+                  </span>{' '}
+                  <span className="text-[15px] text-subtle">{stat.source}</span>
+                </span>
+                <PrismIcon name="arrow" className={styles.statArrow} />
               </Link>
-            </li>
-          ))}
-        </ul>
-        <details className="group mx-auto mt-5 max-w-2xl text-center">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle transition-colors hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
-            Sources &amp; methodology
-            <ChevronDown
-              aria-hidden="true"
-              className="size-4 transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <p className="mt-2 text-pretty text-[12px] leading-relaxed text-subtle">
-            {HOMEPAGE_NUMBERS.note}
-          </p>
-        </details>
-      </Reveal>
+            </Reveal>
+          )
+        })}
+      </ul>
+
+      <details className="group/sources mt-4">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+          Sources and method
+          <PrismIcon
+            name="arrowDown"
+            className="size-4 transition-transform duration-(--dur-ui) group-open/sources:rotate-180"
+          />
+        </summary>
+        <p className="mt-1 max-w-[74ch] text-pretty text-[15px] leading-relaxed text-muted-foreground">
+          {HOMEPAGE_NUMBERS.note}
+        </p>
+      </details>
     </Section>
   )
 }

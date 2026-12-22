@@ -123,6 +123,17 @@ export function isServicePath(pathname: string | null): boolean {
  * The homepage hero tiles, the phone menu tiles, and each service hero use
  * these, and the band morphs from tile to hero on navigation.
  */
+/**
+ * The room each service lives in: a deep ground tinted by its band of the
+ * spectrum. Always paired with the `dark` scope.
+ */
+export const PRISM_SERVICE_GROUNDS: Record<PrismServiceId, string> = {
+  website: '#0b2149',
+  content: '#51200c',
+  ads: '#0a3324',
+  aeo: '#2a1b57',
+}
+
 export const PRISM_SERVICE_BANDS: Readonly<Record<PrismServiceId, string>> = {
   website: 'var(--spectrum-blue)',
   content: 'var(--spectrum-orange)',

@@ -113,10 +113,10 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
                 aria-pressed={active}
                 onClick={() => setQuery(active ? '' : chip.query)}
                 className={cn(
-                  'inline-flex min-h-8 items-center rounded-full border px-3 text-[12px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  'inline-flex min-h-8 items-center rounded-full border px-3 text-[13px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
                   active
                     ? 'border-foreground/40 bg-white/[0.09] text-foreground'
-                    : 'border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:bg-white/[0.05] hover:text-foreground',
+                    : 'border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:bg-white/[0.12] hover:text-foreground',
                 )}
               >
                 {chip.label}
@@ -148,7 +148,7 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
                 <li key={topic.id}>
                   <a
                     href={`#faq-${topic.id}`}
-                    className="inline-flex min-h-9 items-center rounded-full border border-white/[0.1] bg-card/80 px-3.5 text-[13px] text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/[0.1] bg-card/80 px-3.5 text-[13px] text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {topic.title}
                   </a>
@@ -169,8 +169,8 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
                     aria-disabled={!visible || undefined}
                     className={
                       visible
-                        ? '-ml-px flex min-h-10 items-center border-l border-transparent pl-4 text-sm text-muted-foreground transition-colors hover:border-white/40 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
-                        : '-ml-px pointer-events-none flex min-h-10 items-center border-l border-transparent pl-4 text-sm text-white/25'
+                        ? '-ml-px flex min-h-11 items-center border-l border-transparent pl-4 text-sm text-muted-foreground transition-colors hover:border-white/40 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
+                        : '-ml-px pointer-events-none flex min-h-11 items-center border-l border-transparent pl-4 text-sm text-white/25'
                     }
                   >
                     {topic.title}
@@ -195,13 +195,13 @@ export default function FaqExplorer({ topics }: FaqExplorerProps) {
               <button
                 type="button"
                 onClick={clearSearch}
-                className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-white/[0.06] px-4 text-sm font-medium text-foreground transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 Clear search
               </button>
               <Link
                 href={WAITLIST_PATH}
-                className="group/ask inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="group/ask inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 Ask us on the waitlist
                 <ArrowRight

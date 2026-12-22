@@ -51,7 +51,7 @@ const fieldClassName = 'h-12 bg-background/60 px-4 text-[1rem]'
 const labelClassName = 'text-[0.875rem] font-medium text-foreground'
 const optionalClassName = 'font-normal text-subtle'
 const panelClassName =
-  'rounded-3xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_30px_80px_-40px_oklch(0_0_0/80%)] sm:p-8'
+  'rounded-3xl bg-card p-5 shadow-[var(--edge-light),0_30px_80px_-40px_var(--shade)] sm:p-8'
 
 export default function ReferralForm() {
   const successHeadingRef = useRef<HTMLHeadingElement>(null)

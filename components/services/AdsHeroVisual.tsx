@@ -76,12 +76,8 @@ const STATUS_STYLES: Record<ManifestChannel['status'], string> = {
  */
 export function AdsHeroVisual() {
   return (
-    <div className="relative mx-auto max-w-5xl">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[6%] top-[8%] -z-10 h-[84%] rounded-full bg-[radial-gradient(closest-side,oklch(0.76_0.17_145/16%),oklch(0.66_0.16_258/16%)_55%,transparent)] blur-2xl"
-      />
-      <div className="prism-beam rounded-[2rem] border border-white/[0.08] bg-card/90 p-2.5 shadow-[0_50px_120px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-md sm:p-3">
+    <div className="relative">
+      <div className="prism-beam rounded-3xl bg-card p-2.5 shadow-[0_50px_120px_-40px_var(--shade),var(--edge-light)] backdrop-blur-md sm:p-3">
         <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4">
           <div className="flex items-center gap-2.5">
             <span aria-hidden="true" className="flex gap-1.5">
@@ -92,18 +88,18 @@ export function AdsHeroVisual() {
             <span className="ml-1 text-sm font-medium text-foreground">
               Launch manifest
             </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-xs text-muted-foreground">
+            <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[13px] text-muted-foreground">
               Example
             </span>
           </div>
-          <span className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-muted-foreground sm:inline-flex">
+          <span className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] text-muted-foreground sm:inline-flex">
             Ready for launch
           </span>
         </div>
 
         <div className="grid gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <div className="rounded-2xl border border-white/[0.08] bg-background/60 p-4 text-left sm:p-5">
-            <p className="text-[12px] font-medium tracking-[-0.01em] text-foreground/80">Channels</p>
+            <p className="text-[13px] font-medium tracking-[-0.01em] text-foreground/80">Channels</p>
             <ul
               aria-label="Ad platforms"
               className="mt-3 divide-y divide-white/[0.06]"
@@ -113,7 +109,7 @@ export function AdsHeroVisual() {
                   key={channel.icon.label}
                   className="flex min-h-14 items-center gap-3.5 py-3"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <TechStackIcon
                       spec={channel.icon}
                       className="size-[18px]"
@@ -129,7 +125,7 @@ export function AdsHeroVisual() {
                   </span>
                   <span
                     className={cn(
-                      'shrink-0 rounded-full border px-2.5 py-0.5 text-xs',
+                      'shrink-0 rounded-full border px-2.5 py-0.5 text-[13px]',
                       STATUS_STYLES[channel.status],
                     )}
                   >
@@ -141,7 +137,7 @@ export function AdsHeroVisual() {
           </div>
 
           <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-background/60 p-4 text-left sm:p-5">
-            <p className="text-[12px] font-medium tracking-[-0.01em] text-foreground/80">Flight path</p>
+            <p className="text-[13px] font-medium tracking-[-0.01em] text-foreground/80">Flight path</p>
             <ol className="relative mt-4 flex flex-col gap-3">
               <span
                 aria-hidden="true"

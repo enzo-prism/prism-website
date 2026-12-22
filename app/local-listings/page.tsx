@@ -277,16 +277,15 @@ export default async function LocalListingsPage() {
           ctaHref={WAITLIST_CTA.href}
           ctaLabel={FREE_AUDIT_CTA_TEXT}
           secondary={{ label: 'See our process', href: '#process' }}
-          glow="green"
         >
           <ul
             aria-label="Platforms we manage"
-            className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2.5"
+            className="flex max-w-4xl flex-wrap items-center gap-2.5"
           >
             {platforms.map((platform) => (
               <li
                 key={platform.name}
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-muted-foreground backdrop-blur-sm"
+                className="inline-flex items-center gap-2.5 rounded-[var(--radius-control)] bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-sm text-muted-foreground backdrop-blur-sm"
               >
                 <span className="flex -space-x-1.5">
                   {platform.logoBrands?.length ? (
@@ -366,13 +365,13 @@ export default async function LocalListingsPage() {
                       platform.logoBrands.map((brand) => (
                         <span
                           key={brand}
-                          className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]"
+                          className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                         >
                           <BrandLogo brand={brand} theme="dark" decorative className="h-[18px] w-[18px]" />
                         </span>
                       ))
                     ) : (
-                      <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <MapPin className="size-[18px] text-foreground" aria-hidden="true" />
                       </span>
                     )}
@@ -391,7 +390,6 @@ export default async function LocalListingsPage() {
               id="listings-handled-title"
               eyebrow="full service"
               title="what we handle for you."
-              align="center"
             />
           </Reveal>
           <Reveal delay={80}>
@@ -399,7 +397,7 @@ export default async function LocalListingsPage() {
               {handledForYou.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-foreground/90"
+                  className="rounded-[var(--radius-control)] bg-white/[0.06] px-4 py-2 text-sm text-foreground/90"
                 >
                   {item}
                 </li>
@@ -425,7 +423,7 @@ export default async function LocalListingsPage() {
                 <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
                   {whatYouGet.map((item, index) => (
                     <li key={item.title} className="flex flex-col gap-2 bg-card p-5">
-                      <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                       <h4 className="text-base font-semibold tracking-[-0.02em] text-foreground">{item.title}</h4>
                       <p className="text-sm leading-6 text-muted-foreground">{item.description}</p>
                     </li>
@@ -459,7 +457,7 @@ export default async function LocalListingsPage() {
                 <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                   {processSteps.map((stage, index) => (
                     <li key={stage.step} className="rounded-xl border border-white/[0.08] bg-background/60 p-4">
-                      <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                       <h4 className="mt-2 text-base font-semibold text-foreground">{stage.step}</h4>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">{stage.description}</p>
                     </li>

@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 
-import { Section } from '@/components/prism/section'
+import { PrismIcon } from '@/components/light/icons'
+import { LightStill } from '@/components/light/light-still'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
-import { PrismMark } from '@/components/prism/prism-logo'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
 import { CAPACITY_MESSAGE } from '@/lib/waitlist'
 import { cn } from '@/lib/utils'
@@ -24,7 +22,7 @@ type FinalCtaProps = {
 /**
  * The closing band on every core route: live status, a lowercase headline
  * that names the next intake month, the shared capacity copy, and the
- * waitlist CTA, lit from below by the spectrum.
+ * waitlist CTA, in the hero's room with the lights off. Always a night scene.
  */
 export function FinalCta({
   location,
@@ -36,62 +34,47 @@ export function FinalCta({
   headingId = 'final-cta-heading',
 }: FinalCtaProps) {
   return (
-    <Section
-      className={cn('pt-8 sm:pt-12', className)}
+    <section
+      data-night=""
       aria-labelledby={headingId}
+      className={cn('dark relative isolate mt-12 overflow-hidden bg-background', className)}
     >
-      <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-4 pb-16 pt-14 text-center sm:px-12 sm:pb-24 sm:pt-20">
-        <Image
-          src="/illustrations/prism-facets.webp"
-          alt=""
-          width={1983}
-          height={793}
-          unoptimized
-          className="prism-facets pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full mix-blend-screen"
-        />
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <span
-            aria-hidden="true"
-            className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-background/60 shadow-[0_0_40px_-8px_oklch(0.66_0.16_258/55%)]"
-          >
-            <PrismMark className="size-8" />
-          </span>
-          <h2
-            id={headingId}
-            className="text-title text-gradient mt-7 max-w-[16ch] text-balance pb-1"
-          >
-            {title ?? (
-              <>
-                get on the list for <WaitlistIntakeMonth />.
-              </>
-            )}
-          </h2>
-          <p className="text-lead mt-5 max-w-[46ch] text-pretty text-muted-foreground">
-            {description ?? (
-              <>
-                {CAPACITY_MESSAGE.headline} {CAPACITY_MESSAGE.intakeLead}{' '}
-                <WaitlistIntakeMonth />. {CAPACITY_MESSAGE.intakeTail}
-              </>
-            )}
-          </p>
-          <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-            <WaitlistButton location={location} href={href} size="xl" />
-            {secondary ? (
-              <Link
-                href={secondary.href}
-                className="group/secondary inline-flex h-13 items-center gap-2 rounded-full px-6 text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {secondary.label}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition-transform duration-200 group-hover/secondary:translate-x-0.5"
-                />
-              </Link>
-            ) : null}
-          </div>
+      <div className="night-room absolute inset-0 -z-10" aria-hidden="true">
+        <LightStill time="night" />
+      </div>
+      <div className="prism-container flex min-h-[38rem] flex-col items-start justify-start pb-16 pt-20 max-md:min-h-[46rem] sm:pt-28">
+        <h2 id={headingId} className="text-display max-w-[12ch] text-balance pb-1">
+          {title ?? (
+            <>
+              get on the list for <WaitlistIntakeMonth />.
+            </>
+          )}
+        </h2>
+        <p className="text-lead mt-5 max-w-[38ch] text-pretty text-foreground/80">
+          {description ?? (
+            <>
+              {CAPACITY_MESSAGE.headline} {CAPACITY_MESSAGE.intakeLead}{' '}
+              <WaitlistIntakeMonth />. {CAPACITY_MESSAGE.intakeTail}
+            </>
+          )}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <WaitlistButton location={location} href={href} size="xl" />
+          {secondary ? (
+            <Link
+              href={secondary.href}
+              className="group/secondary inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-4 text-base font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {secondary.label}
+              <PrismIcon
+                name="arrow"
+                className="size-5 transition-transform duration-(--dur-ui) group-hover/secondary:translate-x-1"
+              />
+            </Link>
+          ) : null}
         </div>
       </div>
-    </Section>
+    </section>
   )
 }
 

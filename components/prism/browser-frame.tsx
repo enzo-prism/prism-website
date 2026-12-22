@@ -41,7 +41,7 @@ export function BrowserFrame({
   return (
     <figure
       className={cn(
-        'overflow-hidden rounded-xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_oklch(0_0_0/90%),0_1px_0_0_oklch(1_0_0/6%)_inset]',
+        'overflow-hidden rounded-xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_var(--shade),var(--edge-light)]',
         className,
       )}
     >
@@ -53,7 +53,7 @@ export function BrowserFrame({
         <span className="size-2 rounded-full bg-white/15" />
         <span className="size-2 rounded-full bg-white/15" />
         {url ? (
-          <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.05] px-3 py-0.5 font-mono text-[10px] text-muted-foreground">
+          <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.05] px-3 py-0.5 text-[13px] text-muted-foreground">
             {url}
           </span>
         ) : null}

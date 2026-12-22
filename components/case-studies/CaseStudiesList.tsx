@@ -142,7 +142,7 @@ export default function CaseStudiesList({
                 className="h-10 gap-2 px-4 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-offset-0"
               >
                 {tab.label}
-                <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                <span className="text-[13px] tabular-nums text-muted-foreground">
                   {tab.count}
                 </span>
               </TabsTrigger>
@@ -166,7 +166,7 @@ export default function CaseStudiesList({
                   activeFilter.context!.href,
                 )
               }
-              className="group/guide inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group/guide inline-flex min-h-11 shrink-0 items-center gap-1.5 font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <span>{activeFilter.context.linkLabel}</span>
               <ArrowRight

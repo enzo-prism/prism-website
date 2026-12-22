@@ -105,7 +105,7 @@ describe('Navbar', () => {
     }
   })
 
-  it('is sticky and solid on inner routes', () => {
+  it('is sticky, clear at the top and solid once scrolled', async () => {
     mockUsePathname.mockReturnValue('/about')
 
     render(<Navbar />)
@@ -115,7 +115,13 @@ describe('Navbar', () => {
     // Safari clips the Services panel vertically under any overflow clip on
     // the header, so the header must never clip.
     expect(banner.className).not.toMatch(/overflow-(x-|y-)?(clip|hidden)/)
-    expect(banner).toHaveAttribute('data-solid', 'true')
+    expect(banner).toHaveAttribute('data-solid', 'false')
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 200, configurable: true })
+      window.dispatchEvent(new Event('scroll'))
+    })
+    await waitFor(() => expect(banner).toHaveAttribute('data-solid', 'true'))
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
     expect(screen.getByRole('link', { name: /prism home/i })).toHaveAttribute(
       'href',
       '/',

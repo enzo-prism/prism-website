@@ -56,11 +56,13 @@ test("blog markdown copy action copies full post source", async ({
   })
 
   await expect(copyButton).toBeVisible()
-  await copyButton.click()
-
-  await expect(page.getByText("full post markdown copied")).toBeVisible({
-    timeout: 10_000,
-  })
+  // A click can land before the button is hydrated, so retry until it takes.
+  await expect(async () => {
+    await copyButton.click()
+    await expect(page.getByText("full post markdown copied").first()).toBeVisible({
+      timeout: 1_500,
+    })
+  }).toPass({ timeout: 15_000 })
   await expect(copyButton).toContainText(/markdown copied/i)
 
   const clipboardText = await page.evaluate(async () => {

@@ -169,7 +169,6 @@ export default function SeoAuditServicePage() {
         subtitle="Prism audits technical health, on-page intent, internal links, schema, and trust signals so you know what to fix first, and why."
         location="seo audit hero"
         secondaryCta={{ label: "See the SEO overview", href: "/seo" }}
-        glow="green"
       />
 
       <Section aria-labelledby="audit-coverage-title">
@@ -187,7 +186,7 @@ export default function SeoAuditServicePage() {
             return (
               <Reveal key={item.title} delay={(index % 3) * 70}>
                 <SpotlightCard beam={index === 0} className="h-full p-6 sm:p-7">
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Icon aria-hidden="true" className="size-[18px] text-foreground" />
                   </span>
                   <h3 className="text-heading mt-6 text-foreground">{item.title}</h3>
@@ -204,10 +203,10 @@ export default function SeoAuditServicePage() {
         title="what you get."
         description="An audit is only useful if it turns into fixes. This is what we ship."
       >
-        <ul className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+        <ul className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
           {deliverables.map((item, index) => (
             <li key={item.title} className="flex gap-5 p-6">
-              <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+              <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
               <div>
                 <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">{item.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">{item.description}</p>
@@ -228,8 +227,7 @@ export default function SeoAuditServicePage() {
       </SeoSection>
 
       <Section aria-labelledby="audit-process-title">
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 sm:px-12 sm:py-16">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-50" />
+        <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 sm:px-12 sm:py-16">
           <Reveal>
             <SectionHeader
               id="audit-process-title"
@@ -241,7 +239,7 @@ export default function SeoAuditServicePage() {
           <ol className="relative mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((item, index) => (
               <li key={item.step} className="flex flex-col gap-3 bg-card p-6">
-                <span className="font-mono text-xs tabular-nums text-subtle">step 0{index + 1}</span>
+                <span className="text-[13px] tabular-nums text-subtle">step 0{index + 1}</span>
                 <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">{item.step.toLowerCase()}</h3>
                 <p className="text-sm leading-6 text-muted-foreground">{item.description}</p>
               </li>

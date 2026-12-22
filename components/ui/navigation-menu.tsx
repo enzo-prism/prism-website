@@ -73,8 +73,8 @@ function NavigationMenuTrigger({
       className={cn(navigationMenuTriggerStyle(), "group", className)}
       {...props}
     >
-      {children}{" "}
-      <ChevronDown className="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]/navigation-menu-trigger:rotate-180" aria-hidden="true" />
+      {children}
+      <ChevronDown className="relative top-px size-3.5 opacity-70 transition duration-300 group-data-[state=open]/navigation-menu-trigger:rotate-180" aria-hidden="true" />
     </NavigationMenuPrimitive.Trigger>
   )
 }
@@ -102,13 +102,13 @@ function NavigationMenuViewport({
   return (
     <div
       className={cn(
-        "absolute top-full left-0 isolate z-50 flex justify-center"
+        "pointer-events-none absolute top-full left-1/2 isolate z-50 flex -translate-x-1/2 justify-center"
       )}
     >
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 ring-foreground/10 rounded-lg shadow ring-1 duration-100 origin-top relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden md:w-[var(--radix-navigation-menu-viewport-width)]",
+          "bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 ring-foreground/[0.08] rounded-[var(--radius-3xl)] shadow-[var(--edge-light),0_32px_64px_-24px_var(--shade)] ring-1 duration-(--dur-ui) ease-(--ease-out) origin-top pointer-events-auto relative mt-5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden md:w-[var(--radix-navigation-menu-viewport-width)]",
           className
         )}
         {...props}

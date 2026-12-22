@@ -12,7 +12,7 @@ for (const width of [1024, 1280, 1440]) {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main', exact: true })
     const links = nav.getByRole('link')
-    await expect(links).toHaveText(['Work', 'Wall of Love', 'About', 'Pricing'])
+    await expect(links).toHaveText(['Work', 'Wall of Love', 'How we work', 'Pricing'])
     await expect(nav.getByRole('button', { name: /services/i })).toBeVisible()
 
     const work = nav.getByRole('link', { name: 'Work', exact: true })
@@ -67,7 +67,11 @@ test('Services menu opens and links exactly the four services', async ({
   await expect(menu).toBeVisible()
   // Four services (AEO leads), then "All services" and the featured
   // waitlist card.
-  await expect(menu.locator('ul > li a')).toHaveCount(5)
+  await expect(menu.locator('ul > li a')).toHaveCount(4)
+  await expect(menu.getByRole('link', { name: 'All services' })).toHaveAttribute(
+    'href',
+    '/services',
+  )
   await expect(menu.locator('ul > li a').first()).toHaveAttribute(
     'href',
     '/aeo',
@@ -126,4 +130,39 @@ test('All services remains reachable in a short desktop viewport', async ({ page
   await nav.getByRole('button', { name: 'Services' }).click()
   await nav.getByRole('link', { name: 'All services' }).click()
   await expect(page).toHaveURL(/\/services$/)
+})
+
+test('the Services menu survives a click and a slow pointer, and leaves cleanly', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Mouse behaviour.')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const trigger = page
+    .getByRole('navigation', { name: 'Main', exact: true })
+    .getByRole('button', { name: 'Services' })
+  const box = (await trigger.boundingBox())!
+  const x = box.x + box.width / 2
+  const isOpen = () => trigger.getAttribute('data-state')
+
+  await expect(async () => {
+    await page.mouse.move(40, 700)
+    await page.mouse.move(x, box.y + 20, { steps: 3 })
+    await expect(trigger).toHaveAttribute('data-state', 'open', { timeout: 800 })
+  }).toPass()
+  await page.mouse.down()
+  await page.mouse.up()
+  await page.waitForTimeout(300)
+  expect(await isOpen(), 'a click after hover keeps it open').toBe('open')
+
+  // Rest in the gap between the bar and the panel.
+  await page.mouse.move(x, box.y + box.height + 10, { steps: 4 })
+  await page.waitForTimeout(500)
+  expect(await isOpen(), 'the gap does not close it').toBe('open')
+  await page.mouse.move(x, box.y + 130, { steps: 5 })
+  await page.waitForTimeout(400)
+  expect(await isOpen(), 'the panel holds it open').toBe('open')
+
+  await page.mouse.move(40, 700, { steps: 3 })
+  await expect(trigger).toHaveAttribute('data-state', 'closed')
 })

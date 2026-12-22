@@ -55,19 +55,14 @@ export function SearchModesDiagram({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-4 sm:p-8 lg:p-10",
+        "relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4 sm:p-8 lg:p-10",
         className,
       )}
     >
-      <div aria-hidden="true" className="bg-dots absolute inset-0 -z-10 opacity-40 mask-fade-y" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-56 bg-[radial-gradient(45%_70%_at_50%_0%,oklch(0.66_0.16_258/16%),transparent_70%)]"
-      />
 
       {/* The question every mode starts from. */}
       <div className="flex flex-col items-center">
-        <p className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/10 bg-background/70 px-5 text-sm text-muted-foreground shadow-[0_10px_30px_-12px_oklch(0_0_0/80%)]">
+        <p className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/10 bg-background/70 px-5 text-sm text-muted-foreground shadow-[0_10px_30px_-12px_var(--shade)]">
           <Search aria-hidden="true" className="size-4 text-foreground" />
           <span>
             <span className="sr-only">A customer asks: </span>
@@ -95,7 +90,7 @@ export function SearchModesDiagram({ className }: { className?: string }) {
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{mode.label}</span>
-                <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                   <Icon aria-hidden="true" className="size-4 text-foreground" />
                 </span>
               </div>

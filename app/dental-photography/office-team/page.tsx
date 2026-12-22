@@ -129,7 +129,6 @@ export default function OfficeTeamPhotographyPage() {
           location="office team photography hero"
           ctaHref={WAITLIST_FOCUS_HREFS.content}
           secondary={{ label: 'Before + after guide', href: '/dental-photography/before-after' }}
-          glow="warm"
           titleClassName="max-w-[19ch]"
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:grid-rows-2">
@@ -155,7 +154,7 @@ export default function OfficeTeamPhotographyPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center font-mono text-[11px] text-subtle">
+          <p className="mt-4 text-[13px] text-subtle">
             From the {recentShoots[0].practice} shoot, {recentShoots[0].date}
           </p>
         </LandingHero>
@@ -172,7 +171,7 @@ export default function OfficeTeamPhotographyPage() {
                     Apple Maps
                   </span>
                 </Eyebrow>
-                <h2 id="ot-maps-title" className="text-title text-gradient mt-5 max-w-[14ch] text-balance pb-1">
+                <h2 id="ot-maps-title" className="text-title mt-5 max-w-[14ch] text-balance pb-1">
                   how it shows on Apple Maps.
                 </h2>
                 <p className="mt-5 max-w-[48ch] text-[15px] leading-7 text-muted-foreground">

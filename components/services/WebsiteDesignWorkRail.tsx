@@ -44,7 +44,7 @@ function SiteCard({ site }: { site: ClientSite }) {
         <span className="truncate font-medium text-foreground">
           {site.client}
         </span>
-        <span className="shrink-0 text-xs text-subtle">{site.location}</span>
+        <span className="shrink-0 text-[13px] text-subtle">{site.location}</span>
       </p>
     </div>
   )

@@ -65,7 +65,7 @@ export default function SiteWalkthrough({
                       setView(device)
                       setActive(0)
                     }}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-muted-foreground hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-muted-foreground hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
                   >
                     <Icon className="size-4" aria-hidden="true" />
                     {device === 'desktop' ? 'Desktop' : 'Mobile'}
@@ -73,7 +73,7 @@ export default function SiteWalkthrough({
                 )
               })}
             </div>
-            <span className="hidden font-mono text-xs text-subtle sm:block">
+            <span className="hidden text-[13px] text-subtle sm:block">
               Dec 2026
             </span>
           </div>
@@ -132,7 +132,7 @@ export default function SiteWalkthrough({
                 <span>
                   <span className="flex items-baseline gap-3 font-medium">
                     {chapter.title}
-                    <span className="font-mono text-xs text-subtle">
+                    <span className="text-[13px] text-subtle">
                       0:{String(chapter.at).padStart(2, '0')}
                     </span>
                   </span>

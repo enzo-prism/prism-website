@@ -4,10 +4,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { PhoneFrame } from '@/components/case-studies/PhoneFrame'
 import HeroLoopingVideo from '@/components/HeroLoopingVideo'
 import { BrowserFrame } from '@/components/prism/browser-frame'
-import { Eyebrow } from '@/components/prism/section'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import TrackedLink from '@/components/tracked-link'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -87,7 +85,7 @@ export default function CaseStudyVisualHero({
   title,
   headline,
   description,
-  eyebrow = 'Case study',
+  eyebrow,
   badges = [],
   websiteUrl,
   websiteHost,
@@ -105,51 +103,20 @@ export default function CaseStudyVisualHero({
       aria-labelledby="case-study-title"
       className="relative isolate overflow-x-clip pb-12 pt-10 sm:pb-16 sm:pt-16"
     >
-      <div
-        aria-hidden="true"
-        className="bg-grid absolute inset-x-0 top-0 -z-10 h-[720px] opacity-70"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[-12rem] -z-10 h-[32rem] w-[66rem] max-w-[170vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/18%),transparent)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-noise absolute inset-0 -z-10 opacity-[0.05]"
-      />
 
       <div className="prism-container">
-        <div className="prism-rise flex flex-col items-start gap-5">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          {badges.length > 0 ? (
-            <ul className="flex flex-wrap gap-2" aria-label="Project details">
-              {badges.map((badge) => (
-                <li key={badge.label}>
-                  <Badge
-                    variant="outline"
-                    className="h-7 gap-1.5 px-3 text-[12px] [&>svg]:size-3.5"
-                  >
-                    {badge.icon}
-                    {badge.label}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-
         {headline ? (
           // The outcome leads; the client name sits above it inside the same
           // H1, so the heading still names the client for search and readers.
           <h1
             id="case-study-title"
             aria-label={`${title}: ${headline}`}
-            className="prism-rise mt-8 [--rise-delay:80ms]"
+            className="prism-rise"
           >
-            <span className="block text-[15px] font-medium leading-6 tracking-[-0.01em] text-muted-foreground sm:text-[17px]">
+            <span className="block text-lg font-semibold leading-6 tracking-[-0.02em] text-foreground sm:text-xl">
               <BoundName name={title} />
             </span>{' '}
-            <span className="text-gradient mt-3 block max-w-[19ch] text-balance pb-2 text-[clamp(2.5rem,1.45rem+4.4vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+            <span className="mt-4 block max-w-[17ch] text-balance pb-2 text-display">
               {headline}
             </span>
           </h1>
@@ -157,7 +124,7 @@ export default function CaseStudyVisualHero({
           <h1
             id="case-study-title"
             className={cn(
-              'prism-rise text-display text-gradient mt-8 max-w-[22ch] text-balance pb-2 [--rise-delay:80ms]',
+              'prism-rise text-display max-w-[22ch] text-balance pb-2',
               longTitle && 'lg:text-[clamp(3rem,1.6rem+4.2vw,5.25rem)]',
             )}
           >
@@ -198,12 +165,26 @@ export default function CaseStudyVisualHero({
           </div>
         </div>
 
+        {badges.length > 0 || eyebrow ? (
+          <ul
+            className="prism-rise mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-[15px] text-muted-foreground [--rise-delay:200ms]"
+            aria-label="Project details"
+          >
+            {eyebrow ? <li>{eyebrow}</li> : null}
+            {badges.map((badge) => (
+              <li
+                key={badge.label}
+                className="inline-flex items-center gap-2 [&>svg]:size-[18px] [&>svg]:text-foreground"
+              >
+                {badge.icon}
+                {badge.label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         {homeDesktopSrc ? (
-          <div className="prism-rise relative mt-14 [--rise-delay:240ms] sm:mt-20">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-[6%] -bottom-10 top-[20%] -z-10 bg-[radial-gradient(45%_55%_at_25%_70%,oklch(0.66_0.21_29/16%),transparent_70%),radial-gradient(45%_55%_at_70%_70%,oklch(0.66_0.16_258/22%),transparent_70%)] blur-3xl"
-            />
+          <div className="prism-rise relative mt-10 [--rise-delay:240ms] sm:mt-14">
             <BrowserFrame
               src={homeDesktopSrc}
               alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
@@ -211,7 +192,7 @@ export default function CaseStudyVisualHero({
               priority
               sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
               // isolate: the film's layered poster/video stay under the phone.
-              className="isolate rounded-2xl"
+              className="isolate rounded-2xl shadow-[0_60px_120px_-50px_var(--shade)]"
               media={
                 homeDesktopFilm ? (
                   <HeroLoopingVideo

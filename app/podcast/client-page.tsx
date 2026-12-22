@@ -53,7 +53,7 @@ export default function PodcastClientPage() {
           <Eyebrow>Every episode</Eyebrow>
           <h2
             id="podcast-episodes-title"
-            className="text-title text-gradient mt-5 max-w-[12ch] text-balance pb-1"
+            className="text-title mt-5 max-w-[12ch] text-balance pb-1"
           >
             all episodes.
           </h2>
@@ -70,7 +70,7 @@ export default function PodcastClientPage() {
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
                     onClick={() => trackCTAClick(link.tracking, "podcast page")}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-4 text-sm text-muted-foreground transition-colors hover:border-white/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-4 text-sm text-muted-foreground transition-colors hover:border-white/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {link.label}
                     {link.external ? (
@@ -101,7 +101,7 @@ export default function PodcastClientPage() {
                     aria-controls={panelId}
                     className="flex min-h-16 w-full items-center gap-4 py-5 text-left transition-colors hover:text-foreground/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] font-mono text-xs tabular-nums text-muted-foreground">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-[13px] tabular-nums text-muted-foreground">
                       {episode.number}
                     </span>
                     <span className="min-w-0 flex-1 text-[1.0625rem] font-medium tracking-[-0.015em] text-foreground">

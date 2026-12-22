@@ -31,7 +31,7 @@ export default function FlywheelPhaseSelector({
               key={phase.number}
               type="button"
               className={cn(
-                'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                 isActive
                   ? 'border-white/30 bg-white/[0.08] text-foreground'
                   : 'border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-foreground',
@@ -39,7 +39,7 @@ export default function FlywheelPhaseSelector({
               aria-pressed={isActive}
               onClick={() => setActivePhase(phase.number)}
             >
-              <span className="font-mono text-[11px] tabular-nums text-subtle">
+              <span className="text-[13px] tabular-nums text-subtle">
                 {String(phase.number).padStart(2, '0')}
               </span>
               {phase.title.split(' ')[0]}

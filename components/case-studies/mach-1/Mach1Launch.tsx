@@ -29,7 +29,7 @@ export function Mach1Launch({ trackedLocation }: { trackedLocation: string }) {
           />
         </Reveal>
         <Reveal className="lg:col-span-5" delay={120}>
-          <dl className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-card/70 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset]">
+          <dl className="divide-y divide-white/[0.06] rounded-2xl bg-card shadow-[var(--edge-light)]">
             {MACH1_LAUNCH.facts.map((fact) => (
               <div
                 key={fact.label}
@@ -44,19 +44,14 @@ export function Mach1Launch({ trackedLocation }: { trackedLocation: string }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-xs leading-5 text-subtle">{MACH1_LAUNCH.factsNote}</p>
+          <p className="mt-3 text-[13px] leading-5 text-subtle">{MACH1_LAUNCH.factsNote}</p>
         </Reveal>
       </div>
 
       <div className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
         <Reveal className="md:row-span-2 lg:col-span-4 lg:row-span-2">
-          <figure className="relative isolate flex h-full flex-col items-center justify-center gap-8 overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-card px-6 pb-7 pt-10 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:px-8">
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 -z-10 h-3/4 bg-[radial-gradient(55%_60%_at_50%_35%,oklch(0.63_0.19_295/22%),transparent_70%)]"
-            />
-            <span aria-hidden="true" className="bg-grid absolute inset-0 -z-20 opacity-50" />
-            <div className="w-[62%] max-w-[15rem] rounded-[2.1rem] border border-white/[0.12] bg-popover p-[7px] shadow-[0_40px_80px_-24px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/8%)_inset] md:w-[70%] lg:w-[78%]">
+          <figure className="relative isolate flex h-full flex-col items-center justify-center gap-8 overflow-hidden rounded-3xl bg-card px-6 pb-7 pt-10 shadow-[var(--edge-light)] sm:px-8">
+            <div className="w-[62%] max-w-[15rem] rounded-[2.1rem] border border-white/[0.12] bg-popover p-[7px] shadow-[0_40px_80px_-24px_var(--shade),var(--edge-light)] md:w-[70%] lg:w-[78%]">
               <div className="relative overflow-hidden rounded-[1.65rem] bg-background">
                 <HeroLoopingVideo
                   videoSrc={MOBILE_FILM}
@@ -90,7 +85,7 @@ export function Mach1Launch({ trackedLocation }: { trackedLocation: string }) {
               rel="noopener noreferrer"
               label={`Open ${page.path}`}
               location={trackedLocation}
-              className="group/page flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group/page flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <span className="relative block overflow-hidden border-b border-white/[0.06]">
                 <span
@@ -100,7 +95,7 @@ export function Mach1Launch({ trackedLocation }: { trackedLocation: string }) {
                   <span className="size-1.5 rounded-full bg-white/15" />
                   <span className="size-1.5 rounded-full bg-white/15" />
                   <span className="size-1.5 rounded-full bg-white/15" />
-                  <span className="mx-auto truncate font-mono text-[9px] text-subtle">
+                  <span className="mx-auto truncate text-[9px] text-subtle">
                     {page.path}
                   </span>
                 </span>

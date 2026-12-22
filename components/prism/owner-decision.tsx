@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { Eyebrow, Section } from '@/components/prism/section'
+import { Section } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
 
 type OwnerDecisionProps = {
@@ -23,7 +23,7 @@ export function OwnerDecision({
 }: OwnerDecisionProps) {
   return (
     <Section className="py-8 sm:py-10" aria-label={eyebrow}>
-      <div className="rounded-2xl border border-white/[0.08] bg-card/60 px-6 py-7 sm:px-8 sm:py-8">
+      <div className="border-y border-border py-8 sm:py-10">
         <div
           className={
             visual
@@ -32,8 +32,7 @@ export function OwnerDecision({
           }
         >
           <div className="min-w-0">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="text-heading mt-3 text-balance text-foreground">
+            <h2 className="text-heading text-balance text-foreground">
               {title}
             </h2>
             {body ? (
@@ -42,14 +41,14 @@ export function OwnerDecision({
               </p>
             ) : null}
             {visual ? (
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
                 {links.map((link) => (
                   <TrackedLink
                     key={link.href}
                     href={link.href}
                     label={link.label}
                     location={eyebrow}
-                    className="group/link inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="ray-link group/link inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground"
                   >
                     {link.label}
                     <ArrowUpRight
@@ -65,14 +64,14 @@ export function OwnerDecision({
           {visual ? (
             <div className="min-w-0">{visual}</div>
           ) : (
-            <div className="flex min-w-0 flex-wrap gap-2.5 lg:max-w-[38rem] lg:justify-end">
+            <div className="flex min-w-0 flex-wrap gap-x-7 gap-y-1 lg:max-w-[38rem] lg:justify-end">
               {links.map((link) => (
                 <TrackedLink
                   key={link.href}
                   href={link.href}
                   label={link.label}
                   location={eyebrow}
-                  className="group/link inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="ray-link group/link inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-foreground"
                 >
                   {link.label}
                   <ArrowUpRight

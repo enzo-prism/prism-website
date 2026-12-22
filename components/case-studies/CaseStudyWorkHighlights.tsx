@@ -516,7 +516,7 @@ function ItemTile({
     <button
       type="button"
       onClick={() => onSelect(item)}
-      className="group/tile flex min-h-14 w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-left transition-[background-color,border-color] duration-200 hover:border-white/[0.16] hover:bg-white/[0.05] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="group/tile flex min-h-14 w-full items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-left transition-[background-color,border-color] duration-200 hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <ItemMark item={item} />
       <span className="min-w-0 flex-1 text-sm font-medium leading-snug text-foreground">
@@ -620,7 +620,7 @@ export function CaseStudyWorkHighlights({
               SERVICE_ROUTE_MAP[selectedItem.name] ? (
                 <Link
                   href={SERVICE_ROUTE_MAP[selectedItem.name].href}
-                  className="group/explore mt-5 inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/explore mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   {SERVICE_ROUTE_MAP[selectedItem.name].label}
                   <ArrowRight
@@ -657,7 +657,7 @@ export function CaseStudyWorkHighlights({
                     {group.label}
                     <span
                       aria-hidden="true"
-                      className="font-mono text-[11px] tabular-nums text-subtle"
+                      className="text-[13px] tabular-nums text-subtle"
                     >
                       {group.items.length}
                     </span>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { GeistMono, GeistSans } from "./fonts"
+import { GeistMono, MonaSans } from "./fonts"
 import Script from "next/script"
 import type React from "react"
 import { Suspense } from "react"
@@ -9,6 +9,8 @@ import { GlobalSchemaGraph } from "@/components/schema-markup"
 import { BLOG_FEED_ALTERNATE } from "@/lib/seo/rules"
 import RuntimeClientShell from "@/components/runtime-client-shell"
 import SkipToContent from "@/components/skip-to-content"
+import { LIGHT_SCRIPT } from "@/lib/light"
+import { LightField } from "@/components/light/light-field"
 import { LoopVisibility } from "@/components/prism/loop-visibility"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import {
@@ -100,15 +102,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`m-0 p-0 w-full dark ${GeistSans.variable} ${GeistMono.variable}`}
+      className={`m-0 p-0 w-full ${MonaSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Paint the dark canvas before the stylesheets arrive, so slow mobile
-          connections show black instead of a white flash (matches .dark
-          --background). Element-level specificity, so route surfaces like
-          html[data-route-surface='chatgpt-ads'] still win. */}
-        <style>{`html{background-color:oklch(0.09 0 0);color-scheme:dark}`}</style>
+        {/* Paint the floor before the stylesheets arrive, then apply the
+          visitor's saved light (components/light/light-switch.tsx) before the
+          first frame, so neither state ever flashes the other. */}
+        <style>{`html{background-color:#e4e7ec;color-scheme:light}html.dark{background-color:#050607;color-scheme:dark}`}</style>
+        <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
         {IS_ANALYTICS_ENABLED && (
           <>
             {/* Google tag (gtag.js) */}
@@ -196,7 +198,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="format-detection" content="telephone=no" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#e4e7ec" />
         {/* YouTube Embed Handler */}
         {/* YouTube embeds are now handled natively with iframe - no custom JavaScript needed */}
         {/* Preconnect to Cloudinary for faster image/video loading */}
@@ -207,7 +209,7 @@ export default function RootLayout({
         />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
-      {/* Fonts are wired via Geist CSS variables on <html>; Tailwind's `font-sans` / `font-mono`
+      {/* Fonts are wired via CSS variables on <html>; Tailwind's `font-sans` / `font-mono`
         resolve via `--font-sans` / `--font-mono` in `app/globals.css`.
       */}
       <body className="m-0 p-0 w-full min-h-svh font-sans antialiased">
@@ -216,6 +218,7 @@ export default function RootLayout({
         <RuntimeClientShell />
         {children}
         <LoopVisibility />
+        <LightField />
         <SpeedInsights />
       </body>
     </html>

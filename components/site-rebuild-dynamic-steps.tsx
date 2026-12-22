@@ -97,15 +97,15 @@ export default function SiteRebuildDynamicSteps() {
           </p>
         </div>
         <div className="space-y-4 md:space-y-6">
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">
               Install wget (if needed):
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
               <code>{`brew install wget`}</code>
             </pre>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <div className="md:grid md:grid-cols-[minmax(0,_360px)_minmax(0,_1fr)] md:items-start md:gap-8">
               <div className="min-w-0 space-y-4">
                 <p className="font-medium text-foreground">
@@ -178,9 +178,9 @@ export default function SiteRebuildDynamicSteps() {
               </div>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">Expected structure:</p>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
               <code>{folderStructureSnippet}</code>
             </pre>
           </div>
@@ -199,24 +199,24 @@ export default function SiteRebuildDynamicSteps() {
           </p>
         </div>
         <div className="space-y-4 md:space-y-6">
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">Install ripgrep:</p>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
               <code>{`brew install ripgrep`}</code>
             </pre>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <div className="space-y-4">
               <p className="font-medium text-foreground">
                 Extract headings and paragraphs:
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
                 <code>{ripgrepCommand}</code>
               </pre>
               <p className="font-medium text-foreground">
                 Strip the HTML tags:
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
                 <code>{`sed -E 's/<[^>]+>//g' all_text_raw.html > all_text_raw.txt`}</code>
               </pre>
               <p className="text-sm text-muted-foreground sm:text-base">
@@ -245,7 +245,7 @@ export default function SiteRebuildDynamicSteps() {
             gives Codex a definitive page list.
           </p>
         </div>
-        <pre className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-card p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
+        <pre className="overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
           <code>{`curl -O ${sitemapCommand}`}</code>
         </pre>
       </article>
@@ -263,25 +263,25 @@ export default function SiteRebuildDynamicSteps() {
           </p>
         </div>
         <div className="space-y-4 md:space-y-6">
-          <pre className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-card p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
+          <pre className="overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
             <code>{`mkdir .codex`}</code>
           </pre>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <div className="space-y-4">
               <p className="font-medium text-foreground">
                 Add project instructions:
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
                 <code>{instructionsSnippet}</code>
               </pre>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <div className="space-y-4">
               <p className="font-medium text-foreground">
                 Copy extracted text for Codex:
               </p>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
                 <code>{`cp all_text_raw.txt .codex/current-site.md`}</code>
               </pre>
             </div>
@@ -299,19 +299,19 @@ export default function SiteRebuildDynamicSteps() {
           </p>
         </div>
         <div className="space-y-4 md:space-y-6">
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">
               Export your OpenAI key first:
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
               <code>{`export OPENAI_API_KEY="your_api_key_here"`}</code>
             </pre>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+          <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">
               Ask Codex for the rebuild:
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
               <code>
                 {`codex ask "Rebuild this website locally with the same text and structure using Next.js and Tailwind." \\
   --with .codex/instructions.md .codex/current-site.md`}
@@ -348,15 +348,15 @@ export default function SiteRebuildDynamicSteps() {
             routes match the original.
           </p>
         </div>
-        <pre className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-card p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
+        <pre className="overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
           <code>
             {`pnpm install
 pnpm dev`}
           </code>
         </pre>
-        <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-sm text-muted-foreground sm:text-base">
+        <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-sm text-muted-foreground sm:text-base">
           <p className="font-medium text-foreground">Visit the local build:</p>
-          <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+          <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
             <code>{`http://localhost:3000`}</code>
           </pre>
         </div>
@@ -376,7 +376,7 @@ pnpm dev`}
             the rebuild, hand assets to teammates, or version control the work.
           </p>
         </div>
-        <pre className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-card p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
+        <pre className="overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
           <code>{folderOverviewSnippet}</code>
         </pre>
       </article>

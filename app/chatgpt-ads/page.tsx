@@ -24,7 +24,7 @@ export const metadata: Metadata = buildRouteMetadata({
 
 const shellClass = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 const sectionLabelClass =
-  'font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground'
+  'text-[13px] font-semibold text-muted-foreground'
 const sectionTitleClass =
   'mt-3 max-w-[17ch] text-[clamp(2.2rem,5vw,4.25rem)] font-medium leading-[0.98] tracking-[-0.052em] text-balance'
 const sectionLedeClass =
@@ -142,7 +142,7 @@ export default async function ChatGptAdsPage({
             <div
               className={`flex flex-wrap items-center justify-between gap-4 ${styles.rise}`}
             >
-              <p className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="inline-flex items-center gap-2.5 text-[13px] font-semibold text-muted-foreground">
                 <span className={styles.pulse} />
                 <span className="inline-flex items-center gap-2">
                   <BrandLogo
@@ -154,7 +154,7 @@ export default async function ChatGptAdsPage({
                   Prism for ChatGPT Ads
                 </span>
               </p>
-              <span className="inline-flex items-center rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] shadow-xs backdrop-blur-sm">
+              <span className="inline-flex items-center rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-[13px] font-semibold shadow-xs backdrop-blur-sm">
                 Independent managed service
               </span>
             </div>
@@ -210,7 +210,7 @@ export default async function ChatGptAdsPage({
                   className={`py-5 sm:px-6 ${index > 0 ? 'border-t border-border sm:border-t-0 sm:border-l' : ''}`}
                   key={label}
                 >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="text-[13px] font-semibold text-muted-foreground">
                     {label}
                   </p>
                   <p className="mt-1.5 text-sm font-medium">{value}</p>
@@ -224,13 +224,13 @@ export default async function ChatGptAdsPage({
           <div className={`${shellClass} py-16 sm:py-24`}>
             <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-background/50">
+                <p className="text-[13px] font-semibold text-background/75">
                   The trust standard
                 </p>
                 <h2 className="mt-4 max-w-[13ch] text-[clamp(2.35rem,5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.055em] text-balance">
                   Earn attention. Never borrow trust.
                 </h2>
-                <p className="mt-5 max-w-lg text-base leading-relaxed text-background/62 text-pretty sm:text-lg">
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-background/75 text-pretty sm:text-lg">
                   The ad gets its own space. The answer stays independent. The
                   placement has to earn the next click on its own.
                 </p>
@@ -241,14 +241,14 @@ export default async function ChatGptAdsPage({
                     className="grid gap-3 border-b border-background/14 py-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6"
                     key={principle.title}
                   >
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-background/42 sm:pt-1.5">
+                    <span className="text-[13px] font-semibold text-background/70 sm:pt-1.5">
                       {principle.index}
                     </span>
                     <span>
                       <h3 className="text-xl font-medium tracking-[-0.03em] sm:text-2xl">
                         {principle.title}
                       </h3>
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/58 text-pretty sm:text-base">
+                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/75 text-pretty sm:text-base">
                         {principle.body}
                       </p>
                     </span>
@@ -256,7 +256,7 @@ export default async function ChatGptAdsPage({
                 ))}
               </ol>
             </div>
-            <div className="mt-10 flex flex-col justify-between gap-5 border-t border-background/14 pt-5 text-sm text-background/52 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col justify-between gap-5 border-t border-background/14 pt-5 text-sm text-background/75 sm:flex-row sm:items-center">
               <p className="max-w-2xl leading-relaxed text-pretty">
                 OpenAI says advertisers receive aggregate, non-identifying
                 performance data such as total views and clicks.
@@ -296,10 +296,10 @@ export default async function ChatGptAdsPage({
                     className="relative grid gap-4 pb-10 pl-14 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:pl-16"
                     key={moment.label}
                   >
-                    <span className="absolute top-0 left-0 inline-flex size-9 items-center justify-center rounded-full bg-card font-mono text-[10px] font-semibold ring-1 ring-foreground/14 shadow-xs">
+                    <span className="absolute top-0 left-0 inline-flex size-9 items-center justify-center rounded-full bg-card text-[13px] font-semibold ring-1 ring-foreground/14 shadow-xs">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <p className="pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-(--cga-accent)">
+                    <p className="pt-1.5 text-[13px] font-semibold text-(--cga-accent)">
                       {moment.label}
                     </p>
                     <div>
@@ -338,7 +338,7 @@ export default async function ChatGptAdsPage({
                     className="group grid gap-3 border-b border-border p-6 last:border-b-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6 sm:p-7"
                     key={step.title}
                   >
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-(--cga-accent) sm:pt-1.5">
+                    <span className="text-[13px] font-semibold text-(--cga-accent) sm:pt-1.5">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>
@@ -375,13 +375,13 @@ export default async function ChatGptAdsPage({
                 </p>
                 <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-5">
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="text-[13px] font-semibold text-muted-foreground">
                       Format
                     </p>
                     <p className="mt-1 text-sm font-medium">Zoom</p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="text-[13px] font-semibold text-muted-foreground">
                       Duration
                     </p>
                     <p className="mt-1 text-sm font-medium">30 minutes</p>
@@ -430,7 +430,7 @@ export default async function ChatGptAdsPage({
           <div
             className={`${shellClass} flex flex-col items-center text-center`}
           >
-            <span className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] shadow-xs">
+            <span className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-[13px] font-semibold shadow-xs">
               Prism invitation required
             </span>
             <h2 className="mt-5 max-w-[15ch] text-[clamp(2.4rem,5vw,4.75rem)] font-medium leading-[0.96] tracking-[-0.055em] text-balance">

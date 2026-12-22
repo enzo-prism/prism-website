@@ -35,7 +35,7 @@ export default function WaitlistNextSteps({
           return (
             <li
               key={`waitlist-step-${index}`}
-              className="relative flex flex-col rounded-2xl border border-white/[0.08] bg-card p-5 text-left shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-6"
+              className="relative flex flex-col rounded-2xl bg-card p-5 text-left shadow-[var(--edge-light)] sm:p-6"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -49,7 +49,7 @@ export default function WaitlistNextSteps({
                 >
                   <Icon className="size-[18px]" strokeWidth={step.done ? 2.5 : 1.75} />
                 </span>
-                <span aria-hidden="true" className="font-mono text-[11px] text-subtle">
+                <span aria-hidden="true" className="text-[13px] text-subtle">
                   0{index + 1}
                 </span>
               </div>
@@ -81,7 +81,7 @@ export default function WaitlistNextSteps({
             ) : null}
             <span
               aria-hidden="true"
-              className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-card text-foreground shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset]"
+              className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-card text-foreground shadow-[var(--edge-light)]"
             >
               <Icon className="size-[18px]" strokeWidth={1.75} />
             </span>

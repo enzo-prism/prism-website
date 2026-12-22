@@ -65,7 +65,7 @@ export function PricingComparison({ columns, rows }: PricingComparisonProps) {
         rows={rows}
         className="md:hidden"
       />
-      <div className="relative hidden overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] md:block">
+      <div className="relative hidden overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] md:block">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-card via-card/70 to-transparent lg:hidden"

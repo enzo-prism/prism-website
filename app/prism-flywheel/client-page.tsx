@@ -176,10 +176,9 @@ export default function PrismFlywheelClient() {
         description="Transform code and content into revenue through our AI-powered growth system. Research, create, optimize, and scale. Each cycle compounds your success."
         location="hero-flywheel-minimal"
         secondary={{ label: 'See how it works', href: '#how-it-works' }}
-        glow="violet"
       >
         <div className="mx-auto max-w-3xl">
-          <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_40px_120px_-60px_oklch(0_0_0/90%)]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),0_40px_120px_-60px_var(--shade)]">
             <iframe
               src="https://player.vimeo.com/video/1104840957?background=1&autoplay=1&loop=1&muted=1&controls=0&playsinline=1&title=0&byline=0&portrait=0"
               title="Prism Flywheel Visualization"
@@ -247,7 +246,7 @@ export default function PrismFlywheelClient() {
               <p aria-hidden="true" className="text-2xl text-subtle">
                 =
               </p>
-              <p className="text-spectrum text-[clamp(2.4rem,1.8rem+2.6vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
+              <p className="text-[clamp(2.4rem,1.8rem+2.6vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
                 Leverage
               </p>
             </SpotlightCard>
@@ -262,7 +261,6 @@ export default function PrismFlywheelClient() {
             eyebrow="How it works"
             title="four phases, infinite cycles of growth."
             description="Goals are good for setting a direction, but systems are best for making progress."
-            align="center"
           />
         </Reveal>
 
@@ -279,7 +277,7 @@ export default function PrismFlywheelClient() {
                 delay={index * 80}
                 className="relative"
               >
-                <span className="absolute left-5 top-5 grid size-10 -translate-x-1/2 place-items-center rounded-full border border-white/20 bg-background font-mono text-[12px] text-foreground tabular-nums md:left-1/2">
+                <span className="absolute left-5 top-5 grid size-10 -translate-x-1/2 place-items-center rounded-full border border-white/20 bg-background text-[13px] text-foreground tabular-nums md:left-1/2">
                   {String(phase.number).padStart(2, '0')}
                 </span>
                 <Card
@@ -405,7 +403,7 @@ export default function PrismFlywheelClient() {
             {OUTCOMES.map(({ icon: Icon, title, desc }, index) => (
               <Reveal as="li" key={title} delay={index * 80}>
                 <Card className="flex items-center gap-5 p-5 sm:p-6">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/[0.08] bg-white/[0.03]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Icon
                       aria-hidden="true"
                       className="size-5 text-foreground"

@@ -41,7 +41,7 @@ describe('CaseStudyWorkHighlights', () => {
     expect(markOf(semrushButton).querySelector('svg')).toBeInTheDocument()
   })
 
-  it('uses dark-surface logo variants in the dark item dialog', () => {
+  it('ships a logo for each light in the item dialog', () => {
     render(<CaseStudyWorkHighlights caseStudySlug="olympic-bootworks" />)
 
     openTechStackTab()
@@ -51,10 +51,10 @@ describe('CaseStudyWorkHighlights', () => {
 
     expect(
       dialog.querySelector('img[src="/logos/svgl/vercel-dark.svg"]'),
-    ).toBeInTheDocument()
+    ).toHaveClass('hidden', 'dark:block')
     expect(
       dialog.querySelector('img[src="/logos/svgl/vercel-light.svg"]'),
-    ).not.toBeInTheDocument()
+    ).toHaveClass('dark:hidden')
   })
 
   it('explains each item with "What it is" and "Why it matters" and never claims world-class', () => {

@@ -1,109 +1,198 @@
-import { ArrowRight } from 'lucide-react'
+import type { CSSProperties, ReactNode } from 'react'
+import Image from 'next/image'
 
+import styles from './home.module.css'
 import { HOMEPAGE_CASE_STUDIES } from '@/components/home/homepage-content'
 import type { HomepageStory } from '@/components/home/homepage-content'
-import { StoriesDeck } from '@/components/home/stories/StoriesDeck'
-import {
-  StoryPanel,
-  storyAnchorId,
-  storyBand,
-} from '@/components/home/stories/StoryPanel'
-
-import { InlineWaitlistCta } from '@/components/prism/inline-waitlist-cta'
+import { getCaptureSize } from '@/components/home/stories/capture-sizes'
+import { PrismIcon } from '@/components/light/icons'
+import { SiteFilm } from '@/components/light/site-film'
+import { Reveal } from '@/components/prism/reveal'
 import { SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
+import { cn } from '@/lib/utils'
+
+const SELLS_TO_LABEL: Record<HomepageStory['sellsTo'], string> = {
+  consumers: 'Sells to consumers',
+  businesses: 'Sells to businesses',
+}
+
+/** Each tile stands on a ground taken from the client's own site. */
+const LOOKS: Record<string, { ground: string; glow: string; film?: string }> = {
+  'exquisite-dentistry': { ground: '#2a2318', glow: '#b8935a' },
+  'olympic-bootworks': {
+    ground: '#0f2747',
+    glow: '#3f7fd0',
+    film: '/case-studies/olympic-bootworks-desktop.mp4',
+  },
+  'mach-1': {
+    ground: '#1c1338',
+    glow: '#7a5cf0',
+    film: '/case-studies/mach-1/site-film-desktop.mp4',
+  },
+}
+
+/** "chair-side" never breaks at its hyphen in a headline. */
+function keepCompounds(text: string) {
+  return text.split(/(\S+-\S+)/).map((part) =>
+    part.includes('-') ? (
+      <span key={part} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+}
+
+function Frame({ host, children }: { host: string; children: ReactNode }) {
+  return (
+    <div className={styles.frame}>
+      <div className={styles.frameBar} aria-hidden="true">
+        <span>{host}</span>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
+  const film = LOOKS[story.slug]?.film
+  const sizes = wide
+    ? '(min-width: 1024px) 760px, 92vw'
+    : '(min-width: 1024px) 560px, 92vw'
+  return (
+    <div className={styles.media}>
+      <Frame host={story.host}>
+        {film ? (
+          <SiteFilm
+            src={film}
+            poster={`/case-studies/${story.slug}-home-desktop.jpg`}
+            alt={`${story.company} website built by Prism`}
+            label={`${story.company} site film`}
+            width={1280}
+            height={800}
+            sizes={sizes}
+          />
+        ) : (
+          // No film: the full-page capture scrolls while the tile is hovered.
+          <div className={styles.scroller}>
+            <Image
+              src={story.desktopImage}
+              alt={`${story.company} website built by Prism`}
+              width={getCaptureSize(story.desktopImage, 'desktop').width}
+              height={getCaptureSize(story.desktopImage, 'desktop').height}
+              sizes={sizes}
+              className={styles.capture}
+            />
+          </div>
+        )}
+      </Frame>
+      {wide ? (
+        <div className={styles.phone} aria-hidden="true">
+          <Image
+            src={`/case-studies/${story.slug}-home-mobile.jpg`}
+            alt=""
+            width={600}
+            height={1300}
+            sizes="220px"
+          />
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
+  const look = LOOKS[story.slug]
+  return (
+    <article
+      data-film-host=""
+      data-icon-host=""
+      data-wide={wide}
+      style={{ '--ground': look?.ground, '--glow': look?.glow } as CSSProperties}
+      className={cn('dark caustic lift group/story', styles.tile)}
+    >
+      <div className={styles.tileClip}>
+        <div className={styles.tileCopy}>
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
+                {story.company}
+              </h3>
+              <p className="text-[15px] text-muted-foreground">
+                {SELLS_TO_LABEL[story.sellsTo]}
+              </p>
+            </div>
+            <p className={styles.impossible}>{keepCompounds(story.impossible)}</p>
+          </div>
+          <div className={styles.tileFoot}>
+            <p className="max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80">
+              {story.now}
+            </p>
+            <TrackedLink
+              href={`/case-studies/${story.slug}`}
+              label={`read the ${story.company} case study`}
+              location="homepage stories"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
+            >
+              Read the case study
+              <span className="sr-only">: {story.company}</span>
+              <PrismIcon
+                name="arrow"
+                className="size-5 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/story:translate-x-1"
+              />
+            </TrackedLink>
+          </div>
+        </div>
+        <StoryMedia story={story} wide={wide} />
+      </div>
+    </article>
+  )
+}
 
 /**
- * #work: three client stories, each told as the impossible, what we built,
- * and what is live now. On lg+ the panels stack like a deck as you scroll
- * (each one recedes as the next slides over it); below lg they stack as
- * full-width cards, one per screen. Each panel carries one band of the prism
- * behind its live site. Every other live site is one tap away on
- * /case-studies.
+ * #work: three client stories as full-colour tiles. The line on each tile is
+ * the thing that felt out of reach; the picture is what is live now.
  */
 export default function HomeStories() {
-  const { eyebrow, title, description } = HOMEPAGE_CASE_STUDIES
+  const { title, description, allWork } = HOMEPAGE_CASE_STUDIES
   const stories: readonly HomepageStory[] = HOMEPAGE_CASE_STUDIES.stories
-  const pad = (value: number) => String(value).padStart(2, '0')
 
   return (
     <section
       id="work"
       aria-labelledby="home-stories-title"
-      className="relative mt-12 sm:mt-20 scroll-mt-[calc(var(--prism-header-height,64px)+1rem)] pb-16 sm:pb-24"
+      className="relative scroll-mt-[var(--prism-header-height,64px)] pb-16 pt-14 sm:pb-24 sm:pt-20"
     >
       <div className="prism-container">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             id="home-stories-title"
-            eyebrow={eyebrow}
             title={title}
             description={description}
-            className="lg:max-w-[44rem]"
           />
-
-          <nav
-            aria-label="Featured projects"
-            className="grid grid-cols-3 gap-2 lg:min-w-72 lg:grid-cols-1 lg:gap-0"
-          >
-            {stories.map((story, index) => (
-              <a
-                key={story.slug}
-                href={`#${storyAnchorId(story.slug)}`}
-                className="group/jump flex min-h-11 items-center gap-2 border-t border-white/15 py-2 text-[13px] font-medium leading-tight text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:text-sm lg:gap-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="hidden font-mono text-xs sm:block"
-                >
-                  {pad(index + 1)}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-4 w-0.5 shrink-0 rounded-full"
-                  style={{ background: storyBand(index, stories.length) }}
-                />
-                {story.company}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="ml-auto hidden size-4 rotate-90 transition-transform group-hover/jump:translate-y-1 sm:block"
-                />
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <StoriesDeck aria-label="Client stories" className="mt-6 sm:mt-10">
-          {stories.map((story, index) => (
-            <StoryPanel
-              key={story.slug}
-              story={story}
-              index={index}
-              total={stories.length}
-            />
-          ))}
-        </StoriesDeck>
-
-        <div className="mt-10 flex justify-center sm:mt-12">
           <TrackedLink
-            href={HOMEPAGE_CASE_STUDIES.allWork.href}
+            href={allWork.href}
             label="see all case studies"
             location="homepage stories"
-            className="group/all inline-flex min-h-12 items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-5 text-[15px] font-medium text-foreground transition-[background-color,border-color] duration-(--dur-ui) ease-(--ease-out) hover:border-white/25 hover:bg-white/[0.06] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="ray-link group/all mb-1 inline-flex min-h-11 w-fit shrink-0 items-center gap-2 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            {HOMEPAGE_CASE_STUDIES.allWork.label}
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/all:translate-x-0.5"
+            {allWork.label}
+            <PrismIcon
+              name="arrow"
+              className="size-5 transition-transform duration-(--dur-ui) group-hover/all:translate-x-1"
             />
           </TrackedLink>
         </div>
 
-        <InlineWaitlistCta
-          location="homepage stories"
-          title={HOMEPAGE_CASE_STUDIES.nextLine}
-          className="mt-16 sm:mt-20"
-        />
+        <div className={styles.tiles}>
+          {stories.map((story, index) => (
+            <Reveal key={story.slug} className={index === 0 ? styles.tileWide : undefined}>
+              <StoryTile story={story} wide={index === 0} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

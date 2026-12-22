@@ -86,7 +86,7 @@ function ChannelCard({
         </>
       )}
       {note ? (
-        <p className="mt-3 text-[11px] leading-5 text-subtle">{note}</p>
+        <p className="mt-3 text-[13px] leading-5 text-subtle">{note}</p>
       ) : null}
     </div>
   )
@@ -102,12 +102,8 @@ export function ContentHeroVisual() {
   const { youtube, instagram, tiktok } = SOCIAL_PROOF
 
   return (
-    <figure className="relative mx-auto max-w-5xl">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[8%] top-[10%] -z-10 h-[80%] rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.21_29/22%),oklch(0.75_0.17_55/10%)_55%,transparent)] blur-2xl"
-      />
-      <div className="rounded-[2rem] border border-white/[0.08] bg-card/85 p-2.5 shadow-[0_50px_120px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-md sm:p-3">
+    <figure className="relative">
+      <div className="rounded-3xl bg-card p-2.5 shadow-[0_50px_120px_-40px_var(--shade),var(--edge-light)] backdrop-blur-md sm:p-3">
         <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4">
           <div className="flex items-center gap-2.5">
             <span aria-hidden="true" className="flex gap-1.5">
@@ -118,11 +114,11 @@ export function ContentHeroVisual() {
             <span className="ml-1 text-sm font-medium text-foreground">
               Prism channels
             </span>
-            <span className="hidden font-mono text-[11px] text-subtle sm:inline">
+            <span className="hidden text-[13px] text-subtle sm:inline">
               @the_design_prism
             </span>
           </div>
-          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-muted-foreground">
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] text-muted-foreground">
             As of {SOCIAL_PROOF_VERIFIED_AT}
           </span>
         </div>
@@ -165,10 +161,6 @@ export function ContentHeroVisual() {
           />
 
           <div className="relative isolate col-span-2 flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-background/60 p-5 sm:p-6 lg:col-span-5 lg:col-start-1 lg:row-start-2">
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-16 -left-10 -z-10 size-48 rounded-full bg-spectrum-orange/15 blur-3xl"
-            />
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="flex -space-x-1.5">
                 {(['youtube', 'instagram', 'tiktok'] as const).map((brand) => (
@@ -195,7 +187,7 @@ export function ContentHeroVisual() {
             <p className="mt-2 text-sm text-muted-foreground">
               followers and subscribers
             </p>
-            <p className="mt-3 text-[11px] leading-5 text-subtle">
+            <p className="mt-3 text-[13px] leading-5 text-subtle">
               {SOCIAL_PROOF.combinedAudienceMethodology}
             </p>
           </div>
@@ -213,14 +205,14 @@ export function ContentHeroVisual() {
                 <li
                   key={comment.id}
                   className={cn(
-                    'rounded-xl border border-white/[0.08] bg-popover/90 p-3.5 text-left shadow-[0_16px_40px_-24px_oklch(0_0_0/90%)]',
+                    'rounded-xl border border-white/[0.08] bg-popover/90 p-3.5 text-left shadow-[0_16px_40px_-24px_var(--shade)]',
                     index % 2 === 1 && 'lg:ml-4',
                   )}
                 >
                   <p className="text-[13px] leading-snug text-foreground/90">
                     &ldquo;{comment.text}&rdquo;
                   </p>
-                  <p className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+                  <p className="mt-2 flex items-center gap-1.5 text-[13px] text-subtle">
                     <BrandLogo
                       brand="instagram"
                       decorative
@@ -231,13 +223,13 @@ export function ContentHeroVisual() {
                 </li>
               ))}
             </ul>
-            <p className="mt-auto pt-1 text-[11px] leading-5 text-subtle">
+            <p className="mt-auto pt-1 text-[13px] leading-5 text-subtle">
               Community comments on Prism&apos;s own posts, not client reviews.
             </p>
           </div>
         </div>
       </div>
-      <figcaption className="mx-auto mt-5 max-w-3xl text-pretty text-center text-xs leading-5 text-subtle">
+      <figcaption className="mx-auto mt-5 max-w-3xl text-pretty text-center text-[13px] leading-5 text-subtle">
         Prism&apos;s own channels, verified {SOCIAL_PROOF_VERIFIED_AT}. Not
         client campaign results. YouTube channel views include legacy gaming
         content and use the channel total returned by Ayrshare. Followers and

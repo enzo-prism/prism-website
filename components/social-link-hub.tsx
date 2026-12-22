@@ -17,6 +17,7 @@ import { PRISM_SERVICES, type PrismServiceId } from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { CAPACITY_MESSAGE, WAITLIST_FOCUS_HREFS } from '@/lib/waitlist'
 import { trackCTAClick, trackExternalLinkClick } from '@/utils/analytics'
+import { LightSpill } from '@/components/light/light-spill'
 
 /**
  * Link-in-bio hub for Prism's social profiles (/tiktok, /ig, /youtube).
@@ -103,14 +104,14 @@ function ActionCard({
       data-cta-platform={platform}
       data-cta-service={service}
       className={cn(
-        'group/action relative flex min-h-[4.75rem] w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-card px-4 py-4 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color,background-color] duration-300 ease-(--ease-out) hover:-translate-y-0.5 hover:border-white/[0.16] hover:bg-white/[0.035] active:translate-y-0 motion-reduce:transition-none sm:px-5',
+        'group/action relative flex min-h-[4.75rem] w-full items-center gap-4 rounded-2xl bg-card px-4 py-4 shadow-[var(--edge-light)] transition-[transform,border-color,background-color] duration-300 ease-(--ease-out) hover:-translate-y-0.5 hover:bg-white/[0.035] active:translate-y-0 motion-reduce:transition-none sm:px-5',
         featured && 'prism-beam',
         focusRing,
       )}
     >
       <span
         aria-hidden="true"
-        className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground"
+        className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
       >
         <Icon className="size-[18px]" strokeWidth={1.75} />
       </span>
@@ -141,11 +142,7 @@ export default function SocialLinkHub({
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-grid absolute inset-x-0 top-0 h-[560px] opacity-60" />
-        <div className="absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(45%_40%_at_30%_30%,oklch(0.66_0.16_258/20%),transparent_70%),radial-gradient(40%_38%_at_75%_35%,oklch(0.63_0.19_295/16%),transparent_70%)] blur-2xl" />
-        <div className="bg-noise absolute inset-0 opacity-[0.05]" />
-      </div>
+      <LightSpill />
 
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-5">
         <header className="flex items-center justify-between gap-4 py-5">
@@ -169,7 +166,7 @@ export default function SocialLinkHub({
               trackExternalLinkClick(config.profileHref, `${platform} profile`)
             }
             className={cn(
-              'inline-flex min-h-10 max-w-[52vw] items-center truncate rounded-full border border-white/10 bg-white/[0.04] px-3.5 text-[0.8125rem] font-medium tracking-[-0.01em] text-muted-foreground transition-colors hover:border-white/20 hover:text-foreground sm:max-w-none',
+              'inline-flex min-h-11 max-w-[52vw] items-center truncate rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[0.8125rem] font-medium tracking-[-0.01em] text-muted-foreground transition-colors hover:border-white/20 hover:text-foreground sm:max-w-none',
               focusRing,
             )}
           >
@@ -185,7 +182,7 @@ export default function SocialLinkHub({
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]"
+              className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
             >
               <BrandLogo
                 brand={platform}
@@ -195,12 +192,11 @@ export default function SocialLinkHub({
               />
             </span>
             <p className="inline-flex items-center gap-2.5 text-eyebrow text-subtle">
-              <span aria-hidden="true" className="h-px w-5 bg-spectrum" />
               From {config.label}
             </p>
           </div>
 
-          <h1 className="text-gradient mt-7 text-balance pb-1 text-[clamp(2.5rem,10vw,3.25rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+          <h1 className="mt-7 text-balance pb-1 text-[clamp(2.5rem,10vw,3.25rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
             grow your business with Prism.
           </h1>
 
@@ -244,8 +240,8 @@ export default function SocialLinkHub({
           </nav>
         </main>
 
-        <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.08] py-6 text-[12px] text-subtle">
-          <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em]">
+        <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.08] py-6 text-[13px] text-subtle">
+          <span className="whitespace-nowrap text-[13px] ">
             Website Design · Content · Ads · AEO
           </span>
           <span className="shrink-0">© Prism</span>

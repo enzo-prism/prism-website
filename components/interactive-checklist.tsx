@@ -66,10 +66,10 @@ export default function InteractiveChecklist({
   }
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-white/[0.08] bg-card", className)}>
+    <div className={cn("overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4 sm:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-4">
-          <p className="shrink-0 font-mono text-[12px] text-foreground">{progressLabel}</p>
+          <p className="shrink-0 text-[13px] text-foreground">{progressLabel}</p>
           <div className="h-1 max-w-48 flex-1 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
             <div
               className="h-full rounded-full bg-foreground transition-[width] duration-300 ease-out"

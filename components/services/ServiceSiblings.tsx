@@ -1,60 +1,17 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import {
-  ArrowUpRight,
-  Camera,
-  LayoutTemplate,
-  Megaphone,
-  MessageSquareQuote,
-  type LucideIcon,
-} from 'lucide-react'
 
-import BrandLogo, { type BrandLogoKey } from '@/components/brand-logo'
+import { SERVICE_STAGES } from '@/components/home/service-stage'
+import { PrismIcon } from '@/components/light/icons'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
-import { SpotlightCard } from '@/components/prism/spotlight-card'
 import {
+  PRISM_SERVICE_BANDS,
+  PRISM_SERVICE_GROUNDS,
   PRISM_SERVICES,
   toServiceCardTitle,
   type PrismServiceId,
 } from '@/lib/services'
-
-const SERVICE_ICONS: Record<PrismServiceId, LucideIcon> = {
-  website: LayoutTemplate,
-  content: Camera,
-  ads: Megaphone,
-  aeo: MessageSquareQuote,
-}
-
-// The real channels each service runs on, shown as a quiet logo row.
-const SERVICE_MARKS: Record<
-  PrismServiceId,
-  readonly { brand: BrandLogoKey; label: string }[]
-> = {
-  website: [
-    { brand: 'google', label: 'Google Search' },
-    { brand: 'googleMaps', label: 'Google Maps' },
-    { brand: 'openai', label: 'ChatGPT' },
-    { brand: 'googleAnalytics', label: 'Google Analytics' },
-  ],
-  content: [
-    { brand: 'youtube', label: 'YouTube' },
-    { brand: 'instagram', label: 'Instagram' },
-    { brand: 'tiktok', label: 'TikTok' },
-    { brand: 'linkedin', label: 'LinkedIn' },
-  ],
-  ads: [
-    { brand: 'google', label: 'Google' },
-    { brand: 'meta', label: 'Meta' },
-    { brand: 'tiktok', label: 'TikTok' },
-    { brand: 'yelp', label: 'Yelp' },
-  ],
-  aeo: [
-    { brand: 'openai', label: 'ChatGPT' },
-    { brand: 'gemini', label: 'Gemini' },
-    { brand: 'claude', label: 'Claude' },
-    { brand: 'perplexity', label: 'Perplexity' },
-  ],
-}
 
 const SIBLING_DESCRIPTIONS: Record<PrismServiceId, string> = {
   website:
@@ -66,85 +23,59 @@ const SIBLING_DESCRIPTIONS: Record<PrismServiceId, string> = {
 }
 
 /**
- * Cross-links at the end of each service page: the three other Prism
- * services as large "also from Prism" cards. The current service is left out.
+ * Cross-links at the end of each service page: the other three rays, each in
+ * its own room. The current service is left out.
  */
 export function ServiceSiblings({ current }: { current: PrismServiceId }) {
   const siblings = PRISM_SERVICES.filter((service) => service.id !== current)
 
   return (
-    <Section aria-labelledby="service-siblings-title" className="pb-8 sm:pb-12">
-      <Reveal>
-        <SectionHeader
-          id="service-siblings-title"
-          eyebrow="Prism services"
-          title="also from Prism."
-          description={SIBLING_DESCRIPTIONS[current]}
-        />
-      </Reveal>
-      {/* Three siblings: a row of three on desktop; on tablets the last card
-          spans both columns so the grid never strands one. */}
-      <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <Section aria-labelledby="service-siblings-title">
+      <SectionHeader
+        id="service-siblings-title"
+        title="also from Prism."
+        description={SIBLING_DESCRIPTIONS[current]}
+      />
+      <ul className="mt-12 grid gap-5 md:grid-cols-3">
         {siblings.map((service, index) => {
-          const Icon = SERVICE_ICONS[service.id]
+          const Stage = SERVICE_STAGES[service.id]
           return (
-            <Reveal
-              as="li"
-              key={service.id}
-              delay={index * 80}
-              className="flex md:max-lg:last:odd:col-span-2"
-            >
-              <SpotlightCard className="group/sibling relative flex w-full flex-col transition-transform duration-300 hover:-translate-y-0.5">
-                <div className="flex flex-1 flex-col gap-4 p-7 sm:p-9">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
-                      <Icon
-                        aria-hidden="true"
-                        className="size-5"
-                        strokeWidth={1.6}
-                      />
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-5 text-subtle transition-[color,transform] duration-200 group-hover/sibling:-translate-y-0.5 group-hover/sibling:translate-x-0.5 group-hover/sibling:text-foreground"
-                    />
-                  </div>
-                  <p className="text-eyebrow mt-6 text-subtle">
-                    {service.name}
-                  </p>
-                  <h3 className="text-heading text-foreground">
+            <Reveal as="li" key={service.id} delay={index * 80} className="flex">
+              <article
+                data-icon-host=""
+                className="dark caustic lift relative flex w-full flex-col rounded-3xl text-foreground"
+                style={
+                  {
+                    background: PRISM_SERVICE_GROUNDS[service.id],
+                  } as CSSProperties
+                }
+              >
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <PrismIcon
+                    name={service.id}
+                    lit={PRISM_SERVICE_BANDS[service.id]}
+                    className="size-9"
+                  />
+                  <h3 className="mt-6 text-[1.75rem] font-semibold leading-none tracking-[-0.04em]">
                     <Link
                       href={service.href}
-                      className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                      className="after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
                     >
-                      {toServiceCardTitle(service.homeTitle)}
+                      {service.name}
                     </Link>
                   </h3>
-                  <p className="max-w-[48ch] text-pretty text-[15px] leading-7 text-muted-foreground">
-                    {service.description}
+                  <p className="mt-3 text-pretty text-base leading-relaxed text-foreground/80">
+                    {toServiceCardTitle(service.homeTitle)}
                   </p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/90">
-                      {service.homeCta}
-                    </span>
-                    <span aria-hidden="true" className="flex -space-x-1.5">
-                      {SERVICE_MARKS[service.id].map((mark) => (
-                        <span
-                          key={mark.label}
-                          className="grid size-9 place-items-center rounded-full border border-white/10 bg-popover"
-                        >
-                          <BrandLogo
-                            brand={mark.brand}
-                            theme="dark"
-                            decorative
-                            className="size-4"
-                          />
-                        </span>
-                      ))}
-                    </span>
-                  </div>
+                  <span aria-hidden="true" className="mt-auto inline-flex items-center gap-2 pt-6 text-base font-medium">
+                    {service.homeCta}
+                    <PrismIcon name="arrow" className="size-5" />
+                  </span>
                 </div>
-              </SpotlightCard>
+                <div aria-hidden="true" className="relative aspect-[5/4] overflow-hidden rounded-b-3xl max-md:hidden">
+                  <Stage />
+                </div>
+              </article>
             </Reveal>
           )
         })}

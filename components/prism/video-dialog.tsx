@@ -61,7 +61,7 @@ export function VideoDialog({
         >
           {children ?? (
             <>
-              <span className="grid size-8 place-items-center rounded-full border border-white/15 bg-white/[0.04] transition-colors group-hover/play:border-white/30 group-hover/play:bg-white/[0.08]">
+              <span className="grid size-8 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] transition-colors group-hover/play:border-white/30 group-hover/play:bg-white/[0.08]">
                 <Play
                   aria-hidden="true"
                   className="size-3 translate-x-px fill-current"
@@ -87,7 +87,7 @@ export function VideoDialog({
             {description}
           </DialogDescription>
         ) : null}
-        <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+        <div className="dark relative aspect-video w-full overflow-hidden rounded-xl bg-black">
           {open ? (
             <iframe
               className="absolute inset-0 h-full w-full"

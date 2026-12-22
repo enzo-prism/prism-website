@@ -7,6 +7,7 @@ import Navbar from "@/components/navbar"
 import { Eyebrow } from "@/components/prism/section"
 import { WaitlistButton } from "@/components/prism/waitlist-button"
 import { Button } from "@/components/ui/button"
+import { LightSpill } from "@/components/light/light-spill"
 
 const RAYS = [
   { color: "var(--spectrum-red)", angle: -13, length: 92 },
@@ -48,11 +49,7 @@ export default function NotFound() {
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="relative isolate flex-1 overflow-x-clip">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="bg-grid absolute inset-x-0 top-0 h-[720px] opacity-50" />
-          <div className="absolute inset-x-0 top-0 h-[760px] bg-[radial-gradient(36%_40%_at_50%_34%,oklch(0.66_0.16_258/14%),transparent_70%),radial-gradient(30%_36%_at_64%_40%,oklch(0.66_0.21_29/10%),transparent_70%)] blur-2xl" />
-          <div className="bg-noise absolute inset-0 opacity-[0.05]" />
-        </div>
+        <LightSpill />
 
         <section aria-labelledby="not-found-title" className="pb-20 pt-10 sm:pb-28 sm:pt-16">
           <div className="prism-container">
@@ -85,7 +82,7 @@ export default function NotFound() {
               {/* the prism */}
               <svg
                 viewBox="0 0 120 104"
-                className="absolute left-1/2 top-1/2 h-[92px] w-[106px] -translate-x-1/2 -translate-y-[58%] drop-shadow-[0_0_24px_oklch(1_0_0/18%)] sm:h-[120px] sm:w-[138px]"
+                className="absolute left-1/2 top-1/2 h-[92px] w-[106px] -translate-x-1/2 -translate-y-[58%] drop-shadow-[0_0_24px_color-mix(in_srgb,var(--color-white)_18%,transparent)] sm:h-[120px] sm:w-[138px]"
               >
                 <defs>
                   <linearGradient id="nf-glass" x1="0" y1="0" x2="0" y2="1">
@@ -113,8 +110,8 @@ export default function NotFound() {
                 className="prism-rise text-display mt-5 max-w-[12ch] text-balance pb-2"
                 style={rise(140)}
               >
-                <span className="text-gradient">lost in the </span>
-                <span className="text-spectrum">spectrum.</span>
+                <span className="">lost in the </span>
+                <span className="">spectrum.</span>
               </h1>
               <p
                 className="prism-rise text-lead mt-6 max-w-[46ch] text-pretty text-muted-foreground"
@@ -147,9 +144,9 @@ export default function NotFound() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="group/dest flex h-full items-start gap-4 rounded-2xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
+                      className="group/dest flex h-full items-start gap-4 rounded-2xl bg-card p-5 shadow-[var(--edge-light)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:hover:translate-y-0"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <Icon aria-hidden="true" className="size-4 text-foreground" strokeWidth={1.75} />
                       </span>
                       <span className="min-w-0 flex-1">

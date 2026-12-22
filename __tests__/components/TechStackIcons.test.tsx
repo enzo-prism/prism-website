@@ -66,7 +66,10 @@ describe('tech stack icons', () => {
     )
 
     const images = screen.getAllByRole('presentation', { hidden: true })
-    expect(images).toHaveLength(ADS_STAGE_ICONS.length)
+    // Logos that change with the light render once per light.
+    expect(
+      images.filter((image) => !image.classList.contains('dark:hidden')),
+    ).toHaveLength(ADS_STAGE_ICONS.length)
     for (const image of images) {
       expect(image).toHaveAttribute('alt', '')
       expect(image).toHaveAttribute('aria-hidden', 'true')

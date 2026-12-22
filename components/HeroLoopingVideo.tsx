@@ -192,7 +192,7 @@ export default function HeroLoopingVideo({
     <div
       ref={containerRef}
       className={cn(
-        'relative w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-card shadow-lg',
+        'relative w-full overflow-hidden rounded-3xl bg-card shadow-lg',
         className,
       )}
     >

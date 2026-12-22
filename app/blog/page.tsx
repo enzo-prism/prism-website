@@ -21,6 +21,7 @@ import {
 } from '@/lib/blog-topic-filters'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 import { firstSearchParamString, type SearchParamValue } from '@/lib/search-params'
+import { LightSpill } from '@/components/light/light-spill'
 
 const POSTS_PER_PAGE = 12
 
@@ -148,10 +149,7 @@ export default async function Blog({
           aria-labelledby="blog-title"
           className="relative isolate overflow-x-clip pb-10 pt-14 sm:pb-14 sm:pt-20"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-x-0 top-0 h-[560px] opacity-50" />
-            <div className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(40%_50%_at_25%_30%,oklch(0.66_0.16_258/18%),transparent_70%),radial-gradient(34%_44%_at_70%_35%,oklch(0.63_0.19_295/14%),transparent_70%)] blur-2xl" />
-          </div>
+          <LightSpill />
 
           <div className="prism-container">
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -159,7 +157,7 @@ export default async function Blog({
                 <Eyebrow className="prism-rise">The Prism journal</Eyebrow>
                 <h1
                   id="blog-title"
-                  className="prism-rise text-display text-gradient mt-5 max-w-[12ch] text-balance pb-2"
+                  className="prism-rise text-display mt-5 max-w-[12ch] text-balance pb-2"
                 >
                   notes from the work.
                 </h1>
@@ -174,7 +172,7 @@ export default async function Blog({
                     RSS feed
                   </a>
                 </Button>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+                <span className="font-mono text-[11px] text-subtle">
                   {posts.length} posts
                 </span>
               </div>
@@ -205,7 +203,7 @@ export default async function Blog({
                 ))}
               </ul>
             ) : !showFeatured ? (
-              <div className="rounded-3xl border border-white/[0.08] bg-card px-6 py-16 text-center">
+              <div className="rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-16 text-center">
                 <h2 className="text-heading text-foreground">no writing here yet.</h2>
                 <p className="mt-3 text-muted-foreground">Try another topic.</p>
                 <Button asChild variant="outline" className="mt-6">
@@ -232,7 +230,7 @@ export default async function Blog({
                 ) : (
                   <span />
                 )}
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+                <span className="font-mono text-[11px] text-subtle">
                   Page {currentPage} of {totalPages}
                 </span>
                 {currentPage < totalPages ? (

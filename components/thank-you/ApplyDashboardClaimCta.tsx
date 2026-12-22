@@ -18,7 +18,7 @@ export default function ApplyDashboardClaimCta() {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-white/[0.08] bg-card p-6 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-5 rounded-2xl bg-card p-6 shadow-[var(--edge-light)] sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="text-heading text-foreground">
           Your private dashboard is ready.

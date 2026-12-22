@@ -12,7 +12,7 @@ type WaitlistStatusProps = {
 }
 
 /**
- * The live capacity pill: green dot, "Fully booked", and the next intake
+ * The live capacity line: green dot, "Fully booked", and the next intake
  * month from the visitor's own clock (never hard-coded; see lib/waitlist.ts).
  */
 export function WaitlistStatus({
@@ -23,7 +23,6 @@ export function WaitlistStatus({
     <>
       <span className="prism-live-dot" aria-hidden="true" />
       <span className="text-foreground">Fully booked</span>
-      <span aria-hidden="true" className="h-3.5 w-px bg-white/15" />
       <span className="text-muted-foreground">
         Waitlist open for <WaitlistIntakeMonth />
       </span>
@@ -37,8 +36,8 @@ export function WaitlistStatus({
   )
 
   const classes = cn(
-    'group/status inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] py-2 pl-3 pr-3.5 text-[12px] font-medium tracking-[-0.01em] sm:gap-2.5 sm:text-[13px] shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-md',
-    asLink && 'transition-colors hover:border-white/20 hover:bg-white/[0.07]',
+    'group/status inline-flex max-w-full items-center gap-2.5 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] max-[359px]:gap-1.5 max-[359px]:text-[13px]',
+    asLink && 'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
     className,
   )
 

@@ -46,8 +46,6 @@ export default async function LibraryPage() {
           location="library hero"
           showStatus={false}
           hideCta
-          align="left"
-          glow="violet"
           eyebrow="Library"
           title="the Prism library."
           description="Short lessons from great founders and world-class athletes, often pulled from history, on building companies and elite careers."

@@ -53,12 +53,12 @@ export default function StrategyCard({
   return (
     <div
       className={cn(
-        "my-8 rounded-2xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-colors duration-300 hover:border-white/[0.14] sm:p-7",
+        "my-8 rounded-2xl bg-card p-5 shadow-[var(--edge-light)] transition-colors duration-300 sm:p-7",
         className,
       )}
     >
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+        <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
           <Icon className="size-5 text-foreground/85" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">

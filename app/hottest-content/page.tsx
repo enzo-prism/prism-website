@@ -38,7 +38,6 @@ export default function HottestContentPage() {
           description="We obsess over dropping the most valuable playbooks for founders: clips that teach more in 30 seconds than most courses do in hours."
           location="hottest content hero"
           secondary={{ label: 'See the Wall of Love', href: '/wall-of-love' }}
-          glow="violet"
         />
 
         <Section className="pt-0 sm:pt-0" aria-label="Instagram reels">

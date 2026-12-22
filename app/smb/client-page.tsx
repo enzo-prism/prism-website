@@ -35,13 +35,12 @@ export default function SMBClientPage() {
         title="design, software, and data: accelerated by AI."
         description="We design, engineer, and analyze systems that grow leads, improve conversion, and increase lifetime value."
         secondary={{ label: 'Learn how it works', href: '/prism-flywheel' }}
-        glow="violet"
       >
-        <ul className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-2">
+        <ul className="flex max-w-2xl flex-wrap items-center gap-2">
           {OUTCOMES.map((outcome) => (
             <li
               key={outcome}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-muted-foreground"
+              className="rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 py-1.5 text-[13px] text-muted-foreground"
             >
               {outcome}
             </li>
@@ -62,7 +61,7 @@ export default function SMBClientPage() {
             return (
               <Reveal key={item.title} delay={index * 80}>
                 <SpotlightCard className="flex h-full flex-col gap-5 p-6 sm:p-7">
-                  <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                   </span>
                   <div>

@@ -115,7 +115,7 @@ export default function WaitlistThankYouPersonalization() {
           href={primaryGuide.href}
           label={primaryGuide.trackingLabel}
           location="waitlist thank you personalized"
-          className="group/guide mt-5 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="group/guide mt-5 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] px-4 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <span>{primaryGuide.label}</span>
           <ArrowRight

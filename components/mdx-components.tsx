@@ -31,7 +31,7 @@ const CTAButton = ({
   const variantClasses =
     variant === "secondary"
       ? "mdx-cta mdx-cta-secondary border border-border bg-white/[0.03] text-foreground hover:border-white/20 hover:bg-white/[0.07]"
-      : "mdx-cta bg-primary text-primary-foreground shadow-[0_1px_0_0_oklch(1_0_0/40%)_inset,0_8px_24px_-12px_oklch(1_0_0/45%)] hover:bg-primary/90"
+      : "mdx-cta bg-primary text-primary-foreground shadow-[var(--edge-light),0_8px_24px_-12px_color-mix(in_srgb,var(--color-white)_45%,transparent)] hover:bg-primary/90"
 
   return (
     <a
@@ -114,7 +114,7 @@ export const MDXComponents = {
   // Typography components
   a: MDXAnchor,
   table: ({ className, children, ...props }: React.TableHTMLAttributes<HTMLTableElement>) => (
-    <div className="my-8 overflow-x-auto rounded-2xl border border-white/[0.08] bg-card">
+    <div className="my-8 overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
       <table
         {...props}
         className={cn("my-0! w-full border-collapse text-left text-[14.5px] leading-6", className)}
@@ -186,7 +186,7 @@ export const MDXComponents = {
     const style = CALLOUT_STYLES[type] ?? CALLOUT_STYLES.info
     const Icon = style.icon
     return (
-      <div className="relative my-8 flex gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-5 text-[0.95em] sm:p-6 [&>div>*:first-child]:mt-0 [&>div>*:last-child]:mb-0">
+      <div className="relative my-8 flex gap-4 overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-[0.95em] sm:p-6 [&>div>*:first-child]:mt-0 [&>div>*:last-child]:mb-0">
         <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-0.5 opacity-80", style.accent)} />
         <Icon aria-hidden="true" className={cn("mt-1 size-4 shrink-0", style.iconClass)} />
         <div className="min-w-0">{children}</div>
@@ -197,7 +197,7 @@ export const MDXComponents = {
   // Section divider
   Divider: () => <hr className="my-14 h-px border-0 bg-white/[0.1]" />,
   SectionBreak: ({ label }: { label?: string }) => (
-    <div className="my-14 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
+    <div className="my-14 flex items-center gap-4 font-mono text-[11px] text-subtle">
       <span className="h-px flex-1 bg-white/[0.1]" />
       {label ? (
         <span>{label}</span>
@@ -221,12 +221,8 @@ export const MDXComponents = {
     buttonText?: string
     href?: string
   }) => (
-    <div className="relative my-12 overflow-hidden rounded-3xl border border-white/[0.08] bg-card p-7 sm:p-9">
+    <div className="relative my-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-7 sm:p-9">
       <div aria-hidden="true" className="absolute inset-x-[12%] bottom-0 h-px bg-spectrum opacity-70" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(50%_60%_at_25%_100%,oklch(0.66_0.21_29/14%),transparent_70%),radial-gradient(50%_60%_at_75%_100%,oklch(0.66_0.16_258/16%),transparent_70%)]"
-      />
       <div className="relative">
         <h3 className="mb-2! mt-0! text-xl! font-semibold tracking-[-0.02em] text-foreground">{title}</h3>
         <p className="mb-6! mt-0! text-muted-foreground">{description}</p>
@@ -247,7 +243,7 @@ export const MDXComponents = {
   }) => (
     <div className="my-12">
       <div
-        className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-card"
+        className="relative overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]"
         style={{ paddingBottom: "56.25%" }}
       >
         <iframe
@@ -289,7 +285,7 @@ export const MDXComponents = {
     title?: string
     children: ReactNode
   }) => (
-    <div className="rounded-2xl border border-white/[0.08] bg-card p-5 text-[0.95em] [&>div>*:first-child]:mt-0 [&>div>*:last-child]:mb-0">
+    <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 text-[0.95em] [&>div>*:first-child]:mt-0 [&>div>*:last-child]:mb-0">
       {title && <h4 className="mb-2! mt-0! font-semibold text-foreground">{title}</h4>}
       <div className="text-muted-foreground">{children}</div>
     </div>

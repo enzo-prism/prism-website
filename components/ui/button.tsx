@@ -10,18 +10,18 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[0_1px_0_0_oklch(1_0_0/40%)_inset,0_8px_24px_-12px_oklch(1_0_0/45%)] hover:bg-primary/90",
+          "caustic bg-primary text-primary-foreground hover:-translate-y-0.5",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/40",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40",
         outline:
-          "border border-border bg-white/[0.03] text-foreground backdrop-blur-sm hover:border-white/20 hover:bg-white/[0.07]",
+          "caustic bg-card text-foreground shadow-[var(--edge-light),var(--shadow-rest)] hover:-translate-y-0.5",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "text-foreground hover:bg-white/[0.06]",
         link: "rounded-none px-0 text-foreground underline-offset-4 hover:underline",
         // Legacy aliases kept so older routes inherit the new look.
         inverted:
-          "bg-primary text-primary-foreground hover:bg-primary/90",
+          "caustic bg-primary text-primary-foreground hover:-translate-y-0.5",
         "outline-inverted":
           "border border-white/20 bg-transparent text-white hover:bg-white/10",
       },

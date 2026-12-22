@@ -7,6 +7,7 @@ import ReferralForm from '@/components/forms/ReferralForm'
 import { Eyebrow, Section } from '@/components/prism/section'
 import { WebPageSchema } from '@/components/schema-markup'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
+import { LightSpill } from '@/components/light/light-spill'
 
 const PAGE_TITLE = 'Refer a friend to Prism'
 const PAGE_DESCRIPTION =
@@ -48,11 +49,7 @@ export default function ReferPage() {
           aria-labelledby="refer-hero-title"
           className="relative isolate overflow-x-clip pb-16 pt-12 sm:pb-24 sm:pt-20"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-x-0 top-0 h-[640px] opacity-50" />
-            <div className="absolute inset-x-0 top-0 h-[760px] bg-[radial-gradient(40%_50%_at_25%_35%,oklch(0.76_0.17_145/12%),transparent_70%),radial-gradient(36%_46%_at_75%_40%,oklch(0.66_0.16_258/18%),transparent_70%)] blur-2xl" />
-            <div className="bg-noise absolute inset-0 opacity-[0.05]" />
-          </div>
+          <LightSpill />
 
           <div className="prism-container">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
@@ -60,7 +57,7 @@ export default function ReferPage() {
                 <Eyebrow>Referrals</Eyebrow>
                 <h1
                   id="refer-hero-title"
-                  className="text-gradient mt-5 max-w-[13ch] text-balance pb-2 text-[clamp(2.6rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.055em]"
+                  className="mt-5 max-w-[13ch] text-balance pb-2 text-[clamp(2.6rem,1.5rem+4vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.055em]"
                 >
                   a friend who becomes a client. $100.
                 </h1>
@@ -76,17 +73,17 @@ export default function ReferPage() {
                     return (
                       <li
                         key={step.label}
-                        className="flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-card/70 p-4 sm:p-5"
+                        className="flex items-start gap-4 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4 sm:p-5"
                       >
                         <span
                           aria-hidden="true"
-                          className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground"
+                          className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                         >
                           <Icon className="size-[18px]" strokeWidth={1.75} />
                         </span>
                         <span className="min-w-0">
                           <span className="flex items-baseline gap-2.5">
-                            <span className="font-mono text-[11px] tabular-nums text-subtle">
+                            <span className="text-[13px] tabular-nums text-subtle">
                               0{index + 1}
                             </span>
                             <span className="text-[1rem] font-medium tracking-[-0.015em] text-foreground">
@@ -141,7 +138,7 @@ export default function ReferPage() {
                 then send $100 the way that works for you, usually within a
                 few days.
               </p>
-              <p className="mt-6 rounded-2xl border border-white/[0.08] bg-card px-5 py-4 text-pretty text-[0.85rem] leading-6 text-subtle">
+              <p className="mt-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-4 text-pretty text-[0.85rem] leading-6 text-subtle">
                 $100 is a referral payout, not service pricing. It is paid
                 after the referred business becomes a paying Prism client for
                 Website Design, Content, Ads, or AEO.

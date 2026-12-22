@@ -75,18 +75,18 @@ function ImpactTooltip({
   if (!point) return null
 
   return (
-    <div className="grid min-w-[12rem] gap-2 rounded-lg border border-border/50 bg-background/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm">
+    <div className="grid min-w-[12rem] gap-2 rounded-lg border border-border/50 bg-background/95 px-3 py-2 text-[13px] shadow-xl backdrop-blur-sm">
       <div className="font-medium text-foreground">{tooltipMonthLabel(point.month)}</div>
       <div className="grid gap-1.5">
         <div className="flex items-center justify-between gap-4">
           <span className="text-muted-foreground">founder time + energy</span>
-          <span className="font-mono font-medium tabular-nums text-foreground">
+          <span className="font-medium tabular-nums text-foreground">
             {levelLabel(point.effort)}
           </span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-muted-foreground">customers coming in</span>
-          <span className="font-mono font-medium tabular-nums text-foreground">
+          <span className="font-medium tabular-nums text-foreground">
             {levelLabel(point.customers)}
           </span>
         </div>
@@ -113,7 +113,7 @@ function buildWithoutPrismPoints(months: number): CaseStudyImpactPoint[] {
 
 function ScenarioLegend({ colors }: { colors: ResolvedChartColors }) {
   return (
-    <div className="flex flex-wrap items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.18em] font-mono text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-4 text-[13px] font-semibold text-muted-foreground">
       <span className="inline-flex items-center gap-2">
         <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colors.customers }} />
         customers coming in

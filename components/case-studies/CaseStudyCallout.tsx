@@ -24,7 +24,7 @@ export function CaseStudyCallout({
       <div className="flex items-start gap-3">
         <div className="mt-0.5 text-muted-foreground">{icon ?? <Info className="h-4 w-4" />}</div>
         <div className="grid gap-1">
-          <AlertTitle className="text-[10px] font-semibold uppercase tracking-[0.22em] font-mono text-foreground">
+          <AlertTitle className="text-[13px] font-semibold text-foreground">
             {title}
           </AlertTitle>
           <AlertDescription className="text-muted-foreground">{children}</AlertDescription>

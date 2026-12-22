@@ -19,7 +19,6 @@ export function AppHero() {
   return (
     <section aria-labelledby="prism-app-title" className={styles.hero}>
       <div aria-hidden="true" className={styles.heroBackdrop}>
-        <div className="bg-grid mask-fade-b absolute inset-x-0 top-0 h-[40rem] opacity-40" />
         <div className={styles.heroAurora} />
       </div>
 
@@ -47,17 +46,17 @@ export function AppHero() {
           <h1 id="prism-app-title" className={styles.heroTitle}>
             <span className={styles.heroLine} style={line(0)}>
               <span className={styles.heroLineInner}>
-                <span className="text-gradient">track your</span>
+                <span className="">track your</span>
               </span>
             </span>{' '}
             <span className={styles.heroLine} style={line(1)}>
               <span className={styles.heroLineInner}>
-                <span className="text-gradient">website</span>
+                <span className="">website</span>
               </span>
             </span>{' '}
             <span className={styles.heroLine} style={line(2)}>
               <span className={styles.heroLineInner}>
-                <span className="prism-glint">leads.</span>
+                <span className="">leads.</span>
               </span>
             </span>
           </h1>
@@ -97,7 +96,7 @@ export function AppHero() {
 
             <div className={styles.heroMeta}>
               <div className={styles.heroQr}>
-                <span className="block rounded-xl bg-white p-1.5">
+                <span className="block rounded-xl bg-[#fff] p-1.5">
                   <Image
                     src="/prism-app/app-store-qr.svg"
                     alt="QR code that opens Prism Grow on the App Store"

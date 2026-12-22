@@ -332,7 +332,6 @@ export default function DentalPracticesPage() {
             href: '/case-studies',
             trackingLabel: 'see case studies',
           }}
-          glow="blue"
         >
           <WhyHeroVisual
             shots={[
@@ -432,7 +431,7 @@ export default function DentalPracticesPage() {
                   <Eyebrow>Founder note</Eyebrow>
                   <h2
                     id="dental-founder-note"
-                    className="text-gradient mt-4 max-w-[14ch] text-balance pb-1 text-[clamp(1.75rem,1.35rem+1.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+                    className="mt-4 max-w-[14ch] text-balance pb-1 text-[clamp(1.75rem,1.35rem+1.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
                   >
                     a note to one dentist owner.
                   </h2>
@@ -512,7 +511,7 @@ export default function DentalPracticesPage() {
                   {prismMethodPillars.map((pillar, index) => (
                     <SpotlightCard key={pillar.title} className="flex h-full flex-col p-6">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-8 place-items-center rounded-full border border-white/15 font-mono text-xs tabular-nums text-muted-foreground">
+                        <span className="grid size-8 place-items-center rounded-full border border-white/15 text-[13px] tabular-nums text-muted-foreground">
                           {index + 1}
                         </span>
                         <p className="text-eyebrow text-subtle">{pillar.title}</p>

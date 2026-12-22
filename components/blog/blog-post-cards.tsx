@@ -46,7 +46,7 @@ export function BlogGridCard({
   return (
     <article
       className={cn(
-        'group/post relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'group/post relative flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         className,
       )}
     >
@@ -102,7 +102,7 @@ export function BlogFeaturedCard({ post }: { post: BlogCardPost }) {
   const iso = toIsoDate(post.date)
 
   return (
-    <article className="group/post relative grid overflow-hidden rounded-3xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-colors duration-300 hover:border-white/[0.16] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <article className="group/post relative grid overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light)] transition-colors duration-300 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       <BlogCover
         slug={post.slug}
         title={post.title}

@@ -280,7 +280,7 @@ export default function MinimalistVideoPlayer({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl shadow-md ${className}`}
+      className={`dark relative overflow-hidden rounded-xl ${className}`}
       style={{ aspectRatio }}
       onMouseEnter={() => setIsControlsVisible(true)}
       onMouseMove={() => setIsControlsVisible(true)}
@@ -288,7 +288,7 @@ export default function MinimalistVideoPlayer({
       onTouchStart={() => setIsControlsVisible(true)}
     >
       {!isVideoReady && (
-        <div className="pointer-events-none absolute inset-0 z-10 bg-black">
+        <div className="dark pointer-events-none absolute inset-0 z-10 bg-black">
           <Image
             src={thumbnailSrc || '/placeholder.svg'}
             alt="Video thumbnail"
@@ -301,7 +301,7 @@ export default function MinimalistVideoPlayer({
       <noscript>
         <a
           href={`https://vimeo.com/${videoId}`}
-          className="absolute inset-x-0 top-0 z-20 bg-black/70 p-4 text-sm text-white underline"
+          className="dark absolute inset-x-0 top-0 z-20 bg-black/70 p-4 text-sm text-white underline"
         >
           Watch video on Vimeo
         </a>
@@ -310,7 +310,7 @@ export default function MinimalistVideoPlayer({
       {error && (
         <p
           role="status"
-          className="absolute inset-x-0 top-0 z-20 bg-black/70 p-4 text-sm text-white"
+          className="dark absolute inset-x-0 top-0 z-20 bg-black/70 p-4 text-sm text-white"
         >
           Video could not load. Try again or{' '}
           <a
@@ -330,7 +330,7 @@ export default function MinimalistVideoPlayer({
         <button
           type="button"
           onClick={togglePlay}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          className="dark inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           aria-label={error ? 'Retry video' : isPlaying ? 'Pause' : 'Play'}
         >
           {isPlaying ? (
@@ -343,7 +343,7 @@ export default function MinimalistVideoPlayer({
           <button
             type="button"
             onClick={toggleMute}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+            className="dark inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
             aria-label={isMuted ? 'Unmute' : 'Mute'}
           >
             {isMuted ? (

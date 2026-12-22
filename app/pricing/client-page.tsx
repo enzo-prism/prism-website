@@ -337,7 +337,7 @@ export default function PricingPageClient() {
                     href={`/case-studies/${proof.slug}`}
                     label={`${proof.client} case study`}
                     location="pricing proof"
-                    className="group/proof flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="group/proof flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <div className="mask-fade-b relative h-40 overflow-hidden px-5 pt-5 sm:h-44">
                       <BrowserFrame
@@ -356,7 +356,7 @@ export default function PricingPageClient() {
                       <p className="mt-2 text-pretty text-sm leading-6 text-muted-foreground">
                         {proof.metric.label}
                       </p>
-                      <p className="mt-auto pt-5 font-mono text-[11px] leading-5 text-subtle">
+                      <p className="mt-auto pt-5 text-[13px] leading-5 text-subtle">
                         {proof.metric.sourceName} · {proof.metric.dateRange}
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
@@ -383,7 +383,6 @@ export default function PricingPageClient() {
             eyebrow="Compare"
             title="what each plan includes."
             description="At a glance. Exact deliverables and pricing are confirmed when your intake opens."
-            align="center"
           />
         </Reveal>
         <Reveal className="mt-12">
@@ -402,9 +401,8 @@ export default function PricingPageClient() {
       <Section aria-labelledby="pricing-growth-path-heading" className="pt-0 sm:pt-0">
         <div
           id="growth-path"
-          className="spectrum-rule relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-12 sm:px-10 sm:py-16 lg:px-14"
+          className="spectrum-rule relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-10 sm:py-16 lg:px-14"
         >
-          <div aria-hidden="true" className="bg-dots absolute inset-0 -z-10 opacity-[0.18] mask-fade-b" />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader
               id="pricing-growth-path-heading"
@@ -428,7 +426,7 @@ export default function PricingPageClient() {
                       <OfferIconTile>
                         <Icon aria-hidden="true" className="size-[18px]" />
                       </OfferIconTile>
-                      <span className="font-mono text-xs text-subtle">{step.stage}</span>
+                      <span className="text-[13px] text-subtle">{step.stage}</span>
                     </div>
                     <h3 className="text-heading mt-8 text-foreground">
                       {step.title.toLowerCase()}
@@ -509,7 +507,7 @@ export default function PricingPageClient() {
               href="/faq"
               label="faq"
               location="pricing faq"
-              className="group/faq mt-6 inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group/faq mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               More answers on the FAQ page
               <ArrowRight

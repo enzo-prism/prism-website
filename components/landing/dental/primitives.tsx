@@ -33,7 +33,7 @@ export function CheckList({ items, className, itemClassName, marker = 'check' }:
           {marker === 'check' ? (
             <span
               aria-hidden="true"
-              className="mt-[5px] grid size-[18px] shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.05]"
+              className="mt-[5px] grid size-[18px] shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]"
             >
               <Check className="size-3 text-foreground" strokeWidth={2.5} />
             </span>
@@ -89,7 +89,7 @@ export function ArrowLink({ href, children, className, external }: ArrowLinkProp
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       className={cn(
-        'group/arrow inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'group/arrow inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
         className,
       )}
     >
@@ -120,7 +120,7 @@ export function StepRail({ steps, className, columns = 3 }: StepRailProps) {
   return (
     <ol
       className={cn(
-        'grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card sm:grid-cols-2',
+        'grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:grid-cols-2',
         columns === 3 && 'lg:grid-cols-3',
         columns === 4 && 'lg:grid-cols-4',
         columns === 5 && 'lg:grid-cols-5',
@@ -132,7 +132,7 @@ export function StepRail({ steps, className, columns = 3 }: StepRailProps) {
           key={item.title}
           className="relative -mb-px -mr-px flex flex-col gap-3 border-b border-r border-white/[0.07] p-6 sm:p-7"
         >
-          <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-subtle">
+          <span className="text-[13px] font-medium tracking-[0.18em] text-subtle">
             {item.step ?? String(index + 1).padStart(2, '0')}
           </span>
           <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-foreground">
@@ -243,7 +243,7 @@ export function DentalWorkMarquee({ slugs, className, duration = 70 }: DentalWor
           />
           <span className="mt-3 flex items-baseline justify-between gap-3 px-1">
             <span className="truncate text-sm font-medium text-foreground">{shot.name}</span>
-            <span className="shrink-0 font-mono text-[11px] text-subtle">{shot.location}</span>
+            <span className="shrink-0 text-[13px] text-subtle">{shot.location}</span>
           </span>
         </Link>
       ))}
@@ -262,7 +262,7 @@ export function DentalProofStat({ className }: DentalProofStatProps) {
     <Link
       href="/case-studies/dr-christopher-wong"
       className={cn(
-        'group/proof spectrum-rule relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-6 transition-colors hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8',
+        'group/proof spectrum-rule relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8',
         className,
       )}
     >
@@ -278,7 +278,7 @@ export function DentalProofStat({ className }: DentalProofStatProps) {
       <span className="max-w-[34ch] text-[15px] leading-6 text-muted-foreground">
         {metric.label} for Dr. Christopher B. Wong, Palo Alto.
       </span>
-      <span className="text-[12px] leading-relaxed text-subtle">
+      <span className="text-[13px] leading-relaxed text-subtle">
         Source: {metric.sourceName}, {metric.dateRange}.
       </span>
     </Link>
@@ -368,7 +368,7 @@ export function DentalCaseStudyGrid({ studies, className }: DentalCaseStudyGridP
               />
             </span>
             {study.location ? (
-              <span className="mt-1 block font-mono text-[11px] text-subtle">{study.location}</span>
+              <span className="mt-1 block text-[13px] text-subtle">{study.location}</span>
             ) : null}
           </Link>
         </li>

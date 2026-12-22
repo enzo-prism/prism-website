@@ -37,7 +37,6 @@ export default function AboutClientPage() {
             eyebrow="the timeline"
             title="the long way here."
             description="Fourteen milestones, from a first track meet in 2009 to Prism's first dollar."
-            align="center"
           />
           <div className="mt-16 sm:mt-20">
             <ScrollingTimeline />

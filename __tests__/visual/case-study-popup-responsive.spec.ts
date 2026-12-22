@@ -62,7 +62,7 @@ for (const slug of BASE_SLUGS) {
             throw new Error(`No dialog for ${group} tile "${buttonLabel}" at index ${index} (${viewport.name}) on ${slug}`)
           }
           await expect(dialog).toBeVisible()
-          await expect(dialog.getByText(buttonLabel, { exact: false })).toBeVisible({
+          await expect(dialog.getByRole("heading", { name: buttonLabel }).first()).toBeVisible({
             timeout: 5000,
           })
           await expect(dialog.getByText(/What it is/i)).toBeVisible()

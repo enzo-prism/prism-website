@@ -110,16 +110,16 @@ export default async function ThankYouPage({
       {isApplyFlow ? <ApplySuccessTracker /> : <LeadSuccessTracker />}
       <ConfirmationShell center={false}>
         <div className="mx-auto max-w-5xl space-y-5">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-10 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:px-12 sm:py-14">
+          <div className="relative overflow-hidden rounded-3xl bg-card px-5 py-10 shadow-[var(--edge-light)] sm:px-12 sm:py-14">
             <div
               aria-hidden="true"
               className="absolute inset-x-[12%] top-0 h-px bg-spectrum opacity-70"
             />
-            <div className="mb-7 grid size-12 place-items-center rounded-full border border-white/10 bg-white/[0.04]">
+            <div className="mb-7 grid size-12 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]">
               <Check aria-hidden="true" className="size-5 text-foreground" />
             </div>
             <Eyebrow>{kicker}</Eyebrow>
-            <h1 className="text-gradient mt-5 max-w-[16ch] text-balance pb-1 text-[clamp(2.3rem,1.6rem+3vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+            <h1 className="mt-5 max-w-[16ch] text-balance pb-1 text-[clamp(2.3rem,1.6rem+3vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
               {headline}
             </h1>
             <p className="text-lead mt-6 max-w-[54ch] text-pretty text-muted-foreground">
@@ -133,7 +133,7 @@ export default async function ThankYouPage({
             {nextSteps.map((step) => (
               <li key={step.label}>
                 <Card className="h-full p-6">
-                  <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-subtle tabular-nums">
+                  <p className="text-[13px] font-medium tracking-[0.14em] text-subtle tabular-nums">
                     {step.label}
                   </p>
                   <h2 className="text-heading mt-4 text-foreground">

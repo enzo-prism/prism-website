@@ -1,77 +1,72 @@
 ---
 version: alpha
-name: Prism Spectrum System
-description: A dark, cinematic design contract for the Prism marketing site, built on stock shadcn/ui primitives, Geist type, a near-black canvas, and the prism refraction spectrum as a rationed signature accent.
+name: Prism Daylight System
+description: The design contract for the Prism marketing site. A light room, one glass prism and one sunbeam, with the traced spectrum as the only brand color and a site-wide lights-off mode.
 colors:
-  primary: "#FAFAFA"
-  canvas: "#050506"
-  canvas-soft: "#0A0A0C"
-  canvas-elevated: "#0D0D0F"
-  surface-muted: "#171719"
-  text-strong: "#FAFAFA"
-  text-muted: "#A7A7AF"
-  text-subtle: "#7F7F87"
-  action-ink: "#0A0A0B"
-  ring: "#A4A4A4"
-  live: "#4BDE81"
-  spectrum-red: "#F84D3E"
-  spectrum-orange: "#FE8C2C"
-  spectrum-yellow: "#F7CC4B"
-  spectrum-green: "#61CC69"
-  spectrum-blue: "#4F91F2"
-  spectrum-violet: "#946AEE"
+  primary: "#0C0E12"
+  canvas: "#E4E7EC"
+  card: "#F3F5F7"
+  canvas-night: "#050607"
+  card-night: "#0F1114"
+  paper: "#FFFFFF"
+  room-website: "#0B2149"
+  room-content: "#51200C"
+  room-ads: "#0A3324"
+  room-aeo: "#2A1B57"
+  spectrum-red: "#F94335"
+  spectrum-orange: "#FE860F"
+  spectrum-yellow: "#F6C835"
+  spectrum-green: "#3EC25F"
+  spectrum-blue: "#2F7BEF"
+  spectrum-violet: "#8451E3"
 typography:
   hero:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 108px
     fontWeight: 600
     lineHeight: 0.94
     letterSpacing: "-0.062em"
   display:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 104px
     fontWeight: 600
     lineHeight: 0.94
     letterSpacing: "-0.055em"
   title:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 64px
     fontWeight: 600
     lineHeight: 0.98
     letterSpacing: "-0.05em"
   heading:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 28px
     fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   lead:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 20px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "-0.012em"
   body-md:
-    fontFamily: "Geist Sans"
+    fontFamily: "Mona Sans"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "-0.01em"
   eyebrow:
-    fontFamily: "Geist Mono"
-    fontSize: 11px
+    fontFamily: "Mona Sans"
+    fontSize: 15px
     fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "0.18em"
+    lineHeight: 1.4
+    letterSpacing: "-0.01em"
 rounded:
   none: 0px
-  sm: 8px
-  md: 10px
-  lg: 12px
-  xl: 16px
-  card: 16px
-  panel: 24px
-  full: 999px
+  control: 10px
+  card: 14px
+  panel: 20px
 spacing:
   xs: 4px
   sm: 8px
@@ -79,47 +74,53 @@ spacing:
   lg: 24px
   xl: 40px
   xxl: 64px
-  section: 128px
+  section: 96px
 components:
   primary-button:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.action-ink}"
+    textColor: "{colors.paper}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
-    padding: 24px
-  outline-button:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.text-strong}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.control}"
     padding: 24px
   card:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.text-strong}"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.card}"
     padding: 24px
   panel:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.text-strong}"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.panel}"
     padding: 40px
-  eyebrow:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.text-subtle}"
-    typography: "{typography.eyebrow}"
-    rounded: "{rounded.none}"
-    padding: 0px
-  status-pill:
-    backgroundColor: "{colors.canvas-elevated}"
-    textColor: "{colors.text-muted}"
+  room-website:
+    backgroundColor: "{colors.room-website}"
+    textColor: "{colors.paper}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
-    padding: 8px
+    rounded: "{rounded.panel}"
+    padding: 40px
+  room-content:
+    backgroundColor: "{colors.room-content}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.panel}"
+    padding: 40px
+  room-ads:
+    backgroundColor: "{colors.room-ads}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.panel}"
+    padding: 40px
+  room-aeo:
+    backgroundColor: "{colors.room-aeo}"
+    textColor: "{colors.paper}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.panel}"
+    padding: 40px
 ---
 
-# Prism Spectrum System
+# Prism Daylight System
 
 ## Purpose
 
@@ -133,38 +134,36 @@ the waitlist, whose one button label is "Tell us about your business".
 
 Prism should feel:
 
-- cinematic, dark, and confident
-- precise, like a well-made product (shadcn grammar, crisp hairlines)
-- alive: real work in motion, live status, light moving through glass
+- bright and calm, like a studio in the morning
+- precise, like a well-made product
+- alive: real work in motion, live status, light the visitor can move
 - premium through restraint and proof, never through adjectives
 
-The mental model is **near-black canvas + stock shadcn components + Geist
-type + real client work + one rationed spectrum**.
+The idea is **one glass prism, one sunbeam**. Daylight fills the page. Where
+the beam meets glass it becomes the spectrum, and each service is one ray of
+it. The visitor can turn the lights off, and every page ends in the dark with
+the beam still on.
 
-The brand tagline is **"impossible is temporary."** It is the founder’s motto and the footer eyebrow. The homepage H1 is **"your growth team."** Every business has something that
+The brand tagline is **"impossible is temporary."** It is the founder’s motto and closes the footer. The homepage H1 is **"your growth team."** Every business has something that
 feels out of reach; the site shows Prism making it temporary: the client's
 "impossible" in each featured story, the founder's motto, and the closing
 "tell us your impossible." Use the tagline as written, never paraphrased.
 
 ## Code anchors
 
-- `app/globals.css`: tokens (`:root` and `.dark` carry the same dark values),
-  Spectrum utilities (`text-hero`, `text-display`, `text-title`, `text-heading`,
-  `text-lead`, `text-eyebrow`, `text-gradient`, `text-spectrum`,
-  `bg-spectrum`, `spectrum-rule`, `bg-grid`, `bg-dots`, `bg-noise`,
-  `mask-fade-x|y|b`, `prism-container`), the motion tokens (`--ease-*`,
-  `--dur-*`, see Motion), motion classes (`prism-marquee`, `prism-live-dot`,
-  `prism-beam`, `prism-spotlight`, `prism-rise`, `data-reveal`, `prism-glint`,
-  and the intake pass's `prism-pass-sheen` / `prism-pass-stub`), the
-  off-screen loop pause (`[data-offscreen='true']`), and the band
-  view-transition rules.
-- `lib/services.ts`: `PRISM_SERVICE_BANDS` and `serviceBandTransitionName`
-  (see Service bands).
-- `tailwind.config.cjs`: semantic colors (`background`, `card`, `muted`,
-  `subtle-foreground`, `live`, `spectrum-*`), radius scale.
-- `components/ui/*`: stock shadcn primitives restyled for the dark canvas.
-  Use them. Do not reintroduce the retired pixel styling (square corners,
-  pixel font, forced uppercase, green glow).
+- `app/globals.css`: tokens, type utilities, the lit surface and hover
+  classes (`caustic`, `lift`, `ray-link`), motion tokens and reveal classes.
+- `lib/light.ts` and `components/light/*`: the light itself.
+  - `LightScene` / `LightStill`: the traced prism on the homepage
+  - `LightSwitch`, `use-lights`: the lights control
+  - `LightField`: header tone over dark sections, pointer position for `caustic`
+  - `LightSpill`: the band of sun behind secondary page heroes
+  - `PrismIcon` (`icons.tsx`): the icon set, whose strokes redraw when the
+    nearest `[data-icon-host]` is hovered or focused
+  - `SiteFilm`, `light-frames`: client site recordings and frame sources
+- `lib/services.ts`: `PRISM_SERVICE_BANDS`, `PRISM_SERVICE_GROUNDS` and
+  `serviceBandTransitionName` (see Service rooms).
+- `components/ui/*`: shadcn primitives on these tokens.
 - `components/prism/*`: the marketing kit.
   - `Section`, `SectionHeader`, `Eyebrow` (`section.tsx`)
   - `Marquee` (CSS-only, server component)
@@ -180,7 +179,6 @@ feels out of reach; the site shows Prism making it temporary: the client's
   - `ClientLogo` / `ClientLogoRail` (real client logos from
     `lib/client-logos.ts`, tinted through a CSS mask, sized by equal optical
     area)
-  - `IntakePass` (the next intake as a perforated ticket)
   - `InlineWaitlistCta` (one line, the waitlist button, and the status pill
     where a long proof section ends)
   - `DisclosurePanel` (`disclosure-panel.tsx`: native `<details>/<summary>`
@@ -197,163 +195,123 @@ feels out of reach; the site shows Prism making it temporary: the client's
     `data-offscreen` so their animations pause off screen)
 - `components/navbar.tsx`, `components/footer.tsx`: shared chrome.
 - `components/home/*`: homepage sections. Larger sections keep their parts
-  and CSS modules in a folder (`stories/`, `love/`).
+  and CSS modules beside them (`home.module.css`, `service-stage`).
 
 ## Color
 
-- `background` (#050506) is the page. Surfaces step up through `card`
-  (#0A0A0C) and `popover` (#0D0D0F). Hierarchy comes from 1px hairlines
-  (`border-border`, white at 10%) more than from fills.
-- `foreground` is near-white. `muted-foreground` carries body copy.
-  `subtle-foreground` (`text-subtle`) is for metadata only.
-- **The spectrum** (red, orange, yellow, green, blue, violet) is the light
-  leaving the prism. It is the only brand color. Ration it:
-  - the hero refraction scene
-  - at most one `text-spectrum` phrase per viewport
-  - `spectrum-rule` hairlines and the `prism-beam` ring on a single featured
-    surface per section
-  - soft blurred glows behind a hero or final CTA
-  - charts (`--chart-*` map to the spectrum)
-  - the four service bands (see Service bands) and one band per featured
-    story
-- **Colour means change.** Spectrum colour marks something that changes or
-  arrives (light refracting, a progress segment filling, a band morphing into
-  a hero). Structure stays neutral: `Eyebrow` ticks are a `bg-white/25`
-  hairline, and feature lists (the `/app` feature rail) use neutral icons.
+- **Two lights, one set of names.** `:root` is day and `.dark` is night. The
+  same tokens exist in both (`background`, `card`, `popover`, `foreground`,
+  `muted-foreground`, `subtle-foreground`), so components never branch.
+- `.dark` works on any element, not only `<html>`. Put it on anything that
+  must stay dark by day: media frames, service rooms, the footer.
+- `white` and `black` in Tailwind classes follow the light: `text-white` and
+  `bg-white/10` are ink by day and white by night. For a white that never
+  changes use `text-paper` or `bg-[#fff]`.
+- Surfaces are lit, not outlined: `bg-card` with
+  `shadow-[var(--edge-light),var(--shadow-rest)]`. A hairline is for tables
+  and lists only.
+- **The spectrum** is the only brand color, and it is always light: the prism
+  scene, the `caustic` a card throws on hover, chart marks, and the four
+  service rooms. Never a text fill, a gradient wash or a blurred blob.
 - `live` green is only for status (the waitlist dot).
-- Never use the spectrum as a flat fill for buttons, body text, or large
-  backgrounds. Buttons are white (`primary`) or outline.
-- No raw hex in components. Use tokens or the utilities above. Page-scoped
-  exceptions: `/chatgpt-ads` (light OpenAI-style surface, its own module).
+- Page-scoped exceptions: `/chatgpt-ads` (its own warm palette, day and night), the Tar Heel
+  pages (pinned dark) and drawn client interfaces.
 
 ## Typography
 
-- Geist Sans for everything people read. Geist Mono for eyebrows, metadata,
-  and small labels. Geist Pixel is retired and no longer loaded.
-- Scale utilities: `text-hero` (the tagline only, homepage h1),
-  `text-display` (other hero h1s), `text-title` (section h2), `text-heading`
-  (card titles), `text-lead` (subheads). Display and title use
-  `text-gradient` (white fading to mist) by default.
+- Mona Sans variable for everything. Display sizes use its width axis
+  (`[font-stretch:var(--display-width)]`). Monospace is for code only.
+- Scale utilities: `text-hero` (homepage h1), `text-display` (other h1s),
+  `text-title` (section h2), `text-heading`, `text-lead`.
 - Headlines are **lowercase** (Prism house style, see the prism-writing
   skill), short, and end with a period. Proper nouns keep their capitals.
   Body copy uses normal sentence case.
+- Headline color is solid. No gradient text.
+- Labels are 13px or larger, sentence case. No tracked capitals. Skip the
+  label above a headline unless it adds a fact.
 - Balance display headlines (`text-balance`), `text-pretty` for body.
-- Gradient text fills (`text-gradient`, `text-spectrum`, `text-refract`,
-  `prism-glint`) reserve `0.12em` of bottom paint clearance on the colored
-  element itself. Geist descenders extend beyond the tight line boxes;
-  parent padding and `overflow: visible` cannot extend a clipped background.
-  The homepage's two block fills offset that padding with equal negative
-  bottom margins to preserve the tagline's baseline rhythm. Keep the
-  existing type scale and line heights.
 
 ## Layout
 
-- `prism-container`: max width 76rem with safe-area gutters (each side clears
-  its own `env(safe-area-inset-*)`, so landscape notches never cover text).
-- Section rhythm: `py-20 sm:py-24` (`Section`). Hairline dividers between
-  sections are optional; spacing usually does the work.
-- Mix section shapes so pages feel paced: open header + grid, full-bleed
-  rail (marquee), bento grid, contained panel, split. Never stack three
-  identical card grids.
-- Cards: `rounded-2xl`, 1px border, `bg-card`. Panels: `rounded-3xl`.
+- `prism-container`: max width 76rem with safe-area gutters.
+- Section rhythm: `py-16 sm:py-24` (`Section`). Space separates sections.
+- Headlines sit on the left edge. A hero is a split: headline left, lead and
+  actions right, then the work across the full width.
+- Mix section shapes: open ledger, rail, bento, room, split. Never stack
+  three identical card grids.
+- Radius: controls 10px, cards 14px (`rounded-2xl`), panels 20px
+  (`rounded-3xl`). Pills are for avatars and dots only.
 - Mobile first: 16px side gutters minimum, no horizontal scroll, tap targets
-  at least 44px (the `Button` sizes grow to 44px on coarse pointers; CTA
-  sizes are 44, 48 and 52px). Full-height layouts use `svh` (`min-h-svh`,
-  `100svh`), never `100vh`, so the phone's browser bars never push content
-  off screen. Wide tables become stacked cards below `md` instead of
-  scrolling sideways (the case study index, the pricing comparison).
+  at least 44px. Full-height layouts use `svh`, never `100vh`. Wide tables
+  become stacked cards below `md`.
 
 ## Components and patterns
 
 ### Header
 
-Sticky (fixed and transparent at the top of `/`, solid after 8px of scroll):
-logo, then a shadcn `NavigationMenu` (Work, Services menu, Wall of Love,
-How we work, Pricing), then the white "Tell us about your business" pill with
-the live dot (from `md`). The Services menu lists exactly four services, AEO
-first (AEO, Website Design, Content, Ads), with icon tiles, an "All services"
-link, and the featured waitlist card. Below `md` the header is the logo and
-the 44px menu button only; the waitlist moves to the bottom action bar (see
-Mobile). Mobile keeps the portaled full-height panel with focus, Escape,
-scroll-lock and inert handling; its four services sit in a 2x2 grid in the
-same order, each tile marked with its service band instead of an icon, with
-"All services" spanning a full row beneath. On case study pages the
-breadcrumb row sits under the header from `md`; on phones a copy renders
-after the header and scrolls away with the page.
+Clear at the top of every page, then a blurred bar after 8px of scroll: logo,
+`NavigationMenu` (Work, Services, Wall of Love, How we work, Pricing), the
+lights switch, then the primary "Tell us about your business" button. It turns
+dark while a `[data-night]` section is behind it; a page that opens dark also
+sets `data-night-top`, which CSS reads for the first paint. The Services menu
+lists the four services, AEO first, with their `PrismIcon`, an "All services"
+link and the waitlist card. Below `md` the bar is the logo, the lights switch
+and the 44px menu button; the waitlist moves to the bottom action bar. The
+phone menu is a portaled full-height panel with focus, Escape, scroll-lock and
+inert handling.
+
+From `lg` the row is a three-column grid, so the links sit on the page centre
+(they shift left only when the button needs the room, below about 1180px).
+Every link, Services included, shares one shape: 40px tall, 15px type, control
+radius, a quiet fill on hover and for the current page. The scrolled bar keeps
+`--header-fill` paint over the blurred page and a hairline below. The Services
+panel is centred under the links and clears the bar; a mouse click never snaps
+it shut after hover opened it. With the phone menu open the bar is opaque and
+drops its own button, because the panel carries it.
 
 Never put an overflow clip (`overflow-x-clip`, `overflow-hidden`) on the
 header or any ancestor of the Services menu. Safari applies a one-axis
 `overflow: clip` to both axes once the panel is composited, so the open menu
-shows as a thin strip under the bar. The body already clips horizontal
-overflow, and the breadcrumb row scrolls on its own. The menu panel zooms in
-from its top edge (`origin-top`), and the featured waitlist card reads
-left-aligned: when a link uses the stock `NavigationMenuLink`, override its
-`items-center` and `gap-1.5` rather than inheriting them.
+shows as a thin strip under the bar.
 
 ### Hero
 
-The homepage keeps “your growth team.” on two lines. The headline, capacity,
-subhead and actions paint immediately. The first line uses `text-gradient`
-and “team.” uses a fit-content `prism-glint` with the softer peach, rose,
-lavender and ice-blue reflections sampled from the glass. Scope those
-color stops to the word so the four service bands keep their meaning. Below `lg` the stack is centered. From `lg` the copy is on the left
-and the optical scene fills the right. The hero scale caps at 108px with
-0.94 leading so the descender clears the second line.
+The homepage is one picture: “your growth team.” in a room with a glass prism
+and one sunbeam. The picture is a path-traced sequence (`public/light/`): 48
+landscape and 40 portrait frames for day and again for night. The matching
+still is in the server HTML and is the finished picture. `LightScene` loads
+the frames when the page is idle and lets the visitor move the sun, with the
+pointer on desktop and by scrolling on phones. It opens with one short sweep
+and never loops, so there is nothing to pause. Reduced motion, Save-Data and
+no JS keep the still. The scene is decorative and is not the Prism mark.
 
-Keep the `WaitlistButton` primary and “See the work” a text link to `#work`.
-`HomeAppCard` is a quiet text link below those actions from `xl`. The optical
-layer is always pointer-transparent, including its bleed. Four service links
-sit below both columns (two per row below `sm`). Their bands extend on focus
-and hover, then morph into the selected service hero where supported.
+`LightSwitch` in the header and footer turns the lights off. The change opens
+as a circle from the control (View Transitions) and is remembered in `localStorage`. An
+inline script sets it before first paint. Day is the default.
 
-`HomeRefraction` pairs a preloaded, generated crystal with a separate
-light field. A bundle of white strands meets the left bevel and splits
-into a moving spectrum at the opposite face. The glass stays sharp and
-stationary as the angle of the light responds to the pointer. Service hover
-or keyboard focus gathers the spectrum into that service's band. The
-44px pause control is the only interactive part of the optical scene.
+The homepage closes with `HomeFinale`: "impossible is temporary." while the
+day scene goes dark on scroll, then the waitlist. Other core routes close
+with `FinalCta`, the same night scene. The footer is always dark.
 
-The still and moving light use the same renderer in a 1600 × 1000 coordinate
-system. The crystal starts at (320, 65) and spans 920 units. Keep these
-proportions when changing the composition. Start with the finished WebP.
-The client replaces only the light layer with a canvas, at most about 30
-frames per second, capped at 1440 backing pixels wide. Render in a worker
-where supported. Keep the same painter and timing on the main thread for
-other browsers and show the still until the first frame. Stop drawing when
-paused, outside the viewport, or in a hidden tab. Reduced motion, no JS and
-unavailable canvas keep the complete still. The closing `FinalCta` uses a
-lazy close-up along its bottom edge. Both glass illustrations are decorative,
-separate from the official Prism mark.
+Service pages use `ServiceHero` (see Service rooms). Long-tail pages use
+`LandingHero` with `LightSpill`, one band of white sun.
 
-`/app` uses the same `prism-glint` on its one accent word ("leads.") and
-otherwise `text-gradient`, with the drawn Prism Grow phone as its hero
-surface and the demo alert as its single satellite.
-The service pages share `ServiceHero`, each with one soft spectrum glow:
-blue for Website Design, warm for Content, green for Ads, and violet for AEO.
-Its `band` prop draws a 2px line of the service's band across the top of the
-hero, the landing point of the band morph.
-`/website-design` also carries a drawn page anatomy: a made-up family
-dental practice's site, light, in a browser window with its phone version
-straddling the window's edge, and four numbered pins (headline, proof, photos,
-call bar) matching a numbered list of design principles. It is marked
-"Illustrative page layout", uses no client data, and the drawing is
-decorative to assistive tech while the list carries the content (see Faux
-product UI).
+`/website-design` also carries a drawn page anatomy: a made-up family dental
+practice's site with numbered pins matching a list of design principles. It is
+marked "Illustrative page layout" and uses no client data.
 
-### Service bands
+### Service rooms
 
-Each service owns one band of the spectrum, everywhere it appears
-(`PRISM_SERVICE_BANDS` in `lib/services.ts`): Website Design blue, Content
-orange (warm), Ads green, AEO violet. The bands mark the hero shortcuts,
-the phone menu tiles, the homepage "what we do" rows (`HomeServices`, a tint
-strongest at the left edge plus a 3px band), and the `ServiceHero` `band`
-line on `/website-design`, `/content`, `/ads` and `/aeo`, so a colour always
-means the same service. The focus choices on the waitlist use these same colors alongside native checked states. The hero shortcut and service hero share a
-view-transition name (`serviceBandTransitionName`, wrapped in
-`BandTransition`), and React's `<ViewTransition>` morphs one into the other on
-navigation (`--dur-sheet`, `--ease-drawer`). Browsers without the API, and
-reduced-motion visitors (an `animation: none` override in `globals.css`),
-navigate normally.
+Each service owns one ray of the spectrum everywhere it appears
+(`lib/services.ts`): Website Design blue, Content orange, Ads green, AEO
+violet. `PRISM_SERVICE_BANDS` is the light and `PRISM_SERVICE_GROUNDS` is the
+dark room it falls in. The same four rooms open the service pages, and mark
+the `/services` tiles, the pricing cards, the lead card of each service bento,
+the sibling links, and posts without cover art. A room is always `.dark` with
+white text.
+
+The bands share a view-transition name (`serviceBandTransitionName`, wrapped in
+`BandTransition`), so one morphs into the other on navigation where supported.
 
 ### Mobile
 
@@ -382,9 +340,6 @@ structured HTML. Never cloak or omit SEO text. Instead:
   client JS and 100% SSR HTML preserved.
 - Start FAQs (`ServiceFaq`, `DentalFaq`, `FaqList`) collapsed by default while
   keeping every answer in server-rendered HTML matching `FAQPage` JSON-LD.
-- Embed visual vignettes (`SERVICE_VISUALS`) directly inside `/pricing` plan
-  cards as well as `/services` cards and the homepage service rows so commercial grids lead with UI instead
-  of bullet walls.
 
 ### Prism logo
 
@@ -394,7 +349,7 @@ renders that artwork (`public/brand/prism-mark.png`, the logo file with the
 black keyed to transparency) through `PrismMark`, so the colors match the
 original exactly on any dark surface. The header and footer lockup
 (`PrismLogo`) sets it in a black rounded tile, the way the logo square
-reads, beside the "Prism" wordmark in Geist. Do not redraw, recolor, or
+reads, beside the "Prism" wordmark. Do not redraw, recolor, or
 trace the mark; the favicons (`favicon-rounded.png`, `favicon-large.png`,
 `favicon-small.png`, `favicon.ico`) are the same artwork on black, scaled so
 the chevron fills about two thirds of the square.
@@ -403,31 +358,23 @@ the chevron fills about two thirds of the square.
 
 Real logos only, from each client's own site or repo, stored in
 `public/clients/logos/` with a manifest that records the source. Never redraw,
-recolor creatively, or invent a mark. On the dark canvas every logo is one
-quiet tone (`text-white/50`, brightening on hover) through `ClientLogo`'s
+recolor creatively, or invent a mark. Every logo is one
+quiet ink tone, stronger on hover, through `ClientLogo`'s
 mask, sized by equal optical area so square seals and long wordmarks weigh
 the same. Nameless marks and unreadable seals get the client name beside
 them; a client without a logo shows its name. Former clients never appear.
 
+Third-party product logos use `BrandLogo`. Pass `theme="dark"` when the mark
+changes with its background; both files render and CSS shows the right one.
+
 ### Featured stories
 
-Named shortcuts jump to each project on all screens. The desktop and phone
-previews link to the same case study as the text button. Give each preview
-its own pause control. Bring a covered panel forward only for visible
-keyboard focus, so a pointer click on Pause leaves the next panel usable.
-
-The homepage `#work` deck: three large panels (`rounded-[2rem]`, hairline,
-`bg-card`; Exquisite Dentistry, Olympic Bootworks, Mach 1) that stack as a
-sticky deck on tall `lg` screens, with covered panels receding (scale and
-dim, transform and opacity only), and stack as full-width cards, one per
-screen, below `lg`. A link under the deck opens every live site on
-`/case-studies`. Each panel pairs
-a browser frame and a phone showing tall real captures that browse slowly
-while on screen, a "Sells to consumers" or "Sells to businesses" chip, "The
-impossible" (Prism's framing, never quote marks), the chips of what was
-built, and "Now live". Each panel owns one spectrum band as a soft glow behind
-its media, spread evenly across the spectrum (`storyBand`), so the three read
-red, green and violet: the ends and the middle of the same light.
+The homepage `#work` shows three clients on their own ground colors: Exquisite
+Dentistry across the full width, then Olympic Bootworks and Mach 1. Each tile
+names the client and who they sell to, states the "impossible" (Prism's
+framing, never quote marks), and links once to the case study. Real captures
+fill the tile. `SiteFilm` plays a muted recording on hover or tap where one
+exists, with a poster first and its own control.
 
 ### Case studies
 
@@ -467,9 +414,7 @@ never as a wireframe or a template:
   result). Everything around it is filler bars at varied widths. Gray bars
   never sit where the eye lands, and a gray bar never sits under a real name.
 - **The product's own type.** Labels inside a drawn product are sentence
-  case Geist Sans at 11px or larger. Tracked mono capitals (`text-eyebrow`)
-  are for the page around the drawing, never its controls or panel titles.
-  Mono stays only for identifiers, timestamps and aligned numbers.
+  case Mona Sans at 11px or larger.
 - **Mark the subject with a solid step**, a lighter surface and weight, not
   an outline, a glow, a translucent wash or a dot with no meaning. Status
   colors mean status; one accent goes on the thing that matters.
@@ -489,7 +434,7 @@ never as a wireframe or a template:
   with no data in it loops (an audio wave, people moving along a journey, a
   feed conveyor whose reset is invisible).
 - **A drawn light site may carry its own palette.** The page anatomy's site
-  is a light document over the dark canvas, so it uses its own paper and
+  is its own light document, so it uses its own paper and
   sage tokens, scoped to `website-design-anatomy.module.css`.
 
 ### Proof
@@ -502,26 +447,25 @@ never appear on proof surfaces.
 
 ### CTAs
 
-Two grammars only: the white pill (`Button` default, or `WaitlistButton`)
-and the outline pill (`Button variant="outline"`). The white pill is for the
+Two grammars only: the solid button (`Button` default, or `WaitlistButton`),
+ink by day and white by night, and the quiet one (`Button variant="outline"`).
+The solid button is for the
 waitlist and always reads "Tell us about your business" (`WAITLIST_CTA` in
 `lib/waitlist.ts`, `FREE_AUDIT_CTA_TEXT` in `lib/constants.ts`, the header
-pill, the bottom action bar); only the waitlist form's own submit button says
+button, the bottom action bar); only the waitlist form's own submit button says
 "Join the waitlist". Secondary actions such as "Read the case study" use the
-outline pill, and a hero's secondary action is a quiet text link. Long pages never go more than a section or two without a way onto the
+quiet button, and a hero's secondary action is a quiet text link. Long pages never go more than a section or two without a way onto the
 waitlist (`InlineWaitlistCta`). Internal links use `ArrowRight`;
 `ArrowUpRight` means the link leaves the site. Inline text links use an
 arrow icon. Every core route ends with `FinalCta`. One page-scoped exception:
-on `/app` the App Store link (`AppStoreButton`) takes the white pill, because
+on `/app` the App Store link (`AppStoreButton`) takes the solid button, because
 installing is that page's job; it still closes on the waitlist.
 
 ### Status
 
-`WaitlistStatus`, the footer capacity line, and the `IntakePass` ticket are
-the only urgency devices. The pass shows standing policy only ("<Month>
-intake", Fully booked, Waitlist open, First pick: waitlist members) with a
-faint holographic foil. The month is always the live `<WaitlistIntakeMonth />`.
-Never invent spot counts, countdowns, or deadlines.
+`WaitlistStatus` and the footer capacity line are the only urgency devices.
+The month is always the live `<WaitlistIntakeMonth />`. Never invent spot
+counts, countdowns, or deadlines.
 
 ### Audience proof
 
@@ -546,31 +490,24 @@ quiet enough that text stays readable.
   ease-(--ease-out)`. No curve overshoots. `__tests__/design/motion-tokens.test.ts`
   rejects any raw `cubic-bezier(` outside the token block.
 - **Verbs.** Rise (`prism-rise`, `data-reveal`): new information arrives,
-  14px and opacity over `--dur-enter`, never on an h1 (the headline paints in
-  the first frame). Refract: the hero accent word arrives white and refracts
-  into the spectrum once, then one glint crosses it and it rests; never
-  looped, because an outcome stays put. `text-spectrum` pans once and rests.
-  Press: a 0.97 scale over `--dur-press`.
-- Allowed: the responsive spectrum and its pause control, the closing glass entrance, service preview sequences, the accent
-  word's single refraction, marquees (`Marquee` rails such as the logo rail),
-  scroll reveals (`Reveal`), count-ups (`HomeCountUp`), pointer spotlights
-  and parallax, the slow spectrum beam, the live dot ping, the story deck
-  recede and capture browsing, the service band morph, the intake pass foil,
-  the flagship case-study tool scenes and their sticky crossfade, the `/app`
-  tabbed phone tour (`components/prism-app/`), the `/app` hero stage and its
-  play-once tiles (see below), hover lifts of 1 to 2px, press states.
+  14px and opacity over `--dur-enter`, never on an h1. Catch the light
+  (`caustic`): a card throws a thin spectrum along the edge nearest the
+  pointer. Lift (`lift`): 2px and a longer shadow. Redraw (`PrismIcon`): the
+  icon's strokes are drawn again by a ray. Press: 0.97 over `--dur-press`.
+- Hover effects run only for `(hover: hover)`; focus gets the same state.
+- Loops are rare: client rails (`Marquee`), the live dot, and case study tool
+  scenes. Everything else plays once or follows the visitor.
 - Loops pause off screen: `LoopVisibility` marks marquees, `[data-loop]`
   containers and page sections `data-offscreen="true"` outside the viewport
-  and `globals.css` pauses every animation inside them. The logo rail and each
-  browsing project have their own `LoopToggle`. Pause holds the current frame.
-  Reduced motion omits controls and displays the complete static content. `HeroLoopingVideo`
+  and `globals.css` pauses every animation inside them. The logo rail
+  holds its current frame under the pointer and has no button.
+  Reduced motion displays the complete static content. `HeroLoopingVideo`
   mounts its `<video>` only once the frame is about a screen away.
 - No animation library: CSS, the tokens, and small client islands only
   (`framer-motion` and `lib/animations.ts` were removed on 2026-11-25).
 - `/app` (Prism Grow) is the one product page with a 3D phone. Its hero
   lines rise out of clipped slots; the phone rises from a backward tilt and
-  settles flat, then floats a few pixels; a blurred spectrum halo (a soft
-  glow, never the homepage fan) turns slowly behind it; the demo's latest
+  settles flat, then floats a few pixels; the demo's latest
   alert drops in over the phone's top edge and holds. With a fine pointer
   the hero, demo and sign-in phones turn up to about 12 degrees toward the
   cursor (`AppTilt` writes `--tx`/`--ty`; CSS does the rest, with
@@ -579,11 +516,12 @@ quiet enough that text stays readable.
   through view, both as CSS scroll timelines behind `@supports`, so
   browsers without them keep the finished frame. Bento bars, counts and
   alerts play once on arrival (`AppArm`) and never rewind in view.
-- Transform and opacity only (plus the CSS `@property` beam angle).
+- Transform and opacity only.
 - Every loop sits behind `prefers-reduced-motion: no-preference`. The base
   style is always the finished frame, so reduced-motion, no-JS, and
   screenshot runs see complete content.
-- No autoplaying video outside `HeroBackgroundLoop` and `HeroLoopingVideo`.
+- No autoplaying video outside `HeroBackgroundLoop`, `HeroLoopingVideo` and
+  `SiteFilm`.
   "Live" site previews are tall still captures moved with transforms; a
   flagship case study may play a short muted screen recording of the live
   site through `HeroLoopingVideo` (poster first, paused off screen).
@@ -608,13 +546,14 @@ Use the prism-writing skill, `prism-brand` pack.
 ## Do
 
 - lead with real work and real numbers
-- use stock shadcn components and the `components/prism` kit
-- keep the spectrum rare so it stays special
+- check every change with the lights on and off, on a phone and a desktop
+- keep the spectrum as light, so it stays special
 - keep every page ending at the waitlist
 
 ## Do not
 
 - invent proof, urgency, or testimonials
-- reintroduce pixel-styled primitives, gold accents, or ivory text tokens
-- use glassy gradients as decoration without a job
+- use gradient text, blurred color blobs, grid or noise backdrops
+- put icons in boxed tiles, or labels in tracked capitals
+- outline cards with hairlines
 - hide content behind animation

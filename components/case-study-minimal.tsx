@@ -222,15 +222,15 @@ export default function MinimalCaseStudyPage({
 
         {serviceHubLinks.length > 0 ? (
           <section aria-label="Services delivered" className="prism-container pb-6">
-            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-card/50 px-5 py-4">
-              <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-4">
+              <span className="mr-1 text-[13px] text-subtle">
                 Prism services used
               </span>
               {serviceHubLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[13px] text-foreground/90 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] text-foreground/90 transition-colors hover:bg-white/[0.12]"
                 >
                   {link.label}
                   <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />

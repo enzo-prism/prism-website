@@ -111,9 +111,8 @@ export default async function ReplitPage() {
             label: 'Learn to build it yourself',
             href: '#learn-replit',
           }}
-          glow="violet"
         >
-          <p className="flex items-center justify-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.18em] text-subtle">
+          <p className="flex items-center gap-2.5 text-[13px] text-subtle">
             <BrandLogo brand="replit" decorative className="size-4" />
             Build. Launch. Grow. All on Replit.
           </p>
@@ -160,7 +159,7 @@ export default async function ReplitPage() {
             <ul className="spectrum-rule mt-12 grid gap-px overflow-hidden rounded-[2rem] border border-white/[0.08] bg-white/[0.07] sm:grid-cols-2">
               {WORKFLOW_ITEMS.map((item) => (
                 <li key={item.title} className="flex gap-4 bg-card p-6 sm:p-8">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04]">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]">
                     <Check
                       aria-hidden="true"
                       className="size-4 text-foreground"
@@ -268,7 +267,7 @@ export default async function ReplitPage() {
                           </p>
                         </div>
                         <div className="flex items-center justify-between text-sm">
-                          <span className="font-mono text-[12px] text-subtle">
+                          <span className="text-[13px] text-subtle">
                             {formatBlogDate(post.date)}
                           </span>
                           <span className="inline-flex items-center gap-1.5 font-medium text-foreground">

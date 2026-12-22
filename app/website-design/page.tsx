@@ -203,7 +203,7 @@ function DesignSpecimen() {
           {['Typography', 'Color', 'Spacing', 'Motion'].map((token) => (
             <span
               key={token}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+              className="rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-muted-foreground"
             >
               {token}
             </span>
@@ -276,7 +276,7 @@ function HeroProof() {
     <div className="flex flex-col items-center gap-3 text-center">
       <Link
         href={WONG_HREF}
-        className="group/proof flex max-w-2xl flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-card/70 px-6 py-4 backdrop-blur-md transition-colors hover:border-white/20 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex-row sm:gap-5 sm:text-left"
+        className="group/proof flex max-w-2xl flex-col items-center gap-3 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-4 backdrop-blur-md transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex-row sm:gap-5 sm:text-left"
       >
         <span className="text-[2.5rem] font-semibold leading-none tracking-[-0.05em] text-foreground">
           {wongClicks.value}
@@ -289,7 +289,7 @@ function HeroProof() {
           />
         </span>
       </Link>
-      <p className="font-mono text-[11px] text-subtle">
+      <p className="text-[13px] text-subtle">
         Source:{' '}
         {[wongClicks.sourceName, wongClicks.dateRange]
           .filter(Boolean)
@@ -307,20 +307,7 @@ export default function WebsiteDesignPage() {
         <ServiceHero
           title={
             <>
-              website design that makes choosing you{' '}
-              {/* Positioned spans paint outside the h1's clipped fill, so the
-                  word carries its own gradient. */}
-              <span className="text-gradient relative whitespace-nowrap">
-                easy.
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-[0.04em] bottom-[-0.04em] h-[0.06em] rounded-full bg-spectrum"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-[0.04em] bottom-[-0.06em] h-[0.12em] rounded-full bg-spectrum opacity-60 blur-md"
-                />
-              </span>
+              website design that makes choosing you easy.
             </>
           }
           titleClassName="max-w-[19ch]"
@@ -339,11 +326,11 @@ export default function WebsiteDesignPage() {
           }}
           visual={<WebsiteDesignHeroVisual />}
           footer={<HeroProof />}
-          glow="blue"
           band="website"
         />
 
         <ServiceBento
+          band="website"
           idPrefix="website-design"
           title="designed to win the visit."
           items={WHAT_YOU_GET}
@@ -355,15 +342,7 @@ export default function WebsiteDesignPage() {
 
         <Section aria-labelledby="website-design-visibility-title">
           <Reveal>
-            <div className="relative isolate grid gap-12 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 -z-10 opacity-60"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-24 top-1/2 -z-10 size-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/22%),transparent)] blur-2xl"
-              />
+            <div className="relative isolate grid gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
               <div className="flex flex-col gap-5">
                 <SectionHeader
                   id="website-design-visibility-title"
@@ -371,7 +350,7 @@ export default function WebsiteDesignPage() {
                   title={
                     <>
                       built to be understood by Google and{' '}
-                      <span className="text-spectrum">
+                      <span className="">
                         AI
                       </span>
                       .
@@ -389,7 +368,7 @@ export default function WebsiteDesignPage() {
                   href="/aeo"
                   label="go further with aeo"
                   location="website design visibility"
-                  className="group/aeo inline-flex min-h-10 w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/aeo inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   Go further with Prism AEO
                   <ArrowRight
@@ -426,6 +405,7 @@ export default function WebsiteDesignPage() {
         </Section>
 
         <ServiceSteps
+          band="website"
           idPrefix="website-design"
           title="it starts on the waitlist."
           steps={STEPS}
@@ -477,7 +457,7 @@ export default function WebsiteDesignPage() {
                   delay={160 + index * 80}
                   className="flex flex-1"
                 >
-                  <figure className="flex w-full flex-col justify-between gap-6 rounded-2xl border border-white/[0.08] bg-card p-7">
+                  <figure className="flex w-full flex-col justify-between gap-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-7">
                     <blockquote className="text-pretty text-lg leading-snug tracking-[-0.015em] text-foreground">
                       &ldquo;{quote.text}&rdquo;
                     </blockquote>

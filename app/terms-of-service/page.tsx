@@ -53,8 +53,6 @@ export default function TermsOfServicePage() {
           location="terms of service hero"
           hideCta
           showStatus={false}
-          glow="none"
-          align="left"
           className="pb-10 sm:pb-14"
           titleClassName="text-title max-w-[18ch]"
           id="legal-title"
@@ -64,7 +62,7 @@ export default function TermsOfServicePage() {
           <div className="prism-container">
             <div className="grid gap-10 border-t border-white/[0.08] pt-10 sm:pt-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
               <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:self-start">
-                <details className="group/toc rounded-2xl border border-white/[0.08] bg-card lg:hidden">
+                <details className="group/toc rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] lg:hidden">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
                     On this page
                     <span aria-hidden="true" className="text-subtle transition-transform duration-200 group-open/toc:rotate-45">+</span>
@@ -72,7 +70,7 @@ export default function TermsOfServicePage() {
                   <ol className="space-y-1 border-t border-white/[0.08] px-5 py-4">
                     {SECTIONS.map((section) => (
                       <li key={section.id}>
-                        <a href={`#${section.id}`} className="flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">
+                        <a href={`#${section.id}`} className="flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">
                           {section.label}
                         </a>
                       </li>
@@ -405,7 +403,7 @@ export default function TermsOfServicePage() {
                   For questions about these Terms of Service, please contact us
                   at:
                 </p>
-                <div className="mt-6 rounded-2xl border border-white/[0.08] bg-card p-6 [&_p]:my-1">
+                <div className="mt-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 [&_p]:my-1">
                   <p className="font-semibold text-foreground">
                     prism agency
                   </p>
@@ -426,7 +424,7 @@ export default function TermsOfServicePage() {
                 </div>
               </section>
 
-              <section className="mt-14 rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-7 [&_p]:my-0">
+              <section className="mt-14 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-7 [&_p]:my-0">
                 <p className="text-[15px] leading-7 text-muted-foreground">
                   <strong>Note:</strong> By using our services, you acknowledge
                   that you have read, understood, and agree to be bound by these

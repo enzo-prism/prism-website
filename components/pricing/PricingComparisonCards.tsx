@@ -41,7 +41,7 @@ export function PricingComparisonCards({
         <div
           role="group"
           aria-label="Choose a plan to compare"
-          className="grid grid-cols-4 gap-1 rounded-2xl border border-white/[0.1] bg-card p-1"
+          className="grid grid-cols-4 gap-1 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-1"
         >
           {columns.map((column) => {
             const active = column.offerId === selected
@@ -71,7 +71,7 @@ export function PricingComparisonCards({
       <section
         id={panelId}
         aria-label={`${plan.name}: what's included`}
-        className="mt-3 rounded-2xl border border-white/[0.08] bg-card px-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset]"
+        className="mt-3 rounded-2xl bg-card px-5 shadow-[var(--edge-light)]"
       >
         <h3 className="pb-1 pt-5 text-[1.0625rem] font-semibold tracking-[-0.02em] text-foreground">
           {plan.name}

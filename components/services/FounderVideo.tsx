@@ -61,7 +61,7 @@ export function FounderVideo({
   return (
     <div
       className={cn(
-        'relative isolate overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_40px_90px_-40px_oklch(0_0_0/95%)]',
+        'relative isolate overflow-hidden rounded-2xl border border-white/10 bg-background shadow-[0_40px_90px_-40px_var(--shade)]',
         className,
       )}
       style={{ aspectRatio: `${width} / ${height}` }}
@@ -95,14 +95,14 @@ export function FounderVideo({
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full border border-white/15 bg-background/70 py-1.5 pl-1.5 pr-4 text-sm font-medium text-foreground shadow-[0_16px_40px_-20px_oklch(0_0_0/90%)] backdrop-blur-md transition-colors group-hover/play:border-white/30 sm:bottom-5 sm:left-5"
+            className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full border border-white/15 bg-background/70 py-1.5 pl-1.5 pr-4 text-sm font-medium text-foreground shadow-[0_16px_40px_-20px_var(--shade)] backdrop-blur-md transition-colors group-hover/play:border-white/30 sm:bottom-5 sm:left-5"
           >
             <span className="grid size-9 place-items-center rounded-full bg-foreground text-background transition-transform duration-200 group-hover/play:scale-105">
               <Play className="size-3.5 translate-x-px fill-current" />
             </span>
             {label}
             {duration ? (
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="text-[13px] text-muted-foreground">
                 {duration}
               </span>
             ) : null}

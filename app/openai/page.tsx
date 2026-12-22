@@ -118,9 +118,8 @@ export default function OpenAIPage() {
             label: 'View the Codex rebuild guide',
             href: '/openai/site-rebuild',
           }}
-          glow="green"
         >
-          <p className="text-center text-sm leading-6 text-muted-foreground">
+          <p className="text-sm leading-6 text-muted-foreground">
             Building broader small business AI systems? Explore{' '}
             <Link href="/smb" className={inlineLinkClassName}>
               small business AI services
@@ -192,7 +191,7 @@ export default function OpenAIPage() {
                   delay={index * 80}
                   className="flex gap-4 py-6"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-card">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                     <BrandLogo
                       brand="openai"
                       theme="dark"
@@ -216,11 +215,7 @@ export default function OpenAIPage() {
 
         <Section aria-labelledby="openai-guide-title">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-12">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 opacity-40"
-              />
+            <div className="relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-12">
               <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
                 <SectionHeader
                   id="openai-guide-title"
@@ -257,7 +252,6 @@ export default function OpenAIPage() {
               eyebrow="Workflow"
               title="our human + ai workflow."
               description="Every engagement blends OpenAI systems with Prism strategists so you get the velocity of automation and the judgment of a seasoned team."
-              align="center"
             />
           </Reveal>
           <Reveal delay={100}>
@@ -267,7 +261,7 @@ export default function OpenAIPage() {
                   key={stage.title}
                   className="flex flex-col gap-3 bg-card p-6 sm:p-8"
                 >
-                  <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-subtle tabular-nums">
+                  <span className="text-[13px] font-medium tracking-[0.14em] text-subtle tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">

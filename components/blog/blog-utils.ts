@@ -1,6 +1,11 @@
 import type { CSSProperties } from 'react'
 
 import { DEFAULT_BLOG_FEATURED_IMAGE } from '@/lib/blog-images'
+import {
+  PRISM_SERVICE_BANDS,
+  PRISM_SERVICE_GROUNDS,
+  type PrismServiceId,
+} from '@/lib/services'
 
 export type BlogTopic = 'engineering' | 'design' | 'marketing'
 
@@ -47,7 +52,6 @@ export function estimateReadingMinutes(source: string) {
   return Math.max(1, Math.round(words / 230))
 }
 
-const SPECTRUM = ['red', 'orange', 'yellow', 'green', 'blue', 'violet'] as const
 
 function hashString(value: string) {
   let hash = 2166136261
@@ -62,18 +66,24 @@ function hashString(value: string) {
  * Deterministic two-color spectrum light for a generated cover, so posts
  * without custom art still read as distinct without inventing imagery.
  */
-export function getCoverLightStyle(seed: string): CSSProperties {
+const COVER_ROOMS: Record<BlogTopic, readonly PrismServiceId[]> = {
+  engineering: ['website', 'aeo'],
+  design: ['website', 'content'],
+  marketing: ['ads', 'content', 'aeo'],
+}
+
+/**
+ * Posts without art get one of the four service rooms, picked by topic, with
+ * the ray falling at an angle seeded by the slug. Same slug, same cover.
+ */
+export function getCoverRoom(seed: string, topic: BlogTopic): CSSProperties {
   const hash = hashString(seed)
-  const first = SPECTRUM[hash % SPECTRUM.length]
-  const second = SPECTRUM[(hash + 1 + ((hash >> 5) % 2)) % SPECTRUM.length]
-  const x1 = 18 + ((hash >> 8) % 30)
-  const x2 = 58 + ((hash >> 13) % 28)
-  const y1 = 30 + ((hash >> 18) % 40)
-  const y2 = 40 + ((hash >> 22) % 40)
+  const rooms = COVER_ROOMS[topic]
+  const room = rooms[hash % rooms.length]
   return {
-    backgroundImage: [
-      `radial-gradient(42% 60% at ${x1}% ${y1}%, color-mix(in oklch, var(--spectrum-${first}) 34%, transparent), transparent 72%)`,
-      `radial-gradient(40% 58% at ${x2}% ${y2}%, color-mix(in oklch, var(--spectrum-${second}) 30%, transparent), transparent 72%)`,
-    ].join(', '),
-  }
+    '--ground': PRISM_SERVICE_GROUNDS[room],
+    '--band': PRISM_SERVICE_BANDS[room],
+    '--ray-angle': `${22 + ((hash >> 6) % 30)}deg`,
+    '--ray-x': `${34 + ((hash >> 12) % 34)}%`,
+  } as CSSProperties
 }

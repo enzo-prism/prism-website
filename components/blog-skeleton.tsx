@@ -17,7 +17,7 @@ export function Skeleton({ className }: SkeletonProps) {
 
 export function BlogPostCardSkeleton() {
   return (
-    <div className="h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+    <div className="h-full overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
       <Skeleton className="aspect-[1.91/1] w-full rounded-none bg-popover" />
       <div className="space-y-4 border-t border-white/[0.06] p-5 sm:p-6">
         <div className="flex items-center gap-3">

@@ -27,7 +27,7 @@ const slides: Slide[] = [
 ]
 
 const controlClassName =
-  "size-12 shrink-0 rounded-full border-white/12 bg-white/[0.04] shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] active:scale-95"
+  "size-12 shrink-0 rounded-full border-white/12 bg-white/[0.04] shadow-[var(--edge-light)] active:scale-95"
 
 /**
  * Vertical pole vault clips in a phone-style frame. The Vimeo SDK stays
@@ -66,12 +66,8 @@ export default function PoleVaultCarousel({ className }: { className?: string })
         touchStart.current = null
       }}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[8%] top-[12%] -z-10 h-[70%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--spectrum-blue)_30%,transparent),transparent)] blur-3xl"
-      />
-      <div className="rounded-[2.4rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_50px_100px_-45px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/8%)_inset]">
-        <div className="overflow-hidden rounded-[1.9rem] bg-black">
+      <div className="rounded-[2.4rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_50px_100px_-45px_var(--shade),var(--edge-light)]">
+        <div className="dark overflow-hidden rounded-[1.9rem] bg-black">
           <MinimalistVideoPlayer
             videoId={current.id}
             thumbnailSrc={current.thumb}

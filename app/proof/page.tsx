@@ -195,11 +195,9 @@ export default function ProofPage() {
           location="proof hero"
           ctaHref={WAITLIST_CTA.href}
           secondary={{ label: 'See sample assets', href: '/case-studies', trackingLabel: 'see sample assets' }}
-          glow="warm"
         >
           <div className="mx-auto max-w-5xl">
             <Card className="relative overflow-hidden p-5 text-left sm:p-8">
-              <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-40" />
               <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.6fr)] lg:gap-8">
                 <div>
                   <Badge variant="outline">TL;DR</Badge>
@@ -243,7 +241,7 @@ export default function ProofPage() {
               return (
                 <Reveal key={item.title} delay={index * 80}>
                   <SpotlightCard beam={index === 1} className="h-full p-6 sm:p-7">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon aria-hidden="true" className="size-[18px] text-foreground" />
                     </span>
                     <h3 className="text-heading mt-6 text-foreground">{item.title}</h3>
@@ -261,7 +259,6 @@ export default function ProofPage() {
               id="proof-prompts-title"
               eyebrow="prompts"
               title="patient prompts that pull real stories."
-              align="center"
             />
           </Reveal>
           <Reveal delay={80}>
@@ -269,7 +266,7 @@ export default function ProofPage() {
               {PROMPTS.map((prompt) => (
                 <li
                   key={prompt}
-                  className="rounded-2xl rounded-bl-md border border-white/10 bg-card px-5 py-3.5 text-[17px] tracking-[-0.015em] text-foreground shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset]"
+                  className="rounded-2xl rounded-bl-md bg-card px-5 py-3.5 text-[17px] tracking-[-0.015em] text-foreground shadow-[var(--edge-light)]"
                 >
                   {prompt}
                 </li>
@@ -354,7 +351,7 @@ export default function ProofPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 flex items-start gap-2 text-xs text-subtle">
+                  <p className="mt-4 flex items-start gap-2 text-[13px] text-subtle">
                     <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-foreground" />
                     Written authorization before publishing, zero incentivized Google/Yelp reviews, and transparent disclosures.
                   </p>
@@ -381,7 +378,7 @@ export default function ProofPage() {
                   <ol className="mt-4 grid gap-2 sm:grid-cols-2">
                     {FLYWHEEL.map((item, index) => (
                       <li key={item.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                        <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                        <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                         <p className="mt-1 text-sm font-medium text-foreground">{item.title}</p>
                       </li>
                     ))}

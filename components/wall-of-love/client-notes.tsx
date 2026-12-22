@@ -106,7 +106,7 @@ function ClientNoteCard({ note, index }: { note: ClientNote; index: number }) {
         beam={featured}
         className={cn(
           'flex w-full flex-col justify-between gap-8 p-6 transition-transform duration-300 hover:-translate-y-0.5 sm:p-8',
-          featured && 'bg-[radial-gradient(90%_120%_at_0%_0%,oklch(1_0_0/6%),transparent_60%)] sm:p-10',
+          featured && 'bg-[radial-gradient(90%_120%_at_0%_0%,color-mix(in_srgb,var(--color-white)_6%,transparent),transparent_60%)] sm:p-10',
         )}
       >
         <figure className="flex h-full flex-col justify-between gap-7 sm:gap-10">

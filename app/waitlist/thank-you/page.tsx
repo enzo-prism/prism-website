@@ -75,7 +75,7 @@ const clientQuote = quotesData.find(
 )
 
 const cardClassName =
-  'relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-6 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-7'
+  'relative isolate flex flex-col overflow-hidden rounded-2xl bg-card p-6 shadow-[var(--edge-light)] sm:p-7'
 
 const linkCardClassName = cn(
   cardClassName,
@@ -99,21 +99,13 @@ export default function WaitlistThankYouPage() {
         id="main-content"
         tabIndex={-1}
       >
-        <div
-          aria-hidden="true"
-          className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] opacity-70"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[-6rem] -z-10 h-[560px] w-[960px] max-w-[160vw] -translate-x-1/2 bg-[radial-gradient(40%_50%_at_30%_45%,oklch(0.66_0.21_29/16%),transparent_70%),radial-gradient(40%_50%_at_50%_40%,oklch(0.86_0.15_90/10%),transparent_70%),radial-gradient(40%_50%_at_70%_45%,oklch(0.66_0.16_258/20%),transparent_70%)] blur-2xl"
-        />
 
         <div className="prism-container pb-24 pt-14 sm:pb-32 sm:pt-20">
           <header className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <span className="prism-beam prism-rise grid size-16 place-items-center rounded-2xl border border-white/10 bg-card shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset,0_20px_60px_-20px_oklch(0.66_0.16_258/45%)] [--rise-delay:40ms]">
+            <span className="prism-beam prism-rise grid size-16 place-items-center rounded-2xl bg-card shadow-[var(--edge-light),0_20px_60px_-20px_oklch(0.66_0.16_258/45%)] [--rise-delay:40ms]">
               <Check aria-hidden="true" className="size-7 text-foreground" strokeWidth={2.5} />
             </span>
-            <h1 className="text-display text-gradient prism-rise mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:120ms]">
+            <h1 className="text-display prism-rise mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:120ms]">
               you&rsquo;re on the list.
             </h1>
             <WaitlistThankYouPersonalization />
@@ -135,12 +127,11 @@ export default function WaitlistThankYouPage() {
           <section aria-labelledby="thank-you-wait-heading" className="mt-20 sm:mt-28">
             <div className="flex flex-col items-start gap-3">
               <p className="inline-flex items-center gap-2.5 text-eyebrow text-subtle">
-                <span aria-hidden="true" className="h-px w-5 bg-spectrum" />
                 While you wait
               </p>
               <h2
                 id="thank-you-wait-heading"
-                className="text-title text-gradient max-w-[18ch] text-balance pb-1"
+                className="text-title max-w-[18ch] text-balance pb-1"
               >
                 stay close.
               </h2>
@@ -153,10 +144,6 @@ export default function WaitlistThankYouPage() {
                 data-waitlist-follow=""
                 className={cn(cardClassName, '@container lg:col-span-7')}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 -z-10 h-2/3 bg-[radial-gradient(55%_70%_at_15%_0%,oklch(0.66_0.21_29/12%),transparent_70%),radial-gradient(45%_60%_at_60%_0%,oklch(0.63_0.19_295/10%),transparent_70%)]"
-                />
                 <h3 className="text-heading text-foreground">follow along.</h3>
                 <p className="mt-2 max-w-[32rem] text-pretty text-[15px] leading-6 text-muted-foreground">
                   Join{' '}
@@ -174,12 +161,12 @@ export default function WaitlistThankYouPage() {
                         rel="noopener noreferrer"
                         label={`follow prism on ${channel.platform.toLowerCase()}`}
                         location="waitlist thank you"
-                        className="group/channel flex h-full min-h-16 items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-white/[0.18] hover:bg-white/[0.04] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 @lg:flex-col @lg:items-start @lg:gap-0 @lg:p-4"
+                        className="group/channel flex h-full min-h-16 items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 @lg:flex-col @lg:items-start @lg:gap-0 @lg:p-4"
                       >
                         <span className="flex shrink-0 items-center justify-between @lg:w-full">
                           <span
                             aria-hidden="true"
-                            className="grid size-10 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-foreground"
+                            className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                           >
                             <svg
                               viewBox="0 0 24 24"
@@ -208,7 +195,7 @@ export default function WaitlistThankYouPage() {
                           <span className="block text-[1.375rem] font-semibold leading-none tracking-[-0.04em] text-foreground @lg:text-[1.75rem]">
                             <HomeCountUp value={channel.audience} />
                           </span>
-                          <span className="mt-1 block text-[12px] leading-4 text-muted-foreground">
+                          <span className="mt-1 block text-[13px] leading-4 text-muted-foreground">
                             {channel.audienceLabel}
                           </span>
                         </span>
@@ -217,7 +204,7 @@ export default function WaitlistThankYouPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-auto pt-5 font-mono text-[11px] leading-4 text-subtle">
+                <p className="mt-auto pt-5 text-[13px] leading-4 text-subtle">
                   Audience verified {SOCIAL_PROOF_VERIFIED_AT}
                 </p>
               </div>
@@ -229,14 +216,10 @@ export default function WaitlistThankYouPage() {
                 data-waitlist-refer=""
                 className={cn(linkCardClassName, 'lg:col-span-5')}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-[radial-gradient(60%_70%_at_85%_100%,oklch(0.86_0.15_90/12%),transparent_70%),radial-gradient(55%_60%_at_25%_100%,oklch(0.72_0.17_150/10%),transparent_70%)]"
-                />
                 <span className="flex items-start justify-between gap-4">
                   <span
                     aria-hidden="true"
-                    className="grid size-10 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-foreground"
+                    className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                   >
                     <Gift className="size-[18px]" strokeWidth={1.75} />
                   </span>
@@ -250,7 +233,7 @@ export default function WaitlistThankYouPage() {
                 </span>
                 <span className="mt-auto flex items-end justify-between gap-4 pt-8">
                   <span>
-                    <span className="text-gradient block text-[3.25rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-[4rem]">
+                    <span className="block text-[3.25rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-[4rem]">
                       $100
                     </span>
                     <span className="mt-2 block text-[13px] leading-5 text-muted-foreground">
@@ -296,7 +279,7 @@ export default function WaitlistThankYouPage() {
                       <span
                         key={site.slug}
                         className={cn(
-                          'absolute block w-[56%] overflow-hidden rounded-lg border border-white/10 bg-popover shadow-[0_24px_48px_-16px_oklch(0_0_0/95%)] transition-transform duration-500 ease-(--ease-out) motion-reduce:transition-none',
+                          'absolute block w-[56%] overflow-hidden rounded-lg border border-white/10 bg-popover shadow-[0_24px_48px_-16px_var(--shade)] transition-transform duration-500 ease-(--ease-out) motion-reduce:transition-none',
                           isFront
                             ? 'left-1/2 top-0 z-20 -translate-x-1/2 group-hover/card:-translate-y-1.5'
                             : index === 0
@@ -324,10 +307,6 @@ export default function WaitlistThankYouPage() {
                 location="waitlist thank you"
                 className={cn(linkCardClassName, 'lg:col-span-7')}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_70%_at_80%_100%,oklch(0.63_0.19_295/16%),transparent_70%),radial-gradient(50%_60%_at_20%_100%,oklch(0.66_0.16_258/14%),transparent_70%)]"
-                />
                 <span className="flex items-start justify-between gap-4">
                   <span>
                     <span className="text-heading block text-foreground">

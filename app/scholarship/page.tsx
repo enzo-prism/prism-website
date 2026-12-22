@@ -31,7 +31,6 @@ export default function ScholarshipPage() {
           title="one founder. one free website. every month."
           description="Every month we gift a custom website to one founder with a bold idea. Tell us what you're building and we'll reach out if you're selected for the next build window."
           secondary={{ label: "Apply for the scholarship", href: "#apply", trackingLabel: "scholarship apply anchor" }}
-          glow="green"
           className="pb-6 sm:pb-10"
         />
         <noscript>

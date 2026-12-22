@@ -1,0 +1,29 @@
+.room {
+  background: var(--ground);
+}
+
+.ray {
+  position: absolute;
+  top: -40%;
+  left: var(--ray-x);
+  width: 34%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--band) 55%, transparent) 34%,
+    color-mix(in oklab, var(--band) 80%, white) 50%,
+    color-mix(in oklab, var(--band) 55%, transparent) 66%,
+    transparent
+  );
+  filter: blur(10px);
+  opacity: 0.8;
+  transform: rotate(var(--ray-angle));
+  transition: transform var(--dur-enter) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(.group\/post):hover .ray {
+    transform: rotate(calc(var(--ray-angle) - 7deg));
+  }
+}

@@ -655,7 +655,7 @@ function GuideSection({
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2
         id={`${id}-title`}
-        className="mt-5 max-w-[22ch] text-balance pb-1 text-[clamp(1.85rem,1.4rem+1.6vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-gradient"
+        className="mt-5 max-w-[22ch] text-balance pb-1 text-[clamp(1.85rem,1.4rem+1.6vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] "
       >
         {title}
       </h2>
@@ -689,7 +689,6 @@ export default function GoogleDentalPatientFormsGuide() {
           ctaLabel={WAITLIST_CTA.label}
           secondary={{ label: 'Jump to checklist', href: '#checklist' }}
           showStatus={false}
-          glow="green"
           titleClassName="max-w-[18ch]"
         />
 
@@ -732,10 +731,10 @@ export default function GoogleDentalPatientFormsGuide() {
               </GuideSection>
 
               <GuideSection id="prerequisites" eyebrow="Prerequisites" title="don’t skip these foundations.">
-                <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+                <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                   {prerequisites.map((item, index) => (
                     <li key={item} className="flex gap-5 p-5 sm:p-6">
-                      <span className="font-mono text-[11px] leading-7 tracking-[0.18em] text-subtle">
+                      <span className="text-[13px] leading-7 tracking-[0.18em] text-subtle">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="text-[15px] leading-7 text-foreground/90">{item}</span>
@@ -778,16 +777,16 @@ export default function GoogleDentalPatientFormsGuide() {
                       <li key={step.id} id={step.id} className="relative scroll-mt-24 sm:pl-16">
                         <span
                           aria-hidden="true"
-                          className="absolute left-0 top-6 z-10 hidden size-10 place-items-center rounded-full border border-white/10 bg-card font-mono text-[12px] text-foreground sm:grid"
+                          className="absolute left-0 top-6 z-10 hidden size-10 place-items-center rounded-full border border-white/10 bg-card text-[13px] text-foreground sm:grid"
                         >
                           {step.number}
                         </span>
-                        <article className="rounded-2xl border border-white/[0.08] bg-card p-5 sm:p-7">
+                        <article className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 sm:p-7">
                           <div className="flex flex-wrap items-center gap-3">
-                            <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
+                            <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                               <Icon className="size-4 text-foreground" aria-hidden />
                             </span>
-                            <span className="font-mono text-[11px] tracking-[0.18em] text-subtle sm:hidden">
+                            <span className="text-[13px] tracking-[0.18em] text-subtle sm:hidden">
                               {step.number}
                             </span>
                             <Badge variant="outline">{step.badge}</Badge>

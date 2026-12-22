@@ -212,3 +212,37 @@ test('about media stays deferred and exposes full-size touch controls', async ({
   await page.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(page.getByText('santa barbara, ca')).toBeVisible()
 })
+
+test('the header stays aligned from the smallest phone to a wide desktop', async ({
+  page,
+}) => {
+  test.slow()
+  for (const route of ['/', '/aeo', '/waitlist']) {
+    await page.goto(route, { waitUntil: 'domcontentloaded' })
+    for (const width of [320, 390, 767, 768, 1023, 1024, 1100, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 })
+      const bar = await page.locator('header [data-navbar-chrome] > div').first().evaluate((row) => {
+        const boxes = Array.from(
+          row.querySelectorAll<HTMLElement>('a, button, [data-testid="navbar-status"]'),
+        )
+          .map((element) => element.getBoundingClientRect())
+          .filter((box) => box.width > 1 && box.height > 1)
+          .sort((a, b) => a.left - b.left)
+        const list = row.querySelector('[data-slot="navigation-menu-list"]')?.getBoundingClientRect()
+        return {
+          gaps: boxes.slice(1).map((box, index) => box.left - boxes[index].right),
+          centers: boxes.map((box) => (box.top + box.bottom) / 2),
+          left: boxes[0].left,
+          right: boxes[boxes.length - 1].right,
+          listOffset: list && list.width ? (list.left + list.right) / 2 - window.innerWidth / 2 : 0,
+        }
+      })
+      const at = `${route} at ${width}px`
+      expect(Math.min(...bar.gaps), `${at}: items overlap`).toBeGreaterThanOrEqual(0)
+      expect(Math.max(...bar.centers) - Math.min(...bar.centers), `${at}: one baseline`).toBeLessThanOrEqual(1)
+      expect(bar.left, `${at}: left edge`).toBeGreaterThanOrEqual(0)
+      expect(bar.right, `${at}: right edge`).toBeLessThanOrEqual(width)
+      if (width >= 1280) expect(Math.abs(bar.listOffset), `${at}: links centred`).toBeLessThanOrEqual(1)
+    }
+  }
+})

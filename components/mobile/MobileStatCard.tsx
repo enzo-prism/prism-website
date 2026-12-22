@@ -44,7 +44,7 @@ export function MobileStatCard({
   return (
     <div
       className={cn(
-        "relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-colors duration-300 hover:border-white/[0.14]",
+        "relative flex h-full flex-col overflow-hidden rounded-2xl bg-card p-5 shadow-[var(--edge-light)] transition-colors duration-300 ",
         className,
       )}
     >
@@ -53,13 +53,13 @@ export function MobileStatCard({
       <div className="mb-6 flex items-start justify-between gap-3">
         <p className="my-0! text-sm font-medium leading-snug text-muted-foreground">{title}</p>
         {Icon ? (
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+          <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
             <Icon className="size-4 text-foreground/85" aria-hidden="true" />
           </span>
         ) : null}
 
         {trend && TrendIcon && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+          <span className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-white/[0.06] px-2 py-0.5 text-[13px] text-muted-foreground">
             <TrendIcon className="size-3" aria-hidden="true" />
             {trendValue && <span>{trendValue}</span>}
           </span>

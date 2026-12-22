@@ -114,7 +114,6 @@ export default function StoryPage() {
           eyebrow="Story-driven marketing"
           title="turn customer impact into your loudest signal."
           description="The most powerful way to grow your business is to consistently tell stories of how you've impacted real people."
-          glow="warm"
         />
 
         <Section aria-labelledby="story-why-title">
@@ -156,8 +155,7 @@ export default function StoryPage() {
         </Section>
 
         <Section aria-labelledby="story-engine-title" className="pt-0 sm:pt-0">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-12">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-12">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
               <SectionHeader
                 id="story-engine-title"
@@ -192,7 +190,6 @@ export default function StoryPage() {
             id="story-how-title"
             eyebrow="How it works"
             title="three moves that make stories compound."
-            align="center"
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {howItWorks.map((step, index) => {
@@ -201,10 +198,10 @@ export default function StoryPage() {
                 <Reveal key={step.title} delay={index * 80}>
                   <SpotlightCard className="flex h-full flex-col gap-5 p-6 sm:p-7" beam={index === 0}>
                     <div className="flex items-center justify-between">
-                      <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[11px] tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                     </div>
                     <div>
                       <h3 className="text-heading text-foreground">{step.title}</h3>
@@ -233,7 +230,7 @@ export default function StoryPage() {
               title="signal beats spend every day of the week."
               description="These stories touch every KPI, from rankings to conversion to community. That's why we build engines, not one-off campaigns."
             />
-            <ul className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+            <ul className="grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
               {whyItWorks.map((item, index) => {
                 const Icon = item.icon
                 return (
@@ -241,7 +238,7 @@ export default function StoryPage() {
                     key={item.title}
                     className={`flex items-start gap-4 p-6 sm:p-7 ${index > 0 ? "border-t border-white/[0.08]" : ""}`}
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <div>
@@ -266,7 +263,7 @@ export default function StoryPage() {
             {engineDeliverables.map((deliverable, index) => (
               <li key={deliverable}>
                 <Card className="flex h-full items-start gap-4 p-6">
-                  <span className="font-mono text-[11px] tabular-nums text-subtle">0{index + 1}</span>
+                  <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                   <p className="text-[0.95rem] leading-7 text-muted-foreground">{deliverable}</p>
                 </Card>
               </li>

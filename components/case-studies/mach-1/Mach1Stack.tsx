@@ -67,10 +67,6 @@ export function Mach1Stack() {
       aria-labelledby="mach1-stack-title"
       className="scroll-mt-[calc(var(--prism-header-height,64px)+1rem)] overflow-x-clip"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-[36rem] bg-[radial-gradient(40%_60%_at_80%_0%,oklch(0.63_0.19_295/14%),transparent_70%)]"
-      />
       <Reveal>
         <SectionHeader
           id="mach1-stack-title"
@@ -113,10 +109,10 @@ export function Mach1Stack() {
                     isActive && 'lg:opacity-100',
                   )}
                 >
-                  <p className="flex items-center gap-3 font-mono text-[12px] tabular-nums tracking-[0.14em] text-subtle">
+                  <p className="flex items-center gap-3 text-[13px] tabular-nums text-subtle">
                     <span>{pad(index + 1)}</span>
                     <span aria-hidden="true" className="h-px w-6 bg-white/15" />
-                    <span className="uppercase">{tool.name}</span>
+                    <span className="">{tool.name}</span>
                   </p>
                   <h3
                     id={`mach1-tool-${tool.key}`}
@@ -133,7 +129,7 @@ export function Mach1Stack() {
                         key={point}
                         className="flex items-start gap-3 text-[14px] leading-6 text-foreground/85"
                       >
-                        <span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]">
+                        <span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-white/[0.06]">
                           <Check aria-hidden="true" className="size-2.5" strokeWidth={3} />
                         </span>
                         {point}
@@ -141,7 +137,7 @@ export function Mach1Stack() {
                     ))}
                   </ul>
                   {tool.fact ? (
-                    <p className="mt-7 inline-flex items-baseline gap-3 rounded-xl border border-white/[0.08] bg-card px-4 py-3">
+                    <p className="mt-7 inline-flex items-baseline gap-3 rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-4 py-3">
                       <span className="text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
                         {tool.fact.value}
                       </span>
@@ -198,7 +194,7 @@ export function Mach1Stack() {
                     onClick={() => goTo(index)}
                     aria-current={index === active ? 'true' : undefined}
                     className={cn(
-                      'h-8 rounded-full border px-3 text-[12px] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                      'h-8 rounded-full border px-3 text-[13px] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                       index === active
                         ? 'border-white/20 bg-white/[0.08] text-foreground'
                         : 'border-transparent text-subtle hover:text-foreground',

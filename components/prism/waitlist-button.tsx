@@ -1,5 +1,4 @@
-import { ArrowRight } from 'lucide-react'
-
+import { PrismIcon } from '@/components/light/icons'
 import TrackedLink from '@/components/tracked-link'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { WAITLIST_CTA } from '@/lib/waitlist'
@@ -37,9 +36,9 @@ export function WaitlistButton({
       <TrackedLink href={href} label={label} location={location}>
         {label}
         {arrow ? (
-          <ArrowRight
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
+          <PrismIcon
+            name="arrow"
+            className="size-5 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/cta:translate-x-1"
           />
         ) : null}
       </TrackedLink>

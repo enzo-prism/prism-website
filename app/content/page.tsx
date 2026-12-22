@@ -109,7 +109,7 @@ function DraftQueue() {
                 {draft.meta}
               </span>
             </span>
-            <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="shrink-0 rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-muted-foreground">
               {draft.status}
             </span>
           </li>
@@ -131,7 +131,7 @@ function ChannelRow() {
       {brands.map((item) => (
         <span
           key={item.label}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pl-1.5 pr-3 text-[13px] text-muted-foreground"
+          className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] py-1 pl-1.5 pr-3 text-[13px] text-muted-foreground"
         >
           <BrandLogo
             brand={item.brand}
@@ -142,7 +142,7 @@ function ChannelRow() {
           {item.label}
         </span>
       ))}
-      <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pl-1.5 pr-3 text-[13px] text-muted-foreground">
+      <span className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] py-1 pl-1.5 pr-3 text-[13px] text-muted-foreground">
         <Globe aria-hidden="true" className="size-4" />
         Your website
       </span>
@@ -251,13 +251,12 @@ export default function ContentOsPage() {
       <Navbar />
       <main className="flex-1" id="main-content" tabIndex={-1}>
         <ServiceHero
-          layout="split"
           title={
             <>
               <span className="block">your expertise. </span>
               <span className="block">
                 catching{' '}
-                <span className="text-spectrum">fire.</span>
+                <span className="">fire.</span>
               </span>
             </>
           }
@@ -275,17 +274,18 @@ export default function ContentOsPage() {
             trackingLabel: 'see content proof',
           }}
           visual={<ContentHeroVisual />}
-          glow="warm"
           band="content"
         />
 
         <ServiceBento
+          band="content"
           idPrefix="content"
           title="from the first idea to the published post."
           items={WHAT_YOU_GET}
         />
 
         <ServiceSteps
+          band="content"
           idPrefix="content"
           title="set it up. keep showing up."
           steps={STEPS}
@@ -307,22 +307,22 @@ export default function ContentOsPage() {
                   description={`${SOCIAL_PROOF.combinedAudience} followers and subscribers across YouTube, Instagram, and TikTok.`}
                 />
                 <details className="mt-4 max-w-[52ch]">
-                  <summary className="cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.14em] text-subtle hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none text-[13px] text-subtle hover:text-muted-foreground [&::-webkit-details-marker]:hidden">
                     Sources &amp; methodology
                   </summary>
-                  <p className="mt-2 text-xs leading-5 text-subtle">
+                  <p className="mt-2 text-[13px] leading-5 text-subtle">
                     {SOCIAL_PROOF.combinedAudienceMethodology}
                   </p>
                 </details>
               </Reveal>
               <Reveal delay={80}>
-                <ul className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+                <ul className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                   {SOCIAL_PROOF_CHANNELS.map((channel) => (
                     <li
                       key={channel.platform}
                       className="group/channel relative flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <BrandLogo
                           brand={CHANNEL_BRANDS[channel.platform]}
                           theme="dark"
@@ -340,7 +340,7 @@ export default function ContentOsPage() {
                             {channel.activity} {channel.activityLabel}
                           </span>
                         </p>
-                        <p className="mt-1.5 text-pretty text-xs leading-5 text-subtle">
+                        <p className="mt-1.5 text-pretty text-[13px] leading-5 text-subtle">
                           {channel.source.replace(/\.$/, '')}. Verified{' '}
                           {channel.verifiedAt}.
                         </p>
@@ -349,7 +349,7 @@ export default function ContentOsPage() {
                         href={channel.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-ring/50"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-hidden focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-ring/50"
                       >
                         Visit
                         <span className="sr-only">

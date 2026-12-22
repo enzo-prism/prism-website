@@ -262,10 +262,10 @@ export default async function SeoPage() {
                   className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
                 >
                   <span className="flex items-baseline gap-5">
-                    <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                    <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                     <span className="text-heading text-foreground">{question}</span>
                   </span>
-                  <span className="pl-10 font-mono text-[12px] tracking-[0.06em] text-muted-foreground sm:shrink-0 sm:pl-0">
+                  <span className="pl-10 text-[13px] tracking-[0.06em] text-muted-foreground sm:shrink-0 sm:pl-0">
                     {SCORING_LEVERS[index]}
                   </span>
                 </li>
@@ -385,7 +385,7 @@ export default async function SeoPage() {
               <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
                 {buildStages.map((stage, index) => (
                   <li key={stage.title} className="flex flex-col gap-3 bg-card p-6">
-                    <span className="font-mono text-xs tabular-nums text-subtle">stage 0{index + 1}</span>
+                    <span className="text-[13px] tabular-nums text-subtle">stage 0{index + 1}</span>
                     <h3 className="text-heading text-foreground">{stage.title}</h3>
                     <p className="text-sm leading-6 text-muted-foreground">{stage.description}</p>
                   </li>
@@ -417,7 +417,7 @@ export default async function SeoPage() {
                       >
                         <div>
                           <div className="flex items-center gap-3">
-                            <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                            <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                               <Icon aria-hidden="true" className="size-4 text-foreground" />
                             </span>
                             <span className="text-eyebrow text-subtle">{topic.eyebrow}</span>
@@ -439,7 +439,7 @@ export default async function SeoPage() {
                 <Card className="flex flex-col gap-6 p-6 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
                   <div className="max-w-2xl">
                     <div className="flex items-center gap-3">
-                      <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <Stethoscope aria-hidden="true" className="size-4 text-foreground" />
                       </span>
                       <span className="text-eyebrow text-subtle">dental</span>
@@ -544,7 +544,7 @@ export default async function SeoPage() {
                           </span>
                           <span className="text-[13px] leading-5 text-muted-foreground">{study.metric.label}</span>
                         </p>
-                        <p className="mt-3 text-[12px] leading-relaxed text-subtle">
+                        <p className="mt-3 text-[13px] leading-relaxed text-subtle">
                           Source: {study.metric.sourceName}, {study.metric.dateRange}.
                         </p>
                       </div>

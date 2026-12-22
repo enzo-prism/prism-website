@@ -9,6 +9,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, Youtube } from "lucide-react"
 import { PodcastEpisodeSchema, VideoObjectSchema } from "@/components/schema-markup"
 import { buildRouteMetadata } from "@/lib/seo/metadata"
+import { LightSpill } from "@/components/light/light-spill"
 
 const episodeYoutubeUrl = "https://youtu.be/0SS1C5d3m1w"
 const episodeEmbedUrl = "https://www.youtube.com/embed/0SS1C5d3m1w"
@@ -51,13 +52,10 @@ export default function MichaelNjoPage() {
       <Navbar />
       <main className="flex-1" id="main-content" tabIndex={-1}>
         <section className="relative isolate overflow-x-clip pb-12 pt-12 sm:pb-16 sm:pt-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-x-0 top-0 h-[600px] opacity-50" />
-            <div className="absolute inset-x-0 top-0 h-[700px] bg-[radial-gradient(40%_50%_at_30%_40%,oklch(0.66_0.16_258/18%),transparent_70%),radial-gradient(36%_46%_at_70%_44%,oklch(0.63_0.19_295/14%),transparent_70%)] blur-2xl" />
-          </div>
+          <LightSpill />
           <div className="prism-container flex flex-col items-center text-center">
             <Eyebrow>Podcast feature · Episode 05</Eyebrow>
-            <h1 className="text-display text-gradient mt-5 max-w-[14ch] text-balance pb-2">
+            <h1 className="text-display mt-5 max-w-[14ch] text-balance pb-2">
               Dr. Michael Njo.
             </h1>
             <p className="text-lead mt-5 max-w-[46ch] text-pretty text-foreground/90">
@@ -75,7 +73,7 @@ export default function MichaelNjoPage() {
         <section className="pb-4">
           <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
             <div className="space-y-6">
-              <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-card shadow-[0_30px_80px_-30px_oklch(0_0_0/90%)]">
+              <div className="aspect-video overflow-hidden rounded-2xl bg-card shadow-[0_30px_80px_-30px_var(--shade)]">
                 <iframe
                   className="h-full w-full"
                   src={`${episodeEmbedUrl}?rel=0`}
@@ -181,7 +179,7 @@ export default function MichaelNjoPage() {
             </p>
           </section>
 
-          <section className="mt-14 rounded-3xl border border-white/[0.08] bg-card p-6 sm:p-8">
+          <section className="mt-14 rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8">
             <h2 className="!mt-0">in his own words.</h2>
             <p>
               "Life gives you moments that will either break you or make you stronger. My injury broke me physically, but

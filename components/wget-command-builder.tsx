@@ -52,10 +52,10 @@ export default function WgetCommandBuilder({
         className="h-11 w-full rounded-full border-white/[0.12] bg-background px-5 text-sm text-foreground placeholder:text-subtle sm:text-base"
         aria-describedby="wget-command-helper"
       />
-      <p id="wget-command-helper" className="text-xs text-subtle sm:text-sm">
+      <p id="wget-command-helper" className="text-[13px] text-subtle sm:text-sm">
         The command below updates automatically with the URL you enter.
       </p>
-      <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-xs leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
+      <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground/90 sm:p-5 sm:text-sm">
         <code>{`wget -r -l inf -p -E -k -nc ${resolvedCommandUrl}`}</code>
       </pre>
     </div>

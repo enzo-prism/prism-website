@@ -19,7 +19,7 @@ const cardClass =
   'relative overflow-hidden rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-foreground/10 shadow-[0_1px_2px_rgb(16_16_16/0.05),0_22px_56px_-26px_rgb(16_16_16/0.25),0_56px_100px_-48px_rgb(16_16_16/0.28)] sm:p-8'
 
 const markClass =
-  'inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-(--cga-accent)'
+  'inline-flex items-center gap-2 text-[13px] font-semibold text-(--cga-accent)'
 
 function readStoredInvite(): ChatGptAdsInvite | null {
   if (typeof window === 'undefined') return null
@@ -159,7 +159,7 @@ export default function ChatGptAdsAccess({
         </p>
         <div className="mt-5 flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3">
           <span
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-semibold text-primary-foreground"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
             aria-hidden="true"
           >
             {invite.invitedBy.charAt(0)}
@@ -215,7 +215,7 @@ export default function ChatGptAdsAccess({
         noValidate
       >
         <label
-          className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
+          className="text-[13px] font-semibold text-muted-foreground"
           htmlFor={inputId}
         >
           Invite code
@@ -224,7 +224,7 @@ export default function ChatGptAdsAccess({
           <input
             id={inputId}
             name="code"
-            className="h-11 w-full min-w-0 flex-1 rounded-full bg-transparent px-4 text-base uppercase tracking-[0.1em] outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/70"
+            className="h-11 w-full min-w-0 flex-1 rounded-full bg-transparent px-4 text-base outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/70"
             value={code}
             onChange={(event) => setCode(event.target.value)}
             autoComplete="off"

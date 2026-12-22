@@ -236,19 +236,17 @@ const events: TimelineEvent[] = [
 // column reads as a single strip of photos. Phones get a wider frame under
 // the text; desktop gets a fixed column beside it.
 const FRAME_CLASS =
-  "relative mt-5 aspect-[4/3] w-full max-w-[16rem] overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-[0_24px_60px_-30px_oklch(0_0_0/90%)] md:mt-1 md:w-56 md:max-w-none md:shrink-0"
+  "dark relative mt-5 aspect-[4/3] w-full max-w-[16rem] overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-[0_24px_60px_-30px_var(--shade)] md:mt-1 md:w-56 md:max-w-none md:shrink-0"
 
 function TimelineTile({ tile }: { tile: NonNullable<TimelineEvent["tile"]> }) {
   const Icon = tile.icon
   return (
     <div aria-hidden="true" className={cn(FRAME_CLASS, "grid place-items-center bg-card")}>
-      <div className="bg-grid absolute inset-0 opacity-50" />
-      <div className="absolute inset-0 bg-[radial-gradient(55%_65%_at_50%_42%,color-mix(in_oklch,var(--spectrum-blue)_20%,transparent),transparent_72%)]" />
       <div className="relative flex flex-col items-center gap-3">
-        <span className="grid size-14 place-items-center rounded-2xl border border-white/12 bg-background/70 text-foreground shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset,0_0_40px_-10px_color-mix(in_oklch,var(--spectrum-blue)_60%,transparent)]">
+        <span className="grid size-14 place-items-center rounded-2xl border border-white/12 bg-background/70 text-foreground shadow-[var(--edge-light),0_0_40px_-10px_color-mix(in_oklch,var(--spectrum-blue)_60%,transparent)]">
           <Icon className="size-6" />
         </span>
-        <span className="font-mono text-[11px] text-subtle">{tile.caption}</span>
+        <span className="text-[13px] text-subtle">{tile.caption}</span>
       </div>
     </div>
   )
@@ -309,7 +307,7 @@ export default function ScrollingTimeline() {
             id={`timeline-${event.id}`}
             className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-5 md:grid-cols-[8.5rem_2.25rem_minmax(0,1fr)] md:gap-x-7"
           >
-            <p className="hidden pt-2.5 text-right font-mono text-xs text-subtle md:block">
+            <p className="hidden pt-2.5 text-right text-[13px] text-subtle md:block">
               {event.year}
             </p>
 
@@ -337,7 +335,7 @@ export default function ScrollingTimeline() {
               )}
             >
               <div className="min-w-0">
-                <p className="font-mono text-xs text-subtle md:hidden">{event.year}</p>
+                <p className="text-[13px] text-subtle md:hidden">{event.year}</p>
                 <h3 className="mt-1.5 text-pretty text-xl font-semibold tracking-[-0.025em] text-foreground">
                   {event.title}
                 </h3>
@@ -350,7 +348,7 @@ export default function ScrollingTimeline() {
                     href={event.link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="group/link mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {event.link.text}
                     <ArrowUpRight

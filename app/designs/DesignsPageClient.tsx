@@ -31,6 +31,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { useCallback, useEffect, useState } from 'react'
+import { LightSpill } from '@/components/light/light-spill'
 
 const CONNECTED_SURFACES = [
   { label: 'Websites', icon: Monitor },
@@ -177,19 +178,13 @@ export default function DesignsPageClient() {
         aria-labelledby="designs-hero-title"
         className="relative isolate overflow-x-clip pb-16 pt-14 sm:pb-24 sm:pt-20"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
-          <div className="bg-grid mask-fade-b absolute inset-x-0 top-0 h-[640px] opacity-50" />
-          <div className="absolute inset-x-0 top-0 h-[760px] bg-[radial-gradient(40%_50%_at_25%_40%,oklch(0.63_0.19_295/16%),transparent_70%),radial-gradient(36%_46%_at_75%_44%,oklch(0.66_0.16_258/16%),transparent_70%)] blur-2xl" />
-        </div>
+        <LightSpill />
         <div className="prism-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div className="space-y-7">
             <Eyebrow>Design at Prism</Eyebrow>
             <h1
               id="designs-hero-title"
-              className="text-display text-gradient max-w-[12ch] text-balance pb-2"
+              className="text-display max-w-[12ch] text-balance pb-2"
             >
               how design works at Prism.
             </h1>
@@ -218,7 +213,7 @@ export default function DesignsPageClient() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_40px_120px_-60px_oklch(0_0_0/90%)]">
+          <aside className="relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),0_40px_120px_-60px_var(--shade)]">
             <div className="relative flex flex-col gap-6 p-5 sm:p-8">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-popover">
                 <Image
@@ -241,7 +236,7 @@ export default function DesignsPageClient() {
                   {CONNECTED_SURFACES.map(({ label, icon: Icon }) => (
                     <li
                       key={label}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-sm text-muted-foreground"
+                      className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] px-3 py-1.5 text-sm text-muted-foreground"
                     >
                       <Icon
                         aria-hidden="true"
@@ -307,7 +302,7 @@ export default function DesignsPageClient() {
             {DESIGN_DELIVERABLES.map(({ title, desc, icon: Icon }, index) => (
               <Reveal as="li" key={title} delay={index * 60} className="h-full">
                 <SpotlightCard className="flex h-full flex-col gap-4 p-6">
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Icon
                       aria-hidden="true"
                       className="size-[18px] text-foreground"
@@ -336,7 +331,7 @@ export default function DesignsPageClient() {
               href="/designs/wine-country-root-canal"
               className="group/featured block rounded-[2rem] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              <div className="prism-beam relative flex flex-col gap-6 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+              <div className="prism-beam relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
                 <div>
                   <p className="text-eyebrow text-subtle">Featured design</p>
                   <h3 className="text-heading mt-3 text-foreground">
@@ -376,7 +371,7 @@ export default function DesignsPageClient() {
                 {shuffledSlides.map((slide) => (
                   <CarouselItem key={slide.id}>
                     <div
-                      className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-card"
+                      className="relative aspect-square w-full overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]"
                       style={{ touchAction: 'pan-x' }}
                     >
                       <Image

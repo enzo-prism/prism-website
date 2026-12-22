@@ -58,7 +58,7 @@ export default function WaitlistIntakeStrip({
             className={cn(
               'relative flex min-w-0 flex-col items-start gap-1 overflow-hidden rounded-xl border px-2.5 pb-3 pt-3.5 text-left sm:px-3.5 sm:pb-3.5 sm:pt-4',
               isNext
-                ? 'border-white/20 bg-white/[0.06] shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset,0_18px_50px_-24px_oklch(0.66_0.16_258/55%)]'
+                ? 'border-white/20 bg-white/[0.06] shadow-[var(--edge-light),0_18px_50px_-24px_oklch(0.66_0.16_258/55%)]'
                 : 'border-white/[0.08] bg-white/[0.02]',
             )}
           >
@@ -92,7 +92,7 @@ export default function WaitlistIntakeStrip({
             </span>
             <span
               className={cn(
-                'text-pretty text-[12px] leading-4 sm:text-[13px]',
+                'text-pretty text-[13px] leading-4 sm:text-[13px]',
                 isNext ? 'text-muted-foreground' : 'text-subtle',
               )}
             >

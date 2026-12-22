@@ -115,7 +115,7 @@ function BlogErrorFallback({ error, retry }: { error: Error; retry: () => void }
             <summary className="cursor-pointer text-sm text-subtle hover:text-foreground">
               Error Details (Development)
             </summary>
-            <pre className="mt-2 overflow-auto rounded-xl border border-white/[0.08] bg-card p-3 text-left font-mono text-xs text-muted-foreground">
+            <pre className="mt-2 overflow-auto rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-3 text-left font-mono text-xs text-muted-foreground">
               {error.stack}
             </pre>
           </details>
@@ -172,7 +172,7 @@ export function BlogListErrorBoundary({ children }: { children: React.ReactNode 
       fallback={({ error, retry }) => (
         <section className="py-8 md:py-12">
           <div className="prism-container">
-            <div className="rounded-3xl border border-dashed border-white/15 bg-card py-16 text-center">
+            <div className="rounded-3xl border-dashed bg-card shadow-[var(--edge-light),var(--shadow-rest)] py-16 text-center">
               <AlertTriangle className="mx-auto mb-4 size-10 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="mb-2 text-xl font-medium text-foreground">
                 Failed to load blog posts

@@ -1,6 +1,6 @@
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, BadgeCheck } from 'lucide-react'
 
 import CaseStudiesList from '@/components/case-studies/CaseStudiesList'
 import CaseStudyIndex from '@/components/case-studies/CaseStudyIndex'
@@ -19,6 +19,7 @@ import {
 } from '@/components/case-studies/work-index'
 import Footer from '@/components/footer'
 import HomeCountUp from '@/components/home/HomeCountUp'
+import { PrismIcon } from '@/components/light/icons'
 import Navbar from '@/components/navbar'
 import { ClientLogoRail } from '@/components/prism/client-logo-rail'
 import { FinalCta } from '@/components/prism/final-cta'
@@ -113,12 +114,12 @@ function LedgerCell({
   const count = (
     <HomeCountUp
       value={value}
-      className="text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl"
+      className="text-5xl font-semibold leading-none tracking-[-0.055em] text-foreground [font-stretch:var(--display-width)] sm:text-6xl"
     />
   )
   return (
-    <div className={`group/ledger relative p-5 sm:p-6 ${href ? 'transition-colors hover:bg-white/[0.03]' : ''} ${className ?? ''}`}>
-      <dt className="text-eyebrow text-subtle">{label}</dt>
+    <div className={`group/ledger relative ${className ?? ''}`}>
+      <dt className="text-base font-medium text-foreground">{label}</dt>
       <dd className="mt-3 flex items-baseline justify-between gap-2">
         {href ? (
           <Link
@@ -134,7 +135,7 @@ function LedgerCell({
           </Link>
         ) : count}
       </dd>
-      <dd className="mt-2 text-[13px] leading-5 text-muted-foreground">{note}</dd>
+      <dd className="mt-1.5 text-[15px] leading-snug text-muted-foreground">{note}</dd>
     </div>
   )
 }
@@ -145,35 +146,21 @@ function GalleryClosingTile() {
       href={WAITLIST_CTA.href}
       label="Join the waitlist from work gallery tile"
       location="case studies gallery tile"
-      className="group/next relative isolate flex h-full min-h-[19rem] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-6 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.18] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-7"
+      data-icon-host=""
+      className="dark caustic lift relative flex h-full min-h-[19rem] flex-col justify-between rounded-3xl bg-background p-6 text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7"
     >
-      <span aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-70" />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-[radial-gradient(55%_70%_at_20%_100%,oklch(0.66_0.21_29/22%),transparent_70%),radial-gradient(55%_70%_at_85%_100%,oklch(0.66_0.16_258/26%),transparent_70%)]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-[12%] bottom-0 -z-10 h-px bg-spectrum opacity-80"
-      />
-      <span className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
-        <span className="prism-live-dot" aria-hidden="true" />
-        Fully booked
-      </span>
+      <PrismIcon name="apply" lit="var(--spectrum-green)" className="size-10" />
       <span className="block">
-        <span className="block text-2xl font-semibold leading-tight tracking-[-0.035em] text-foreground sm:text-[1.75rem]">
+        <span className="block text-[2rem] font-semibold leading-none tracking-[-0.045em] [font-stretch:var(--display-width)]">
           your business, next.
         </span>
-        <span className="mt-3 block max-w-[30ch] text-sm leading-6 text-muted-foreground">
-          The next intake starts in <WaitlistIntakeMonth />. Waitlist members
-          get first pick.
+        <span className="mt-4 block max-w-[30ch] text-base leading-relaxed text-muted-foreground">
+          Fully booked. The next intake starts in <WaitlistIntakeMonth />.
+          Waitlist members get first pick.
         </span>
-        <span className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors group-hover/next:bg-primary/90">
+        <span className="mt-6 inline-flex items-center gap-2 text-base font-medium">
           {WAITLIST_CTA.label}
-          <ArrowRight
-            aria-hidden="true"
-            className="size-4 transition-transform duration-200 group-hover/next:translate-x-0.5"
-          />
+          <PrismIcon name="arrow" className="size-5" />
         </span>
       </span>
     </TrackedLink>
@@ -215,15 +202,6 @@ export default function CaseStudiesPage() {
           aria-labelledby="work-hero-title"
           className="relative isolate overflow-x-clip pt-12 sm:pt-20"
         >
-          <div
-            aria-hidden="true"
-            className="bg-grid absolute inset-x-0 top-0 -z-10 h-[760px] opacity-80"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[-14rem] -z-10 h-[34rem] w-[70rem] max-w-[160vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/20%),transparent)] blur-2xl"
-          />
-          <div aria-hidden="true" className="bg-noise absolute inset-0 -z-10 opacity-[0.05]" />
 
           <div className="prism-container">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -233,10 +211,10 @@ export default function CaseStudiesPage() {
                 </div>
                 <h1
                   id="work-hero-title"
-                  className="prism-rise text-display text-gradient mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:80ms]"
+                  className="prism-rise text-display mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:80ms]"
                 >
                   real businesses.{' '}
-                  <span className="text-spectrum prism-spectrum-pan">
+                  <span className="">
                     live sites.
                   </span>
                 </h1>
@@ -255,32 +233,29 @@ export default function CaseStudiesPage() {
               </div>
 
               <div className="prism-rise lg:col-span-5 [--rise-delay:320ms]">
-                <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.08] bg-card/70 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] backdrop-blur-md">
+                <dl className="grid grid-cols-2 gap-x-8 gap-y-8">
                   <LedgerCell
                     label="Client stories"
                     value={String(ledger.stories)}
                     note="Published work for current clients."
-                    className="border-b border-r border-white/[0.06]"
                   />
                   <LedgerCell
                     label="Locations"
                     value={String(ledger.locations)}
                     note={`Across ${ledger.countries} countries.`}
-                    className="border-b border-white/[0.06]"
                   />
-                  {highlights.map(({ study, metric }, index) => (
+                  {highlights.map(({ study, metric }) => (
                     <LedgerCell
                       key={study.slug}
                       label={study.client}
                       value={metric.value}
                       note={metric.label}
                       href={`/case-studies/${study.slug}`}
-                      className={index === 0 ? 'border-r border-white/[0.06]' : undefined}
                     />
                   ))}
                 </dl>
                 {metricSources.length > 0 ? (
-                  <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-subtle">
+                  <p className="mt-3 flex items-start gap-2 text-[13px] leading-5 text-subtle">
                     <BadgeCheck aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
                     <span>
                       {metricSources.join(' · ')}
@@ -293,14 +268,13 @@ export default function CaseStudiesPage() {
 
           {railStudies.length > 0 ? (
             <div aria-hidden="true" className="relative mt-16 sm:mt-24">
-              <div className="absolute inset-x-0 top-1/3 -z-10 mx-auto h-2/3 max-w-5xl bg-[radial-gradient(50%_60%_at_25%_60%,oklch(0.66_0.21_29/14%),transparent_70%),radial-gradient(50%_60%_at_75%_60%,oklch(0.63_0.19_295/16%),transparent_70%)] blur-2xl" />
               <Marquee duration={90} gap="1.25rem" pauseOnHover={false}>
                 {railStudies.map((study) => (
-                  <div key={study.slug} className="w-[148px] shrink-0 sm:w-[188px]">
+                  <div key={study.slug} className="w-[164px] shrink-0 sm:w-[232px]">
                     <PhoneFrame
                       src={study.src}
                       alt=""
-                      sizes="(min-width: 640px) 188px, 148px"
+                      sizes="(min-width: 640px) 232px, 164px"
                     />
                   </div>
                 ))}
@@ -323,7 +297,6 @@ export default function CaseStudiesPage() {
           <Reveal>
             <SectionHeader
               id="work-gallery-title"
-              eyebrow={`${ledger.stories} client stories`}
               title="proof you can click."
             />
           </Reveal>

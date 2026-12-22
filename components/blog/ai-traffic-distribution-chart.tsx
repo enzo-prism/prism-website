@@ -44,7 +44,7 @@ export default function AITrafficDistributionChart() {
   }
 
   return (
-    <div className="my-10 w-full rounded-3xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-8">
+    <div className="my-10 w-full rounded-3xl bg-card p-5 shadow-[var(--edge-light)] sm:p-8">
       <div className="mb-6">
         <p className="text-eyebrow mb-3! mt-0! text-subtle">Chart</p>
         <h3 className="mb-2! mt-0! text-xl! text-foreground">

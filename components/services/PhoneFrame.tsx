@@ -24,7 +24,7 @@ export function PhoneFrame({
   return (
     <figure
       className={cn(
-        'overflow-hidden rounded-[2rem] border border-white/15 bg-popover p-[5px] shadow-[0_40px_90px_-30px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/10%)_inset]',
+        'dark overflow-hidden rounded-[2rem] border border-white/15 bg-popover p-[5px] shadow-[0_40px_90px_-30px_var(--shade),var(--edge-light)]',
         className,
       )}
     >
@@ -40,7 +40,7 @@ export function PhoneFrame({
         />
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-2 h-[14px] w-[34%] -translate-x-1/2 rounded-full bg-black"
+          className="dark absolute left-1/2 top-2 h-[14px] w-[34%] -translate-x-1/2 rounded-full bg-black"
         />
       </div>
     </figure>

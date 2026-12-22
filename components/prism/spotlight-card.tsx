@@ -24,7 +24,7 @@ export const SpotlightCard = forwardRef<HTMLDivElement, SpotlightCardProps>(
     ref,
   ) {
     const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.pointerType === 'mouse') {
+      if (event.pointerType !== 'touch') {
         const rect = event.currentTarget.getBoundingClientRect()
         event.currentTarget.style.setProperty(
           '--spot-x',
@@ -44,7 +44,7 @@ export const SpotlightCard = forwardRef<HTMLDivElement, SpotlightCardProps>(
         data-slot="card"
         onPointerMove={handlePointerMove}
         className={cn(
-          'prism-spotlight overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-colors duration-300 hover:border-white/[0.16]',
+          'prism-spotlight overflow-hidden rounded-2xl bg-card text-card-foreground shadow-[var(--edge-light)] transition-colors duration-300 ',
           beam && 'prism-beam',
           className,
         )}

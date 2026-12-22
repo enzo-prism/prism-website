@@ -113,16 +113,15 @@ export default function GooglePage() {
           description="We help small businesses and local practices grow by setting up, integrating, and optimizing Google products, from Workspace to Ads, all under one roof."
           location="google hero"
           secondary={{ label: 'See what we do', href: '#google-services' }}
-          glow="warm"
         >
           <ul
             aria-label="Google products we set up"
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+            className="flex flex-wrap items-center gap-2 sm:gap-3"
           >
             {HERO_BRANDS.map((brand) => (
               <li
                 key={brand}
-                className="grid size-12 place-items-center rounded-2xl border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] sm:size-14"
+                className="grid size-12 place-items-center rounded-2xl bg-card shadow-[var(--edge-light)] sm:size-14"
               >
                 <BrandLogo brand={brand} className="size-6" />
               </li>
@@ -186,7 +185,7 @@ export default function GooglePage() {
                       {service.brandLogos.map((brand) => (
                         <span
                           key={brand}
-                          className="grid size-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03]"
+                          className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                         >
                           <BrandLogo
                             brand={brand}
@@ -285,11 +284,7 @@ export default function GooglePage() {
 
         <Section aria-labelledby="google-hipaa-title">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-12">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 -z-0 opacity-40"
-              />
+            <div className="relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-12">
               <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
                 <SectionHeader
                   id="google-hipaa-title"

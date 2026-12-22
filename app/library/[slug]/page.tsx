@@ -99,7 +99,7 @@ export default async function LibraryDetailPage({ params }: PageProps) {
             <div className="mx-auto max-w-3xl space-y-10">
               <header className="space-y-3">
                 <p className="text-eyebrow text-subtle">Prism Library</p>
-                <h1 className="text-title text-gradient max-w-[20ch] text-balance pb-1">
+                <h1 className="text-title max-w-[20ch] text-balance pb-1">
                   {post.title}
                 </h1>
                 {post.editorial?.speaker?.name ? (
@@ -114,7 +114,7 @@ export default async function LibraryDetailPage({ params }: PageProps) {
                 ) : null}
               </header>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-card p-3 sm:p-4">
+              <div className="rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-3 sm:p-4">
                 {post.platform === 'tiktok' ? (
                   tikTokVideoId ? (
                     <div className="flex justify-center">
@@ -165,7 +165,7 @@ export default async function LibraryDetailPage({ params }: PageProps) {
                       <p className="text-base font-semibold text-foreground">
                         {post.editorial.speaker.name}
                       </p>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                      <p className="text-[13px] text-subtle">
                         {post.editorial.speaker.type}
                       </p>
                       {post.editorial.speaker.subtitle ? (
@@ -216,7 +216,7 @@ export default async function LibraryDetailPage({ params }: PageProps) {
                   href={post.permalink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 sm:col-span-2"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70 sm:col-span-2"
                 >
                   Watch the original post
                   <ArrowUpRight aria-hidden="true" className="size-4" />

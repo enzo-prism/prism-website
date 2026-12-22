@@ -90,7 +90,7 @@ function StateMark({
 
 function CitationChip({ index }: { index: number }) {
   return (
-    <span className="mx-0.5 inline-grid size-[18px] translate-y-[-1px] place-items-center rounded-md border border-white/15 bg-white/[0.06] align-middle font-mono text-[11px] leading-none text-foreground">
+    <span className="mx-0.5 inline-grid size-[18px] translate-y-[-1px] place-items-center rounded-md border border-white/15 bg-white/[0.06] align-middle text-[13px] leading-none text-foreground">
       {index}
     </span>
   )
@@ -103,12 +103,8 @@ function CitationChip({ index }: { index: number }) {
  */
 export function AeoHeroVisual() {
   return (
-    <div className="relative mx-auto max-w-5xl">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[6%] top-[8%] -z-10 h-[84%] rounded-full bg-[radial-gradient(closest-side,oklch(0.63_0.19_295/20%),oklch(0.66_0.16_258/14%)_55%,transparent)] blur-2xl"
-      />
-      <div className="prism-beam rounded-[2rem] border border-white/[0.08] bg-card/90 p-2.5 shadow-[0_50px_120px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-md sm:p-3">
+    <div className="relative">
+      <div className="prism-beam rounded-3xl bg-card p-2.5 shadow-[0_50px_120px_-40px_var(--shade),var(--edge-light)] backdrop-blur-md sm:p-3">
         <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4">
           <div className="flex items-center gap-2.5">
             <span aria-hidden="true" className="flex gap-1.5">
@@ -119,11 +115,11 @@ export function AeoHeroVisual() {
             <span className="ml-1 text-sm font-medium text-foreground">
               Answer check
             </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-xs text-muted-foreground">
+            <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[13px] text-muted-foreground">
               Example
             </span>
           </div>
-          <span className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-muted-foreground sm:inline-flex">
+          <span className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] text-muted-foreground sm:inline-flex">
             Re-checked every month
           </span>
         </div>
@@ -132,7 +128,7 @@ export function AeoHeroVisual() {
           {/* The answer */}
           <div className="flex min-w-0 flex-col rounded-2xl border border-white/[0.08] bg-background/60 p-4 text-left sm:p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="whitespace-nowrap text-[12px] font-medium tracking-[-0.01em] text-foreground/80">
+              <p className="whitespace-nowrap text-[13px] font-medium tracking-[-0.01em] text-foreground/80">
                 A customer asks
               </p>
               <ul
@@ -215,7 +211,7 @@ export function AeoHeroVisual() {
             </div>
 
             <div className="mt-auto pt-6">
-              <p className="text-[12px] font-medium tracking-[-0.01em] text-foreground/80">Sources</p>
+              <p className="text-[13px] font-medium tracking-[-0.01em] text-foreground/80">Sources</p>
               <ul className="mt-2.5 flex flex-wrap gap-1.5">
                 {SOURCES.map((source) => (
                   <li
@@ -229,7 +225,7 @@ export function AeoHeroVisual() {
                     )}
                     style={step(source.index + 2)}
                   >
-                    <span className="grid size-5 place-items-center rounded-full border border-white/10 bg-background font-mono text-[11px] text-foreground">
+                    <span className="grid size-5 place-items-center rounded-full border border-white/10 bg-background text-[13px] text-foreground">
                       {source.index}
                     </span>
                     {source.label}
@@ -248,7 +244,7 @@ export function AeoHeroVisual() {
                 'pointer-events-none absolute inset-0',
               )}
             />
-            <p className="text-[12px] font-medium tracking-[-0.01em] text-foreground/80">Question map</p>
+            <p className="text-[13px] font-medium tracking-[-0.01em] text-foreground/80">Question map</p>
             <table className="mt-3 w-full table-fixed border-collapse text-left">
               <caption className="sr-only">
                 Example: where a business appears for four customer questions
@@ -302,7 +298,7 @@ export function AeoHeroVisual() {
 
             <ul
               aria-hidden="true"
-              className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.06] pt-4 text-[12px] text-subtle"
+              className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.06] pt-4 text-[13px] text-subtle"
             >
               {(['cited', 'mentioned', 'missing'] as const).map((state) => (
                 <li key={state} className="inline-flex items-center gap-1.5">

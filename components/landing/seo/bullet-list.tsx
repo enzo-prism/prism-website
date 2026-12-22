@@ -23,7 +23,7 @@ export function BulletList({ items, className, itemClassName, marker = "check" }
           {marker === "check" ? (
             <span
               aria-hidden="true"
-              className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04]"
+              className="mt-1 grid size-5 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]"
             >
               <Check className="size-3 text-foreground" strokeWidth={2.25} />
             </span>

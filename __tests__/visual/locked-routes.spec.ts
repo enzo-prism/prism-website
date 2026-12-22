@@ -19,8 +19,8 @@ async function seedDeterministicRandom(page: Page) {
  * This shifts `new Date()` / `Date.now()` to a fixed mid-September instant
  * (intake: October) while leaving timers and animation frames on real time.
  * The instant sits mid-month so every timezone still reads September, and in
- * 2027 so it is past `WAITLIST_EARLIEST_INTAKE` (January 2027), which would
- * otherwise turn the frozen October into January.
+ * 2027 so it is past `WAITLIST_EARLIEST_INTAKE` (March 2027), which would
+ * otherwise turn the frozen October into March.
  */
 async function freezeIntakeMonth(page: Page) {
   await page.addInitScript(() => {

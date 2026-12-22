@@ -47,7 +47,7 @@ export function ProofMetricCard({
       </p>
       <div className="mt-auto flex flex-col gap-4 pt-8">
         {sourceName ? (
-          <p className="border-t border-white/[0.08] pt-4 font-mono text-[11px] leading-5 text-subtle">
+          <p className="border-t border-white/[0.08] pt-4 text-[13px] leading-5 text-subtle">
             Source: {sourceName}
             {dateRange ? (
               <>

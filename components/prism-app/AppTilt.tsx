@@ -55,7 +55,8 @@ export function AppTilt({
       if (!frame) frame = requestAnimationFrame(tick)
     }
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
+      // Some browsers leave the type blank for a mouse.
+      if (event.pointerType === 'touch') return
       const rect = node.getBoundingClientRect()
       targetX = clamp(
         (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2 + 240),

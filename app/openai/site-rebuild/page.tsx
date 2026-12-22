@@ -74,7 +74,6 @@ export default function OpenAISiteRebuildGuidePage() {
           location="openai site rebuild hero"
           secondary={{ label: 'Back to OpenAI overview', href: '/openai' }}
           showStatus={false}
-          glow="green"
         />
 
         <section aria-label="Guide" className="pb-20 sm:pb-24">
@@ -84,7 +83,7 @@ export default function OpenAISiteRebuildGuidePage() {
                 <article id="overview" className="scroll-mt-28 space-y-8">
                   <div className="space-y-4">
                     <Eyebrow>Start here</Eyebrow>
-                    <h2 className="text-title text-gradient max-w-[18ch] text-balance pb-1">
+                    <h2 className="text-title max-w-[18ch] text-balance pb-1">
                       one folder that captures the live site.
                     </h2>
                     <p className="text-lead max-w-[60ch] text-pretty text-muted-foreground">
@@ -94,7 +93,7 @@ export default function OpenAISiteRebuildGuidePage() {
                       what&apos;s live today.
                     </p>
                   </div>
-                  <div className="spectrum-rule rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-8">
+                  <div className="spectrum-rule rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8">
                     <p className="text-eyebrow text-subtle">Goal</p>
                     <h3 className="text-heading mt-3 text-foreground">
                       ship a portable snapshot.
@@ -102,7 +101,7 @@ export default function OpenAISiteRebuildGuidePage() {
                     <ol className="mt-5 space-y-3 text-base leading-7 text-muted-foreground">
                       {SNAPSHOT_GOALS.map((goal, index) => (
                         <li key={goal} className="flex items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/15 font-mono text-[11px] text-foreground tabular-nums">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/15 font-mono text-[13px] text-foreground tabular-nums">
                             {index + 1}
                           </span>
                           <span>{goal}</span>
@@ -123,7 +122,7 @@ export default function OpenAISiteRebuildGuidePage() {
                       Codex context stay organized.
                     </p>
                   </div>
-                  <pre className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-card p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
+                  <pre className="overflow-x-auto rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 font-mono text-sm leading-relaxed text-foreground/90 sm:text-base">
                     <code>
                       {`cd ~/Desktop
 mkdir site-rebuild && cd site-rebuild`}
@@ -134,7 +133,7 @@ mkdir site-rebuild && cd site-rebuild`}
                 <SiteRebuildDynamicSteps />
 
                 <article id="wrap-up" className="scroll-mt-28">
-                  <div className="rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10">
+                  <div className="rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10">
                     <p className="text-eyebrow text-subtle">Wrap up</p>
                     <h3 className="text-heading mt-3 text-foreground">
                       seven moves, live rebuild.
@@ -160,7 +159,7 @@ mkdir site-rebuild && cd site-rebuild`}
                 </article>
 
                 <article aria-labelledby="benchmark-title">
-                  <div className="prism-beam relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10">
+                  <div className="prism-beam relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10">
                     <p className="text-eyebrow text-subtle">Next experiment</p>
                     <h3
                       id="benchmark-title"
@@ -181,7 +180,7 @@ mkdir site-rebuild && cd site-rebuild`}
                           key={note.label}
                           className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6"
                         >
-                          <span className="w-20 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-subtle sm:pt-1">
+                          <span className="w-20 shrink-0 font-mono text-[13px] font-medium text-subtle sm:pt-1">
                             {note.label}
                           </span>
                           <span className="text-[15px] leading-7 text-muted-foreground">

@@ -41,6 +41,7 @@ import {
   Sparkles,
   Type as TypeIcon,
 } from 'lucide-react'
+import { LightSpill } from '@/components/light/light-spill'
 
 type LogoSection = {
   heading: string
@@ -834,18 +835,12 @@ export default function WineCountryRootCanalDesignReview() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1">
         <section className="relative isolate overflow-x-clip pb-16 pt-14 sm:pb-20 sm:pt-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10"
-          >
-            <div className="bg-grid mask-fade-b absolute inset-x-0 top-0 h-[560px] opacity-50" />
-            <div className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(40%_50%_at_70%_40%,oklch(0.66_0.21_29/14%),transparent_70%),radial-gradient(36%_46%_at_30%_44%,oklch(0.76_0.17_145/10%),transparent_70%)] blur-2xl" />
-          </div>
+          <LightSpill />
           <div className="prism-container">
             <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div className="space-y-6">
                 <p className="text-eyebrow text-subtle">logo design board</p>
-                <h1 className="text-display text-gradient max-w-[12ch] text-balance pb-2">
+                <h1 className="text-display max-w-[12ch] text-balance pb-2">
                   wine country root canal.
                 </h1>
                 <p className="text-lead text-muted-foreground">Dr. Anderson</p>
@@ -859,7 +854,7 @@ export default function WineCountryRootCanalDesignReview() {
                   </Button>
                 </div>
               </div>
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_40px_120px_-60px_oklch(0_0_0/90%)]">
+              <div className="relative overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),0_40px_120px_-60px_var(--shade)]">
                 <Image
                   src="/wine-country-root-canal.webp"
                   alt="Wine Country Root Canal web concepts"
@@ -880,7 +875,7 @@ export default function WineCountryRootCanalDesignReview() {
         <section id="vote" className="scroll-mt-32 py-16 sm:py-20">
           <div className="prism-container space-y-8">
             <div className="space-y-2">
-              <h2 className="text-title text-gradient pb-1">
+              <h2 className="text-title pb-1">
                 design inspiration.
               </h2>
             </div>
@@ -895,7 +890,7 @@ export default function WineCountryRootCanalDesignReview() {
                       key={image.alt}
                       className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                     >
-                      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-3">
+                      <div className="overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-3">
                         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-popover">
                           <Image
                             src={image.src}
@@ -921,7 +916,7 @@ export default function WineCountryRootCanalDesignReview() {
           <div className="prism-container space-y-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-3">
-                <h2 className="text-title text-gradient pb-1">
+                <h2 className="text-title pb-1">
                   logo concepts.
                 </h2>
               </div>
@@ -1057,7 +1052,7 @@ export default function WineCountryRootCanalDesignReview() {
           <div className="prism-container space-y-10">
             <div className="space-y-4">
               <p className="text-eyebrow text-subtle">logo usage guidance</p>
-              <h2 className="text-title text-gradient pb-1">
+              <h2 className="text-title pb-1">
                 where the logo should live.
               </h2>
               <p className="text-lead max-w-[58ch] text-muted-foreground">
@@ -1069,7 +1064,7 @@ export default function WineCountryRootCanalDesignReview() {
               {logoUsageDetails.map((detail) => (
                 <div
                   key={detail.title}
-                  className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-card p-6"
+                  className="flex flex-col gap-4 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6"
                 >
                   <div className="flex items-center gap-3">
                     <detail.icon
@@ -1108,7 +1103,7 @@ export default function WineCountryRootCanalDesignReview() {
                 </div>
               ))}
             </div>
-            <div className="spectrum-rule rounded-2xl border border-white/[0.08] bg-card p-6">
+            <div className="spectrum-rule rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6">
               <p className="text-eyebrow text-subtle">
                 summary (high-impact uses ranked)
               </p>

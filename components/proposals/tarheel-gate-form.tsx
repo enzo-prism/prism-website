@@ -17,7 +17,7 @@ const ERROR_COPY: Record<"wrong" | "locked", string> = {
  */
 export function TarheelGateForm({ error }: { error: GateError }) {
   return (
-    <main className="relative isolate flex min-h-svh flex-col overflow-hidden">
+    <main className="dark relative isolate flex min-h-svh bg-background flex-col overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-grid mask-fade-b opacity-40"
@@ -33,7 +33,7 @@ export function TarheelGateForm({ error }: { error: GateError }) {
       </div>
 
       <div className="prism-container flex flex-1 items-center justify-center pb-24">
-        <div className="prism-rise w-full max-w-sm rounded-3xl border border-border bg-card/80 p-7 shadow-[0_40px_120px_-40px_oklch(0_0_0/90%)] backdrop-blur-xl sm:p-8">
+        <div className="prism-rise w-full max-w-sm rounded-3xl border border-border bg-card/80 p-7 shadow-[0_40px_120px_-40px_var(--shade)] backdrop-blur-xl sm:p-8">
           <span className="grid size-11 place-items-center rounded-2xl border border-border bg-background">
             <Lock aria-hidden="true" className="size-4.5 text-muted-foreground" />
           </span>

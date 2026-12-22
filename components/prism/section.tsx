@@ -25,7 +25,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('relative py-20 sm:py-24', className)}
+      className={cn('relative py-16 sm:py-24', className)}
       {...aria}
     >
       {bleed ? (
@@ -44,16 +44,15 @@ type EyebrowProps = {
   className?: string
 }
 
-/** Mono metadata label with a short neutral hairline (colour means change; eyebrows are structure). */
+/** A small plain label above a headline. Use it only when it adds a fact. */
 export function Eyebrow({ children, className }: EyebrowProps) {
   return (
     <p
       className={cn(
-        'inline-flex items-center gap-2.5 text-eyebrow text-subtle',
+        'text-eyebrow text-subtle first-letter:uppercase',
         className,
       )}
     >
-      <span aria-hidden="true" className="h-px w-5 bg-white/25" />
       {children}
     </p>
   )
@@ -98,7 +97,7 @@ export function SectionHeader({
       <Heading
         id={id}
         className={cn(
-          'text-title text-gradient max-w-[18ch] text-balance pb-1',
+          'text-title max-w-[18ch] text-balance pb-1',
           centered && 'mx-auto',
           titleClassName,
         )}

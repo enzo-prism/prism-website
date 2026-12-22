@@ -95,7 +95,7 @@ function TileCopy({ title, body }: { title: string; body: ReactNode }) {
   )
 }
 
-const TILE = 'h-full rounded-3xl border border-white/[0.08] bg-card p-6 sm:p-8'
+const TILE = 'h-full rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8'
 
 /**
  * The month at a glance: five tiles, each built from the demo's numbers.
@@ -274,7 +274,7 @@ export function AppBento() {
           )}
         >
           <div className="flex items-start gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
+            <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
               <MessageCircleQuestion
                 aria-hidden="true"
                 className="size-5 text-spectrum-violet"

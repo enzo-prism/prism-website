@@ -59,7 +59,7 @@ function Drop({
 }
 
 const SURFACE =
-  'rounded-[1.6rem] border border-white/[0.09] bg-muted p-4 shadow-[0_24px_48px_-20px_oklch(0_0_0/90%)]'
+  'rounded-[1.6rem] border border-white/[0.09] bg-muted p-4 shadow-[0_24px_48px_-20px_var(--shade)]'
 
 function Metric({
   icon,

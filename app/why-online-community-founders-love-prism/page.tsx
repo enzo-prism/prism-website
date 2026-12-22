@@ -172,7 +172,6 @@ export default function CommunityFoundersPage() {
           location={`${LOCATION} hero`}
           ctaHref={WAITLIST_CTA.href}
           secondary={{ label: "See case studies", href: "/case-studies", trackingLabel: "see case studies" }}
-          glow="violet"
         >
           <WhyHeroVisual
             shots={[

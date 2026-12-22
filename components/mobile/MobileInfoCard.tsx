@@ -59,14 +59,14 @@ export function MobileInfoCard({
   return (
     <div
       className={cn(
-        "relative my-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-card p-5 pl-6 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-6 sm:pl-7",
+        "relative my-10 overflow-hidden rounded-2xl bg-card p-5 pl-6 shadow-[var(--edge-light)] sm:p-6 sm:pl-7",
         className,
       )}
     >
       <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-0.5 opacity-90", styles.accent)} />
 
       <div className="flex items-start gap-4">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+        <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
           <IconComponent className={cn("size-4", styles.icon)} aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1 pt-1">

@@ -46,7 +46,7 @@ function SceneFrame({
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-card shadow-[0_40px_90px_-40px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/6%)_inset]"
+      className="relative overflow-hidden rounded-2xl bg-card shadow-[0_40px_90px_-40px_var(--shade),var(--edge-light)]"
     >
       <div className="flex h-11 items-center gap-2.5 border-b border-white/[0.06] px-4">
         <span className="flex size-6 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-muted-foreground">
@@ -104,7 +104,7 @@ export function ContentEngineScene() {
             className={cn(
               'flex-1 rounded-md px-2 py-1 text-center',
               tab === 'Calendar'
-                ? 'bg-white/[0.08] text-foreground shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset]'
+                ? 'bg-white/[0.08] text-foreground shadow-[var(--edge-light)]'
                 : 'text-subtle',
             )}
           >
@@ -411,7 +411,7 @@ export function ReviewRoomScene() {
   return (
     <SceneFrame icon={Clapperboard} title="Campaign review">
       <div className="relative aspect-video overflow-hidden rounded-lg border [@media(min-width:1024px)_and_(max-height:880px)]:aspect-[21/9] border-white/[0.08] bg-[radial-gradient(70%_90%_at_70%_30%,oklch(0.63_0.19_295/28%),transparent_70%),radial-gradient(60%_80%_at_15%_90%,oklch(0.66_0.16_258/18%),transparent_70%)] bg-popover">
-        <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/40 px-2 py-0.5 text-[11px] text-muted-foreground">
+        <span className="dark absolute left-3 top-3 rounded-full border border-white/10 bg-black/40 px-2 py-0.5 text-[11px] text-muted-foreground">
           Ad 03 · 16:9
         </span>
         <span className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">
@@ -419,7 +419,7 @@ export function ReviewRoomScene() {
         </span>
         {/* The ad's burned-in caption: the line the notes are about. */}
         <span className="absolute inset-x-3 bottom-3 text-center">
-          <span className="rounded-md bg-black/55 px-2 py-1 text-[12px] leading-none text-foreground [box-decoration-break:clone] sm:text-[13px]">
+          <span className="dark rounded-md bg-black/55 px-2 py-1 text-[12px] leading-none text-foreground [box-decoration-break:clone] sm:text-[13px]">
             We built it with the team that runs it.
           </span>
         </span>
@@ -446,7 +446,7 @@ export function ReviewRoomScene() {
             </span>
           ))}
           <span className={cn(styles.playheadRail, 'absolute inset-0')}>
-            <span className="absolute left-0 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_0_4px_oklch(1_0_0/10%)]" />
+            <span className="absolute left-0 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-white)_10%,transparent)]" />
           </span>
         </div>
         <div className="mt-2 flex justify-between font-mono text-[11px] tabular-nums text-subtle">

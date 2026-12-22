@@ -38,7 +38,7 @@ export default function SoftwareAppCards({
                 <span
                   role="img"
                   aria-label={app.icon.alt}
-                  className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-foreground"
+                  className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                 >
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                 </span>
@@ -54,7 +54,7 @@ export default function SoftwareAppCards({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "flex min-h-11 w-full items-center justify-between gap-3 rounded-full border border-white/10 bg-white/[0.03] px-5 text-sm font-medium text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full items-center justify-between gap-3 rounded-[var(--radius-control)] bg-white/[0.06] px-5 text-sm font-medium text-foreground transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                   buttonClassName,
                 )}
               >

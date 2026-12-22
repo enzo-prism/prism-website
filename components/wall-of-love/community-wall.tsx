@@ -39,7 +39,7 @@ function CommentAttribution({ handle, className }: { handle: string; className?:
       <InitialsAvatar initials={getHandleMonogram(handle)} size="md" />
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-[13px] font-medium text-foreground/90">{handle}</span>
-        <span className="inline-flex items-center gap-1 text-xs text-subtle">
+        <span className="inline-flex items-center gap-1 text-[13px] text-subtle">
           <span aria-hidden="true" className="wol-ig" />
           on Instagram
         </span>
@@ -60,7 +60,7 @@ function CommentCard({
       className={cn(
         'wol-card',
         className,
-        comment.featured && 'bg-[radial-gradient(120%_90%_at_0%_0%,oklch(1_0_0/5%),transparent_60%)]',
+        comment.featured && 'bg-[radial-gradient(120%_90%_at_0%_0%,color-mix(in_srgb,var(--color-white)_5%,transparent),transparent_60%)]',
       )}
     >
       <blockquote className={cn('text-pretty text-foreground', textClass(comment.text))}>
@@ -81,7 +81,7 @@ function Spotlight({ comments }: { comments: CommunityComment[] }) {
           delay={index * 70}
           className={cn('flex', index === 2 && 'sm:col-span-2 lg:col-span-1')}
         >
-          <figure className="flex w-full flex-col justify-between gap-8 rounded-2xl border border-white/[0.1] bg-card bg-[radial-gradient(110%_90%_at_0%_0%,oklch(1_0_0/6%),transparent_62%)] p-6 shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.18] sm:p-7">
+          <figure className="flex w-full flex-col justify-between gap-8 rounded-2xl bg-card bg-[radial-gradient(110%_90%_at_0%_0%,color-mix(in_srgb,var(--color-white)_6%,transparent),transparent_62%)] p-6 shadow-[var(--edge-light)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 sm:p-7">
             <blockquote className="text-pretty text-[1.3rem] font-medium leading-[1.3] tracking-[-0.025em] text-foreground sm:text-[1.45rem]">
               <p>&ldquo;{comment.text}&rdquo;</p>
             </blockquote>
@@ -139,7 +139,7 @@ export function CommunityWall() {
           }
         />
 
-        <figure className="rounded-2xl border border-white/[0.08] bg-card/70 p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset]">
+        <figure className="rounded-2xl bg-card p-5 shadow-[var(--edge-light)]">
           <figcaption className="text-eyebrow text-subtle">
             emoji in the comments
           </figcaption>
@@ -152,13 +152,13 @@ export function CommunityWall() {
                 <span role="img" aria-label={REACTION_NAMES[reaction.emoji] ?? reaction.emoji} className="text-2xl leading-none">
                   {reaction.emoji}
                 </span>
-                <span className="font-mono text-[13px] tabular-nums text-foreground">
+                <span className="text-[13px] tabular-nums text-foreground">
                   {reaction.count}
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-subtle">
+          <p className="mt-3 text-[13px] text-subtle">
             Counted across the {communityComments.length} comments below plus{' '}
             <span className="whitespace-nowrap">
               {emojiOnlyComments.length} emoji-only replies.
@@ -189,7 +189,7 @@ export function CommunityWall() {
 
         {wall.length > COMMUNITY_MOBILE_PREVIEW_COUNT ? (
           <details className="group/all relative mt-2">
-            <summary className="relative mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-white/[0.03] px-6 py-3 text-[15px] font-medium text-foreground backdrop-blur-sm transition-colors outline-none hover:border-white/20 hover:bg-white/[0.07] focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+            <summary className="relative mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-white/[0.03] px-6 py-3 text-[15px] font-medium text-foreground backdrop-blur-sm transition-colors outline-none hover:bg-white/[0.12] focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
               <span className="group-open/all:hidden">
                 Show all {communityComments.length} comments
               </span>

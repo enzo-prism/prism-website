@@ -92,7 +92,7 @@ export default function StrategyTimelineChart() {
   const progress = Math.round((completedStrategies.length / strategies.length) * 100)
 
   return (
-    <div className="my-10 w-full rounded-3xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-8">
+    <div className="my-10 w-full rounded-3xl bg-card p-5 shadow-[var(--edge-light)] sm:p-8">
       <div className="mb-6">
         <p className="text-eyebrow mb-3! mt-0! text-subtle">Roadmap</p>
         <h3 className="mb-2! mt-0! text-xl! text-foreground">
@@ -187,7 +187,7 @@ export default function StrategyTimelineChart() {
                       {strategy.steps.map((step, stepIndex) => (
                         <li
                           key={stepIndex}
-                          className="my-0! flex items-start gap-3 rounded-xl border border-white/[0.06] bg-card p-3 pl-3!"
+                          className="my-0! flex items-start gap-3 rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-3 pl-3!"
                         >
                           <span className="grid size-6 shrink-0 place-items-center rounded-full border border-white/10 font-mono text-[11px] text-muted-foreground">
                             {stepIndex + 1}

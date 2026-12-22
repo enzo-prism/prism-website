@@ -154,7 +154,7 @@ export default function PrismAppPage() {
         <Section aria-labelledby="prism-app-start-title">
           <SpotlightCard
             beam
-            className="overflow-hidden rounded-3xl border border-white/[0.08] bg-card p-6 sm:p-10 lg:p-14"
+            className="overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:p-14"
           >
             <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
               <div>
@@ -221,7 +221,7 @@ export default function PrismAppPage() {
 
             {clientQuote ? (
               <Reveal>
-                <figure className="rounded-3xl border border-white/[0.08] bg-card p-6 sm:p-8">
+                <figure className="rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8">
                   <Eyebrow>What clients say</Eyebrow>
                   <blockquote className="mt-5 text-heading text-pretty text-foreground">
                     <p>&ldquo;{clientQuote.text}&rdquo;</p>
@@ -271,7 +271,7 @@ export default function PrismAppPage() {
               />
             </Link>
           </div>
-          <ul className="mt-10 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:grid-cols-2 lg:grid-cols-4">
             {PRISM_APP_TRUST.map((item, index) => {
               const Icon = TRUST_ICONS[index]
               return (
@@ -281,7 +281,7 @@ export default function PrismAppPage() {
                   key={item.title}
                   className="group/trust border-white/[0.08] p-6 max-sm:[&:not(:first-child)]:border-t sm:max-lg:[&:nth-child(even)]:border-l sm:max-lg:[&:nth-child(n+3)]:border-t lg:[&:not(:first-child)]:border-l"
                 >
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-300 group-hover/trust:border-white/20 group-hover/trust:bg-white/[0.06]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7 transition-colors duration-300 group-hover/trust:border-white/20 group-hover/trust:bg-white/[0.06]">
                     <Icon
                       aria-hidden="true"
                       className="size-[18px] text-muted-foreground transition-colors duration-300 group-hover/trust:text-foreground"

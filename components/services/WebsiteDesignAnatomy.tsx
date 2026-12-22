@@ -214,7 +214,7 @@ function PageAnatomy() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 font-mono text-[11px] text-subtle">
+      <figcaption className="mt-4 text-[13px] text-subtle">
         Illustrative page layout
       </figcaption>
     </figure>
@@ -230,15 +230,7 @@ export function WebsiteDesignAnatomy() {
   return (
     <Section aria-labelledby="website-design-principles-title">
       <Reveal>
-        <div className="relative isolate grid gap-14 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-          <div
-            aria-hidden="true"
-            className="bg-dots absolute inset-0 -z-10 opacity-50"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -left-32 top-1/3 -z-10 size-[420px] rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/18%),transparent)] blur-2xl"
-          />
+        <div className="relative isolate grid gap-14 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-8">
             <SectionHeader
               id="website-design-principles-title"
@@ -251,7 +243,7 @@ export function WebsiteDesignAnatomy() {
                 <li key={principle.title} className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-foreground font-mono text-[11px] font-semibold text-background"
+                    className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-[13px] font-semibold text-background"
                   >
                     {index + 1}
                   </span>

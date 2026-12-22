@@ -186,7 +186,7 @@ export function TarheelProposal() {
   >
 
   return (
-    <div className={cn(s.root, "relative isolate overflow-x-clip")}>
+    <div className={cn(s.root, "dark relative isolate overflow-x-clip bg-background")}>
       <ProposalHeader />
 
       <main>
@@ -342,7 +342,7 @@ function ConceptFrame({ url, children, className }: { url: string; children: Rea
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-white/10 bg-[#fff] shadow-[0_50px_140px_-40px_oklch(0.2_0.08_255/95%),0_0_0_1px_oklch(1_0_0/5%)]",
+        "overflow-hidden rounded-2xl border border-white/10 bg-[#fff] shadow-[0_50px_140px_-40px_oklch(0.2_0.08_255/95%),0_0_0_1px_color-mix(in_srgb,var(--color-white)_5%,transparent)]",
         className,
       )}
     >
@@ -1126,7 +1126,7 @@ function Why() {
               />
             </div>
             <div className={cn(s.rise, "absolute right-0 bottom-0 w-[30%]")} style={d(420)}>
-              <div className="overflow-hidden rounded-[18%/8.5%] border-[3px] border-[#26262b] bg-black shadow-[0_30px_60px_-20px_rgb(0_0_0/90%),0_0_0_1px_oklch(1_0_0/8%)]">
+              <div className="dark overflow-hidden rounded-[18%/8.5%] border-[3px] border-[#26262b] bg-black shadow-[0_30px_60px_-20px_var(--shade),0_0_0_1px_color-mix(in_srgb,var(--color-white)_8%,transparent)]">
                 <Image
                   src="/case-studies/coast-periodontics-and-laser-surgery-home-mobile.jpg"
                   alt="The same Coast Periodontics site on a phone"

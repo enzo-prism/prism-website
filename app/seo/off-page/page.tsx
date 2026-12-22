@@ -45,7 +45,6 @@ export default function SeoOffPagePage() {
         subtitle={hero.subtitle}
         location="seo off-page hero"
         secondaryCta={{ label: "Review on-page SEO", href: "/seo/on-page" }}
-        glow="violet"
       />
 
       <SeoSection
@@ -75,8 +74,7 @@ export default function SeoOffPagePage() {
       </SeoSection>
 
       <Section aria-labelledby="off-page-intro-title">
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 sm:px-12 sm:py-16">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-50" />
+        <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 sm:px-12 sm:py-16">
           <Reveal className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <SectionHeader
               id="off-page-intro-title"
@@ -110,10 +108,10 @@ export default function SeoOffPagePage() {
               <Reveal key={lever.title} delay={(index % 3) * 70}>
                 <SpotlightCard beam={index === 0} className="h-full p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon aria-hidden="true" className="size-[18px] text-foreground" />
                     </span>
-                    <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                    <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                   </div>
                   <h3 className="text-heading mt-6 text-foreground">{lever.title}</h3>
                   <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{lever.description}</p>

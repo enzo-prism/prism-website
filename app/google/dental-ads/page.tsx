@@ -238,10 +238,9 @@ export default function GoogleDentalAdsPage() {
           ctaHref={GET_FREE_AUDIT_HREF}
           ctaLabel={FREE_AUDIT_CTA_TEXT}
           secondary={{ label: 'See how we run dental ads', href: `#${STRUCTURE_SECTION_ID}` }}
-          glow="blue"
           titleClassName="max-w-[18ch]"
         >
-          <p className="mx-auto text-center text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Also:{' '}
             <TextLink href="/tiktok-ads-for-dentists">TikTok ads for dentists</TextLink>
             {' · '}
@@ -272,7 +271,7 @@ export default function GoogleDentalAdsPage() {
               <Reveal key={study.name} delay={index * 80}>
                 <Link
                   href={`/case-studies/${study.slug}`}
-                  className="group/case flex h-full flex-col rounded-2xl border border-white/[0.08] bg-card p-3 transition-colors hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/case flex h-full flex-col rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-3 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <BrowserFrame
                     src={`/case-studies/${study.slug}-home-desktop.jpg`}
@@ -297,8 +296,7 @@ export default function GoogleDentalAdsPage() {
         </Section>
 
         <Section aria-labelledby="gda-landscape-title">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-10 sm:px-10 sm:py-12">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-10 sm:px-10 sm:py-12">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
               <div className="flex flex-col gap-5">
                 <SectionHeader
@@ -371,7 +369,7 @@ export default function GoogleDentalAdsPage() {
                   const Icon = service.icon
                   return (
                     <Card key={service.title} className="flex h-full flex-col p-5">
-                      <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <Icon className="size-4 text-foreground" aria-hidden />
                       </span>
                       <h3 className="mt-4 text-base font-semibold text-foreground">{service.title}</h3>
@@ -390,7 +388,7 @@ export default function GoogleDentalAdsPage() {
                     const Icon = item.icon
                     return (
                       <li key={item.title} className="flex items-start gap-4 p-5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                        <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                           <Icon className="size-4 text-foreground" aria-hidden />
                         </span>
                         <div>
@@ -441,7 +439,7 @@ export default function GoogleDentalAdsPage() {
                         <h4 className="text-base font-semibold text-foreground">{plan.plan}</h4>
                         <Badge variant="outline">{plan.fee}</Badge>
                       </div>
-                      <p className="text-xs text-subtle">{plan.idealFor}</p>
+                      <p className="text-[13px] text-subtle">{plan.idealFor}</p>
                       <ul className="space-y-1.5 text-sm text-muted-foreground">
                         {plan.includes.map((item) => (
                           <li key={item} className="flex items-start gap-2">

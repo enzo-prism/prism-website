@@ -38,13 +38,13 @@ export default function HomeProducts() {
                     className={`absolute inset-0 -z-10 ${PRODUCT_GLOWS[product.id]}`}
                   />
                   <div className="flex items-start justify-between gap-4">
-                    <span className="grid size-12 place-items-center rounded-[14px] border border-white/12 bg-gradient-to-b from-white/[0.12] to-white/[0.02] shadow-[0_1px_0_0_oklch(1_0_0/12%)_inset]">
+                    <span className="grid size-12 place-items-center rounded-[14px] border border-white/12 bg-gradient-to-b from-white/[0.12] to-white/[0.02] shadow-[var(--edge-light)]">
                       <Icon
                         aria-hidden="true"
                         className="size-5 text-foreground"
                       />
                     </span>
-                    <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-subtle">
+                    <span className="rounded-full border border-white/10 px-2.5 py-1 text-[13px] text-subtle">
                       Free · Open source
                     </span>
                   </div>

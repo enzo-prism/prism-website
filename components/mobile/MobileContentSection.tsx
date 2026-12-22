@@ -20,7 +20,7 @@ const variantStyles = {
     content: "flex flex-col gap-6",
   },
   emphasized: {
-    container: "my-10 rounded-3xl border border-white/[0.08] bg-card p-6 sm:p-8",
+    container: "my-10 rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8",
     title: "mt-0!",
     subtitle: "text-lg leading-8 text-muted-foreground",
     content: "flex flex-col gap-6",
@@ -114,7 +114,7 @@ export function MobileList({
           ) : (
             <span
               aria-hidden="true"
-              className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/10 font-mono text-[11px] text-muted-foreground"
+              className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/10 text-[13px] text-muted-foreground"
             >
               {index + 1}
             </span>

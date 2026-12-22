@@ -247,7 +247,6 @@ export default function DentalWebsitePage() {
             label: 'Why dentists pick Prism',
             href: '/why-dental-practices-love-prism',
           }}
-          glow="blue"
           titleClassName="max-w-[17ch]"
         >
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-end">
@@ -316,7 +315,7 @@ export default function DentalWebsitePage() {
         <Section aria-labelledby="dw-scheduling-title">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-16">
             <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_oklch(0_0_0/90%)]">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_var(--shade)]">
                 <HeroLoopingVideo
                   videoSrc="https://res.cloudinary.com/dhqpqfw6w/video/upload/q_auto,vc_auto/v1762028676/scheduling-dental-website_nehxuw.mp4"
                   posterSrc="https://res.cloudinary.com/dhqpqfw6w/image/upload/v1762028718/scheduling-dental-website_dnebtj.webp"
@@ -439,7 +438,7 @@ export default function DentalWebsitePage() {
                       </TextLink>
                     </li>
                   </ul>
-                  <p className="mt-6 text-xs leading-5 text-subtle">
+                  <p className="mt-6 text-[13px] leading-5 text-subtle">
                     Built by the Prism design and engineering team with patient-first structure, fast performance, and call/form measurement.
                   </p>
                 </Card>
@@ -452,7 +451,7 @@ export default function DentalWebsitePage() {
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {designEssentials.map((item, index) => (
                     <Card key={item.title} className="h-full p-5">
-                      <span className="font-mono text-[11px] tracking-[0.18em] text-subtle">
+                      <span className="text-[13px] tracking-[0.18em] text-subtle">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <h4 className="mt-3 text-base font-semibold text-foreground">{item.title}</h4>
@@ -479,7 +478,7 @@ export default function DentalWebsitePage() {
                   <ul className="mt-5 grid gap-3">
                     {treatmentHighlights.map((item) => (
                       <li key={item.title} className="flex gap-4 rounded-xl border border-white/[0.08] bg-background/60 p-4">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground">
+                        <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                           {item.icon}
                         </span>
                         <div>
@@ -497,7 +496,7 @@ export default function DentalWebsitePage() {
                   <ol className="mt-5 flex flex-col gap-3">
                     {transferSteps.map((item) => (
                       <li key={item.step} className="flex gap-4 rounded-xl border border-white/[0.08] bg-background/60 p-4">
-                        <span className="font-mono text-xs text-subtle">{item.step}</span>
+                        <span className="text-[13px] text-subtle">{item.step}</span>
                         <div>
                           <h4 className="text-base font-semibold text-foreground">{item.title}</h4>
                           <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>

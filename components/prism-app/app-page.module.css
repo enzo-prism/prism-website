@@ -33,7 +33,7 @@
   padding: 2cqw;
   border-radius: 15.4cqw;
   background: oklch(0.05 0 0);
-  box-shadow: inset 0 0 0 0.2cqw oklch(1 0 0 / 10%);
+  box-shadow: inset 0 0 0 0.2cqw color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 
 .phoneScreen {
@@ -137,7 +137,7 @@
   gap: 0.5rem;
   margin-bottom: 1.5rem;
   padding: 0.3125rem 0.375rem 0.3125rem 0.3125rem;
-  border: 1px solid oklch(1 0 0 / 10%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
   border-radius: 999px;
   background: color-mix(in oklch, var(--card) 70%, transparent);
   font-size: 0.875rem;
@@ -150,7 +150,7 @@
   margin-left: 0.25rem;
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  background: oklch(1 0 0 / 9%);
+  background: color-mix(in srgb, var(--color-white) 9%, transparent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--foreground);
@@ -312,8 +312,8 @@
   background: linear-gradient(
     105deg,
     transparent 41%,
-    oklch(1 0 0 / 8%) 47%,
-    oklch(1 0 0 / 2%) 53%,
+    color-mix(in srgb, var(--color-white) 8%, transparent) 47%,
+    color-mix(in srgb, var(--color-white) 2%, transparent) 53%,
     transparent 58%
   );
   transform: translate3d(calc(var(--tx, 0) * -14%), 0, 0);
@@ -338,12 +338,12 @@
 
 .heroNoticeCard {
   padding: 0.75rem 0.875rem 0.8125rem;
-  border: 1px solid oklch(1 0 0 / 12%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
   border-radius: 1.25rem;
   background: color-mix(in oklch, var(--popover) 92%, transparent);
   box-shadow:
     0 1.5rem 3.5rem -1rem oklch(0 0 0 / 85%),
-    inset 0 1px 0 oklch(1 0 0 / 8%);
+    inset 0 1px 0 color-mix(in srgb, var(--color-white) 8%, transparent);
   text-align: left;
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   backdrop-filter: blur(20px) saturate(150%);
@@ -545,7 +545,7 @@
     align-items: center;
     gap: 0.875rem;
     padding: 0.4375rem 1.125rem 0.4375rem 0.4375rem;
-    border: 1px solid oklch(1 0 0 / 9%);
+    border: 1px solid color-mix(in srgb, var(--color-white) 9%, transparent);
     border-radius: 1.125rem;
     background: color-mix(in oklch, var(--card) 80%, transparent);
   }
@@ -572,7 +572,7 @@
   flex-direction: column;
   overflow: hidden;
   padding: 1.5rem 1.25rem;
-  border: 1px solid oklch(1 0 0 / 8%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   border-radius: 1.75rem;
   background: var(--card);
 }
@@ -609,7 +609,7 @@
   min-height: 2.75rem;
   overflow: hidden;
   padding: 0 0.75rem;
-  border: 1px solid oklch(1 0 0 / 10%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -622,7 +622,7 @@
 }
 
 .demoTab:hover {
-  border-color: oklch(1 0 0 / 22%);
+  border-color: color-mix(in srgb, var(--color-white) 22%, transparent);
   color: var(--foreground);
 }
 
@@ -665,7 +665,7 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid oklch(1 0 0 / 10%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
   border-radius: 50%;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -675,7 +675,7 @@
 }
 
 .demoPlay:hover {
-  border-color: oklch(1 0 0 / 22%);
+  border-color: color-mix(in srgb, var(--color-white) 22%, transparent);
   color: var(--foreground);
 }
 
@@ -868,7 +868,7 @@
   --u: calc(100cqw / 390);
   --ios-secondary: oklch(0.69 0.008 286);
   --ios-card: oklch(0.2 0.004 286);
-  --ios-rule: oklch(1 0 0 / 11%);
+  --ios-rule: color-mix(in srgb, var(--color-white) 11%, transparent);
   --ios-tint: oklch(0.7 0.14 255);
 }
 
@@ -1031,7 +1031,7 @@
   margin-top: calc(2 * var(--u));
   border-radius: 50%;
   background: var(--tone);
-  color: oklch(1 0 0);
+  color: var(--color-white);
 }
 
 .takeawayIcon svg {
@@ -1269,7 +1269,7 @@ button.linkRow:hover {
   height: calc(27 * var(--u));
   border-radius: calc(7 * var(--u));
   background: var(--tone);
-  color: oklch(1 0 0);
+  color: var(--color-white);
 }
 
 .feedIcon svg {
@@ -1325,7 +1325,7 @@ button.metric:hover {
   gap: calc(8 * var(--u));
   font-size: calc(16 * var(--u));
   font-weight: 600;
-  color: var(--tone);
+  color: color-mix(in oklch, var(--tone) 70%, #fff);
 }
 
 .metricLabel svg {
@@ -1587,7 +1587,7 @@ button.metric:hover {
   isolation: isolate;
   overflow: hidden;
   padding: 1.75rem 1.125rem 1.25rem;
-  border: 1px solid oklch(1 0 0 / 8%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   border-radius: 1.75rem;
   background:
     radial-gradient(70% 60% at 15% 100%, oklch(0.66 0.16 258 / 26%), transparent 70%),
@@ -1669,7 +1669,7 @@ button.metric:hover {
   bottom: 2.5rem;
   left: 0.9375rem;
   width: 1px;
-  background: oklch(1 0 0 / 14%);
+  background: color-mix(in srgb, var(--color-white) 14%, transparent);
 }
 
 .stepsNumber {
@@ -1680,7 +1680,7 @@ button.metric:hover {
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid oklch(1 0 0 / 16%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 16%, transparent);
   border-radius: 50%;
   background: var(--popover);
   font-size: 0.8125rem;
@@ -1763,8 +1763,8 @@ button.metric:hover {
 .bentoPill {
   min-height: 2rem;
   padding: 0.25rem 0.75rem;
-  border: 1px solid oklch(1 0 0 / 10%);
-  background: oklch(1 0 0 / 3%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  background: color-mix(in srgb, var(--color-white) 3%, transparent);
   font-size: 0.8125rem;
   color: var(--muted-foreground);
 }
@@ -1778,7 +1778,7 @@ button.metric:hover {
   display: flex;
   gap: 0.75rem;
   padding: 0.75rem 0.875rem;
-  border: 1px solid oklch(1 0 0 / 8%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   border-radius: 1rem;
   background: var(--popover);
   box-shadow: 0 1rem 2rem -1.25rem oklch(0 0 0 / 90%);
@@ -1840,7 +1840,7 @@ button.metric:hover {
   width: 2px;
   overflow: hidden;
   border-radius: 2px;
-  background: oklch(1 0 0 / 8%);
+  background: color-mix(in srgb, var(--color-white) 8%, transparent);
 }
 
 .timelineFill {
@@ -1868,7 +1868,7 @@ button.metric:hover {
   left: 0;
   width: var(--node);
   height: var(--node);
-  border: 1px solid oklch(1 0 0 / 18%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
   border-radius: 50%;
   background: var(--background);
 }
@@ -1882,7 +1882,7 @@ button.metric:hover {
 
 .timelineNode[data-state='live']::before {
   background: var(--foreground);
-  box-shadow: 0 0 1rem oklch(1 0 0 / 45%);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--color-white) 45%, transparent);
 }
 
 .timelineNode[data-state='previous']::before {
@@ -1891,7 +1891,7 @@ button.metric:hover {
 
 .timelineCard {
   padding: 1.5rem;
-  border: 1px solid oklch(1 0 0 / 8%);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   border-radius: 1.5rem;
   background: var(--card);
 }
@@ -1902,7 +1902,7 @@ button.metric:hover {
   gap: 0.5rem;
   padding: 0.25rem 0.625rem;
   border-radius: 999px;
-  background: oklch(1 0 0 / 6%);
+  background: color-mix(in srgb, var(--color-white) 6%, transparent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted-foreground);

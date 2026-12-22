@@ -23,7 +23,7 @@ const DialogContent = ({ className, overlayClassName, ...props }: DialogContentP
   <DialogPortal>
     <DialogOverlay
       className={cn(
-        "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in",
+        "fixed inset-0 z-50 bg-[rgb(8_9_12/62%)] backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in",
         overlayClassName
       )}
     />

@@ -130,7 +130,7 @@ export default function ScholarshipPageClient() {
           <Eyebrow>Monthly pick</Eyebrow>
           <h2
             id="scholarship-apply-title"
-            className="text-title text-gradient mt-5 max-w-[12ch] text-balance pb-1"
+            className="text-title mt-5 max-w-[12ch] text-balance pb-1"
           >
             tell us your idea.
           </h2>
@@ -164,7 +164,7 @@ export default function ScholarshipPageClient() {
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <div className="rounded-3xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_30px_80px_-40px_oklch(0_0_0/80%)] sm:p-8">
+        <div className="rounded-3xl bg-card p-5 shadow-[var(--edge-light),0_30px_80px_-40px_var(--shade)] sm:p-8">
           <form
             ref={formRef}
             id="scholarship_application"

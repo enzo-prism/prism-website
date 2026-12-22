@@ -41,10 +41,9 @@ export default function BeforeAfterPhotographyPage() {
           hideCta
           showStatus={false}
           secondary={{ label: "Jump to the protocol", href: "#guide-tabs" }}
-          glow="green"
           titleClassName="max-w-[18ch]"
         >
-          <div className="mx-auto flex max-w-xl justify-center">
+          <div className="flex max-w-xl ">
             <Link
               href="/dental-photography"
               className="group/all inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"

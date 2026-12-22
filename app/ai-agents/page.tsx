@@ -156,9 +156,8 @@ export default function AIAgentsPage() {
           }
           location="ai agents hero"
           secondary={{ label: 'Explore use cases', href: '#use-cases' }}
-          glow="violet"
         >
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Already using OpenAI tools? Explore{' '}
             <Link
               href="/openai"
@@ -273,7 +272,6 @@ export default function AIAgentsPage() {
               eyebrow="How it works"
               title="from first call to a tested deployment."
               description="Every engagement blends ElevenLabs technology with Prism strategists so you get the velocity of AI and the judgment of a seasoned implementation team."
-              align="center"
             />
           </Reveal>
           <Reveal delay={100}>
@@ -283,7 +281,7 @@ export default function AIAgentsPage() {
                   key={stage.step}
                   className="flex flex-col gap-3 bg-card p-6 sm:p-8"
                 >
-                  <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-subtle tabular-nums">
+                  <span className="text-[13px] font-medium tracking-[0.14em] text-subtle tabular-nums">
                     {stage.step}
                   </span>
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">

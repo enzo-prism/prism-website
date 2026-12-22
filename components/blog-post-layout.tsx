@@ -6,7 +6,7 @@ import { BlogPostErrorBoundary } from '@/components/blog-error-boundary'
 import BlogScrollProgress from '@/components/blog/BlogScrollProgress'
 import BlogTableOfContents, { type BlogTocItem } from '@/components/blog/BlogTableOfContents'
 import { BlogGridCard, type BlogCardPost } from '@/components/blog/blog-post-cards'
-import { getCoverLightStyle, hasCustomCover } from '@/components/blog/blog-utils'
+import { hasCustomCover } from '@/components/blog/blog-utils'
 import CopyBlogMarkdownButton from '@/components/blog/copy-blog-markdown-button'
 import Footer from '@/components/footer'
 import { proseClassName } from '@/components/landing/prose'
@@ -26,6 +26,7 @@ import { Badge } from '@/components/ui/badge'
 import { canonicalUrl } from '@/lib/canonical'
 import { toAbsoluteUrl } from '@/lib/url'
 import { cn } from '@/lib/utils'
+import { LightSpill } from '@/components/light/light-spill'
 
 interface Props {
   children: React.ReactNode
@@ -74,7 +75,7 @@ function AuthorAvatar({ isEnzo, className }: { isEnzo: boolean; className?: stri
         alt=""
         width={72}
         height={72}
-        className={cn('size-9 shrink-0 rounded-full border border-white/10 bg-white object-cover', className)}
+        className={cn('size-9 shrink-0 rounded-full border border-white/10 bg-[#fff] object-cover', className)}
       />
     )
   }
@@ -82,7 +83,7 @@ function AuthorAvatar({ isEnzo, className }: { isEnzo: boolean; className?: stri
     <span
       aria-hidden="true"
       className={cn(
-        'grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-black',
+        'dark grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-black',
         className,
       )}
     >
@@ -141,14 +142,7 @@ export default function BlogPostLayout({
       <main id="main-content" tabIndex={-1} className="flex-1">
         <article>
           <header className="relative isolate overflow-x-clip pb-10 pt-10 sm:pb-14 sm:pt-16">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-              <div className="bg-grid absolute inset-x-0 top-0 h-[520px] opacity-40" />
-              <div
-                className="absolute inset-x-0 top-0 h-[560px] opacity-70 blur-3xl"
-                style={getCoverLightStyle(slug)}
-              />
-              <div className="absolute inset-x-0 top-0 h-[560px] bg-gradient-to-b from-transparent via-background/40 to-background" />
-            </div>
+            <LightSpill />
 
             <div className="prism-container">
               <div className={ARTICLE_GRID}>
@@ -171,13 +165,13 @@ export default function BlogPostLayout({
                       </Badge>
                     ) : null}
                     {readingMinutes ? (
-                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+                      <span className="font-mono text-[11px] text-subtle">
                         {readingMinutes} min read
                       </span>
                     ) : null}
                   </div>
 
-                  <h1 className="mt-5 text-balance pb-1 text-[clamp(2.15rem,1.55rem+2.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-gradient">
+                  <h1 className="mt-5 text-balance pb-1 text-[clamp(2.15rem,1.55rem+2.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] ">
                     {h1Title || title}
                   </h1>
                   <p className="text-lead mt-6 max-w-[60ch] text-pretty text-muted-foreground">
@@ -243,7 +237,7 @@ export default function BlogPostLayout({
                   <div className={proseClassName}>{children}</div>
                 </BlogPostErrorBoundary>
 
-                <footer className="mt-16 flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-card p-6 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                <footer className="mt-16 flex flex-col gap-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                   <div className="flex items-center gap-4">
                     <AuthorAvatar isEnzo={isEnzoAuthor} className="size-12" />
                     <div className="min-w-0">

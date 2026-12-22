@@ -25,7 +25,7 @@ form:not([data-step='focus']) .stepEnter {
 }
 
 .service > span:first-of-type {
-  color: color-mix(in oklch, var(--band) 75%, white);
+  color: color-mix(in oklch, var(--band) 55%, var(--color-white));
 }
 
 @media (prefers-reduced-motion: no-preference) {

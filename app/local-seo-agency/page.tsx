@@ -243,16 +243,16 @@ export default function LocalSeoAgencyPage() {
           ctaLabel={FREE_AUDIT_CTA_TEXT}
           secondary={{ label: "See how we work", href: "#process" }}
         >
-          <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-3">
+          <ul className="grid max-w-4xl gap-3 sm:grid-cols-3">
             {pathways.map((item) => {
               const Icon = item.icon
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group/path flex h-full items-start gap-3 rounded-2xl border border-white/[0.08] bg-card/80 p-4 text-left backdrop-blur-sm transition-colors hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="group/path flex h-full items-start gap-3 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4 text-left backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon aria-hidden="true" className="size-4 text-foreground" />
                     </span>
                     <span className="min-w-0 text-sm leading-6 text-muted-foreground">
@@ -339,7 +339,7 @@ export default function LocalSeoAgencyPage() {
               return (
                 <Reveal key={item.title} delay={(index % 3) * 70}>
                   <SpotlightCard className="h-full p-6 sm:p-7">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon aria-hidden="true" className="size-[18px] text-foreground" />
                     </span>
                     <h3 className="text-heading mt-6 text-foreground">{item.title}</h3>
@@ -370,7 +370,7 @@ export default function LocalSeoAgencyPage() {
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {agencyPillars.map((item, index) => (
                     <SpotlightCard key={item.title} beam={index === 0} className="h-full p-6">
-                      <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                       <h3 className="text-heading mt-4 text-foreground">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
                     </SpotlightCard>
@@ -394,7 +394,7 @@ export default function LocalSeoAgencyPage() {
                 <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
                   {rankingModel.map((item, index) => (
                     <li key={item.title} className="flex flex-col gap-3 bg-card p-6">
-                      <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                       <h3 className="text-heading text-foreground">{item.title}</h3>
                       <p className="text-sm leading-6 text-muted-foreground">{item.description}</p>
                     </li>
@@ -414,7 +414,7 @@ export default function LocalSeoAgencyPage() {
                 <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                   {processSteps.map((item, index) => (
                     <li key={item.step} className="rounded-2xl border border-white/[0.08] bg-background/60 p-5">
-                      <span className="font-mono text-xs tabular-nums text-subtle">0{index + 1}</span>
+                      <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                       <h3 className="mt-3 text-base font-semibold text-foreground">{item.step}</h3>
                       <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
                     </li>

@@ -242,7 +242,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
                   className="min-w-0"
                 >
                   <SpotlightCard className="flex h-full flex-col gap-5 p-6 sm:p-7">
-                    <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <Icon aria-hidden="true" className="size-[18px]" />
                     </span>
                     <div>
@@ -265,15 +265,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
           className="py-12 sm:py-16"
         >
           <Reveal>
-            <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10 lg:p-14">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 -z-10 opacity-50"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-24 bottom-0 -z-10 h-80 w-[36rem] rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/18%),transparent)] blur-2xl"
-              />
+            <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:p-14">
               <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
                 <div className="lg:col-span-5">
                   <SectionHeader
@@ -289,7 +281,7 @@ export default function RosevilleDentalAcademyCaseStudyPage() {
                     {programSignals.map((program) => (
                       <li
                         key={program}
-                        className="inline-flex min-h-9 items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-[13px] font-medium text-foreground"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] font-medium text-foreground"
                       >
                         <Check
                           aria-hidden="true"

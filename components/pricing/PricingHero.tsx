@@ -22,27 +22,15 @@ export default function PricingHero() {
       aria-labelledby="pricing-hero-heading"
       className="relative isolate overflow-hidden pb-12 pt-8 sm:pb-14 sm:pt-12"
     >
-      <div
-        aria-hidden="true"
-        className="bg-grid absolute inset-x-0 top-0 -z-10 h-[46rem] opacity-70"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[-14rem] -z-10 h-[36rem] w-[min(68rem,140vw)] -translate-x-1/2 bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/20%),transparent),radial-gradient(40%_50%_at_22%_60%,oklch(0.66_0.21_29/10%),transparent),radial-gradient(40%_50%_at_78%_60%,oklch(0.63_0.19_295/12%),transparent)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-noise mask-fade-b absolute inset-0 -z-10 opacity-[0.05]"
-      />
 
-      <div className="prism-container flex flex-col items-center text-center">
+      <div className="prism-container flex flex-col items-start">
         <div className="prism-rise" style={rise(0)}>
           <WaitlistStatus />
         </div>
 
         <h1
           id="pricing-hero-heading"
-          className="text-display text-gradient mt-6 max-w-[17ch] text-balance pb-2"
+          className="text-display mt-6 max-w-[13ch] text-balance pb-2"
         >
           a clearer way to invest in growth.
         </h1>
@@ -55,7 +43,7 @@ export default function PricingHero() {
         </p>
 
         <div
-          className="prism-rise mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          className="prism-rise mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
           style={rise(240)}
         >
           <WaitlistButton
@@ -86,7 +74,7 @@ export default function PricingHero() {
         </div>
 
         <ul
-          className="prism-rise mt-8 flex flex-col items-center gap-x-7 gap-y-2.5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:justify-center"
+          className="prism-rise mt-8 flex flex-col gap-x-7 gap-y-2.5 text-base text-muted-foreground sm:flex-row sm:flex-wrap"
           style={rise(320)}
         >
           {HERO_PROMISES.map((promise) => (

@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import Link from '@/components/intent-link'
-import { ArrowRight } from 'lucide-react'
 
+import { PrismIcon } from '@/components/light/icons'
+import { LightSwitch } from '@/components/light/light-switch'
 import { PrismLogo } from '@/components/prism/prism-logo'
 import TrackedLink from '@/components/tracked-link'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
@@ -129,12 +130,9 @@ export default function Footer({
   return (
     <footer
       // Phones: clear the bottom action bar (components/prism/mobile-action-bar.tsx).
-      className="relative isolate overflow-hidden border-t border-white/[0.07] bg-background [html[data-action-bar=on]_&]:pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:[html[data-action-bar=on]_&]:pb-0"
+      data-night=""
+      className="dark relative isolate overflow-hidden bg-background [html[data-action-bar=on]_&]:pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:[html[data-action-bar=on]_&]:pb-0"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-[radial-gradient(60%_70%_at_50%_100%,oklch(0.66_0.16_258/14%),transparent_70%)]"
-      />
       <div className="prism-container pt-16 sm:pt-20">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
           <div className="flex flex-col gap-6">
@@ -145,13 +143,12 @@ export default function Footer({
             >
               <PrismLogo />
             </Link>
-            <p className="text-eyebrow text-subtle">impossible is temporary</p>
             <p className="max-w-sm text-pretty text-[15px] leading-7 text-muted-foreground">
               Website design, content, ads, and AEO that help customers find
               and choose your business.
             </p>
             {showWaitlistCta ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-card/60 p-5">
+              <div>
                 <p className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground">
                   <span
                     className="prism-live-dot mt-[7px]"
@@ -166,12 +163,12 @@ export default function Footer({
                   href={WAITLIST_CTA.href}
                   label={WAITLIST_CTA.label}
                   location="footer"
-                  className={`group/cta mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 ${focusRing}`}
+                  className="ray-link group/cta mt-3 inline-flex min-h-11 items-center gap-2 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   {WAITLIST_CTA.label}
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-4 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                  <PrismIcon
+                    name="arrow"
+                    className="size-5 transition-transform duration-(--dur-ui) group-hover/cta:translate-x-1"
                   />
                 </TrackedLink>
               </div>
@@ -207,7 +204,9 @@ export default function Footer({
 
         <div className="mt-16 flex flex-col gap-6 border-t border-white/[0.07] pt-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-3 text-subtle sm:flex-row sm:items-center sm:gap-5">
-            <p className="font-mono text-xs">Prism © 2023-{currentYear}.</p>
+            <p className="text-[13px]">
+              Prism © 2023-{currentYear}. Impossible is temporary.
+            </p>
             <span
               aria-hidden="true"
               className="hidden h-3 w-px bg-white/15 sm:block"
@@ -227,6 +226,7 @@ export default function Footer({
           </div>
 
           <div className="-ml-2.5 flex flex-wrap items-center gap-1 md:-mr-2.5 md:ml-0">
+            <LightSwitch labelled className="mr-2 text-muted-foreground" />
             {socialLinks.map((social) => (
               <Link
                 key={social.id}
@@ -252,7 +252,7 @@ export default function Footer({
         aria-hidden="true"
         className="relative mt-6 select-none overflow-hidden"
       >
-        <p className="mx-auto -mb-[0.14em] text-center text-[clamp(6rem,27vw,24rem)] font-semibold leading-[0.8] tracking-[-0.075em] text-white/[0.1] [mask-image:linear-gradient(to_bottom,black_35%,transparent_92%)]">
+        <p className="mx-auto -mb-[0.14em] text-center text-[clamp(6rem,27vw,24rem)] font-semibold leading-[0.8] tracking-[-0.075em] text-white/[0.09] [font-stretch:var(--display-width)] [mask-image:linear-gradient(to_bottom,black_35%,transparent_92%)]">
           prism
         </p>
       </div>

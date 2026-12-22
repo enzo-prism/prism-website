@@ -272,7 +272,6 @@ export default function DentalPracticeSeoExpertPage() {
           location="dentist seo hero"
           ctaHref={primaryCta.href}
           secondary={{ label: secondaryCta.label, href: secondaryCta.href }}
-          glow="green"
         >
           <div className="mx-auto grid max-w-5xl gap-4 text-left md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
             <Card className="p-6 sm:p-8">
@@ -321,7 +320,7 @@ export default function DentalPracticeSeoExpertPage() {
             {rankingSignals.map((item, index) => (
               <Reveal key={item.title} delay={index * 80}>
                 <Card className="h-full p-6 sm:p-7">
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-subtle">
+                  <span className="text-[13px] tracking-[0.18em] text-subtle">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-heading mt-4 text-foreground">{item.title}</h3>
@@ -448,10 +447,10 @@ export default function DentalPracticeSeoExpertPage() {
                 title="dentist seo, your way."
                 description="hire prism for consulting-only, consultant-led implementation, or full done-for-you delivery. The same roadmap either way, just different levels of hands-on execution."
               />
-              <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+              <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                 {engagementOptions.map((item, index) => (
                   <li key={item.title} className="flex gap-5 p-5 sm:p-6">
-                    <span className="font-mono text-[11px] leading-6 tracking-[0.18em] text-subtle">
+                    <span className="text-[13px] leading-6 tracking-[0.18em] text-subtle">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -466,11 +465,9 @@ export default function DentalPracticeSeoExpertPage() {
         </Section>
 
         <Section aria-labelledby="dseo-searches-title">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 text-center sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-dots mask-fade-y absolute inset-0 -z-10 opacity-50" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 text-center sm:px-12 sm:py-16">
             <SectionHeader
               id="dseo-searches-title"
-              align="center"
               eyebrow="High-intent searches"
               title="rank for the treatments that pay."
               description="we build around service lines and local intent, so search engines connect the dots and patients find the exact page they need."
@@ -479,7 +476,7 @@ export default function DentalPracticeSeoExpertPage() {
               {searches.map((term) => (
                 <li
                   key={term}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[14px] text-foreground"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] px-4 py-2 text-[14px] text-foreground"
                 >
                   <Search aria-hidden="true" className="size-3.5 text-subtle" />
                   {term}
@@ -539,7 +536,7 @@ export default function DentalPracticeSeoExpertPage() {
                     <span className="mt-4 block text-[17px] font-semibold tracking-[-0.02em] text-foreground">
                       {study.client}
                     </span>
-                    <span className="mt-1 block font-mono text-[11px] text-subtle">{study.location}</span>
+                    <span className="mt-1 block text-[13px] text-subtle">{study.location}</span>
                   </Link>
                 </Reveal>
               ))}

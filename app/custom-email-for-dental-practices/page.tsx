@@ -169,12 +169,11 @@ export default function CustomEmailDentalPage() {
           ctaHref="/waitlist"
           ctaLabel={FREE_AUDIT_CTA_TEXT}
           secondary={{ label: "See case studies", href: "/case-studies" }}
-          glow="violet"
         >
-          <div className="mx-auto grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+          <div className="grid max-w-3xl gap-3 text-left sm:grid-cols-2">
             <Card className="p-5 opacity-70">
               <p className="text-eyebrow text-subtle">Before</p>
-              <p className="mt-3 flex items-center gap-2.5 font-mono text-[14px] text-muted-foreground">
+              <p className="mt-3 flex items-center gap-2.5 text-[14px] text-muted-foreground">
                 <Mail aria-hidden="true" className="size-4 shrink-0 text-subtle" />
                 <span className="truncate">yourpractice@gmail.com</span>
               </p>
@@ -182,7 +181,7 @@ export default function CustomEmailDentalPage() {
             </Card>
             <SpotlightCard beam className="p-5">
               <p className="text-eyebrow text-subtle">After</p>
-              <p className="mt-3 flex items-center gap-2.5 font-mono text-[14px] text-foreground">
+              <p className="mt-3 flex items-center gap-2.5 text-[14px] text-foreground">
                 <MailCheck aria-hidden="true" className="size-4 shrink-0" />
                 <span className="truncate">hello@yourpractice.com</span>
               </p>
@@ -202,10 +201,10 @@ export default function CustomEmailDentalPage() {
               />
             </Reveal>
             <Reveal delay={100}>
-              <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+              <ol className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                 {tldrPoints.map((point, index) => (
                   <li key={point} className="flex gap-5 p-5 sm:p-6">
-                    <span className="font-mono text-[11px] leading-7 tracking-[0.18em] text-subtle">
+                    <span className="text-[13px] leading-7 tracking-[0.18em] text-subtle">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <p className="text-[15px] leading-7 text-foreground/90">{point}</p>
@@ -219,7 +218,7 @@ export default function CustomEmailDentalPage() {
         <Section aria-labelledby="ce-problem-title" className="pt-0 sm:pt-0">
           <Reveal className="mx-auto max-w-3xl">
             <Eyebrow>The problem</Eyebrow>
-            <h2 id="ce-problem-title" className="text-title text-gradient mt-5 max-w-[16ch] text-balance pb-1">
+            <h2 id="ce-problem-title" className="text-title mt-5 max-w-[16ch] text-balance pb-1">
               the problem we keep seeing.
             </h2>
             <div className="mt-8 space-y-5 text-lead text-muted-foreground">
@@ -266,7 +265,7 @@ export default function CustomEmailDentalPage() {
                   )}
                 >
                   <span className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-subtle">
+                    <span className="text-[13px] tracking-[0.18em] text-subtle">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <MailCheck aria-hidden="true" className="size-4 text-subtle" />
@@ -284,8 +283,7 @@ export default function CustomEmailDentalPage() {
         </Section>
 
         <Section aria-labelledby="ce-setup-title">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 sm:px-12 sm:py-16">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
               <SectionHeader
                 id="ce-setup-title"
@@ -327,7 +325,7 @@ export default function CustomEmailDentalPage() {
             <Reveal delay={100} className="grid gap-3">
               {pricingOptions.map((option) => (
                 <Card key={option.name} className="flex gap-4 p-5 sm:p-6">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Users2 aria-hidden="true" className="size-4 text-foreground" />
                   </span>
                   <div>
@@ -342,13 +340,9 @@ export default function CustomEmailDentalPage() {
 
         <Section aria-labelledby="ce-perk-title">
           <SpotlightCard className="relative isolate px-5 py-12 text-center sm:px-12 sm:py-16">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 -z-10 h-2/3 bg-[radial-gradient(45%_60%_at_50%_0%,oklch(0.66_0.16_258/18%),transparent_70%)]"
-            />
             <div className="mx-auto flex max-w-2xl flex-col items-center">
               <Eyebrow>Google Workspace partner perk</Eyebrow>
-              <h2 id="ce-perk-title" className="text-title text-gradient mt-5 max-w-[16ch] text-balance pb-1">
+              <h2 id="ce-perk-title" className="text-title mt-5 max-w-[16ch] text-balance pb-1">
                 up to 10% off your first year of Google Workspace.
               </h2>
               <p className="text-lead mt-5 text-pretty text-muted-foreground">
@@ -363,7 +357,7 @@ export default function CustomEmailDentalPage() {
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>
-              <p className="mt-4 font-mono text-[11px] text-subtle">
+              <p className="mt-4 text-[13px] text-subtle">
                 Link opens in a new tab · available for new workspace orgs only
               </p>
             </div>
@@ -382,13 +376,13 @@ export default function CustomEmailDentalPage() {
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
-            <ol className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:grid-cols-2 lg:grid-cols-4">
               {microChecklist.map((item, index) => (
                 <li
                   key={item}
                   className="-mb-px -mr-px flex flex-col gap-3 border-b border-r border-white/[0.07] p-6"
                 >
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-subtle">
+                  <span className="text-[13px] tracking-[0.18em] text-subtle">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <p className="text-[15px] leading-6 text-foreground/90">{item}</p>

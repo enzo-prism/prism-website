@@ -32,7 +32,7 @@ export default function DesignsPage() {
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="designs-purpose-title"
-              className="text-title text-gradient text-balance pb-1"
+              className="text-title text-balance pb-1"
             >
               design with purpose.
             </h2>

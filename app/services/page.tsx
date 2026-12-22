@@ -5,24 +5,20 @@ import type { CSSProperties } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  Camera,
   Check,
-  LayoutTemplate,
-  Megaphone,
-  MessageSquareQuote,
-  type LucideIcon,
 } from 'lucide-react'
 
 import Footer from '@/components/footer'
+import { SERVICE_STAGES } from '@/components/home/service-stage'
+import { PrismIcon } from '@/components/light/icons'
 import Navbar from '@/components/navbar'
-import { OfferIconTile } from '@/components/pricing/offer-kit'
+import ServiceSteps from '@/components/services/ServiceSteps'
 import BrowserFrame from '@/components/prism/browser-frame'
 import { FaqList } from '@/components/prism/faq-list'
 import FinalCta from '@/components/prism/final-cta'
 import { Marquee } from '@/components/prism/marquee'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
-import { SpotlightCard } from '@/components/prism/spotlight-card'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { WaitlistStatus } from '@/components/prism/waitlist-status'
 import {
@@ -35,20 +31,13 @@ import { Button } from '@/components/ui/button'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 import {
   CANONICAL_SERVICE_SCHEMA_IDS,
+  PRISM_SERVICE_BANDS,
+  PRISM_SERVICE_GROUNDS,
   PRISM_SERVICES,
   toServiceCardTitle,
   type PrismServiceId,
 } from '@/lib/services'
 import { WAITLIST_CTA } from '@/lib/waitlist'
-
-import { SERVICE_VISUALS } from './service-visuals'
-
-const SERVICE_ICONS: Record<PrismServiceId, LucideIcon> = {
-  website: LayoutTemplate,
-  content: Camera,
-  ads: Megaphone,
-  aeo: MessageSquareQuote,
-}
 
 // Schema.org serviceType for each of the four services.
 const SERVICE_SCHEMA_TYPES: Record<PrismServiceId, string> = {
@@ -199,22 +188,22 @@ const coreServices: CoreService[] = [
   },
 ]
 
-const workflow = [
+const WORKFLOW = [
   {
     title: 'join the waitlist',
-    description: 'Share your site and goal.',
+    body: 'Share your site and goal.',
   },
   {
     title: 'map the system',
-    description: 'Find the highest-leverage fix first.',
+    body: 'Find the highest-leverage fix first.',
   },
   {
     title: 'build the core',
-    description: 'Ship the site, proof, and tracking.',
+    body: 'Ship the site, proof, and tracking.',
   },
   {
     title: 'improve and report',
-    description: 'Layer channels and measure what moves.',
+    body: 'Layer channels and measure what moves.',
   },
 ] as const
 
@@ -285,7 +274,7 @@ const rise = (delay: number) =>
   ({ '--rise-delay': `${delay}ms` }) as CSSProperties
 
 const inlineLinkClassName =
-  'group/link inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'group/link inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-foreground/80 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'Outsourced growth team for small businesses',
@@ -303,176 +292,114 @@ export default function ServicesPage() {
         {/* Hero */}
         <section
           aria-labelledby="services-hero-heading"
-          className="relative isolate overflow-hidden pb-20 pt-8 sm:pb-28 sm:pt-12"
+          className="relative pb-12 pt-10 sm:pb-16 sm:pt-16"
         >
-          <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-[44rem] opacity-60" />
-          <div
-            aria-hidden="true"
-            className="absolute left-[-12rem] top-[-8rem] -z-10 h-[38rem] w-[min(56rem,140vw)] bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/18%),transparent),radial-gradient(40%_45%_at_70%_70%,oklch(0.76_0.17_145/8%),transparent)] blur-2xl"
-          />
-          <div aria-hidden="true" className="bg-noise mask-fade-b absolute inset-0 -z-10 opacity-[0.05]" />
-
-          <div className="prism-container grid items-end gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="prism-container grid gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end">
             <div className="flex min-w-0 flex-col items-start">
               <div className="prism-rise" style={rise(0)}>
                 <WaitlistStatus />
               </div>
               <h1
                 id="services-hero-heading"
-                className="text-display text-gradient mt-6 max-w-[11ch] pb-2"
+                className="text-display mt-6 max-w-[11ch] pb-2"
               >
                 one team for your growth.
               </h1>
-              <p
-                className="text-lead prism-rise mt-5 max-w-[38ch] text-pretty text-muted-foreground"
-                style={rise(160)}
-              >
-                Design, engineering, and marketing for small businesses. One senior team, built to convert.
+            </div>
+            <div className="prism-rise min-w-0 lg:pb-3" style={rise(120)}>
+              <p className="text-lead max-w-[36ch] text-pretty text-muted-foreground">
+                Design, engineering, and marketing for small businesses. One
+                senior team, built to convert.
               </p>
-              <div
-                className="prism-rise mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
-                style={rise(240)}
-              >
+              <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <WaitlistButton location="services hero" size="xl" className="w-full sm:w-auto" />
-                <Button asChild variant="outline" size="xl" className="group/compare w-full sm:w-auto">
+                <Button asChild variant="ghost" size="xl" className="w-full sm:w-auto">
                   <TrackedLink href="/pricing" label="compare offers" location="services hero">
                     Compare offers
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover/compare:translate-x-0.5"
-                    />
+                    <PrismIcon name="arrow" />
                   </TrackedLink>
                 </Button>
               </div>
             </div>
-
-            <nav
-              aria-label="Prism services"
-              className="prism-rise min-w-0"
-              style={rise(200)}
-            >
-              <ol className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card/80 shadow-[0_40px_120px_-40px_oklch(0_0_0/90%),0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-sm">
-                {PRISM_SERVICES.map((service, index) => {
-                  const Icon = SERVICE_ICONS[service.id]
-                  return (
-                    <li key={service.id} className="border-b border-white/[0.06] last:border-b-0">
-                      <TrackedLink
-                        href={service.href}
-                        label={service.homeCta.toLowerCase()}
-                        location="services hero index"
-                        className="group/index flex items-center gap-4 px-5 py-5 transition-colors hover:bg-white/[0.03] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:px-7 sm:py-6"
-                      >
-                        <span className="font-mono text-xs text-subtle">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <OfferIconTile>
-                          <Icon aria-hidden="true" className="size-[18px]" />
-                        </OfferIconTile>
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="text-[1.15rem] font-semibold tracking-[-0.025em] text-foreground">
-                            {service.name}
-                          </span>
-                          <span className="text-pretty text-sm text-muted-foreground">
-                            {service.navDescription}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-5 shrink-0 text-subtle transition-[transform,color] duration-200 group-hover/index:-translate-y-0.5 group-hover/index:translate-x-0.5 group-hover/index:text-foreground"
-                        />
-                      </TrackedLink>
-                    </li>
-                  )
-                })}
-              </ol>
-            </nav>
           </div>
         </section>
 
-        {/* The four services */}
-        <Section aria-labelledby="services-core-heading" className="pt-0 sm:pt-0">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal>
-              <SectionHeader
-                id="services-core-heading"
-                eyebrow="Four services"
-                title="one team for the whole path to a customer."
-                titleClassName="max-w-[17ch]"
-              />
-            </Reveal>
+        {/* The four services, one room each */}
+        <section aria-labelledby="services-core-heading" className="pb-16 sm:pb-24">
+          <h2 id="services-core-heading" className="sr-only">
+            one team for the whole path to a customer.
+          </h2>
+          <ul className="prism-container grid gap-5 md:grid-cols-2">
+            {PRISM_SERVICES.map((service, index) => {
+              const Stage = SERVICE_STAGES[service.id]
+              return (
+                <Reveal as="li" key={service.id} delay={(index % 2) * 80} className="flex min-w-0">
+                  <article
+                    data-icon-host=""
+                    className="dark caustic lift relative flex w-full flex-col rounded-3xl text-foreground"
+                    style={{ background: PRISM_SERVICE_GROUNDS[service.id] }}
+                  >
+                    <div className="flex flex-1 flex-col p-6 sm:p-9">
+                      <div className="flex items-center gap-4">
+                        <PrismIcon
+                          name={service.id}
+                          lit={PRISM_SERVICE_BANDS[service.id]}
+                          className="size-9 shrink-0"
+                        />
+                        <h3 className="text-[2rem] font-semibold leading-none tracking-[-0.045em] [font-stretch:var(--display-width)] sm:text-[2.75rem]">
+                          {service.name}
+                        </h3>
+                      </div>
+                      <p className="mt-5 max-w-[34ch] text-pretty text-lg leading-snug text-foreground/90">
+                        {toServiceCardTitle(service.homeTitle)}
+                      </p>
+                      <ul className="mt-5 grid gap-2 text-base text-foreground/80">
+                        {SERVICE_INCLUDES[service.id].map((item) => (
+                          <li key={item} className="flex items-center gap-2.5">
+                            <PrismIcon name="check" className="size-5 shrink-0" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                        <WaitlistButton
+                          location={`services core · ${service.name}`}
+                          href={service.primaryCta.href}
+                          label={service.primaryCta.label}
+                          className="relative z-20"
+                        />
+                        {/* Stretched over the tile; the button sits above it. */}
+                        <TrackedLink
+                          href={service.href}
+                          label={service.homeCta.toLowerCase()}
+                          location={`services core · ${service.name}`}
+                          className="inline-flex min-h-11 items-center gap-2 text-base font-medium after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
+                        >
+                          {service.homeCta}
+                          <PrismIcon name="arrow" className="size-5" />
+                        </TrackedLink>
+                      </div>
+                    </div>
+                    <div aria-hidden="true" className="relative aspect-[1/1.02] overflow-hidden rounded-b-3xl sm:aspect-[4/3]">
+                      <Stage />
+                    </div>
+                  </article>
+                </Reveal>
+              )
+            })}
+          </ul>
+          <div className="prism-container mt-8">
             <TrackedLink
               href="/pricing"
               label="compare all four on pricing"
               location="services core"
-              className={`${inlineLinkClassName} lg:mb-3`}
+              className={inlineLinkClassName}
             >
               Compare all four on pricing
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5"
-              />
+              <PrismIcon name="arrow" className="size-5" />
             </TrackedLink>
           </div>
-          <ul className="mt-12 grid gap-4 md:grid-cols-2">
-            {PRISM_SERVICES.map((service, index) => {
-              const Icon = SERVICE_ICONS[service.id]
-              const Visual = SERVICE_VISUALS[service.id]
-              return (
-                <li key={service.id} className="min-w-0">
-                  <Reveal delay={index * 90} className="h-full">
-                    <SpotlightCard className="group/service flex h-full flex-col">
-                      <div aria-hidden="true" className="border-b border-white/[0.06]">
-                        <Visual />
-                      </div>
-                      <div className="flex flex-1 flex-col p-6 sm:p-7">
-                        <div className="flex items-center gap-3">
-                          <OfferIconTile className="size-9 rounded-lg">
-                            <Icon aria-hidden="true" className="size-4" />
-                          </OfferIconTile>
-                          <p className="text-eyebrow text-subtle">{service.name}</p>
-                        </div>
-                        <h3 className="text-heading mt-4 text-foreground">
-                          {toServiceCardTitle(service.homeTitle)}
-                        </h3>
-                        <ul className="mt-4 flex flex-wrap gap-1.5">
-                          {SERVICE_INCLUDES[service.id].map((item) => (
-                            <li
-                              key={item}
-                              className="inline-flex h-7 items-center rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 text-[12px] text-muted-foreground"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-7">
-                          <WaitlistButton
-                            location={`services core · ${service.name}`}
-                            href={service.primaryCta.href}
-                            label={service.primaryCta.label}
-                            variant="outline"
-                            size="default"
-                          />
-                          <TrackedLink
-                            href={service.href}
-                            label={service.homeCta.toLowerCase()}
-                            location={`services core · ${service.name}`}
-                            className={inlineLinkClassName}
-                          >
-                            {service.homeCta}
-                            <ArrowRight
-                              aria-hidden="true"
-                              className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5"
-                            />
-                          </TrackedLink>
-                        </div>
-                      </div>
-                    </SpotlightCard>
-                  </Reveal>
-                </li>
-              )
-            })}
-          </ul>
-        </Section>
+        </section>
 
         {/* Proof rail — live client sites right after the 4 visual service cards */}
         <section aria-labelledby="services-proof-heading" className="pb-16 pt-4 sm:pb-20">
@@ -524,7 +451,7 @@ export default function ServicesPage() {
                     href={link.href}
                     label={link.label.toLowerCase()}
                     location="services proof"
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-4 text-sm text-foreground/90 transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-4 text-sm text-foreground/90 transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {link.label}
                     <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
@@ -536,49 +463,25 @@ export default function ServicesPage() {
         </section>
 
         {/* How it works */}
-        <Section aria-labelledby="services-process-heading" className="pt-0 sm:pt-0">
-          <div className="spectrum-rule relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-            <div aria-hidden="true" className="bg-dots mask-fade-b absolute inset-0 -z-10 opacity-[0.16]" />
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <SectionHeader
-                id="services-process-heading"
-                eyebrow="How it works"
-                title="foundation first, then growth."
-                titleClassName="max-w-[16ch]"
-              />
-              <TrackedLink
-                href="/blog/prism-approach-small-business-growth"
-                label="Read the small business growth approach"
-                location="services growth approach"
-                className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-foreground underline decoration-white/25 underline-offset-4 hover:decoration-white/70"
-              >
-                Read the full approach
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </TrackedLink>
-            </div>
-            <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
-              {workflow.map((step, index) => (
-                <li key={step.title} className="min-w-0 bg-card">
-                  <Reveal delay={index * 80} className="flex h-full flex-col p-6">
-                    <span className="font-mono text-xs text-subtle">
-                      0{index + 1}
-                    </span>
-                    <h3 className="mt-6 text-[1.15rem] font-semibold tracking-[-0.025em] text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-pretty text-sm leading-6 text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Section>
+        <ServiceSteps
+          idPrefix="services"
+          title="foundation first, then growth."
+          steps={WORKFLOW}
+        >
+          <TrackedLink
+            href="/blog/prism-approach-small-business-growth"
+            label="Read the small business growth approach"
+            location="services growth approach"
+            className={inlineLinkClassName}
+          >
+            Read the full approach
+            <PrismIcon name="arrow" className="size-5" />
+          </TrackedLink>
+        </ServiceSteps>
 
         {/* Supporting capabilities + visible industry & specialist paths */}
         <Section aria-labelledby="services-capabilities-heading" className="py-10 sm:py-12">
-          <div className="mb-8 rounded-2xl border border-white/[0.08] bg-card/60 p-6 sm:p-8">
+          <div className="mb-8 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8">
             <p className="text-eyebrow text-subtle">Who we help &amp; specialist paths</p>
             <h2
               id="services-capabilities-heading"
@@ -607,7 +510,7 @@ export default function ServicesPage() {
                     href={link.href}
                     label={link.label.toLowerCase()}
                     location="services industry and specialist hub"
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[13px] text-foreground/90 transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] text-foreground/90 transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {link.label}
                     <ArrowUpRight aria-hidden="true" className="size-3.5 text-subtle" />
@@ -651,7 +554,7 @@ export default function ServicesPage() {
                                 href={link.href}
                                 label={link.label.toLowerCase()}
                                 location="services capabilities"
-                                className="inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-[13px] text-foreground/90 transition-colors hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                                className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 text-[13px] text-foreground/90 transition-colors hover:bg-white/[0.12] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                               >
                                 {link.label}
                               </TrackedLink>
@@ -669,7 +572,7 @@ export default function ServicesPage() {
                               href={caseStudy.href}
                               label={caseStudy.label.toLowerCase()}
                               location="services capabilities case study"
-                              className="group/case inline-flex min-h-9 items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                              className="group/case inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
                             >
                               {caseStudy.label}
                               <ArrowUpRight

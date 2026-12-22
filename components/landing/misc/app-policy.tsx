@@ -5,6 +5,7 @@ import { proseClassName } from '@/components/landing/prose'
 import Navbar from '@/components/navbar'
 import { Eyebrow } from '@/components/prism/section'
 import { cn } from '@/lib/utils'
+import { LightSpill } from '@/components/light/light-spill'
 
 export type AppPolicySection = {
   id: string
@@ -42,17 +43,11 @@ export function AppPolicyPage({
         tabIndex={-1}
         className="relative isolate flex-1 overflow-x-clip"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
-          <div className="bg-grid mask-fade-b absolute inset-x-0 top-0 h-[460px] opacity-40" />
-          <div className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(40%_50%_at_25%_30%,oklch(0.66_0.16_258/14%),transparent_70%)] blur-2xl" />
-        </div>
+        <LightSpill />
 
         <header className="prism-container pb-12 pt-14 sm:pb-16 sm:pt-20">
           <Eyebrow>{product}</Eyebrow>
-          <h1 className="text-title text-gradient mt-5 max-w-[16ch] text-balance pb-1">
+          <h1 className="text-title mt-5 max-w-[16ch] text-balance pb-1">
             {title}
           </h1>
           <p className="text-lead mt-6 max-w-[58ch] text-pretty text-muted-foreground">

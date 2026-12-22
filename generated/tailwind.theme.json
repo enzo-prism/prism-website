@@ -2,45 +2,44 @@
   "theme": {
     "extend": {
       "colors": {
-        "primary": "#fafafa",
-        "canvas": "#050506",
-        "canvas-soft": "#0a0a0c",
-        "canvas-elevated": "#0d0d0f",
-        "surface-muted": "#171719",
-        "text-strong": "#fafafa",
-        "text-muted": "#a7a7af",
-        "text-subtle": "#7f7f87",
-        "action-ink": "#0a0a0b",
-        "ring": "#a4a4a4",
-        "live": "#4bde81",
-        "spectrum-red": "#f84d3e",
-        "spectrum-orange": "#fe8c2c",
-        "spectrum-yellow": "#f7cc4b",
-        "spectrum-green": "#61cc69",
-        "spectrum-blue": "#4f91f2",
-        "spectrum-violet": "#946aee"
+        "primary": "#0c0e12",
+        "canvas": "#e4e7ec",
+        "card": "#f3f5f7",
+        "canvas-night": "#050607",
+        "card-night": "#0f1114",
+        "paper": "#ffffff",
+        "room-website": "#0b2149",
+        "room-content": "#51200c",
+        "room-ads": "#0a3324",
+        "room-aeo": "#2a1b57",
+        "spectrum-red": "#f94335",
+        "spectrum-orange": "#fe860f",
+        "spectrum-yellow": "#f6c835",
+        "spectrum-green": "#3ec25f",
+        "spectrum-blue": "#2f7bef",
+        "spectrum-violet": "#8451e3"
       },
       "fontFamily": {
         "hero": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "display": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "title": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "heading": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "lead": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "body-md": [
-          "Geist Sans"
+          "Mona Sans"
         ],
         "eyebrow": [
-          "Geist Mono"
+          "Mona Sans"
         ]
       },
       "fontSize": {
@@ -87,22 +86,18 @@
           }
         ],
         "eyebrow": [
-          "11px",
+          "15px",
           {
-            "letterSpacing": "0.18em",
+            "letterSpacing": "-0.01em",
             "fontWeight": "500"
           }
         ]
       },
       "borderRadius": {
         "none": "0px",
-        "sm": "8px",
-        "md": "10px",
-        "lg": "12px",
-        "xl": "16px",
-        "card": "16px",
-        "panel": "24px",
-        "full": "999px"
+        "control": "10px",
+        "card": "14px",
+        "panel": "20px"
       },
       "spacing": {
         "xs": "4px",
@@ -111,7 +106,7 @@
         "lg": "24px",
         "xl": "40px",
         "xxl": "64px",
-        "section": "128px"
+        "section": "96px"
       }
     }
   }

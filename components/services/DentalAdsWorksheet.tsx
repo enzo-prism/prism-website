@@ -41,9 +41,9 @@ export default function DentalAdsWorksheet() {
         title="what is an inquiry worth to your practice?"
         description="Plug in your own numbers or tap an example below to see your break-even ceiling."
       />
-      <div className="mt-8 grid max-w-3xl gap-5 rounded-3xl border border-border bg-card p-5 sm:grid-cols-2 sm:p-6">
+      <div className="mt-8 grid max-w-3xl gap-5 rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 sm:grid-cols-2 sm:p-6">
         <div className="sm:col-span-2">
-          <p className="text-[12px] text-subtle">Try a quick example</p>
+          <p className="text-[13px] text-subtle">Try a quick example</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {PRESETS.map((preset) => {
               const active =
@@ -58,10 +58,10 @@ export default function DentalAdsWorksheet() {
                     setAttendance(preset.attendance)
                   }}
                   className={cn(
-                    'inline-flex min-h-9 items-center rounded-full border px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                    'inline-flex min-h-11 items-center rounded-full border px-3.5 text-[12.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
                     active
                       ? 'border-foreground/40 bg-white/[0.09] text-foreground'
-                      : 'border-white/[0.1] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:bg-white/[0.05] hover:text-foreground',
+                      : 'border-white/[0.1] bg-white/[0.02] text-muted-foreground hover:bg-white/[0.12] hover:text-foreground',
                   )}
                 >
                   {preset.label}

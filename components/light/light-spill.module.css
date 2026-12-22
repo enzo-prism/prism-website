@@ -1,0 +1,61 @@
+/*
+ * Sun through a window: one band of white light across the top of a page. The
+ * only backdrop on the secondary pages, so it stays quiet behind text. The
+ * spectrum is kept for the prism itself and the service pages.
+ */
+.spill {
+  position: absolute;
+  /* Starts behind the header, which is clear until the page scrolls. */
+  inset: calc(var(--prism-header-height, 64px) * -1) 0 auto;
+  z-index: -10;
+  height: 50rem;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.beam {
+  position: absolute;
+  top: -30%;
+  right: -12%;
+  width: 36rem;
+  height: 170%;
+  transform: rotate(34deg);
+  transform-origin: 100% 0;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, #fff var(--spill-light, 78%), transparent) 9%,
+    color-mix(in oklab, #fff var(--spill-light, 78%), transparent) 91%,
+    transparent
+  );
+}
+
+:global(.dark) .spill {
+  --spill-light: 7%;
+}
+
+@media (max-width: 767px) {
+  .beam {
+    right: -44%;
+    width: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beam {
+    animation: spill-in var(--dur-refract) var(--ease-out) both;
+  }
+
+  @keyframes spill-in {
+    from {
+      opacity: 0;
+      transform: rotate(28deg);
+    }
+  }
+}

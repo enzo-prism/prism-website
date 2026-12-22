@@ -35,31 +35,31 @@ describe('getWaitlistIntakeMonth', () => {
       month: 'October',
       year: 2027,
     })
-    expect(getWaitlistIntakeMonth(new Date(2027, 0, 1))).toEqual({
-      month: 'February',
+    expect(getWaitlistIntakeMonth(new Date(2027, 3, 1))).toEqual({
+      month: 'May',
       year: 2027,
     })
   })
 
-  it('holds at January 2027 while October through December are fully booked', () => {
-    expect(WAITLIST_EARLIEST_INTAKE).toEqual(new Date(2027, 0, 1))
+  it('holds at March 2027 while everything through February is fully booked', () => {
+    expect(WAITLIST_EARLIEST_INTAKE).toEqual(new Date(2027, 2, 1))
     for (const date of [
-      new Date(2026, 8, 15),
-      new Date(2026, 9, 23),
-      new Date(2026, 10, 1),
-      new Date(2026, 11, 1),
+      new Date(2026, 11, 21),
       new Date(2026, 11, 31, 23, 59, 59),
+      new Date(2027, 0, 1),
+      new Date(2027, 1, 1),
+      new Date(2027, 1, 28, 23, 59, 59),
     ]) {
       expect(getWaitlistIntakeMonth(date)).toEqual({
-        month: 'January',
+        month: 'March',
         year: 2027,
       })
     }
   })
 
-  it('moves on to February once January arrives', () => {
-    expect(getWaitlistIntakeMonth(new Date(2027, 0, 1))).toEqual({
-      month: 'February',
+  it('moves on to April once March arrives', () => {
+    expect(getWaitlistIntakeMonth(new Date(2027, 2, 1))).toEqual({
+      month: 'April',
       year: 2027,
     })
   })
@@ -77,11 +77,11 @@ describe('getWaitlistIntakeMonth', () => {
     )
   })
 
-  it('maps every month of the year to its successor', () => {
+  it('maps every month of a year past the floor to its successor', () => {
     for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
-      const intake = getWaitlistIntakeMonth(new Date(2027, monthIndex, 10))
+      const intake = getWaitlistIntakeMonth(new Date(2028, monthIndex, 10))
       expect(intake.month).toBe(MONTH_NAMES[(monthIndex + 1) % 12])
-      expect(intake.year).toBe(monthIndex === 11 ? 2028 : 2027)
+      expect(intake.year).toBe(monthIndex === 11 ? 2029 : 2028)
     }
   })
 

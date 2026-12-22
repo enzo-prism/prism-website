@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
+import { PRISM_SERVICE_GROUNDS, type PrismServiceId } from '@/lib/services'
 import { cn } from '@/lib/utils'
 
 export type ServiceBentoItem = {
@@ -16,8 +17,6 @@ export type ServiceBentoItem = {
   visual?: ReactNode
   /** Short bullet points under the body. */
   points?: readonly string[]
-  /** Adds the rationed spectrum beam (one card per section). */
-  beam?: boolean
 }
 
 type ServiceBentoProps = {
@@ -27,16 +26,19 @@ type ServiceBentoProps = {
   description?: string
   items: readonly ServiceBentoItem[]
   id?: string
+  /** Puts the first card in the service's own room. */
+  band?: PrismServiceId
 }
 
 /** "What you get" as a bento grid of SpotlightCards on a 6-column grid. */
 export function ServiceBento({
   idPrefix,
-  eyebrow = 'What you get',
+  eyebrow,
   title,
   description,
   items,
   id,
+  band,
 }: ServiceBentoProps) {
   const headingId = `${idPrefix}-bento-title`
 
@@ -53,25 +55,24 @@ export function ServiceBento({
       <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-6">
         {items.map((item, index) => {
           const Icon = item.icon
+          const lead = band && index === 0
           return (
             <Reveal
               key={item.title}
               delay={(index % 3) * 70}
               className={cn('flex min-w-0 md:col-span-2', item.className)}
             >
-              <SpotlightCard beam={item.beam} className="flex w-full flex-col">
+              <SpotlightCard
+                data-icon-host=""
+                className={cn('flex w-full flex-col', lead && 'dark')}
+                style={lead ? { background: PRISM_SERVICE_GROUNDS[band] } : undefined}
+              >
                 <div className="relative z-10 flex flex-col gap-3 p-6 sm:p-7">
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
-                    <Icon
-                      aria-hidden="true"
-                      className="size-[18px]"
-                      strokeWidth={1.7}
-                    />
-                  </span>
+                  <Icon aria-hidden="true" className="size-8 text-foreground" strokeWidth={1.4} />
                   <h3 className="text-heading mt-3 text-foreground">
                     {item.title}
                   </h3>
-                  <p className="max-w-[46ch] text-pretty text-[15px] leading-7 text-muted-foreground">
+                  <p className="max-w-[46ch] text-pretty text-base leading-relaxed text-muted-foreground">
                     {item.body}
                   </p>
                   {item.points?.length ? (
@@ -79,7 +80,7 @@ export function ServiceBento({
                       {item.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground"
+                          className="flex items-start gap-2.5 text-[15px] leading-6 text-muted-foreground"
                         >
                           <span
                             aria-hidden="true"

@@ -20,6 +20,7 @@ import {
   WAITLIST_PATH,
   type WaitlistPrefillParams,
 } from '@/lib/waitlist'
+import { LightSpill } from '@/components/light/light-spill'
 
 const PAGE_TITLE = 'Join the Prism waitlist'
 // Metadata is static, so it never names a month ("next intake"). The rendered
@@ -79,20 +80,13 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
         id="main-content"
         tabIndex={-1}
       >
-        <div
-          aria-hidden="true"
-          className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] opacity-70"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[8%] top-[-10%] -z-10 h-[620px] w-[900px] max-w-[150vw] bg-[radial-gradient(closest-side,oklch(1_0_0/7%),transparent)]"
-        />
+        <LightSpill />
 
         <div className="prism-container grid flex-1 grid-cols-1 gap-y-6 pb-24 pt-6 sm:gap-y-10 sm:pb-32 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-14 lg:pt-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] xl:gap-x-24">
           <header className="flex flex-col items-start lg:col-start-1 lg:row-start-1">
             <WaitlistStatus asLink={false} className="hidden lg:inline-flex prism-rise [--rise-delay:40ms]" />
             {/* No entrance on the h1: it is the page's largest paint. */}
-            <h1 className="text-display text-gradient lg:mt-7 max-w-[12ch] text-balance pb-2 lg:text-[clamp(3.5rem,1.6rem+3.6vw,5.75rem)]">
+            <h1 className="text-display lg:mt-7 max-w-[12ch] text-balance pb-2 lg:text-[clamp(3.5rem,1.6rem+3.6vw,5.75rem)]">
               {review ? 'what would we fix first?' : 'tell us about your business.'}
             </h1>
             <p className="text-lead mt-3 lg:mt-5 max-w-[30rem] text-pretty text-muted-foreground">
@@ -105,12 +99,8 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
 
           <div className="relative w-full min-w-0 max-w-2xl lg:max-w-none lg:[@media(min-height:50rem)]:sticky lg:[@media(min-height:50rem)]:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-10 -top-16 bottom-0 -z-10 bg-[radial-gradient(60%_50%_at_30%_20%,oklch(0.66_0.16_258/16%),transparent_70%),radial-gradient(50%_45%_at_80%_80%,oklch(0.63_0.19_295/12%),transparent_70%),radial-gradient(40%_40%_at_10%_90%,oklch(0.66_0.21_29/10%),transparent_70%)] blur-2xl"
-            />
-            <div
               data-waitlist-form-card=""
-              className="prism-beam rounded-[1.75rem] border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset,0_40px_120px_-40px_oklch(0_0_0/90%)] sm:p-8"
+              className="prism-beam rounded-3xl bg-card p-5 shadow-[var(--edge-light),0_40px_120px_-40px_var(--shade)] sm:p-8"
             >
               {review ? (
                 <div className="grid gap-6">
@@ -136,7 +126,6 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
                 id="waitlist-next-heading"
                 className="inline-flex items-center gap-2.5 text-eyebrow text-subtle"
               >
-                <span aria-hidden="true" className="h-px w-5 bg-spectrum" />
                 What happens next
               </h2>
               {review ? <p className="mt-6 max-w-prose text-muted-foreground">We look at the customer journey you describe. When we can take on a review, we’ll share the first change we would make, why it matters and how to measure it. You can separately <Link className="underline" href="/waitlist">apply to work with Prism</Link>.</p> : <WaitlistNextSteps steps={NEXT_STEPS} className="mt-6 max-w-[30rem]" />}

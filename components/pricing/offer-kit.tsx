@@ -13,7 +13,7 @@ export function OfferIconTile({
   return (
     <span
       className={cn(
-        'grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset]',
+        'grid shrink-0 place-items-start text-foreground [&_svg]:!size-7',
         className,
       )}
     >

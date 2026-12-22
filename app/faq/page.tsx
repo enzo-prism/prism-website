@@ -156,18 +156,13 @@ export default function FAQPage() {
           aria-labelledby="faq-hero-heading"
           className="relative isolate overflow-hidden pb-10 pt-8 sm:pb-12 sm:pt-12"
         >
-          <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-[34rem] opacity-60" />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[-14rem] -z-10 h-[30rem] w-[min(60rem,140vw)] -translate-x-1/2 bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/16%),transparent)] blur-2xl"
-          />
           <div className="prism-container flex flex-col items-start">
             <div className="prism-rise" style={rise(0)}>
               <WaitlistStatus />
             </div>
             <h1
               id="faq-hero-heading"
-              className="text-display text-gradient prism-rise mt-6 max-w-[14ch] text-balance pb-2"
+              className="text-display prism-rise mt-6 max-w-[14ch] text-balance pb-2"
               style={rise(80)}
             >
               questions, answered.

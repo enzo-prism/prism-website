@@ -46,7 +46,7 @@ export function CheckList({
         <li key={item} className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="mt-[3px] grid size-[18px] shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.05]"
+            className="mt-[3px] grid size-[18px] shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06]"
           >
             <Check className="size-3 text-foreground" strokeWidth={2.5} />
           </span>
@@ -61,7 +61,7 @@ function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset]"
+      className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
     >
       <Icon className="size-[18px]" strokeWidth={1.75} />
     </span>
@@ -98,7 +98,7 @@ export function WhyOutcomeBand({
       <Reveal delay={100}>
         <ul
           className={cn(
-            'spectrum-rule mt-12 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card sm:mt-14',
+            'spectrum-rule mt-12 grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:mt-14',
             items.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3',
           )}
         >
@@ -295,17 +295,12 @@ export function WhyStatement({
   return (
     <Section aria-labelledby={id}>
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-14 text-center sm:px-16 sm:py-20">
-          <div aria-hidden="true" className="bg-dots mask-fade-y absolute inset-0 -z-10 opacity-40" />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(50%_70%_at_50%_0%,oklch(0.66_0.16_258/16%),transparent_70%)]"
-          />
+        <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-14 text-center sm:px-16 sm:py-20">
           <div className="mx-auto flex max-w-3xl flex-col items-center">
             {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
             <h2
               id={id}
-              className="text-gradient mt-6 max-w-[24ch] text-balance pb-1 text-[clamp(1.75rem,1.3rem+1.8vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
+              className="mt-6 max-w-[24ch] text-balance pb-1 text-[clamp(1.75rem,1.3rem+1.8vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
             >
               {title}
             </h2>
@@ -379,7 +374,7 @@ export function WhyPlaybook({
                       index === 2 && 'lg:border-l',
                     )}
                   >
-                    <span className="font-mono text-xs tabular-nums text-subtle">
+                    <span className="text-[13px] tabular-nums text-subtle">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <p className="text-base font-semibold leading-snug tracking-[-0.015em] text-foreground first-letter:uppercase">
@@ -409,10 +404,6 @@ export function WhyHeroVisual({ shots }: { shots: readonly [WhyShot, WhyShot, Wh
   const [left, center, right] = shots
   return (
     <div className="relative mx-auto max-w-5xl">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[8%] -bottom-10 top-[20%] -z-10 rounded-full bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/22%),transparent)] blur-2xl"
-      />
       <BrowserFrame
         src={`/case-studies/${left.slug}-home-desktop.jpg`}
         alt={left.alt}
@@ -489,7 +480,7 @@ export function WhyCaseStudies({
             href="/case-studies"
             label="see every case study"
             location={`${location} case studies`}
-            className="group/all inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="group/all inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             See every case study
             <ArrowUpRight
@@ -528,7 +519,7 @@ export function WhyCaseStudies({
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="outline">{study.industry}</Badge>
-                      <span className="text-xs text-subtle">{study.location}</span>
+                      <span className="text-[13px] text-subtle">{study.location}</span>
                     </div>
                     <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em] text-foreground">
                       {study.client}
@@ -543,7 +534,7 @@ export function WhyCaseStudies({
                         </p>
                         <p className="mt-1 text-sm leading-snug text-muted-foreground">{metric.label}</p>
                         {metric.sourceName ? (
-                          <p className="mt-2 text-xs leading-snug text-subtle">
+                          <p className="mt-2 text-[13px] leading-snug text-subtle">
                             {metric.sourceName}
                             {metric.dateRange ? `, ${metric.dateRange}` : null}
                           </p>
@@ -590,7 +581,7 @@ export function WhyIconList({ items, className }: { items: readonly WhyIconItem[
         <li key={text} className="flex items-start gap-4 text-[15px] leading-relaxed text-muted-foreground">
           <span
             aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground"
+            className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
           >
             <Icon className="size-4" strokeWidth={1.75} />
           </span>
@@ -630,7 +621,7 @@ export function WhyJourneyPanel({
             >
               <span
                 className={cn(
-                  'relative grid size-7 shrink-0 place-items-center rounded-full border border-white/15 bg-background font-mono text-[11px] tabular-nums text-muted-foreground',
+                  'relative grid size-7 shrink-0 place-items-center rounded-full border border-white/15 bg-background text-[13px] tabular-nums text-muted-foreground',
                   last && 'border-transparent bg-primary text-primary-foreground',
                 )}
               >

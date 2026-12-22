@@ -13,11 +13,17 @@ describe('BrandLogo', () => {
       />,
     )
 
-    const logo = screen.getByTestId('openai-logo')
+    const [day, night] = screen.getAllByTestId('openai-logo')
 
-    expect(logo).toHaveAttribute('src', '/logos/svgl/openai-dark.svg')
-    expect(logo).toHaveAttribute('alt', '')
-    expect(logo).toHaveAttribute('aria-hidden', 'true')
+    // The page can be light or dark, so both files ship and CSS shows one.
+    expect(day).toHaveAttribute('src', '/logos/svgl/openai-light.svg')
+    expect(day).toHaveClass('dark:hidden')
+    expect(night).toHaveAttribute('src', '/logos/svgl/openai-dark.svg')
+    expect(night).toHaveClass('hidden', 'dark:block')
+    for (const logo of [day, night]) {
+      expect(logo).toHaveAttribute('alt', '')
+      expect(logo).toHaveAttribute('aria-hidden', 'true')
+    }
   })
 
   it('uses accessible labels and falls back to a mark when a wordmark is unavailable', () => {

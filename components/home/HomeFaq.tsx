@@ -13,7 +13,6 @@ export default function HomeFaq() {
         <Reveal>
           <SectionHeader
             id="home-faq-title"
-            eyebrow={HOMEPAGE_FAQ.eyebrow}
             title={HOMEPAGE_FAQ.title}
           />
         </Reveal>

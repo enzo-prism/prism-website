@@ -28,18 +28,13 @@ export default function PricingThankYouPage() {
         id="main-content"
         tabIndex={-1}
       >
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 -z-10 h-[30rem] w-[min(48rem,120vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,oklch(0.66_0.16_258/16%),transparent)] blur-2xl"
-        />
-        <div className="relative flex w-full max-w-xl flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-12 text-center sm:px-10">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-50" />
+        <div className="relative flex w-full max-w-xl flex-col items-center gap-8 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 text-center sm:px-10">
           <span className="grid size-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
             <CheckCircle2 className="size-7 text-foreground" aria-hidden="true" />
           </span>
           <div className="flex flex-col items-center gap-4">
             <p className="text-eyebrow text-subtle">Your next step</p>
-            <h1 className="text-title text-gradient max-w-[14ch] text-balance pb-1">
+            <h1 className="text-title max-w-[14ch] text-balance pb-1">
               thanks for reviewing pricing.
             </h1>
             <p className="max-w-[42ch] text-pretty text-[15px] leading-7 text-muted-foreground">

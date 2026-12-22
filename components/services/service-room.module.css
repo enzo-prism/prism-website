@@ -1,0 +1,179 @@
+/*
+ * A service page is one ray of the prism on the homepage. The hero is a room
+ * tinted by that ray (components/services/ServiceHero.tsx).
+ */
+.room {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-top: calc(var(--prism-header-height, 64px) * -1);
+  padding-top: calc(var(--prism-header-height, 64px) + 2.25rem);
+  background: var(--ground);
+}
+
+/* The ray: a soft body, a bright core, and the pool it leaves on the floor. */
+.ray {
+  position: absolute;
+  z-index: -1;
+  top: -18%;
+  right: -12%;
+  width: 78%;
+  height: 135%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 24%,
+    color-mix(in oklab, var(--band) 34%, transparent) 40%,
+    color-mix(in oklab, var(--band) 88%, white) 50%,
+    color-mix(in oklab, var(--band) 34%, transparent) 60%,
+    transparent 76%
+  );
+  opacity: 0.72;
+  transform: rotate(32deg);
+  transform-origin: 70% 0;
+  mask-image: linear-gradient(#000, rgb(0 0 0 / 55%) 45%, transparent 92%);
+  filter: blur(18px);
+}
+
+.pool {
+  position: absolute;
+  z-index: -1;
+  inset: auto -10% -30%;
+  height: 70%;
+  pointer-events: none;
+  background: radial-gradient(
+    50% 60% at 34% 60%,
+    color-mix(in oklab, var(--band) 46%, transparent),
+    transparent 72%
+  );
+}
+
+@media (max-width: 767px) {
+  .ray {
+    top: -6%;
+    right: -52%;
+    width: 150%;
+    height: 80%;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ray {
+    animation: ray-in var(--dur-refract) var(--ease-out) backwards;
+  }
+
+  /* The product drifts up a little slower than the page. */
+  @supports (animation-timeline: view()) {
+    .visual {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes ray-in {
+  from {
+    opacity: 0;
+    transform: rotate(19deg) scaleX(0.35);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(0, 3.5rem, 0);
+  }
+}
+
+/* ---- Steps: a ray that lights each step as it scrolls past ---------------- */
+.steps {
+  --band: var(--spectrum-blue);
+  position: relative;
+  display: grid;
+}
+
+.step {
+  position: relative;
+  padding: 0 0 3.25rem 3.75rem;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step::before {
+  position: absolute;
+  top: 0.35rem;
+  bottom: -0.35rem;
+  left: 0.6875rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-white) 12%, transparent);
+  content: '';
+}
+
+.step::after {
+  position: absolute;
+  top: 0.35rem;
+  bottom: -0.35rem;
+  left: 0.6875rem;
+  width: 2px;
+  background: var(--band);
+  transform-origin: top;
+  content: '';
+}
+
+.step:last-child::before,
+.step:last-child::after {
+  display: none;
+}
+
+.dot {
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow:
+    inset 0 0 0 2px var(--band),
+    0 0 0 0.4rem var(--background);
+}
+
+.dot::after {
+  position: absolute;
+  inset: 0.4375rem;
+  border-radius: inherit;
+  background: var(--band);
+  content: '';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .step::after {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: contain 0% contain 90%;
+    }
+
+    .dot::after {
+      animation: light-dot linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 36%;
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes light-dot {
+  from {
+    transform: scale(0);
+  }
+}

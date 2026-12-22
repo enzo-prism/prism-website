@@ -105,7 +105,7 @@ export function AeoReadinessDiagnostic() {
       aria-labelledby={headingId}
       className="py-12 sm:py-16"
     >
-      <div className="spectrum-rule overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10 lg:p-12">
+      <div className="spectrum-rule overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:p-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
           <div>
             <SectionHeader
@@ -130,7 +130,7 @@ export function AeoReadinessDiagnostic() {
                         'flex w-full items-start gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-colors duration-(--dur-ui) ease-(--ease-out) focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
                         isChecked
                           ? 'border-white/20 bg-white/[0.06]'
-                          : 'border-white/[0.08] bg-background/50 hover:border-white/[0.15] hover:bg-white/[0.03]',
+                          : 'border-white/[0.08] bg-background/50 hover:bg-white/[0.12]',
                       )}
                     >
                       {isChecked ? (
@@ -146,7 +146,7 @@ export function AeoReadinessDiagnostic() {
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+                          <span className="text-[13px] text-subtle">
                             {item.category}
                           </span>
                         </span>
@@ -171,7 +171,7 @@ export function AeoReadinessDiagnostic() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[11px] text-subtle transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] text-subtle transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <RotateCcw aria-hidden="true" className="size-3" />
                   Reset
@@ -186,7 +186,7 @@ export function AeoReadinessDiagnostic() {
               >
                 {score}
               </span>
-              <span className="font-mono text-sm text-subtle">/ {total}</span>
+              <span className="text-sm text-subtle">/ {total}</span>
             </div>
 
             <div
@@ -204,8 +204,8 @@ export function AeoReadinessDiagnostic() {
             </p>
 
             {topFix ? (
-              <div className="mt-5 rounded-xl border border-white/[0.08] bg-card/70 p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+              <div className="mt-5 rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4">
+                <p className="text-[13px] text-subtle">
                   Suggested first fix ({topFix.category})
                 </p>
                 <p className="mt-2 text-pretty text-[13px] leading-6 text-muted-foreground">
@@ -213,8 +213,8 @@ export function AeoReadinessDiagnostic() {
                 </p>
               </div>
             ) : (
-              <div className="mt-5 rounded-xl border border-white/[0.08] bg-card/70 p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+              <div className="mt-5 rounded-xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-4">
+                <p className="text-[13px] text-subtle">
                   Next step
                 </p>
                 <p className="mt-2 text-pretty text-[13px] leading-6 text-muted-foreground">
@@ -232,14 +232,14 @@ export function AeoReadinessDiagnostic() {
               />
               <a
                 href="/blog/smb-website-traffic-benchmark-2026"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex items-center justify-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Read the 19-site SMB traffic benchmark
                 <ArrowRight aria-hidden="true" className="size-3.5" />
               </a>
             </div>
 
-            <p className="mt-4 text-[11px] leading-5 text-subtle">
+            <p className="mt-4 text-[13px] leading-5 text-subtle">
               Diagnostic self-assessment only. AI answer inclusion depends on query, market, third-party consensus, and engine behavior.
             </p>
           </aside>

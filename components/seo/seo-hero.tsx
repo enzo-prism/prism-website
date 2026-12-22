@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { LandingHero, type LandingHeroGlow } from "@/components/landing/landing-hero"
+import { LandingHero } from "@/components/landing/landing-hero"
 import { WAITLIST_CTA } from "@/lib/waitlist"
 
 export type SeoHeroProps = {
@@ -11,7 +11,6 @@ export type SeoHeroProps = {
   /** Analytics location for both hero actions, e.g. "seo hero". */
   location: string
   secondaryCta?: { label: string; href: string }
-  glow?: LandingHeroGlow
   /** Visual rendered under the CTAs. */
   children?: ReactNode
   className?: string
@@ -28,7 +27,6 @@ export function SeoHero({
   subtitle,
   location,
   secondaryCta,
-  glow = "blue",
   children,
   className,
   titleClassName,
@@ -41,7 +39,6 @@ export function SeoHero({
       location={location}
       ctaHref={WAITLIST_CTA.href}
       secondary={secondaryCta}
-      glow={glow}
       className={className}
       titleClassName={titleClassName}
     >

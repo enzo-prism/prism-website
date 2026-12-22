@@ -198,7 +198,6 @@ export default function TikTokAdsForDentistsPage() {
           ctaHref={primaryCta.href}
           ctaLabel={primaryCta.label}
           secondary={{ label: "See the playbook", href: "#playbook" }}
-          glow="warm"
           titleClassName="max-w-[13ch]"
         >
           <Card className="mx-auto max-w-3xl p-6 text-left sm:p-8">
@@ -222,7 +221,7 @@ export default function TikTokAdsForDentistsPage() {
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
-            <ol className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card md:grid-cols-3">
+            <ol className="grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] md:grid-cols-3">
               {whatConverts.map((item, index) => (
                 <li
                   key={item.title}
@@ -254,10 +253,10 @@ export default function TikTokAdsForDentistsPage() {
               </p>
             </Reveal>
             <Reveal delay={100}>
-              <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+              <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
                 {whatYouGet.map((item) => (
                   <li key={item.title} className="flex items-start gap-5 p-5 sm:p-7">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <item.icon className="size-[18px] text-foreground" aria-hidden />
                     </span>
                     <div>
@@ -286,8 +285,7 @@ export default function TikTokAdsForDentistsPage() {
         </Section>
 
         <Section aria-labelledby="tt-frameworks-title">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-dots mask-fade-y absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-12 sm:px-12 sm:py-16">
             <SectionHeader
               id="tt-frameworks-title"
               eyebrow="Creative frameworks"
@@ -300,11 +298,11 @@ export default function TikTokAdsForDentistsPage() {
                   key={item.title}
                   className="flex gap-4 rounded-2xl border border-white/[0.08] bg-background/60 p-5 sm:p-6"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Clapperboard className="size-[18px] text-foreground" aria-hidden />
                   </span>
                   <div>
-                    <p className="font-mono text-[11px] tracking-[0.18em] text-subtle">
+                    <p className="text-[13px] tracking-[0.18em] text-subtle">
                       FORMAT {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-foreground">{item.title}</h3>

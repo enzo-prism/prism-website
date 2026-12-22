@@ -48,7 +48,7 @@ export function DisclosurePanel({
       id={id}
       open={defaultOpen || undefined}
       className={cn(
-        'group/disclosure overflow-hidden rounded-2xl border border-white/[0.08] bg-card/60 transition-colors hover:border-white/[0.14]',
+        'group/disclosure overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] transition-colors ',
         className,
       )}
     >
@@ -79,7 +79,7 @@ export function DisclosurePanel({
           {pillMeta ? (
             <span
               className={cn(
-                'rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-subtle',
+                'rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-subtle',
                 openLabel ? 'hidden sm:inline-flex' : 'inline-flex',
               )}
             >
@@ -87,7 +87,7 @@ export function DisclosurePanel({
             </span>
           ) : null}
           {openLabel ? (
-            <span className="inline-flex rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:px-3 sm:py-1">
+            <span className="inline-flex rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-muted-foreground sm:px-3 sm:py-1">
               <span className="group-open/disclosure:hidden">{openLabel}</span>
               <span className="hidden group-open/disclosure:inline">
                 {closeLabel ?? 'Close'}

@@ -28,10 +28,10 @@ export default function MinimalAppsList({ projects }: MinimalAppsListProps) {
           >
             <div className="min-w-0 flex-1">
               <div className="mb-2 flex items-baseline gap-3">
-                <span className="font-mono text-[11px] tabular-nums text-subtle">
+                <span className="text-[13px] tabular-nums text-subtle">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                <span className="text-[13px] text-subtle">
                   {project.category}
                 </span>
               </div>
@@ -43,11 +43,11 @@ export default function MinimalAppsList({ projects }: MinimalAppsListProps) {
               </p>
             </div>
             {project.url ? (
-              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-muted-foreground transition-colors duration-200 group-hover:border-white/25 group-hover:text-foreground">
+              <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-muted-foreground transition-colors duration-200 group-hover:border-white/25 group-hover:text-foreground">
                 <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             ) : (
-              <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
+              <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-1 text-[13px] text-subtle">
                 {project.status ?? 'private'}
               </span>
             )}

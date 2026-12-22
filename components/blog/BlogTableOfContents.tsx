@@ -96,7 +96,7 @@ export default function BlogTableOfContents({
     return (
       <details
         className={cn(
-          "group/toc rounded-2xl border border-white/[0.08] bg-card [&_summary::-webkit-details-marker]:hidden",
+          "group/toc rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] [&_summary::-webkit-details-marker]:hidden",
           className,
         )}
       >

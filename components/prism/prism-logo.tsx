@@ -63,7 +63,7 @@ export function PrismLogo({
     <span className={cn('inline-flex items-center gap-2.5', className)}>
       <span
         data-testid="navbar-logo-mark"
-        className="relative grid size-8 place-items-center overflow-hidden rounded-[10px] border border-white/10 bg-black shadow-[0_0_0_1px_oklch(0_0_0/60%),0_8px_24px_-10px_oklch(1_0_0/25%)]"
+        className="relative grid size-8 place-items-center overflow-hidden rounded-[10px] bg-[#08090c] ring-1 ring-inset ring-border"
       >
         <PrismMark priority className={cn('size-[26px]', markClassName)} />
       </span>

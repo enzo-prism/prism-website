@@ -60,7 +60,7 @@ const DENTAL_CLIENTS: DentalClient[] = [
 /** Live dental client sites as a hairline list (external links, tracked). */
 export default function DentalClientCarousel() {
   return (
-    <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-card">
+    <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]">
       {DENTAL_CLIENTS.map((client) => (
         <li key={client.name}>
           <a
@@ -73,7 +73,7 @@ export default function DentalClientCarousel() {
             <span className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-6">
               <span className="block min-w-0 sm:w-[46%] sm:shrink-0">
                 <span className="block truncate text-[15px] font-medium text-foreground">{client.name}</span>
-                <span className="block font-mono text-[11px] text-subtle">{client.location}</span>
+                <span className="block text-[13px] text-subtle">{client.location}</span>
               </span>
               <span className="mt-1 block text-[14px] text-muted-foreground sm:mt-0">{client.focus}</span>
             </span>

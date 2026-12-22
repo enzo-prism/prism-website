@@ -122,7 +122,7 @@ export default function VideoPlayer({ src, poster, title, caption, className, sc
   }
 
   const containerClass = [
-    "rounded-3xl border border-white/[0.08] bg-card p-3 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-4",
+    "rounded-3xl bg-card p-3 shadow-[var(--edge-light)] sm:p-4",
     className,
   ]
     .filter(Boolean)
@@ -163,7 +163,7 @@ export default function VideoPlayer({ src, poster, title, caption, className, sc
             {isPlaying ? "Pause" : "Play"}
           </button>
           <div className="flex w-full flex-1 items-center gap-3">
-            <span className="font-mono text-[11px] tabular-nums text-subtle">{formatTime(currentTime)}</span>
+            <span className="text-[13px] tabular-nums text-subtle">{formatTime(currentTime)}</span>
             <input
               type="range"
               min={0}
@@ -174,7 +174,7 @@ export default function VideoPlayer({ src, poster, title, caption, className, sc
               className="flex-1 cursor-pointer accent-foreground"
               aria-label="Video timeline"
             />
-            <span className="font-mono text-[11px] tabular-nums text-subtle">{formatTime(duration)}</span>
+            <span className="text-[13px] tabular-nums text-subtle">{formatTime(duration)}</span>
           </div>
         </div>
       </div>

@@ -1,9 +1,7 @@
 import Image from 'next/image'
-import { ArrowUpRight, Flag } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import ScrollToTimelineButton from '@/components/about/ScrollToTimelineButton'
-import { PrismMark } from '@/components/prism/prism-logo'
-import { Eyebrow } from '@/components/prism/section'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 
 export const ENZO_HEADSHOT_SRC =
@@ -15,18 +13,12 @@ export function AboutHero() {
       aria-labelledby="about-title"
       className="relative isolate overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24"
     >
-      <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-[52rem] opacity-50" />
-      <div
-        aria-hidden="true"
-        className="absolute right-[-4%] top-[6%] -z-10 size-[34rem] max-w-[120vw] rounded-full bg-[conic-gradient(from_210deg,color-mix(in_oklch,var(--spectrum-red)_26%,transparent),color-mix(in_oklch,var(--spectrum-yellow)_16%,transparent),color-mix(in_oklch,var(--spectrum-green)_16%,transparent),color-mix(in_oklch,var(--spectrum-blue)_28%,transparent),color-mix(in_oklch,var(--spectrum-violet)_26%,transparent),color-mix(in_oklch,var(--spectrum-red)_26%,transparent))] opacity-75 blur-[100px]"
-      />
 
       <div className="prism-container grid items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <div className="flex flex-col items-start">
-          <Eyebrow className="prism-rise">the founder</Eyebrow>
           <h1
             id="about-title"
-            className="prism-rise text-display text-gradient mt-6 max-w-[11ch] text-balance pb-2 [--rise-delay:80ms] max-sm:text-[3.4rem]"
+            className="text-display max-w-[8ch] text-balance pb-2 [--rise-delay:80ms] max-sm:text-[3.4rem]"
           >
             built by Enzo Sison.
           </h1>
@@ -40,9 +32,9 @@ export function AboutHero() {
           </div>
         </div>
 
-        <div className="prism-rise relative mx-auto w-full max-w-[26rem] lg:mr-0 [--rise-delay:200ms]">
-          <figure className="relative rounded-[2.25rem] border border-white/10 bg-white/[0.03] p-2 shadow-[0_50px_120px_-50px_oklch(0_0_0/95%),0_1px_0_0_oklch(1_0_0/8%)_inset] backdrop-blur-sm">
-            <div className="relative overflow-hidden rounded-[1.8rem] bg-black">
+        <div className="prism-rise relative mx-auto w-full max-w-[31rem] lg:mr-0 [--rise-delay:200ms]">
+          <figure className="relative">
+            <div className="dark relative overflow-hidden rounded-3xl bg-[#08090c] shadow-[0_50px_100px_-50px_var(--shade)]">
               <Image
                 src={ENZO_HEADSHOT_SRC}
                 alt="Enzo Sison, founder of Prism"
@@ -54,12 +46,8 @@ export function AboutHero() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[rgb(8_9_12/85%)] via-[rgb(8_9_12/30%)] to-transparent"
               />
-              <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[12px] font-medium text-foreground backdrop-blur-md">
-                <Flag aria-hidden="true" className="size-3.5" />
-                On the path to LA 2028
-              </p>
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                 <span className="flex flex-col">
                   <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">
@@ -68,9 +56,6 @@ export function AboutHero() {
                   <span className="text-[13px] text-muted-foreground">
                     Founder, Prism · since May 2023
                   </span>
-                </span>
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-black/60 backdrop-blur-md">
-                  <PrismMark className="size-5" />
                 </span>
               </figcaption>
             </div>

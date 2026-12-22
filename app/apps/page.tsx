@@ -111,13 +111,12 @@ export default function AppsPage() {
           title="apps for iOS, Android, and the web."
           description="We design and build your app, add it to the App Store, then grow it."
           secondary={{ label: 'See the portfolio', href: '#portfolio', trackingLabel: 'apps portfolio anchor' }}
-          glow="blue"
         >
-          <ul className="flex flex-wrap items-center justify-center gap-2">
+          <ul className="flex flex-wrap items-center gap-2">
             {PLATFORMS.map(({ label, icon: Icon }) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[13px] text-muted-foreground"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white/[0.06] px-3.5 py-1.5 text-[13px] text-muted-foreground"
               >
                 <Icon aria-hidden="true" className="size-3.5" />
                 {label}
@@ -150,7 +149,7 @@ export default function AppsPage() {
             {PROCESS.map((step, index) => (
               <li key={step.title}>
                 <Card className="flex h-full flex-col gap-6 p-6">
-                  <span className="font-mono text-[11px] tabular-nums text-subtle">0{index + 1}</span>
+                  <span className="text-[13px] tabular-nums text-subtle">0{index + 1}</span>
                   <div>
                     <h3 className="text-[1.0625rem] font-medium tracking-[-0.015em] text-foreground">{step.title}</h3>
                     <p className="mt-2 text-[0.95rem] leading-6 text-muted-foreground">{step.detail}</p>

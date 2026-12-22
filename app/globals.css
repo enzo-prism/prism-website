@@ -1,12 +1,20 @@
 @import 'tailwindcss';
+
+/* The lights are a class, not an OS setting, and work on any subtree. */
+@custom-variant dark (&:is(.dark, .dark *));
 @config "../tailwind.config.cjs";
 
 /* Fallback for glyphs outside the preloaded Latin subsets. */
 @font-face {
-  font-family: GeistFull;
-  src: url('../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: MonaSansExt;
+  src: url('./fonts/MonaSans-latin-ext.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: GeistMonoFull;
@@ -15,14 +23,19 @@
   font-display: swap;
 }
 
-/* Match next/font's adjusted Arial metrics for the preloaded Geist face. */
+/* Arial adjusted to Mona Sans metrics, so the font swap never moves a line. */
 @font-face {
-  font-family: GeistAdjusted;
+  font-family: MonaSansAdjusted;
   src: local('Arial');
-  ascent-override: 94.56%;
-  descent-override: 27.76%;
+  ascent-override: 96.2%;
+  descent-override: 28.2%;
   line-gap-override: 0%;
-  size-adjust: 106.28%;
+  size-adjust: 113.3%;
+}
+
+@theme {
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.25rem;
 }
 
 /* Critical Mobile Viewport Reset */
@@ -37,28 +50,19 @@ html {
   /* Canvas background lives on `html` so the global grid can sit behind content. */
   background-color: var(--background);
   color: var(--foreground);
-  /* Ensure native controls (scrollbars, inputs, form controls) render for dark UI. */
-  color-scheme: dark;
+  color-scheme: light;
   /* Remove height: 100% to fix Safari scrolling */
 }
 
-html[data-route-surface='home-black'] {
-  background-color: var(--background);
-}
-
-/* Quiet atmosphere behind every route: a soft top light. Sections own any
-   stronger texture (grid, spectrum glow) so the shell stays clean. */
+/* The room. By day one soft window sits high on the right, the same light as
+   the hero render; with the lights off there is only a trace of it. */
 html::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(
-    1100px 600px at 50% -14%,
-    oklch(1 0 0 / 6%),
-    transparent 62%
-  );
+  background-image: var(--room-light);
 }
 
 body {
@@ -90,11 +94,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-body[data-route-surface='home-black'] {
-  background: transparent;
-  color: var(--foreground);
 }
 
 html[data-route-surface='chatgpt-ads'] {
@@ -348,21 +347,118 @@ select {
 
 @layer base {
   :root {
-    /* Font tokens (wired via `geist` next/font variables on <html> in `app/layout.tsx`) */
-    --font-sans: var(--font-geist-sans, ui-sans-serif);
-    --font-mono: var(--font-geist-mono, ui-monospace);
+    /* Font tokens. `--font-mono` is Mona Sans on purpose: metadata labels are
+       set in the same voice as everything else, and only real code samples
+       (pre, code, kbd) use `--font-code`. */
+    --font-sans: var(--font-mona-sans, ui-sans-serif);
+    --font-mono: var(--font-mona-sans, ui-sans-serif);
+    --font-code: var(--font-geist-mono, ui-monospace);
+    /* The width axis for display type. */
+    --display-width: 114%;
     --prism-type-h1: clamp(2rem, 4.2vw, 3.55rem);
     --prism-type-h2: clamp(1.55rem, 2.8vw, 2.35rem);
     --prism-type-h3: clamp(1.12rem, 1.35vw, 1.45rem);
 
-    /* Prism Spectrum system (2026-10 redesign). The site is permanently
-       dark, so :root and .dark carry the same values; the only light surface
-       (/chatgpt-ads) remaps these inside its own CSS module. See DESIGN.md. */
-    --background: oklch(0.115 0.003 286);
+    /* Daylight (2026-12 redesign, DESIGN.md). The background is the floor of
+       the hero render (public/light/), so the picture and the page are one
+       surface. `.dark` below is the same room with the lights off, and it is
+       a scope: put class="dark" on any element to light it that way. */
+    --background: #e4e7ec;
+    --foreground: #0c0e12;
+    --card: #f3f5f7;
+    --card-foreground: #0c0e12;
+    --popover: #f8f9fb;
+    --popover-foreground: #0c0e12;
+    --primary: #0c0e12;
+    --primary-foreground: #f6f8fa;
+    --secondary: #d7dbe2;
+    --secondary-foreground: #0c0e12;
+    --muted: #d9dde3;
+    --muted-foreground: #474d58;
+    --subtle-foreground: #59606c;
+    --accent: #d5dae1;
+    --accent-foreground: #0c0e12;
+    --destructive: #b3261e;
+    --destructive-foreground: #ffffff;
+    --border: rgb(12 14 18 / 12%);
+    --input: rgb(12 14 18 / 22%);
+    --ring: #2f5bd3;
+    --live: oklch(0.62 0.17 152);
+    /* How much of the scrolled header is paint; the rest is blurred page. */
+    --header-fill: 86%;
+    --spectrum-red: oklch(0.65 0.22 29);
+    --spectrum-orange: oklch(0.74 0.18 55);
+    --spectrum-yellow: oklch(0.85 0.16 90);
+    --spectrum-green: oklch(0.72 0.18 148);
+    --spectrum-blue: oklch(0.6 0.19 259);
+    --spectrum-violet: oklch(0.57 0.21 295);
+    /* Tailwind's white and black mean "ink on this surface" and "the surface
+       itself", so `border-white/10` or `bg-white/5` reads correctly in both
+       lights. Use `text-paper` for literal white over photographs and film. */
+    --color-white: #0c0e12;
+    --color-black: #f3f5f7;
+    --room-light:
+      radial-gradient(1200px 760px at 88% -12%, rgb(255 255 255 / 62%), transparent 64%),
+      radial-gradient(1000px 900px at 0% 110%, rgb(196 203 214 / 38%), transparent 62%);
+    --shadow-rest: 0 1px 1px rgb(20 28 46 / 5%), 0 8px 20px -14px rgb(20 28 46 / 22%);
+    --shadow-lift: 0 2px 3px rgb(20 28 46 / 6%), 0 26px 44px -26px rgb(20 28 46 / 42%);
+    --edge-light: inset 0 1px 0 rgb(255 255 255 / 85%);
+    --spot-light: rgb(255 255 255 / 80%);
+    --shade: rgb(20 28 46 / 34%);
+    --spectrum: linear-gradient(
+      90deg,
+      var(--spectrum-red),
+      var(--spectrum-orange),
+      var(--spectrum-yellow),
+      var(--spectrum-green),
+      var(--spectrum-blue),
+      var(--spectrum-violet)
+    );
+    --chart-1: var(--spectrum-blue);
+    --chart-2: var(--spectrum-green);
+    --chart-3: var(--spectrum-yellow);
+    --chart-4: var(--spectrum-orange);
+    --chart-5: var(--spectrum-violet);
+    --chart-6: var(--spectrum-red);
+    --chart-7: var(--muted-foreground);
+    --radius: 0.5rem;
+    /* Buttons, links that look like buttons, inputs. */
+    --radius-control: 0.625rem;
+    --sidebar: var(--card);
+    --sidebar-background: var(--sidebar);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --prism-header-height: 64px;
+
+    /* Motion tokens (DESIGN.md "Motion"). Every transition and keyframe uses
+       one of these curves; raw cubic-bezier values outside this block are
+       rejected by __tests__/design/motion-tokens.test.ts. No overshoot. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --dur-press: 120ms;
+    --dur-ui: 220ms;
+    --dur-sheet: 320ms;
+    --dur-enter: 560ms;
+    --dur-count: 700ms;
+    --dur-refract: 1200ms;
+  }
+  .dark,
+  html[data-header-night] [data-site-header],
+  html:has([data-night-top]) [data-site-header][data-solid='false'] {
+    color-scheme: dark;
+    color: var(--foreground);
+    --background: #050607;
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.148 0.004 286);
+    --card: #0f1114;
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.16 0.004 286);
+    --popover: #14161a;
     --popover-foreground: oklch(0.985 0 0);
     --primary: oklch(0.985 0 0);
     --primary-foreground: oklch(0.145 0.003 286);
@@ -370,7 +466,7 @@ select {
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.2 0.005 286);
     --muted-foreground: oklch(0.73 0.012 286);
-    --subtle-foreground: oklch(0.6 0.012 286);
+    --subtle-foreground: oklch(0.7 0.012 286);
     --accent: oklch(0.22 0.006 286);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
@@ -379,6 +475,7 @@ select {
     --input: oklch(1 0 0 / 14%);
     --ring: oklch(0.72 0 0);
     --live: oklch(0.8 0.18 152);
+    --header-fill: 74%;
     --spectrum-red: oklch(0.66 0.21 29);
     --spectrum-orange: oklch(0.75 0.17 55);
     --spectrum-yellow: oklch(0.86 0.15 90);
@@ -400,35 +497,15 @@ select {
     --chart-4: var(--spectrum-orange);
     --chart-5: var(--spectrum-violet);
     --chart-6: var(--spectrum-red);
-    --chart-7: oklch(0.73 0.012 286);
-    --radius: 0.75rem;
-    --sidebar: oklch(0.13 0.004 286);
-    --sidebar-background: var(--sidebar);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.145 0 0);
-    --sidebar-accent: oklch(0.22 0.006 286);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.72 0 0);
-    --prism-header-height: 64px;
-
-    /* Motion tokens (DESIGN.md "Motion"). Every transition and keyframe uses
-       one of these curves; raw cubic-bezier values outside this block are
-       rejected by __tests__/design/motion-tokens.test.ts. No overshoot. */
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-    --dur-press: 120ms;
-    --dur-ui: 220ms;
-    --dur-sheet: 320ms;
-    --dur-enter: 560ms;
-    --dur-count: 700ms;
-    --dur-refract: 1200ms;
-  }
-  .dark {
-    color-scheme: dark;
+    --chart-7: var(--muted-foreground);
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --room-light: radial-gradient(1100px 600px at 88% -14%, rgb(214 226 255 / 7%), transparent 62%);
+    --shadow-rest: 0 0 0 0 transparent;
+    --shadow-lift: 0 26px 50px -30px rgb(0 0 0 / 90%);
+    --edge-light: inset 0 1px 0 rgb(255 255 255 / 6%);
+    --spot-light: rgb(255 255 255 / 7%);
+    --shade: rgb(0 0 0 / 85%);
   }
   * {
     @apply border-border;
@@ -437,8 +514,7 @@ select {
     @apply bg-transparent text-foreground;
   }
 
-  /* Headings default to the Geist Sans display voice (see DESIGN.md:
-     "Pixel is an accent language, not the default reading system").
+  /* Headings use the expanded end of Mona Sans (DESIGN.md "Type").
      No !important here: authored utility classes (size / tracking /
      leading / font) must always win. The previous pixel-era block used
      `!important`, which silently overrode every display heading on the
@@ -450,8 +526,15 @@ select {
   h5,
   h6 {
     font-family: var(--font-sans);
+    font-stretch: var(--display-width);
     letter-spacing: -0.03em;
     text-wrap: balance;
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-code);
   }
 
   /* Fallback scale for legacy headings authored without explicit text-*
@@ -475,11 +558,9 @@ select {
 
 @layer utilities {
   /* Many legacy pages use Tailwind Typography (`prose prose-neutral` / `prose prose-gray`)
-     without `prose-invert`. Since Prism is dark-first, invert prose globally.
+     without theme colours. Point every prose colour at the current tokens.
      NOTE: This must live in `@layer utilities` so it overrides typography variant classes. */
-  .dark .prose {
-    @apply prose-invert;
-    /* Make long-form copy unmistakably readable on black. */
+  .prose {
     color: var(--foreground) !important;
     --tw-prose-body: var(--foreground);
     --tw-prose-lead: var(--foreground);
@@ -499,49 +580,47 @@ select {
     --tw-prose-td-borders: var(--border);
   }
 
-  /* Legacy light-mode utility mapping.
-     The site is forced into dark mode (`<html class="dark">`), but a large chunk of the
-     codebase still uses light Tailwind utilities like `bg-white` and `text-neutral-900`.
-     These overrides keep the entire site coherent while we progressively token-ize pages. */
-  .dark .bg-white {
+  /* Legacy utility mapping: older pages use literal Tailwind neutrals. Point
+     them at the tokens so they follow the lights. */
+  .bg-white {
     background-color: var(--card) !important;
   }
 
-  .dark .bg-neutral-50 {
+  .bg-neutral-50 {
     background-color: var(--muted) !important;
   }
 
-  .dark .bg-neutral-200 {
+  .bg-neutral-200 {
     background-color: var(--accent) !important;
   }
 
-  .dark .border-neutral-200 {
+  .border-neutral-200 {
     border-color: var(--border) !important;
   }
 
-  .dark .text-neutral-900,
-  .dark .text-neutral-800,
-  .dark .text-neutral-700 {
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-neutral-700 {
     color: var(--foreground) !important;
   }
 
-  .dark .text-neutral-600,
-  .dark .text-neutral-500,
-  .dark .text-neutral-400 {
+  .text-neutral-600,
+  .text-neutral-500,
+  .text-neutral-400 {
     color: var(--muted-foreground) !important;
   }
 
   /* Gray shows up on legal pages + a few utilities/components. */
-  .dark .bg-gray-100 {
+  .bg-gray-100 {
     background-color: var(--muted) !important;
   }
 
-  .dark .border-gray-200,
-  .dark .border-gray-300 {
+  .border-gray-200,
+  .border-gray-300 {
     border-color: var(--border) !important;
   }
 
-  .dark .text-gray-600 {
+  .text-gray-600 {
     color: var(--muted-foreground) !important;
   }
 }
@@ -606,127 +685,70 @@ select {
    ========================================================================== */
 
 ::selection {
-  background: oklch(0.66 0.16 258 / 45%);
-  color: var(--foreground);
+  background: oklch(0.86 0.15 90 / 75%);
+  color: #0c0e12;
 }
 
 /* Display type scale. Authored as utilities so they always beat the legacy
    `main h1/h2/h3` fallbacks in @layer base. */
 @utility text-display {
-  font-size: clamp(2.85rem, 1.55rem + 5.6vw, 6.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.055em;
-  font-weight: 600;
+  font-size: clamp(2.6rem, 1.5rem + 4.7vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+  font-stretch: var(--display-width);
 }
 
-/* One column on phones, half of the hero from lg. */
+/* The homepage promise. */
 @utility text-hero {
-  font-size: min(16.4vw, 6.75rem);
+  font-size: min(14.2vw, 7.25rem);
   @media (min-width: 1024px) {
-    font-size: min(8.4vw, 6.75rem);
+    font-size: min(7.6vw, 7.25rem);
   }
-  line-height: 0.94;
-  letter-spacing: -0.062em;
-  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.052em;
+  font-weight: 640;
+  font-stretch: var(--display-width);
 }
 
 @utility text-title {
-  font-size: clamp(2.2rem, 1.45rem + 3vw, 4rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
-  font-weight: 600;
+  font-size: clamp(2rem, 1.3rem + 2.9vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  font-weight: 620;
+  font-stretch: var(--display-width);
 }
 
 @utility text-heading {
-  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.026em;
   font-weight: 600;
+  font-stretch: 108%;
 }
 
 @utility text-lead {
   font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
-  line-height: 1.6;
+  line-height: 1.55;
   letter-spacing: -0.012em;
 }
 
+/* A plain small label. Sentence case, same typeface, no tracking. */
 @utility text-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.3;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Literal white, for words that sit on photographs and film. */
+@utility text-paper {
+  color: #fff;
 }
 
 @utility text-subtle {
   color: var(--subtle-foreground);
-}
-
-/* Background-clipped text only paints inside its own box, even with visible
-   overflow. Geist's descenders extend below our tight display line boxes.
-   Keep this outside @layer utilities so fixed pb-1/pb-2 spacing cannot shrink
-   the font-relative paint clearance at large sizes. Inline fills gain paint
-   area without changing line height. */
-.text-gradient,
-.text-spectrum,
-.text-refract,
-.prism-glint {
-  padding-bottom: 0.12em;
-}
-
-/* Give each hero fill its own paint clearance while preserving the original
-   baseline spacing and the parent heading's existing bottom gap. */
-#home-hero-title > span {
-  margin-bottom: -0.12em;
-}
-
-/* White-to-mist fill for display headlines. */
-@utility text-gradient {
-  background-image: linear-gradient(
-    180deg,
-    oklch(1 0 0) 0%,
-    oklch(1 0 0 / 92%) 45%,
-    oklch(1 0 0 / 58%) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* The refraction spectrum as a text fill. Rationed: one phrase per view. */
-@utility text-spectrum {
-  background-image: var(--spectrum);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* Light entering the glass: white that splits into the spectrum across a
-   phrase. Used once, on the homepage hero accent. */
-@utility text-refract {
-  background-image: linear-gradient(
-    100deg,
-    oklch(1 0 0) 0%,
-    oklch(0.93 0.05 29) 7%,
-    var(--spectrum-red) 20%,
-    var(--spectrum-orange) 36%,
-    var(--spectrum-yellow) 52%,
-    var(--spectrum-green) 68%,
-    var(--spectrum-blue) 84%,
-    var(--spectrum-violet) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 @utility bg-spectrum {
@@ -760,22 +782,11 @@ select {
    size and position; it never captures pointer events. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-white) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-white) 6%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-}
-
-@utility bg-dots {
-  background-image: radial-gradient(oklch(1 0 0 / 12%) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Film grain for heroes and feature panels. */
-@utility bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }
 
 /* Fade the edges of a horizontal rail (marquees, logo strips). */
@@ -966,7 +977,7 @@ select {
   opacity: 0;
   background: radial-gradient(
     420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    oklch(1 0 0 / 7%),
+    var(--spot-light),
     transparent 45%
   );
   transition: opacity 300ms ease;
@@ -1049,90 +1060,6 @@ select {
   }
 }
 
-/* ---- Refract (motion verb: a goal becomes an outcome) -----------------------
-   The accent word arrives as white light and refracts into the spectrum once,
-   left to right, as the hero beam reaches the prism; then one glint crosses
-   it and the word rests. Three clipped layers: the glint (parked off the right
-   edge), a white veil (parked transparent in the still frame), and the
-   refraction gradient. The still frame is the finished, coloured word, so
-   reduced-motion visitors and screenshots see the outcome. */
-.prism-glint {
-  background-image:
-    linear-gradient(
-      100deg,
-      transparent 0 44%,
-      oklch(1 0 0 / 85%) 50%,
-      transparent 56% 100%
-    ),
-    linear-gradient(100deg, transparent 0 42%, oklch(1 0 0) 58% 100%),
-    linear-gradient(
-      100deg,
-      oklch(1 0 0) 0%,
-      oklch(0.93 0.05 29) 7%,
-      var(--spectrum-red) 20%,
-      var(--spectrum-orange) 36%,
-      var(--spectrum-yellow) 52%,
-      var(--spectrum-green) 68%,
-      var(--spectrum-blue) 84%,
-      var(--spectrum-violet) 100%
-    );
-  background-size:
-    250% 100%,
-    320% 100%,
-    100% 100%;
-  background-position:
-    0% 0,
-    0% 0,
-    0 0;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-@keyframes prism-refract {
-  0% {
-    background-position:
-      100% 0,
-      100% 0,
-      0 0;
-  }
-  100% {
-    background-position:
-      100% 0,
-      0% 0,
-      0 0;
-  }
-}
-
-@keyframes prism-glint-pass {
-  0% {
-    background-position:
-      100% 0,
-      0% 0,
-      0 0;
-  }
-  100% {
-    background-position:
-      0% 0,
-      0% 0,
-      0 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .prism-glint {
-    /* Refract once when the beam reaches the prism, then one glint. Never
-       looped: the word is an outcome, and outcomes stay put. */
-    animation:
-      prism-refract var(--dur-refract) var(--ease-in-out) var(--refract-delay, 700ms) both,
-      prism-glint-pass 1600ms var(--ease-in-out)
-        calc(var(--refract-delay, 700ms) + var(--dur-refract) + 200ms) forwards;
-  }
-}
-
 /* The one reward moment (thank-you intake strip): the spectrum draws across
    the slot the visitor is now in line for, once. Reduced motion shows the
    finished line. */
@@ -1208,7 +1135,7 @@ select {
     height: 22px;
     border-radius: 999px;
     background: var(--background);
-    border: 1px solid oklch(1 0 0 / 10%);
+    border: 1px solid var(--border);
   }
 
   .prism-pass-stub::before {
@@ -1217,25 +1144,6 @@ select {
 
   .prism-pass-stub::after {
     bottom: -12px;
-  }
-}
-
-/* ---- Spectrum shimmer for .text-spectrum -------------------------------
-   One slow pass when the phrase first paints, then it rests. Never looped:
-   colour means change, and a change happens once. */
-@keyframes prism-spectrum-pan {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .prism-spectrum-pan {
-    animation: prism-spectrum-pan 2400ms var(--ease-in-out) 400ms 1 both;
   }
 }
 
@@ -1280,7 +1188,7 @@ select {
   align-items: center;
   gap: 0.625rem;
   height: 56px;
-  color: rgb(255 255 255 / 0.5);
+  color: color-mix(in srgb, var(--color-white) 72%, transparent);
   transition: color 300ms var(--ease-out);
 }
 
@@ -1314,11 +1222,11 @@ select {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  color: var(--subtle);
+  color: var(--subtle-foreground);
   transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 .prism-footer-social:hover {
-  background-color: rgb(255 255 255 / 0.06);
+  background-color: color-mix(in srgb, var(--color-white) 6%, transparent);
   color: var(--foreground);
 }
 
@@ -1351,8 +1259,8 @@ select {
   height: 1.75rem;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background-color: rgb(255 255 255 / 0.025);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+  background-color: color-mix(in srgb, var(--color-white) 2.5%, transparent);
   padding-inline: 0.625rem;
   font-size: 12px;
   line-height: 1;
@@ -1364,14 +1272,14 @@ select {
   isolation: isolate;
   overflow: hidden;
   border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   background-color: var(--card);
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 5%) inset;
+  box-shadow: var(--edge-light), var(--shadow-rest);
   transition: border-color var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
 }
 .prism-service-row:hover,
 .prism-service-row:focus-within {
-  border-color: rgb(255 255 255 / 0.16);
+  border-color: color-mix(in srgb, var(--color-white) 16%, transparent);
 }
 .prism-service-row:active {
   scale: 0.99;
@@ -1421,8 +1329,8 @@ select {
   height: 2.75rem;
   place-items: center;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background-color: rgb(255 255 255 / 0.03);
+  border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+  background-color: color-mix(in srgb, var(--color-white) 3%, transparent);
   color: var(--muted-foreground);
   transition:
     background-color var(--dur-ui) var(--ease-out),
@@ -1435,11 +1343,17 @@ select {
   }
 }
 .prism-service-row:hover .prism-service-arrow {
-  border-color: rgb(255 255 255 / 0.2);
-  background-color: rgb(255 255 255 / 0.07);
+  border-color: color-mix(in srgb, var(--color-white) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-white) 7%, transparent);
   color: var(--foreground);
 }
 
+/* In a layer so the size variants' own text-* utilities can win. */
+@layer components {
+  .prism-btn {
+    font-size: 0.9375rem;
+  }
+}
 .prism-btn {
   display: inline-flex;
   min-width: 0;
@@ -1449,8 +1363,7 @@ select {
   justify-content: center;
   gap: 0.5rem;
   white-space: nowrap;
-  border-radius: 9999px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-control);
   line-height: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1503,7 +1416,7 @@ select {
   }
 }
 .prism-stat-link:hover {
-  background-color: rgb(255 255 255 / 0.025);
+  background-color: color-mix(in srgb, var(--color-white) 2.5%, transparent);
 }
 .prism-stat-link:focus-visible {
   outline: none;
@@ -1528,10 +1441,10 @@ select {
   align-items: center;
   gap: 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   background-color: color-mix(in oklch, var(--card) 90%, transparent);
   padding: 0.375rem 1rem 0.375rem 0.375rem;
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 5%) inset;
+  box-shadow: var(--edge-light), var(--shadow-rest);
 }
 @media (min-width: 640px) {
   .wol-chip {
@@ -1543,10 +1456,10 @@ select {
   margin-bottom: 0.75rem;
   break-inside: avoid;
   border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   background-color: var(--card);
   padding: 1rem;
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 5%) inset;
+  box-shadow: var(--edge-light), var(--shadow-rest);
   transition: transform 300ms var(--ease-out), border-color 300ms var(--ease-out);
 }
 @media (min-width: 640px) {
@@ -1557,7 +1470,7 @@ select {
 }
 .wol-card:hover {
   transform: translateY(-0.125rem);
-  border-color: rgb(255 255 255 / 0.16);
+  border-color: color-mix(in srgb, var(--color-white) 16%, transparent);
 }
 
 .prism-work-card {
@@ -1567,14 +1480,14 @@ select {
   flex-direction: column;
   overflow: hidden;
   border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   background-color: var(--card);
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 5%) inset;
+  box-shadow: var(--edge-light), var(--shadow-rest);
   transition: transform 300ms var(--ease-out), border-color 300ms var(--ease-out);
 }
 .prism-work-card:hover {
   transform: translateY(-0.125rem);
-  border-color: rgb(255 255 255 / 0.18);
+  border-color: color-mix(in srgb, var(--color-white) 18%, transparent);
 }
 .prism-work-card:focus-visible {
   outline: none;
@@ -1613,16 +1526,12 @@ select {
   }
 
   .prism-logo-rail .prism-logo-item {
-    color: rgb(255 255 255 / 0.55);
+    color: color-mix(in srgb, var(--color-white) 72%, transparent);
   }
 
   .prism-logo-rail .prism-logo-mask {
     transform: scale(0.874);
   }
-}
-
-.prism-logo-rail:has([data-loop-paused='true']) .prism-marquee-track {
-  animation-play-state: paused;
 }
 
 /* A keyboard jump should never land on a still-hidden reveal or under
@@ -1669,5 +1578,161 @@ main :focus-visible {
       mask-image: none;
       background: transparent;
     }
+  }
+}
+
+/* ==========================================================================
+   Daylight system (2026-12 redesign). Colour only ever arrives as light: a
+   surface catches the beam and throws a spectrum. DESIGN.md has the rules.
+   ========================================================================== */
+
+/* Controls are cut, not rounded off. Status chips stay pills. */
+:is(a, button).rounded-full,
+:is(a, button) > .rounded-full.prism-service-arrow {
+  border-radius: var(--radius-control);
+}
+
+/* Small labels read as sentences in the site's own voice, never as tracked
+   uppercase code. */
+.font-mono.uppercase:not(pre, code, kbd) {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+
+/* ---- Caustic (the signature hover) ----------------------------------------
+   The element lifts and light passes through it: a soft spectrum appears on
+   the surface below its bottom edge. The clip keeps the blur from washing
+   back over the element. `--cx` (0-1) follows the pointer when
+   components/light/light-field.tsx is running and rests at the centre. */
+.caustic {
+  position: relative;
+}
+
+.caustic::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 4%;
+  right: 4%;
+  height: var(--caustic-height, 9px);
+  background-image: var(--spectrum);
+  filter: blur(var(--caustic-blur, 8px)) saturate(1.15);
+  clip-path: inset(0 -48px -48px -48px);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate3d(calc((var(--cx, 0.5) - 0.5) * 24%), -3px, 0) scaleX(0.5);
+  transition:
+    opacity var(--dur-sheet) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .caustic:hover::after {
+    opacity: var(--caustic-strength, 0.9);
+    transform: translate3d(calc((var(--cx, 0.5) - 0.5) * 24%), 0, 0) scaleX(1);
+  }
+}
+
+.caustic:focus-visible::after {
+  opacity: var(--caustic-strength, 0.9);
+  transform: none;
+}
+
+/* Lift: the shared rise for cards and tiles. */
+.lift {
+  transition:
+    transform var(--dur-sheet) var(--ease-out),
+    box-shadow var(--dur-sheet) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* An underline that is drawn by light, for text links. */
+.ray-link {
+  background-image: var(--spectrum);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 3px;
+  transition: background-size var(--dur-sheet) var(--ease-out);
+}
+
+:is(.ray-link, .group\/ray):is(:hover, :focus-visible) .ray-target,
+.ray-link:is(:hover, :focus-visible) {
+  background-size: 100% 2px;
+}
+
+/* The night scene behind closing sections. */
+.night-room .light-still {
+  object-fit: cover;
+  object-position: 72% 42%;
+}
+
+@media (max-width: 767px) {
+  .night-room {
+    top: auto;
+    height: min(166.7vw, 86%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+
+  .night-room .light-still {
+    object-position: 50% 100%;
+  }
+}
+
+/* ---- Icons (components/light/icons.tsx) ------------------------------------
+   Ink strokes with one ray. The ray redraws in colour when its control, or the
+   nearest [data-icon-host], is hovered or focused. */
+.prism-icon {
+  overflow: visible;
+}
+
+.prism-icon .ray {
+  stroke: var(--ray, currentColor);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button, summary, [data-icon-host]):hover .prism-icon .ray {
+    animation: prism-ray-draw var(--dur-enter) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+:is(a, button, summary, [data-icon-host]):is(:hover, :focus-visible) .prism-icon .ray,
+[data-icon-host][data-active='true'] .prism-icon .ray {
+  stroke: var(--ray-lit, var(--spectrum-blue));
+}
+
+@keyframes prism-ray-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---- Lights off / lights on (components/light/light-switch.tsx) ------------
+   The new state is revealed as a circle that opens from the switch. */
+html[data-lights-changing]::view-transition-old(root),
+html[data-lights-changing]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-lights-changing]::view-transition-new(root) {
+  animation: prism-lights 760ms var(--ease-in-out) both;
+}
+
+@keyframes prism-lights {
+  from {
+    clip-path: circle(0 at var(--light-x, 50%) var(--light-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--light-r, 150vmax) at var(--light-x, 50%) var(--light-y, 50%));
   }
 }

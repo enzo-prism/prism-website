@@ -8,10 +8,10 @@ export default function ChatGptAdsConversation() {
       <div className="pointer-events-none absolute -inset-10 rounded-[3.5rem] bg-[radial-gradient(58%_58%_at_68%_22%,var(--cga-accent-soft),transparent_74%)]" />
       <div className="relative overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-foreground/10 shadow-[0_1px_2px_rgb(16_16_16/0.05),0_22px_60px_-26px_rgb(16_16_16/0.24),0_60px_110px_-48px_rgb(16_16_16/0.3)]">
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <span className="text-[13px] font-semibold text-muted-foreground">
             Illustrative placement
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
             <LockKeyhole className="size-3" />
             Private chat
           </span>
@@ -30,11 +30,11 @@ export default function ChatGptAdsConversation() {
               className={`pointer-events-none absolute inset-x-0 top-0 h-px ${styles.scanLine}`}
             />
             <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-(--cga-accent)">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-(--cga-accent)">
                 <span className="size-1.5 rounded-full bg-(--cga-accent)" />
                 Sponsored
               </span>
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-[9px] font-semibold text-muted-foreground">
                 Matches the ask
               </span>
             </div>
@@ -48,7 +48,7 @@ export default function ChatGptAdsConversation() {
             <div className="mt-4 flex flex-wrap gap-2">
               {['New patients', 'Saturday hours', 'Book online'].map((item) => (
                 <span
-                  className="rounded-full border border-border bg-background px-2.5 py-1 text-[10px] font-medium text-muted-foreground"
+                  className="rounded-full border border-border bg-background px-2.5 py-1 text-[13px] font-medium text-muted-foreground"
                   key={item}
                 >
                   {item}
@@ -71,10 +71,10 @@ export default function ChatGptAdsConversation() {
               className={`px-3 py-3 ${index > 0 ? 'border-l border-border' : ''}`}
               key={label}
             >
-              <span className="block font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="block text-[8px] font-semibold text-muted-foreground">
                 {label}
               </span>
-              <span className="mt-0.5 block text-[11px] font-medium">
+              <span className="mt-0.5 block text-[13px] font-medium">
                 {value}
               </span>
             </div>

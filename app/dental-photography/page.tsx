@@ -129,11 +129,10 @@ export default function DentalPhotographyPage() {
           location="dental photography hero"
           ctaHref={WAITLIST_FOCUS_HREFS.content}
           secondary={{ label: 'Office + team photos', href: '/dental-photography/office-team' }}
-          glow="warm"
           titleClassName="max-w-[18ch]"
         >
           <figure className="mx-auto max-w-5xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_oklch(0_0_0/90%)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-popover shadow-[0_30px_80px_-30px_var(--shade)]">
               <HeroBackgroundLoop
                 videoSrc="https://res.cloudinary.com/dhqpqfw6w/video/upload/q_auto,vc_auto/v1761852734/models_2_x9gxtj.mp4"
                 posterSrc="https://res.cloudinary.com/dhqpqfw6w/image/upload/f_auto,q_auto,w_1600/v1761853323/thumbnail_yscklx.webp"
@@ -144,7 +143,7 @@ export default function DentalPhotographyPage() {
                 posterUnoptimized
               />
             </div>
-            <figcaption className="mt-3 text-center font-mono text-[11px] text-subtle">
+            <figcaption className="mt-3 text-[13px] text-subtle">
               Behind the scenes on a Prism shoot
             </figcaption>
           </figure>
@@ -159,7 +158,7 @@ export default function DentalPhotographyPage() {
                 <Reveal key={track.title} delay={index * 100}>
                   <Shell className="flex h-full flex-col p-6 sm:p-8">
                     <div className="flex items-center gap-4">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                      <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         {track.icon}
                       </span>
                       <div>
@@ -209,7 +208,7 @@ export default function DentalPhotographyPage() {
             <Reveal delay={120} className="lg:pt-28">
               <Card className="p-6 sm:p-8">
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <Camera className="size-5 text-foreground" aria-hidden />
                   </span>
                   <div>
@@ -242,7 +241,7 @@ export default function DentalPhotographyPage() {
             {channelCards.map((card, index) => (
               <Reveal key={card.title} delay={index * 70}>
                 <Card className="flex h-full flex-col p-6 transition-colors hover:border-white/[0.16]">
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     {card.icon}
                   </span>
                   <h3 className="mt-6 text-[17px] font-semibold tracking-[-0.02em] text-foreground">{card.title}</h3>

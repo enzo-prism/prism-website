@@ -1,6 +1,5 @@
-import { Heart } from 'lucide-react'
-
 import HomeCountUp from '@/components/home/HomeCountUp'
+import { LightSpill } from '@/components/light/light-spill'
 import { Marquee } from '@/components/prism/marquee'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { CommentChip } from '@/components/wall-of-love/comment-chip'
@@ -25,67 +24,49 @@ export function WallOfLoveHero() {
     <section
       id="wall-of-love-hero"
       aria-labelledby="wall-of-love-title"
-      className="relative isolate overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20"
+      className="relative isolate overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-16"
     >
-      <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-[56rem] opacity-60" />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[-12%] -z-10 h-[34rem] w-[64rem] max-w-[160vw] -translate-x-1/2 bg-[radial-gradient(38%_55%_at_30%_40%,color-mix(in_oklch,var(--spectrum-red)_22%,transparent),transparent_70%),radial-gradient(34%_50%_at_52%_30%,color-mix(in_oklch,var(--spectrum-violet)_24%,transparent),transparent_70%),radial-gradient(36%_55%_at_72%_45%,color-mix(in_oklch,var(--spectrum-blue)_22%,transparent),transparent_70%)] blur-2xl"
-      />
-      <div aria-hidden="true" className="bg-noise mask-fade-b absolute inset-0 -z-10 opacity-[0.05]" />
+      <LightSpill />
 
-      <div className="prism-container flex flex-col items-center text-center">
-        <p className="prism-rise inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2.5 pr-3.5 text-[13px] font-medium tracking-[-0.01em] text-muted-foreground shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-md">
-          <span className="grid size-5 place-items-center rounded-full bg-white/[0.08]">
-            <Heart aria-hidden="true" className="size-3 fill-current text-foreground" />
-          </span>
-          <span>
-            <span className="text-foreground">{clientNotes.length}</span> client notes
-          </span>
-          <span aria-hidden="true" className="h-3.5 w-px bg-white/15" />
-          <span>
-            <span className="text-foreground">{communityComments.length}</span> community comments
-          </span>
-        </p>
-
-        <h1
-          id="wall-of-love-title"
-          className="prism-rise text-display mt-8 max-w-[12ch] text-balance pb-2 [--rise-delay:80ms] max-sm:text-[3.25rem]"
-        >
-          <span className="text-gradient">wall of </span>
-          <span className="text-spectrum">love.</span>
-        </h1>
-
-        <p className="prism-rise text-lead mt-5 max-w-[38ch] text-pretty text-muted-foreground [--rise-delay:160ms]">
-          Verbatim notes from clients and followers.
-        </p>
-
-        <div className="prism-rise mt-9 [--rise-delay:240ms]">
-          <WaitlistButton location="wall of love hero" size="xl" />
-        </div>
-
-        <div className="prism-rise mt-14 w-full max-w-2xl [--rise-delay:320ms]">
-          <dl
-            aria-label="Prism audience by channel"
-            className="grid grid-cols-3 divide-x divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-card/70 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] backdrop-blur-md"
+      <div className="prism-container">
+        <div className="grid gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end">
+          <h1
+            id="wall-of-love-title"
+            className="text-display max-w-[8ch] pb-2 lg:text-[clamp(6rem,10.5vw,10rem)]"
           >
-            {socialStats.map((channel) => (
-              <div key={channel.platform} className="flex flex-col items-center px-2 py-5 sm:px-6 sm:py-6">
-                <dt className="text-eyebrow text-subtle">{channel.platform}</dt>
-                <dd className="mt-3 text-[1.75rem] font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[2.5rem]">
-                  <HomeCountUp value={channel.audience} />
-                </dd>
-                <dd className="mt-2 text-[13px] text-muted-foreground">
-                  {channel.audienceLabel}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-xs text-subtle">
-            Audience as of {SOCIAL_PROOF_VERIFIED_AT}. Channel totals, not
-            deduplicated people.
-          </p>
+            wall of love.
+          </h1>
+          <div className="prism-rise flex flex-col items-start [--rise-delay:120ms] lg:pb-5">
+            <p className="text-lead max-w-[38ch] text-pretty text-muted-foreground">
+              Verbatim notes from clients and followers.{' '}
+              <span className="text-foreground">
+                {clientNotes.length} client notes, {communityComments.length} community comments.
+              </span>
+            </p>
+            <WaitlistButton location="wall of love hero" size="xl" className="mt-7" />
+          </div>
         </div>
+
+        <dl
+          aria-label="Prism audience by channel"
+          className="prism-rise mt-14 grid grid-cols-3 gap-5 sm:mt-20 sm:gap-10 [--rise-delay:240ms]"
+        >
+          {socialStats.map((channel) => (
+            <div key={channel.platform} className="flex flex-col">
+              <dt className="text-[15px] font-medium text-foreground">{channel.platform}</dt>
+              <dd className="mt-3 text-[clamp(1.75rem,5vw,4rem)] font-semibold leading-none tracking-[-0.05em] text-foreground [font-stretch:var(--display-width)]">
+                <HomeCountUp value={channel.audience} />
+              </dd>
+              <dd className="mt-3 text-[13px] text-muted-foreground sm:text-[15px]">
+                {channel.audienceLabel}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-[13px] text-subtle">
+          Audience as of {SOCIAL_PROOF_VERIFIED_AT}. Channel totals, not deduplicated
+          people.
+        </p>
       </div>
 
       <div

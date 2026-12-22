@@ -214,7 +214,6 @@ export default function FacebookAdsForDentistsPage() {
           ctaHref={primaryCta.href}
           ctaLabel={primaryCta.label}
           secondary={{ label: secondaryCta.label, href: secondaryCta.href }}
-          glow="violet"
           titleClassName="max-w-[13ch]"
           descriptionClassName="max-w-[62ch]"
         >
@@ -249,7 +248,7 @@ export default function FacebookAdsForDentistsPage() {
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
-            <ol className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card md:grid-cols-3">
+            <ol className="grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] md:grid-cols-3">
               {whatConverts.map((item, index) => (
                 <li
                   key={item.title}
@@ -279,7 +278,7 @@ export default function FacebookAdsForDentistsPage() {
             {whatYouGet.map((item, index) => (
               <Reveal key={item.title} delay={(index % 3) * 70}>
                 <Card className="flex h-full flex-col p-6 transition-colors hover:border-white/[0.16]">
-                  <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                  <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                     <item.icon className="size-5 text-foreground" aria-hidden />
                   </span>
                   <h3 className="mt-6 text-[17px] font-semibold tracking-[-0.02em] text-foreground">{item.title}</h3>

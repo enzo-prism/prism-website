@@ -11,6 +11,7 @@ import type { Metadata } from "next"
 import PodcastClientPage from "./client-page"
 import { PodcastEpisodeSchema, PodcastSeriesSchema } from "@/components/schema-markup"
 import { buildRouteMetadata } from "@/lib/seo/metadata"
+import { LightSpill } from "@/components/light/light-spill"
 
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'Growth podcast for founders & operators',
@@ -32,24 +33,20 @@ export default function PodcastPage() {
           aria-labelledby="podcast-hero-title"
           className="relative isolate overflow-x-clip pb-14 pt-12 sm:pb-20 sm:pt-20"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-x-0 top-0 h-[640px] opacity-50" />
-            <div className="absolute inset-x-0 top-0 h-[720px] bg-[radial-gradient(40%_50%_at_30%_40%,oklch(0.66_0.21_29/16%),transparent_70%),radial-gradient(36%_46%_at_70%_44%,oklch(0.63_0.19_295/16%),transparent_70%)] blur-2xl" />
-            <div className="bg-noise absolute inset-0 opacity-[0.05]" />
-          </div>
+          <LightSpill />
           <div className="prism-container">
-            <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-              <Eyebrow>Podcast</Eyebrow>
+            <div className="grid gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end">
               <h1
                 id="podcast-hero-title"
-                className="text-display text-gradient mt-5 max-w-[14ch] text-balance pb-2"
+                className="text-display max-w-[14ch] text-balance pb-2"
               >
                 the Prism podcast.
               </h1>
-              <p className="text-lead mt-6 max-w-[56ch] text-pretty text-muted-foreground">
+              <div className="flex min-w-0 flex-col items-start lg:pb-3">
+              <p className="text-lead max-w-[46ch] text-pretty text-muted-foreground">
                 Join founder Enzo Sison as he speaks with dentists, operators, and creative leaders who are actively scaling. Expect honest stories, practical frameworks, and questions that uncover the moves behind their momentum.
               </p>
-              <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+              <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 <Button asChild size="xl">
                   <a
                     href="https://www.youtube.com/@the_design_prism"
@@ -71,6 +68,7 @@ export default function PodcastPage() {
                   </a>
                 </Button>
               </div>
+              </div>
             </div>
           </div>
         </section>
@@ -91,10 +89,10 @@ export default function PodcastPage() {
                   href={episode.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/episode flex h-full flex-col rounded-2xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/episode flex h-full flex-col rounded-2xl bg-card p-5 shadow-[var(--edge-light)] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] tabular-nums tracking-[0.14em] text-subtle">
+                    <span className="text-[13px] tabular-nums tracking-[0.14em] text-subtle">
                       EP {episode.number}
                     </span>
                     <ArrowUpRight

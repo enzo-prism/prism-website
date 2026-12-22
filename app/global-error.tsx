@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { GeistMono, GeistSans } from './fonts';
+import { GeistMono, MonaSans } from './fonts';
 import { RotateCcw } from 'lucide-react';
 
 import './globals.css';
@@ -9,6 +9,7 @@ import './globals.css';
 import { PrismMark } from '@/components/prism/prism-logo';
 import { Button } from '@/components/ui/button';
 import { captureErrorWithContext } from '@/utils/sentry-helpers';
+import { LightSpill } from '@/components/light/light-spill'
 
 /**
  * Root error boundary. It replaces the root layout, so it carries its own
@@ -39,24 +40,21 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${MonaSans.variable} ${GeistMono.variable}`}>
       <body className="m-0 min-h-svh bg-background font-sans text-foreground antialiased">
         <main className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 py-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="bg-grid absolute inset-0 opacity-50" />
-            <div className="absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_45%,oklch(0.66_0.16_258/14%),transparent_70%)] blur-2xl" />
-          </div>
+          <LightSpill />
 
           <div className="flex max-w-xl flex-col items-center text-center">
             <a
               href="/"
               aria-label="Prism home"
-              className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-black shadow-[0_8px_24px_-10px_oklch(1_0_0/25%)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="dark grid size-12 place-items-center rounded-2xl border border-white/10 bg-black shadow-[0_8px_24px_-10px_color-mix(in_srgb,var(--color-white)_25%,transparent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <PrismMark className="size-7" />
             </a>
             <p className="text-eyebrow mt-8 text-subtle">Something broke</p>
-            <h1 className="text-title text-gradient mt-4 max-w-[14ch] text-balance pb-1">
+            <h1 className="text-title mt-4 max-w-[14ch] text-balance pb-1">
               the light bent the wrong way.
             </h1>
             <p className="text-lead mt-5 max-w-[44ch] text-pretty text-muted-foreground">

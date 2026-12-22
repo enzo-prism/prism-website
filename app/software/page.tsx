@@ -28,7 +28,6 @@ export default function SoftwarePage() {
           eyebrow="Apps developed by Prism"
           title="tools to help you grow."
           description="Free software to help you increase leads, conversions, and customer LTV."
-          glow="green"
           className="pb-10 sm:pb-14"
         />
 

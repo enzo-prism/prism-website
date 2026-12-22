@@ -1,0 +1,149 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+
+import { cn } from '@/lib/utils'
+
+type SiteFilmProps = {
+  src: string
+  poster: string
+  /** Describes the still; the film shows the same page being used. */
+  alt: string
+  /** Name used by the play control, e.g. "Olympic Bootworks site film". */
+  label: string
+  width: number
+  height: number
+  sizes: string
+  className?: string
+  controlClassName?: string
+}
+
+/**
+ * A real client site being used. The poster is the finished picture and no
+ * video is requested until it is wanted: a mouse over the nearest
+ * [data-film-host] plays it and leaving pauses it; on touch it plays while it
+ * is on screen. One control always pauses or plays it, and that choice wins.
+ * Reduced motion and Save-Data never start it by themselves.
+ */
+export function SiteFilm({
+  src,
+  poster,
+  alt,
+  label,
+  width,
+  height,
+  sizes,
+  className,
+  controlClassName,
+}: SiteFilmProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const choice = useRef<'auto' | 'play' | 'pause'>('auto')
+  const [wanted, setWanted] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(false)
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || !window.matchMedia) return
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) {
+      return
+    }
+
+    const start = () => {
+      if (choice.current === 'auto') setWanted(true)
+    }
+    const stop = () => {
+      if (choice.current !== 'play') setWanted(false)
+    }
+
+    if (window.matchMedia('(hover: hover)').matches) {
+      const host = root.closest<HTMLElement>('[data-film-host]') ?? root
+      host.addEventListener('pointerenter', start)
+      host.addEventListener('pointerleave', stop)
+      return () => {
+        host.removeEventListener('pointerenter', start)
+        host.removeEventListener('pointerleave', stop)
+      }
+    }
+
+    if (typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : setWanted(false)),
+      { threshold: 0.6 },
+    )
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    if (wanted) {
+      // A play() interrupted by a quick pause rejects; that is expected.
+      void video.play()?.catch(() => undefined)
+    } else {
+      video.pause()
+    }
+  }, [wanted])
+
+  return (
+    <div
+      ref={rootRef}
+      className={cn('relative overflow-hidden', className)}
+      style={{ aspectRatio: `${width} / ${height}` }}
+    >
+      <Image
+        src={poster}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className="object-cover object-top"
+      />
+      <video
+        ref={videoRef}
+        src={wanted || started ? src : undefined}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlaying={() => {
+          setStarted(true)
+          setPlaying(true)
+        }}
+        onPause={() => setPlaying(false)}
+        className={cn(
+          'absolute inset-0 size-full object-cover object-top transition-opacity duration-(--dur-sheet)',
+          started ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      <button
+        type="button"
+        aria-label={`${wanted ? 'Pause' : 'Play'} ${label}`}
+        onClick={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          choice.current = wanted ? 'pause' : 'play'
+          setWanted(!wanted)
+        }}
+        className={cn(
+          'absolute bottom-3 right-3 z-20 grid size-11 cursor-pointer place-items-center rounded-[var(--radius-control)] bg-[rgb(8_9_12/72%)] text-paper transition-colors duration-(--dur-ui) hover:bg-[rgb(8_9_12/92%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+          controlClassName,
+        )}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4" fill="currentColor">
+          {playing ? (
+            <path d="M5 3.5h3.25v13H5zM11.75 3.5H15v13h-3.25z" />
+          ) : (
+            <path d="M6 3.3v13.4L16.5 10z" />
+          )}
+        </svg>
+      </button>
+    </div>
+  )
+}

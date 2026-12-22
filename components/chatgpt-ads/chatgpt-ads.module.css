@@ -1,11 +1,9 @@
-/* Scoped surface for /chatgpt-ads (see DESIGN.md "Scoped surface: ChatGPT Ads").
-   The page implements the current shadcn/ui (radix-vega) grammar on a warm,
-   OpenAI-informed light canvas. `.surface` remaps the shadcn semantic tokens
-   for everything inside <main>; the Prism navbar and footer stay black. */
+/* Scoped surface for /chatgpt-ads: a warm, OpenAI-informed palette over the
+   same semantic tokens, with its own lights-off values. */
 
 .page {
   color-scheme: light;
-  min-height: 100vh;
+  min-height: 100svh;
   background: #f7f6f2;
   color: #101010;
   isolation: isolate;
@@ -31,16 +29,49 @@
   --destructive-foreground: #fffefb;
   --border: rgb(16 16 14 / 0.1);
   --input: rgb(16 16 14 / 0.16);
-  --ring: #10a37f;
+  --ring: #0b7a5e;
 
   /* Page-scoped ChatGPT accent (sanctioned in DESIGN.md for this route only). */
-  --cga-accent: #10a37f;
-  --cga-accent-strong: #0c8a6c;
+  --cga-accent: #0b7a5e;
+  --cga-accent-strong: #086049;
   --cga-accent-soft: rgb(16 163 127 / 0.08);
   --cga-accent-ring: rgb(16 163 127 / 0.28);
 
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Lights off. */
+:global(.dark) .page {
+  color-scheme: dark;
+  background: #0d0d0c;
+  color: #f7f6f2;
+}
+
+:global(.dark) .surface {
+  --background: #0d0d0c;
+  --foreground: #f7f6f2;
+  --card: #181816;
+  --card-foreground: #f7f6f2;
+  --popover: #181816;
+  --popover-foreground: #f7f6f2;
+  --primary: #f7f6f2;
+  --primary-foreground: #101010;
+  --secondary: #252522;
+  --secondary-foreground: #f7f6f2;
+  --muted: #252522;
+  --muted-foreground: #b3afa5;
+  --accent: #2c2c28;
+  --accent-foreground: #f7f6f2;
+  --destructive: #ff8a7d;
+  --destructive-foreground: #101010;
+  --border: rgb(255 255 250 / 0.12);
+  --input: rgb(255 255 250 / 0.2);
+  --ring: #3fd0a9;
+  --cga-accent: #3fd0a9;
+  --cga-accent-strong: #6fe0c1;
+  --cga-accent-soft: rgb(63 208 169 / 0.08);
+  --cga-accent-ring: rgb(63 208 169 / 0.3);
 }
 
 /* Focus fallback for elements without ring-based focus utilities.
@@ -58,37 +89,15 @@
   color-scheme: light;
 }
 
-.heroBackdrop {
-  background:
-    radial-gradient(
-      52% 42% at 82% 20%,
-      var(--cga-accent-soft),
-      transparent 72%
-    ),
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size:
-    auto,
-    64px 64px,
-    64px 64px;
-  background-position:
-    center,
-    -1px -1px,
-    -1px -1px;
+:global(.dark) .surface :global(:is(input, textarea, button)) {
+  color-scheme: dark;
 }
 
-.heroBackdrop::after {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  content: '';
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    var(--background) 0%,
-    transparent 18%,
-    transparent 72%,
-    var(--background) 100%
+.heroBackdrop {
+  background: radial-gradient(
+    52% 42% at 82% 20%,
+    var(--cga-accent-soft),
+    transparent 72%
   );
 }
 

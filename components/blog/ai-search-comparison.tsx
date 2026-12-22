@@ -85,7 +85,7 @@ function FlowColumn({
           <LabelIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
           {label}
         </span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+        <span className="font-mono text-[11px] text-subtle">
           {caption}
         </span>
       </div>
@@ -98,7 +98,7 @@ function FlowColumn({
               key={step.step}
               className="my-0! flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-background/50 p-4 pl-4!"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+              <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                 <Icon aria-hidden="true" className="size-4 text-foreground/85" strokeWidth={1.75} />
               </span>
               <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ function FlowColumn({
 
 export default function AISearchComparison() {
   return (
-    <div className="my-10 w-full rounded-3xl border border-white/[0.08] bg-card p-5 shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset] sm:p-8">
+    <div className="my-10 w-full rounded-3xl bg-card p-5 shadow-[var(--edge-light)] sm:p-8">
       <div className="mb-8">
         <p className="text-eyebrow mb-3! mt-0! text-subtle">Comparison</p>
         <h3 className="mb-2! mt-0! text-xl! text-foreground">

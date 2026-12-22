@@ -228,24 +228,40 @@ export function BrandLogo({
 
   if (!src || failed) return fallback
 
+  // `theme="dark"` marks a logo that turns white on dark. The page can be
+  // either, so both files ship and the nearest `.dark` scope picks one.
+  const daySrc =
+    theme === 'dark'
+      ? getBrandLogoSource({ brand, variant, theme: 'light' })
+      : undefined
+
   const alt = decorative ? '' : (label ?? logo.label)
 
-  return (
+  const image = (file: string, visibility?: string) => (
     <img
       {...props}
-      src={src}
+      src={file}
       alt={alt}
       width={width ?? (variant === 'wordmark' ? 104 : 24)}
       height={height ?? 24}
       loading={loading}
       decoding={decoding}
       aria-hidden={decorative ? true : props['aria-hidden']}
-      className={cn('shrink-0 object-contain', className)}
+      className={cn('shrink-0 object-contain', className, visibility)}
       onError={(event) => {
         setFailedSrc(src)
         onError?.(event)
       }}
     />
+  )
+
+  if (!daySrc || daySrc === src) return image(src)
+
+  return (
+    <>
+      {image(daySrc, 'dark:hidden')}
+      {image(src, 'hidden dark:block')}
+    </>
   )
 }
 

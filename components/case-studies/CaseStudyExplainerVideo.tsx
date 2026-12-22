@@ -375,18 +375,14 @@ export default function CaseStudyExplainerVideo({
         className="scroll-mt-[calc(var(--prism-header-height,64px)+1rem)] py-12 sm:py-16"
       >
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card shadow-[0_40px_120px_-70px_oklch(0_0_0/90%)]">
-            <div
-              aria-hidden="true"
-              className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,oklch(0.63_0.19_295/16%),transparent)] blur-2xl"
-            />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[0_40px_120px_-70px_var(--shade)]">
             <div className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
               <div
                 ref={playerShellRef}
                 className="border-b border-white/[0.08] bg-background lg:flex lg:flex-col lg:justify-center lg:border-b-0 lg:border-r"
               >
                 <div
-                  className="relative aspect-video overflow-hidden bg-black"
+                  className="dark relative aspect-video overflow-hidden bg-black"
                   onMouseEnter={() => revealPlaybackChrome(2600)}
                   onMouseLeave={() => scheduleChromeHide(800)}
                   onPointerMove={() => revealPlaybackChrome(1800)}
@@ -403,7 +399,7 @@ export default function CaseStudyExplainerVideo({
                   />
                   <div
                     className={cn(
-                      "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,oklch(1_0_0/12%),transparent_45%),linear-gradient(to_top,oklch(0_0_0/72%),oklch(0_0_0/10%)_45%,transparent)] transition-opacity duration-300",
+                      "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--color-white)_12%,transparent),transparent_45%),linear-gradient(to_top,oklch(0_0_0/72%),oklch(0_0_0/10%)_45%,transparent)] transition-opacity duration-300",
                       showStageChrome ? "opacity-100" : "opacity-0",
                     )}
                   />
@@ -415,11 +411,11 @@ export default function CaseStudyExplainerVideo({
                         : "pointer-events-none -translate-y-2 opacity-0",
                     )}
                   >
-                    <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-md">
+                    <span className="dark rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[13px] text-muted-foreground backdrop-blur-md">
                       Case study explainer
                     </span>
                     {duration > 0 ? (
-                      <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1 font-mono text-xs tabular-nums text-muted-foreground backdrop-blur-md">
+                      <span className="dark rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[13px] tabular-nums text-muted-foreground backdrop-blur-md">
                         {formatTime(duration)}
                       </span>
                     ) : null}
@@ -431,7 +427,7 @@ export default function CaseStudyExplainerVideo({
                       className="group/play absolute inset-0 flex items-center justify-center focus-visible:outline-hidden"
                       aria-label={`Play case study explainer for ${clientName}`}
                     >
-                      <span className="inline-flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_25px_65px_-20px_oklch(0_0_0/90%),0_0_0_10px_oklch(1_0_0/8%)] transition-transform duration-200 group-hover/play:scale-[1.04] group-focus-visible/play:ring-[3px] group-focus-visible/play:ring-ring/50">
+                      <span className="inline-flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_25px_65px_-20px_var(--shade),0_0_0_10px_color-mix(in_srgb,var(--color-white)_8%,transparent)] transition-transform duration-200 group-hover/play:scale-[1.04] group-focus-visible/play:ring-[3px] group-focus-visible/play:ring-ring/50">
                         <Play aria-hidden="true" className="ml-1 size-8" fill="currentColor" />
                       </span>
                     </button>
@@ -499,7 +495,7 @@ export default function CaseStudyExplainerVideo({
                       </button>
                     </div>
                     <div className="flex flex-1 items-center gap-3">
-                      <span className="min-w-[2.5rem] font-mono text-xs tabular-nums text-subtle">
+                      <span className="min-w-[2.5rem] text-[13px] tabular-nums text-subtle">
                         {formatTime(currentTime)}
                       </span>
                       <input
@@ -521,7 +517,7 @@ export default function CaseStudyExplainerVideo({
                         )}
                         aria-label="Video timeline"
                       />
-                      <span className="min-w-[2.5rem] text-right font-mono text-xs tabular-nums text-subtle">
+                      <span className="min-w-[2.5rem] text-right text-[13px] tabular-nums text-subtle">
                         {formatTime(duration)}
                       </span>
                     </div>
@@ -549,7 +545,7 @@ export default function CaseStudyExplainerVideo({
                           key={moment}
                           className="flex gap-3 border-t border-white/[0.06] pt-4 first:border-t-0 first:pt-0"
                         >
-                          <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] font-mono text-[11px] tabular-nums text-muted-foreground">
+                          <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-white/[0.06] text-[13px] tabular-nums text-muted-foreground">
                             {index + 1}
                           </span>
                           <span className="text-sm leading-6 text-muted-foreground">

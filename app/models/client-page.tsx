@@ -292,7 +292,7 @@ export default function ModelsPageClient() {
                   onClick={() =>
                     trackCTAClick('models_dental_partner', partner.name)
                   }
-                  className="group/partner block min-w-[240px] shrink-0 rounded-2xl border border-white/[0.08] bg-card p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/[0.16] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group/partner block min-w-[240px] shrink-0 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <div className="space-y-1.5 text-left">
                     <p className="flex items-center justify-between gap-3 text-[0.95rem] font-medium text-foreground">
@@ -323,7 +323,6 @@ export default function ModelsPageClient() {
             id="models-offer-title"
             eyebrow="The offer"
             title="why join Prism models."
-            align="center"
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {offerHighlights.map((highlight) => {
@@ -334,7 +333,7 @@ export default function ModelsPageClient() {
                   className="flex h-full flex-col p-6 sm:p-8"
                 >
                   <span
-                    className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-foreground"
+                    className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                     aria-hidden="true"
                   >
                     <Icon className="size-5" strokeWidth={1.75} />
@@ -346,7 +345,7 @@ export default function ModelsPageClient() {
                     {highlight.description}
                   </p>
                   {highlight.note ? (
-                    <p className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                    <p className="mt-auto pt-5 text-[13px] text-subtle">
                       {highlight.note}
                     </p>
                   ) : null}
@@ -362,13 +361,12 @@ export default function ModelsPageClient() {
             eyebrow="Six steps"
             title="how it works."
             description="We make it simple from start to finish."
-            align="center"
           />
           <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {howItWorks.map((step) => (
               <li key={step.title}>
                 <Card className="flex h-full flex-col gap-5 p-6 sm:p-7">
-                  <span className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] font-mono text-sm tabular-nums text-foreground">
+                  <span className="grid size-10 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-sm tabular-nums text-foreground">
                     {step.icon}
                   </span>
                   <div>
@@ -402,12 +400,11 @@ export default function ModelsPageClient() {
         </Section>
 
         <Section id="apply" aria-labelledby="models-apply-title" className="scroll-mt-20">
-          <div className="relative isolate mx-auto max-w-3xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-12">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-40" />
+          <div className="relative isolate mx-auto max-w-3xl overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-12">
             <div className="space-y-3 text-center sm:space-y-4">
               <h2
                 id="models-apply-title"
-                className="text-title text-gradient mx-auto max-w-[14ch] text-balance pb-1"
+                className="text-title mx-auto max-w-[14ch] text-balance pb-1"
               >
                 ready to be featured?
               </h2>
@@ -662,7 +659,7 @@ export default function ModelsPageClient() {
         </Section>
 
         <Section aria-labelledby="models-practices-title" className="pt-0 sm:pt-0">
-          <div className="flex flex-col gap-6 rounded-[2rem] border border-white/[0.08] bg-card px-6 py-8 sm:px-10 sm:py-10 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-6 rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-8 sm:px-10 sm:py-10 md:flex-row md:items-center md:justify-between">
             <div>
               <Eyebrow>For dental practices</Eyebrow>
               <h2
@@ -687,15 +684,11 @@ export default function ModelsPageClient() {
         </Section>
 
         <Section aria-labelledby="models-closing-title" className="pt-0 sm:pt-4">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-6 py-14 text-center sm:py-20">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(50%_60%_at_25%_100%,oklch(0.66_0.21_29/22%),transparent_70%),radial-gradient(50%_60%_at_75%_100%,oklch(0.66_0.16_258/24%),transparent_70%)]"
-            />
+          <div className="relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-14 text-center sm:py-20">
             <div className="flex flex-col items-center">
               <h2
                 id="models-closing-title"
-                className="text-title text-gradient max-w-[18ch] text-balance pb-1"
+                className="text-title max-w-[18ch] text-balance pb-1"
               >
                 real people. real smiles. real opportunities.
               </h2>
@@ -763,7 +756,7 @@ function HeroSection() {
           <Eyebrow>Models program</Eyebrow>
           <h1
             id="models-hero-title"
-            className="text-display text-gradient mt-5 max-w-[12ch] text-balance pb-2"
+            className="text-display mt-5 max-w-[12ch] text-balance pb-2"
           >
             Prism models.
           </h1>

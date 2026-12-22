@@ -10,7 +10,6 @@ import {
 } from '@/components/case-studies/mach-1/content'
 import { HOMEPAGE_CASE_STUDIES } from '@/components/home/homepage-content'
 import { getCaptureSize } from '@/components/home/stories/capture-sizes'
-import { STORY_BANDS } from '@/components/home/stories/StoryPanel'
 import { CASE_STUDIES } from '@/lib/case-study-data'
 
 jest.mock('@/components/navbar', () => ({
@@ -131,7 +130,6 @@ describe('homepage story deck', () => {
     expect(stories.map((story) => story.slug)).toEqual([
       ...HOMEPAGE_CASE_STUDIES.slugs,
     ])
-    expect(STORY_BANDS.length).toBeGreaterThanOrEqual(stories.length)
     expect(stories.at(-1)?.slug).toBe('mach-1')
     for (const story of stories) {
       for (const [src, kind] of [

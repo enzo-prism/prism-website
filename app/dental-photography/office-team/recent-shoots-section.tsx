@@ -61,7 +61,7 @@ function ShootCarouselCard({ shoot }: { shoot: Shoot }) {
   }, [api])
 
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-card p-5 sm:p-8">
+    <div className="overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 sm:p-8">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="flex items-center gap-2 text-eyebrow text-subtle">
@@ -77,7 +77,7 @@ function ShootCarouselCard({ shoot }: { shoot: Shoot }) {
               href={shoot.website}
               target="_blank"
               rel="noreferrer"
-              className="group/site inline-flex min-h-10 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group/site inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               visit website
               <ArrowUpRight
@@ -134,7 +134,7 @@ function ShootCarouselCard({ shoot }: { shoot: Shoot }) {
             aria-hidden="true"
           />
         </div>
-        <span className="font-mono text-[11px] text-subtle">
+        <span className="text-[13px] text-subtle">
           {currentIndex + 1}/{totalSlides}
         </span>
       </div>

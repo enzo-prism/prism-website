@@ -23,13 +23,9 @@ import {
   Check,
   CircleAlert,
   CircleQuestionMark,
-  LayoutTemplate,
-  type LucideIcon,
-  Megaphone,
-  MessageSquareQuote,
-  PenLine,
 } from 'lucide-react'
 
+import { PrismIcon } from '@/components/light/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -111,14 +107,6 @@ const EMPTY_ANSWERS: WaitlistAnswers = {
   link_other: '',
   no_website: false,
   goals: '',
-}
-
-const FOCUS_ICONS: Record<WaitlistFocusChoice, LucideIcon> = {
-  website: LayoutTemplate,
-  content: PenLine,
-  ads: Megaphone,
-  aeo: MessageSquareQuote,
-  [WAITLIST_FOCUS_NOT_SURE]: CircleQuestionMark,
 }
 
 // One-line service promises from the shared catalog (lib/services.ts), so the
@@ -260,9 +248,9 @@ const optionalClassName = 'font-normal text-subtle'
  * can never drift from the real form value.
  */
 const optionCardClassName =
-  'group/option relative flex w-full cursor-pointer items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 pr-4 text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/[0.18] hover:bg-white/[0.04] has-[:checked]:border-foreground/50 has-[:checked]:bg-white/[0.06] has-[:checked]:inset-ring-1 has-[:checked]:inset-ring-foreground/20 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none sm:gap-4 sm:p-3.5 sm:pr-5'
+  'group/option relative flex w-full cursor-pointer items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 pr-4 text-left transition-[border-color,background-color,box-shadow] duration-200 hover:bg-white/[0.12] has-[:checked]:border-foreground/50 has-[:checked]:bg-white/[0.06] has-[:checked]:inset-ring-1 has-[:checked]:inset-ring-foreground/20 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none sm:gap-4 sm:p-3.5 sm:pr-5'
 const optionIconClassName =
-  'grid size-10 shrink-0 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-muted-foreground transition-colors duration-200 group-hover/option:text-foreground group-has-[:checked]/option:border-white/20 group-has-[:checked]/option:bg-white/[0.08] group-has-[:checked]/option:text-foreground motion-reduce:transition-none'
+  'grid shrink-0 place-items-start text-foreground [&_svg]:!size-7 text-muted-foreground transition-colors duration-200 group-hover/option:text-foreground group-has-[:checked]/option:border-white/20 group-has-[:checked]/option:bg-white/[0.08] group-has-[:checked]/option:text-foreground motion-reduce:transition-none'
 const optionTitleClassName =
   'block text-[15px] font-medium leading-6 tracking-[-0.01em] text-foreground'
 
@@ -750,7 +738,6 @@ export default function WaitlistForm({
           <fieldset className="grid min-w-0 grid-cols-2 gap-2.5 max-[359px]:grid-cols-1">
             <legend className="sr-only">{sectionTitle}</legend>
             {WAITLIST_FOCUS_CHOICES.map((option, index) => {
-              const Icon = FOCUS_ICONS[option.value]
               const checked = answers.focus.includes(option.value)
               const labelId = `waitlist-focus-${option.value}-label`
               const description = FOCUS_DESCRIPTIONS[option.value]
@@ -791,7 +778,11 @@ export default function WaitlistForm({
                       data-step-focus={index === 0 ? '' : undefined}
                     />
                     <span className={optionIconClassName} aria-hidden="true">
-                      <Icon className="size-[18px]" strokeWidth={1.75} />
+                      {option.value === WAITLIST_FOCUS_NOT_SURE ? (
+                        <CircleQuestionMark className="size-6" strokeWidth={1.5} />
+                      ) : (
+                        <PrismIcon name={option.value} className="size-6" />
+                      )}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span id={labelId} className={optionTitleClassName}>
@@ -838,7 +829,7 @@ export default function WaitlistForm({
                   <label
                     key={option.value}
                     className={cn(
-                      'group/option relative flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-[14px] font-medium leading-5 text-foreground/85 transition-[border-color,background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:border-white/[0.18] hover:bg-white/[0.04] active:scale-[0.98] has-[:checked]:border-foreground/50 has-[:checked]:bg-white/[0.07] has-[:checked]:text-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none',
+                      'group/option relative flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-[14px] font-medium leading-5 text-foreground/85 transition-[border-color,background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:bg-white/[0.12] active:scale-[0.98] has-[:checked]:border-foreground/50 has-[:checked]:bg-white/[0.07] has-[:checked]:text-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none',
                       // "As soon as possible" gets the full row on phones,
                       // the four windows sit two by two under it.
                       index === 0 && 'col-span-2 sm:col-span-1',
@@ -1019,7 +1010,7 @@ export default function WaitlistForm({
                 the step on its own and ships as no_website=yes. */}
               <label
                 onMouseDown={keepFieldFocus}
-                className="group/nosite -ml-1 flex min-h-10 w-fit cursor-pointer items-center gap-2.5 rounded-lg py-1.5 pl-1 pr-2 text-[14px] leading-5 text-muted-foreground transition-colors duration-200 hover:text-foreground has-[:checked]:text-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none"
+                className="group/nosite -ml-1 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 rounded-lg py-1.5 pl-1 pr-2 text-[14px] leading-5 text-muted-foreground transition-colors duration-200 hover:text-foreground has-[:checked]:text-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 motion-reduce:transition-none"
               >
                 <input
                   type="checkbox"
@@ -1047,7 +1038,7 @@ export default function WaitlistForm({
                 Boolean(answers.link_social || answers.link_other) || undefined
               }
             >
-              <summary className="-ml-1 inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-1 text-[14px] text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+              <summary className="-ml-1 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-1 text-[14px] text-muted-foreground transition-colors duration-(--dur-ui) hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                 <ArrowRight
                   aria-hidden="true"
                   className="size-3.5 transition-transform duration-(--dur-ui) ease-(--ease-out) group-open/more:rotate-90"
@@ -1140,7 +1131,7 @@ export default function WaitlistForm({
               />
               <FieldError id="waitlist-goals-error" error={getError('goals')} />
               <div className="pt-1">
-                <p className="text-[12px] text-subtle">Quick starters</p>
+                <p className="text-[13px] text-subtle">Quick starters</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {goalStarters.map((starter) => {
                     const selected = answers.goals.includes(starter)
@@ -1152,10 +1143,10 @@ export default function WaitlistForm({
                         onMouseDown={keepFieldFocus}
                         onClick={() => applyGoalStarter(starter)}
                         className={cn(
-                          'inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-left text-[13px] leading-5 transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                          'inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-left text-[13px] leading-5 transition-colors focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50',
                           selected
                             ? 'border-foreground/40 bg-white/[0.08] text-foreground'
-                            : 'border-white/[0.1] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:bg-white/[0.05] hover:text-foreground',
+                            : 'border-white/[0.1] bg-white/[0.02] text-muted-foreground hover:bg-white/[0.12] hover:text-foreground',
                         )}
                       >
                         {selected ? (
@@ -1346,7 +1337,7 @@ export default function WaitlistForm({
               </span>
               <span
                 className={cn(
-                  'mt-2 block truncate font-mono text-[10px] uppercase tracking-[0.1em] transition-colors duration-(--dur-ui) sm:text-[11px] sm:tracking-[0.12em]',
+                  'mt-2 block truncate text-[13px] transition-colors duration-(--dur-ui)',
                   state === 'upcoming' ? 'text-subtle' : 'text-foreground',
                 )}
               >

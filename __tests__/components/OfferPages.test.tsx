@@ -193,7 +193,6 @@ describe('/services', () => {
         name: /^one team for your growth\.$/i,
       }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Four services')).toBeInTheDocument()
     const hrefs = screen
       .getAllByRole('link', { name: /tell us about your business/i })
       .map((link) => link.getAttribute('href'))

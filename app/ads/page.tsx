@@ -87,7 +87,7 @@ const AD_ANATOMY_NOTES = [
 
 function AnatomyMarker({ index }: { index: number }) {
   return (
-    <span className="grid size-5 shrink-0 place-items-center rounded-full border border-white/15 bg-background font-mono text-[10px] text-foreground">
+    <span className="grid size-5 shrink-0 place-items-center rounded-full border border-white/15 bg-background text-[13px] text-foreground">
       {index}
     </span>
   )
@@ -97,22 +97,22 @@ function AnatomyMarker({ index }: { index: number }) {
 function AdAnatomy() {
   return (
     <div className="grid gap-4 border-t border-white/[0.06] px-6 pb-6 pt-5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] sm:items-center sm:gap-6 sm:px-7 sm:pb-7">
-      <div className="rounded-xl border border-white/[0.08] bg-background/70 p-4 shadow-[0_24px_60px_-30px_oklch(0_0_0/90%)] sm:p-5">
+      <div className="rounded-xl border border-white/[0.08] bg-background/70 p-4 shadow-[0_24px_60px_-30px_var(--shade)] sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[11px] font-semibold text-foreground">
+            <span className="grid size-7 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-[13px] font-semibold text-foreground">
               Y
             </span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[13px] text-foreground">
                 Your business
               </span>
-              <span className="block truncate font-mono text-[10px] text-subtle">
+              <span className="block truncate text-[13px] text-subtle">
                 yourbusiness.com
               </span>
             </span>
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-xs text-muted-foreground">
+          <span className="shrink-0 whitespace-nowrap rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-0.5 text-[13px] text-muted-foreground">
             Example ad
           </span>
         </div>
@@ -135,7 +135,7 @@ function AdAnatomy() {
             {['Book online', 'Call now', 'Services'].map((link) => (
               <span
                 key={link}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[12px] text-foreground/90"
+                className="rounded-[var(--radius-control)] bg-white/[0.06] px-2.5 py-1 text-[13px] text-foreground/90"
               >
                 {link}
               </span>
@@ -151,7 +151,7 @@ function AdAnatomy() {
               <span className="block text-[13px] font-medium text-foreground">
                 {note.label}
               </span>
-              <span className="block text-[12px] text-subtle">{note.body}</span>
+              <span className="block text-[13px] text-subtle">{note.body}</span>
             </span>
           </li>
         ))}
@@ -173,7 +173,7 @@ function LandingPageShot() {
           sizes="(min-width: 768px) 24rem, 90vw"
         />
       </div>
-      <p className="mt-3 text-[12px] text-subtle">
+      <p className="mt-3 text-[13px] text-subtle">
         A Prism-built page for {LANDING_SITE.client}
       </p>
     </div>
@@ -193,7 +193,7 @@ function GoalBrief() {
           key={term}
           className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-[13px]"
         >
-          <dt className="font-mono text-[11px] text-subtle">{term}</dt>
+          <dt className="text-[13px] text-subtle">{term}</dt>
           <dd className="text-right text-muted-foreground">{detail}</dd>
         </div>
       ))}
@@ -212,7 +212,7 @@ function ConversionEvents() {
             className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[13px] text-muted-foreground"
           >
             {event}
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+            <span className="inline-flex items-center gap-1.5 text-[13px] text-subtle">
               <span className="size-1.5 rounded-full bg-foreground/60" />
               Tracked
             </span>
@@ -230,7 +230,7 @@ function ReportChips() {
         (chip) => (
           <span
             key={chip}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[13px] text-muted-foreground"
+            className="rounded-[var(--radius-control)] bg-white/[0.06] px-3 py-1 text-[13px] text-muted-foreground"
           >
             {chip}
           </span>
@@ -436,7 +436,7 @@ export default function AdsPage() {
           title={
             <>
               campaigns built around{' '}
-              <span className="text-spectrum [background-position:100%_50%]">
+              <span className="[background-position:100%_50%]">
                 better leads.
               </span>
             </>
@@ -455,11 +455,11 @@ export default function AdsPage() {
             trackingLabel: 'see platforms',
           }}
           visual={<AdsHeroVisual />}
-          glow="green"
           band="ads"
         />
 
         <ServiceBento
+          band="ads"
           idPrefix="ads"
           title="from campaign strategy to the next call."
           items={WHAT_YOU_GET}
@@ -478,7 +478,7 @@ export default function AdsPage() {
             />
           </Reveal>
           <Reveal delay={80}>
-            <div className="mt-12 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card sm:mt-16">
+            <div className="mt-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:mt-16">
               <div className="divide-y divide-white/[0.08]">
                 {PLATFORMS.map((platform) => (
                   <article
@@ -489,7 +489,7 @@ export default function AdsPage() {
                       {platform.logoBrands.map((brand) => (
                         <span
                           key={brand}
-                          className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]"
+                          className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7"
                         >
                           <BrandLogo
                             brand={brand}
@@ -508,14 +508,14 @@ export default function AdsPage() {
                         {platform.why}
                       </p>
                     </div>
-                    <span className="w-fit rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                    <span className="w-fit rounded-[var(--radius-control)] bg-white/[0.06] px-3 py-1 text-[13px] text-muted-foreground">
                       {platform.role}
                     </span>
                   </article>
                 ))}
                 <article className="spectrum-rule relative grid gap-5 bg-white/[0.02] p-6 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-10 sm:py-8">
                   <div className="flex items-center gap-2">
-                    <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <BrandLogo
                         brand="openai"
                         theme="dark"
@@ -551,6 +551,7 @@ export default function AdsPage() {
         </Section>
 
         <ServiceSteps
+          band="ads"
           idPrefix="ads"
           title="launch, learn, improve."
           steps={STEPS}
@@ -600,11 +601,7 @@ export default function AdsPage() {
           className="scroll-mt-20"
         >
           <Reveal>
-            <div className="relative isolate grid gap-10 overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12">
-              <div
-                aria-hidden="true"
-                className="bg-grid absolute inset-0 -z-10 opacity-50"
-              />
+            <div className="relative isolate grid gap-10 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12">
               <div className="flex flex-col gap-5">
                 <SectionHeader
                   id="ads-founder-title"

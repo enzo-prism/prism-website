@@ -7,7 +7,7 @@ The blog styling system provides clean, consistent, and readable typography for 
 ## Key Improvements
 
 1. **Better Readability**
-   - Blog index + post pages use Geist Sans (with Geist Mono for metadata), like the rest of the site
+   - Blog index + post pages use Mona Sans, like the rest of the site
    - Body copy is 17px (18px from `sm`) with a 1.8 line height in a 68ch column
    - Improved line height and spacing between elements
    - Softer text colors to reduce eye strain
@@ -99,7 +99,7 @@ This is an informational callout box.
 
 The blog styling system consists of (2026-10 Spectrum redesign, see `DESIGN.md`):
 
-1. **`app/blog/layout.tsx`**: Keeps blog pages on Prism's shared Geist type system (`blog-reading-surface`)
+1. **`app/blog/layout.tsx`**: Keeps blog pages on Prism's shared type system (`blog-reading-surface`)
 2. **`proseClassName` (`components/landing/prose.ts`)**: The long-form reading styles for posts (68ch column, foreground-tinted body, clear H2/H3 rhythm, code, blockquotes, images, tables). Authored as descendant utilities, so the legacy `.prose-blog` rules in `globals.css` no longer apply to posts.
 3. **Post chrome (`components/blog-post-layout.tsx`)**: Header with category badge, reading time, the display title, author and date, and the copy-as-Markdown button; optional cover image when the post has custom art; "On this page" table of contents (sticky rail on wide screens, disclosure on small ones); author card; three related posts; the shared `FinalCta`; and the global footer.
 4. **Index (`app/blog/page.tsx`)**: Hero, topic pills with counts, a featured newest post, and a paginated 12-card grid with real or generated covers (`components/blog/blog-cover.tsx`).

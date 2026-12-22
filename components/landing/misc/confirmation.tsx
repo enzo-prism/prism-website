@@ -4,6 +4,7 @@ import Footer from '@/components/footer'
 import Navbar from '@/components/navbar'
 import { Eyebrow } from '@/components/prism/section'
 import { cn } from '@/lib/utils'
+import { LightSpill } from '@/components/light/light-spill'
 
 type ConfirmationShellProps = {
   children: ReactNode
@@ -33,14 +34,7 @@ export function ConfirmationShell({
           className,
         )}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
-          <div className="bg-grid mask-fade-b absolute inset-x-0 top-0 h-[560px] opacity-50" />
-          <div className="absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(40%_45%_at_50%_30%,oklch(0.66_0.16_258/16%),transparent_70%),radial-gradient(30%_40%_at_70%_40%,oklch(0.63_0.19_295/12%),transparent_70%)] blur-2xl" />
-          <div className="bg-noise absolute inset-0 opacity-[0.05]" />
-        </div>
+        <LightSpill />
         <div className="prism-container w-full">{children}</div>
       </main>
       <Footer />
@@ -70,7 +64,7 @@ export function ConfirmationCard({
   return (
     <div
       className={cn(
-        'relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card px-5 py-10 text-center shadow-[0_1px_0_0_oklch(1_0_0/5%)_inset,0_40px_120px_-60px_oklch(0_0_0/90%)] sm:px-12 sm:py-14',
+        'relative mx-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-card px-5 py-10 text-center shadow-[var(--edge-light),0_40px_120px_-60px_var(--shade)] sm:px-12 sm:py-14',
         className,
       )}
     >
@@ -79,7 +73,7 @@ export function ConfirmationCard({
         className="absolute inset-x-[18%] top-0 h-px bg-spectrum opacity-70"
       />
       {icon ? (
-        <div className="mx-auto mb-7 grid size-14 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-foreground shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset] [&_svg]:size-6">
+        <div className="mx-auto mb-7 grid size-14 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-foreground shadow-[var(--edge-light)] [&_svg]:size-6">
           {icon}
         </div>
       ) : null}
@@ -90,7 +84,7 @@ export function ConfirmationCard({
       ) : null}
       <h1
         className={cn(
-          'text-gradient mx-auto max-w-[18ch] text-balance pb-1 text-[clamp(2.1rem,1.6rem+2.2vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em]',
+          'mx-auto max-w-[18ch] text-balance pb-1 text-[clamp(2.1rem,1.6rem+2.2vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em]',
           eyebrow ? 'mt-5' : null,
         )}
       >
@@ -128,7 +122,7 @@ export function ConfirmationSteps({
     >
       {steps.map((step, index) => (
         <li key={index} className="flex gap-4 py-4">
-          <span className="mt-0.5 font-mono text-[11px] font-medium tracking-[0.14em] text-subtle tabular-nums">
+          <span className="mt-0.5 text-[13px] font-medium tracking-[0.14em] text-subtle tabular-nums">
             {String(index + 1).padStart(2, '0')}
           </span>
           <span className="text-[15px] leading-6 text-muted-foreground">

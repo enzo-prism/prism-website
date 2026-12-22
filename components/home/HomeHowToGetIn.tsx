@@ -1,59 +1,35 @@
+import styles from './home.module.css'
 import { HOMEPAGE_HOW_IT_WORKS } from '@/components/home/homepage-content'
+import { PrismIcon } from '@/components/light/icons'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader, SplitTitle } from '@/components/prism/section'
-import { IntakePass } from '@/components/prism/intake-pass'
+import { WaitlistButton } from '@/components/prism/waitlist-button'
 
-const STEP_COLORS = [
-  'var(--spectrum-red)',
-  'var(--spectrum-green)',
-  'var(--spectrum-violet)',
-]
+const STEP_ICONS = ['apply', 'review', 'build'] as const
 
 export default function HomeHowToGetIn() {
   return (
     <Section id="how-it-works" aria-labelledby="home-how-title">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <Reveal>
-          <SectionHeader
-            id="home-how-title"
-            eyebrow={HOMEPAGE_HOW_IT_WORKS.eyebrow}
-            title={<SplitTitle text={HOMEPAGE_HOW_IT_WORKS.title} />}
-          />
-        </Reveal>
-        <Reveal delay={100} className="w-full lg:max-w-[40rem]">
-          <IntakePass location="homepage how it works" />
-        </Reveal>
+        <SectionHeader
+          id="home-how-title"
+          title={<SplitTitle text={HOMEPAGE_HOW_IT_WORKS.title} />}
+          titleClassName="max-w-none"
+        />
+        <WaitlistButton location="homepage how it works" size="xl" className="w-fit" />
       </div>
 
-      <ol className="relative mt-14 grid gap-4 md:grid-cols-3">
-        <span
-          aria-hidden="true"
-          className="absolute left-[16.6%] right-[16.6%] top-[3.25rem] hidden h-px bg-[linear-gradient(90deg,var(--spectrum-red),var(--spectrum-yellow),var(--spectrum-green),var(--spectrum-blue),var(--spectrum-violet))] opacity-60 md:block"
-        />
+      <ol className={styles.steps}>
         {HOMEPAGE_HOW_IT_WORKS.steps.map((step, index) => (
-          <li key={step.title}>
-            <Reveal delay={index * 110} className="h-full">
-              <div
-                data-home-step=""
-                className="relative flex h-full flex-col items-start gap-4 rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-7 md:items-center md:text-center"
-              >
-                <span
-                  className="relative grid size-11 place-items-center rounded-full border border-white/12 bg-background font-mono text-sm font-medium text-foreground"
-                  style={{
-                    boxShadow: `0 0 0 4px var(--card), 0 0 24px -2px ${STEP_COLORS[index]}`,
-                  }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="text-heading mt-2 text-foreground">
-                  {step.title}
-                </h3>
-                <p className="max-w-[34ch] text-pretty text-[15px] leading-relaxed text-muted-foreground">
-                  {step.body}
-                </p>
-              </div>
-            </Reveal>
-          </li>
+          <Reveal as="li" key={step.title} delay={index * 110}>
+            <div data-home-step="" data-icon-host="" className={styles.step}>
+              <PrismIcon name={STEP_ICONS[index]} className="size-14" strokeWidth={1.1} />
+              <h3 className="text-heading mt-8">{step.title}</h3>
+              <p className="mt-2 max-w-[30ch] text-pretty text-[17px] leading-relaxed text-muted-foreground">
+                {step.body}
+              </p>
+            </div>
+          </Reveal>
         ))}
       </ol>
     </Section>

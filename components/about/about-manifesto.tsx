@@ -1,5 +1,5 @@
 import { Reveal } from '@/components/prism/reveal'
-import { Eyebrow, Section } from '@/components/prism/section'
+import { Section } from '@/components/prism/section'
 
 /**
  * Every fact here comes from the timeline in components/scrolling-timeline.tsx
@@ -30,45 +30,27 @@ const FACTS = [
 
 export function AboutManifesto() {
   return (
-    <Section aria-labelledby="motto-title" className="pt-4 sm:pt-8">
-      <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/[0.08] bg-card">
-        <div aria-hidden="true" className="bg-dots absolute inset-0 -z-10 opacity-40 mask-fade-b" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-2/3 bg-[radial-gradient(60%_80%_at_50%_0%,color-mix(in_oklch,var(--spectrum-violet)_14%,transparent),transparent_70%)]"
-        />
-        <div aria-hidden="true" className="absolute inset-x-[12%] top-0 h-px bg-spectrum opacity-70" />
+    <Section aria-labelledby="motto-title" >
+      <div>
+        <h2 id="motto-title" className="text-display max-w-[11ch] text-balance pb-2">
+          impossible is temporary.
+        </h2>
+        <p className="text-lead mt-6 max-w-[36ch] text-pretty text-muted-foreground">
+          Zero bars cleared in 2015. Pro in 2023. Same standard at Prism.
+        </p>
 
-        <div className="flex flex-col items-center px-6 pb-12 pt-16 text-center sm:px-12 sm:pb-16 sm:pt-24">
-          <Eyebrow>the prism motto</Eyebrow>
-          <Reveal>
-            <h2
-              id="motto-title"
-              className="text-display mt-7 max-w-[12ch] text-balance pb-2"
-            >
-              <span className="text-gradient">impossible is </span>
-              <span className="text-spectrum prism-spectrum-pan">temporary.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="text-lead mx-auto mt-6 max-w-[36ch] text-pretty text-muted-foreground">
-              Zero bars cleared in 2015. Pro in 2023. Same standard at Prism.
-            </p>
-          </Reveal>
-        </div>
-
-        <dl className="grid grid-cols-2 border-t border-white/[0.08] lg:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
           {FACTS.map((fact, index) => (
             <Reveal
               key={fact.label}
               delay={index * 80}
-              className="flex flex-col gap-2 border-white/[0.08] p-6 even:border-l sm:p-8 max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0"
+              className="flex flex-col gap-2"
             >
-              <dt className="order-2 text-[15px] font-medium text-foreground">{fact.label}</dt>
-              <dd className="order-1 text-[2rem] font-semibold leading-none tracking-[-0.045em] text-foreground sm:text-[2.6rem]">
+              <dt className="order-2 text-base font-medium text-foreground">{fact.label}</dt>
+              <dd className="order-1 text-[2.25rem] font-semibold leading-none tracking-[-0.05em] text-foreground [font-stretch:var(--display-width)] sm:text-[3.25rem]">
                 {fact.value}
               </dd>
-              <dd className="order-3 text-[13px] leading-5 text-subtle">{fact.detail}</dd>
+              <dd className="order-3 max-w-[26ch] text-[15px] leading-snug text-muted-foreground">{fact.detail}</dd>
             </Reveal>
           ))}
         </dl>

@@ -234,7 +234,7 @@ const tiers: Record<TierId, TierContent> = {
   }
 }
 
-const panelClass = "min-w-0 rounded-2xl border border-white/[0.08] bg-card p-5 sm:p-6"
+const panelClass = "min-w-0 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 sm:p-6"
 const labelClass = "flex items-center gap-2 text-eyebrow text-subtle"
 
 function StepHeading({ children }: { children: ReactNode }) {
@@ -271,7 +271,7 @@ export default function GuideTabs() {
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <Eyebrow>Choose your build</Eyebrow>
-          <h2 id="guide-tabs-title" className="text-title text-gradient mt-5 pb-1">
+          <h2 id="guide-tabs-title" className="text-title mt-5 pb-1">
             entry · mid · premium.
           </h2>
           <p className="mt-5 text-[15px] leading-7 text-muted-foreground">
@@ -297,18 +297,18 @@ export default function GuideTabs() {
                 aria-selected={isActive}
                 onClick={() => setActiveTier(tierId)}
                 className={cn(
-                  "inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                   isActive
-                    ? "bg-white/[0.09] text-foreground shadow-[0_0_0_1px_oklch(1_0_0/12%)_inset]"
+                    ? "bg-white/[0.09] text-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-white)_12%,transparent)_inset]"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span className={cn("mr-2 font-mono text-xs", isActive ? "text-foreground/80" : "text-subtle")}>
+                <span className={cn("mr-2 text-[13px]", isActive ? "text-foreground/80" : "text-subtle")}>
                   {"$".repeat(tier.priceLevel)}
                 </span>
                 <span>{tier.label}</span>
                 {tier.comingSoon && (
-                  <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+                  <span className="ml-2 text-[13px] text-subtle">
                     soon
                   </span>
                 )}
@@ -367,7 +367,7 @@ export default function GuideTabs() {
                       {product.subtitle && (
                         <h4 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-foreground">{product.subtitle}</h4>
                       )}
-                      {product.price && <p className="mt-1 font-mono text-[13px] text-muted-foreground">{product.price}</p>}
+                      {product.price && <p className="mt-1 text-[13px] text-muted-foreground">{product.price}</p>}
                       {product.image && (
                         <div className="relative mt-4 aspect-[16/9] w-full overflow-hidden rounded-xl bg-foreground">
                           <Image
@@ -386,7 +386,7 @@ export default function GuideTabs() {
                           href={product.link.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="group/product mt-auto inline-flex min-h-10 items-center gap-1.5 self-start rounded-sm pt-4 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                          className="group/product mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-sm pt-4 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         >
                           {product.link.label}
                           <ArrowUpRight
@@ -404,10 +404,10 @@ export default function GuideTabs() {
             {content.setupSteps && (
               <div>
                 <StepHeading>2. Physical setup (5-10 minutes)</StepHeading>
-                <ol className="mt-5 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-card md:grid-cols-2">
+                <ol className="mt-5 grid overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] md:grid-cols-2">
                   {content.setupSteps.map((step, index) => (
                     <li key={step.title} className="-mb-px -mr-px flex gap-4 border-b border-r border-white/[0.07] p-5 sm:p-6">
-                      <span className="font-mono text-[11px] leading-6 tracking-[0.18em] text-subtle">
+                      <span className="text-[13px] leading-6 text-subtle">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div>
@@ -476,7 +476,7 @@ export default function GuideTabs() {
                     </p>
                     <p className="mt-3 text-[15px] font-medium text-foreground [overflow-wrap:anywhere]">{content.fileNaming.naming}</p>
                     <p className="mt-2 text-[14px] text-muted-foreground">Storage structure:</p>
-                    <ul className="mt-2 space-y-1 overflow-x-auto rounded-xl border border-white/[0.07] bg-background/60 p-4 font-mono text-xs text-muted-foreground">
+                    <ul className="mt-2 space-y-1 overflow-x-auto rounded-xl border border-white/[0.07] bg-background/60 p-4 text-[13px] text-muted-foreground">
                       {content.fileNaming.storage.map((line) => (
                         <li key={line}>{line}</li>
                       ))}
@@ -529,7 +529,7 @@ export default function GuideTabs() {
               </div>
             )}
 
-            <div className="flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-eyebrow text-subtle">ready to deploy</p>
                 <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-foreground">

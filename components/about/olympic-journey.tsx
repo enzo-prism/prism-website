@@ -17,7 +17,7 @@ export function OlympicJourney() {
           <Eyebrow>the other job</Eyebrow>
           <h2
             id="olympic-journey-title"
-            className="text-title text-gradient mt-5 max-w-[12ch] text-balance pb-1"
+            className="text-title mt-5 max-w-[12ch] text-balance pb-1"
           >
             Olympic journey.
           </h2>
@@ -36,7 +36,7 @@ export function OlympicJourney() {
               key={milestone.date}
               className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-white/[0.08] py-4"
             >
-              <span className="font-mono text-xs text-subtle">{milestone.date}</span>
+              <span className="text-[13px] text-subtle">{milestone.date}</span>
               <span className="text-[15px] text-foreground/90">{milestone.text}</span>
             </li>
           ))}
