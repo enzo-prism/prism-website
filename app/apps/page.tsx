@@ -23,7 +23,7 @@ export const metadata: Metadata = buildRouteMetadata({
 const appProjects = [
   {
     id: '0',
-    title: 'prism grow',
+    title: 'Prism Grow',
     url: '/app',
     description:
       'iPhone app for Prism clients: leads from website forms, visits, Google search, AI traffic, and monthly reports',
@@ -32,8 +32,8 @@ const appProjects = [
   },
   {
     id: '1',
-    title: 'prism dashboard',
-    description: 'private client analytics and growth reporting workspace',
+    title: 'Prism dashboard',
+    description: 'Private client analytics and growth reporting workspace',
     category: 'business',
     platforms: ['Web'],
     status: 'private',
@@ -42,7 +42,7 @@ const appProjects = [
     id: '2',
     title: 'peak surf',
     url: 'https://peaksurf.club',
-    description: 'surf forecasts, tide data, and community features',
+    description: 'Surf forecasts, tide data, and community features',
     category: 'lifestyle',
     platforms: ['iOS', 'Android', 'Web'],
   },
@@ -50,7 +50,7 @@ const appProjects = [
     id: '3',
     title: 'track & field',
     url: 'https://pv-schedule.com',
-    description: 'athletic performance tracking and event scheduling',
+    description: 'Athletic performance tracking and event scheduling',
     category: 'sports',
     platforms: ['Web'],
   },
@@ -58,7 +58,7 @@ const appProjects = [
     id: '4',
     title: 'sison yum',
     description:
-      'archived restaurant reviews and dining recommendations project',
+      'Archived restaurant reviews and dining recommendations project',
     category: 'food',
     platforms: ['Web'],
     status: 'archived',
@@ -67,7 +67,7 @@ const appProjects = [
     id: '5',
     title: 'grind deck',
     url: 'https://www.grinddeck.com/',
-    description: 'gamified productivity with rewards and achievements',
+    description: 'Gamified productivity with rewards and achievements',
     category: 'productivity',
     platforms: ['iOS', 'Android'],
   },

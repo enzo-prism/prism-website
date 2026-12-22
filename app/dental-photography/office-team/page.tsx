@@ -125,7 +125,7 @@ export default function OfficeTeamPhotographyPage() {
         <LandingHero
           eyebrow="Office + team shoots"
           title="one button to book the office shoot patients actually want to see."
-          description="give us a date and we’ll capture portraits, lobby vibes, and candid team moments that plug straight into your website, ads, and recruiting funnels."
+          description="Give us a date and we’ll capture portraits, lobby vibes, and candid team moments that plug straight into your website, ads, and recruiting funnels."
           location="office team photography hero"
           ctaHref={WAITLIST_FOCUS_HREFS.content}
           secondary={{ label: 'Before + after guide', href: '/dental-photography/before-after' }}
@@ -175,12 +175,12 @@ export default function OfficeTeamPhotographyPage() {
                   how it shows on Apple Maps.
                 </h2>
                 <p className="mt-5 max-w-[48ch] text-[15px] leading-7 text-muted-foreground">
-                  every photo from the shoot feeds straight into your Apple
-                  Business Connect listing. the result: a premium, credible first
+                  Every photo from the shoot feeds straight into your Apple
+                  Business Connect listing. The result: a premium, credible first
                   impression when patients search on their iPhone.
                 </p>
                 <ArrowLink href="/local-listings" className="mt-5">
-                  learn more about listings
+                  Learn more about listings
                 </ArrowLink>
               </div>
               <div className="relative h-[360px] overflow-hidden border-t border-white/[0.08] bg-background/60 sm:h-[460px] lg:h-auto lg:min-h-[520px] lg:border-l lg:border-t-0">

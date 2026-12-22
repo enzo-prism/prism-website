@@ -59,7 +59,7 @@ const servicesHighlights = [
   {
     title: 'search campaigns that convert',
     description:
-      'we build and manage search campaigns for eligible dental services, from preventive care to cosmetic and implant consultations. ads can appear when nearby patients search for those services.',
+      'We build and manage search campaigns for eligible dental services, from preventive care to cosmetic and implant consultations. Ads can appear when nearby patients search for those services.',
     ctaLabel: FREE_AUDIT_CTA_TEXT,
     href: GET_FREE_AUDIT_HREF,
     icon: Target,
@@ -68,7 +68,7 @@ const servicesHighlights = [
   {
     title: 'compliant campaign architecture',
     description:
-      'we review campaign structure, landing pages, audiences, and measurement against Google’s current health advertising policies. eligibility and enforcement remain Google’s decision.',
+      'We review campaign structure, landing pages, audiences, and measurement against Google’s current health advertising policies. Eligibility and enforcement remain Google’s decision.',
     ctaLabel: 'Learn about policy compliance',
     href: `#${POLICY_SECTION_ID}`,
     icon: ShieldCheck,
@@ -77,7 +77,7 @@ const servicesHighlights = [
   {
     title: 'smart tracking & reporting',
     description:
-      'we configure privacy-aware measurement for calls, leads from website forms, and appointment requests where supported, then report attribution limits alongside performance.',
+      'We configure privacy-aware measurement for calls, leads from website forms, and appointment requests where supported, then report attribution limits alongside performance.',
     ctaLabel: 'See sample reports',
     href: `#${REPORTS_SECTION_ID}`,
     icon: BarChart3,
@@ -90,31 +90,31 @@ const structurePillars = [
     icon: Stethoscope,
     title: 'split by service type',
     description:
-      'campaigns are separated by service and landing-page intent. targeting eligibility is reviewed against the page content, account, market, and Google’s current sensitive-interest rules.',
+      'Campaigns are separated by service and landing-page intent. Targeting eligibility is reviewed against the page content, account, market, and Google’s current sensitive-interest rules.',
   },
   {
     icon: Search,
     title: 'keyword-driven search',
     description:
-      'we target high-intent searches like “dentist near me,” “invisalign dentist san jose,” and “dental implants consultation.”',
+      'We target high-intent searches like “dentist near me,” “Invisalign dentist san jose,” and “dental implants consultation.”',
   },
   {
     icon: Settings2,
     title: 'no guesswork targeting',
     description:
-      'we avoid advertiser-curated audiences for sensitive health campaigns and lean on search intent and appropriate location targeting. Google determines final eligibility.',
+      'We avoid advertiser-curated audiences for sensitive health campaigns and lean on search intent and appropriate location targeting. Google determines final eligibility.',
   },
   {
     icon: PhoneCall,
     title: 'conversion optimization',
     description:
-      'landing pages built for action with clear calls to call, text, or book online, plus matched tracking for every lead source.',
+      'Landing pages built for action with clear calls to call, text, or book online, plus matched tracking for every lead source.',
   },
   {
     icon: BarChart3,
     title: 'continuous optimization',
     description:
-      'weekly search-term audits, negative keyword updates, and monthly performance reports to keep your spend efficient.',
+      'Weekly search-term audits, negative keyword updates, and monthly performance reports to keep your spend efficient.',
   },
 ]
 
@@ -404,7 +404,7 @@ export default function GoogleDentalAdsPage() {
               <div id={LSA_SECTION_ID} className="border-t border-white/[0.08] pt-10">
                 <Eyebrow>Local Services Ads (LSA)</Eyebrow>
                 <h3 id="gda-lsa-title" className="text-heading mt-3 text-foreground">
-                  show up first with google’s “verified” badge.
+                  show up first with Google’s “verified” badge.
                 </h3>
                 <p className="mt-3 max-w-[64ch] text-sm leading-6 text-muted-foreground">
                   Google Verified is now the single badge for eligible Local Services Ads (replacing the retired Google Guarantee program). We support LSA setup, verification, and lead tracking; Google makes final eligibility decisions.
@@ -423,7 +423,7 @@ export default function GoogleDentalAdsPage() {
 
               <div id={REPORTS_SECTION_ID} className="border-t border-white/[0.08] pt-10">
                 <h3 id="gda-scopes-title" className="text-heading text-foreground">
-                  example google ads management scopes.
+                  example Google ads management scopes.
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Final scope depends on budget, locations, and tracking. See{' '}

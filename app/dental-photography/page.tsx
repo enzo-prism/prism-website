@@ -31,22 +31,22 @@ const proofPoints = [
   {
     title: 'clinical storytelling that converts',
     description:
-      'macro shots, operatory scenes, and lifestyle portraits that make premium care tangible for patients comparing options.',
+      'Macro shots, operatory scenes, and lifestyle portraits that make premium care tangible for patients comparing options.',
   },
   {
     title: 'before-and-after clarity',
     description:
-      'standardized angles and lighting so smile galleries, case studies, and landing pages feel trustworthy.',
+      'Standardized angles and lighting so smile galleries, case studies, and landing pages feel trustworthy.',
   },
   {
     title: 'consistent brand system',
     description:
-      'shot lists matched to your color palette, typography, and tone so every touchpoint from website to signage aligns.',
+      'Shot lists matched to your color palette, typography, and tone so every touchpoint from website to signage aligns.',
   },
   {
     title: 'assets built for every file format',
     description:
-      'horizontal hero loops, square social cuts, and vertical shorts ready for ads, reels, stories, and listing galleries.',
+      'Horizontal hero loops, square social cuts, and vertical shorts ready for ads, reels, stories, and listing galleries.',
   },
 ]
 
@@ -54,52 +54,52 @@ const channelCards = [
   {
     title: 'websites that feel alive',
     description:
-      'hero videos, provider bios, treatment pages, and smile galleries swap stock for authentic footage that boosts time-on-site.',
+      'Hero videos, provider bios, treatment pages, and smile galleries swap stock for authentic footage that boosts time-on-site.',
     icon: <Sparkles className="size-5" aria-hidden />,
   },
   {
     title: 'ads that stop the scroll',
     description:
-      'paid social, youtube, and display ads use cinematic b-roll and patient stories that raise CTR and trust.',
+      'Paid social, YouTube, and display ads use cinematic b-roll and patient stories that raise CTR and trust.',
     icon: <Megaphone className="size-5" aria-hidden />,
   },
   {
     title: 'local listings that win the map pack',
     description:
-      'google, apple, and yelp profiles stay refreshed with seasonal shots, procedure close-ups, and team portraits.',
+      'Google, Apple, and Yelp profiles stay refreshed with seasonal shots, procedure close-ups, and team portraits.',
     icon: <MapPin className="size-5" aria-hidden />,
   },
   {
     title: 'social feeds with a point of view',
     description:
-      'reels, carousels, and behind-the-scenes snippets feed your content calendar for months after the shoot.',
+      'Reels, carousels, and behind-the-scenes snippets feed your content calendar for months after the shoot.',
     icon: <Share2 className="size-5" aria-hidden />,
   },
 ]
 
 const shotTypes = [
-  'provider portraits and team camaraderie',
-  'patient journey b-roll from intake to post-op',
-  'before / after macros with consistent lighting grids',
-  'operatory tech, lab gear, and sterilization proof',
-  'community involvement and office culture moments',
-  'short-form video clips for reels, shorts, and ads',
+  'Provider portraits and team camaraderie',
+  'Patient journey b-roll from intake to post-op',
+  'Before / after macros with consistent lighting grids',
+  'Operatory tech, lab gear, and sterilization proof',
+  'Community involvement and office culture moments',
+  'Short-form video clips for reels, shorts, and ads',
 ]
 
 const specialtyTracks = [
   {
-    label: 'culture & recruiting (bookable)',
+    label: 'Culture & recruiting (bookable)',
     title: 'office & team photography',
     description:
-      'portraits, lobby, and candid team stories shot by prism. perfect for websites, ads, local listings, and hiring kits.',
+      'Portraits, lobby, and candid team stories shot by Prism. Perfect for websites, ads, local listings, and hiring kits.',
     href: '/dental-photography/office-team',
     icon: <Users className="size-5" aria-hidden />,
   },
   {
-    label: 'case acceptance (diy guide)',
+    label: 'Case acceptance (DIY guide)',
     title: 'before + after photography equipment guide',
     description:
-      'a self-serve protocol any practice can run in-house to capture standardized before/after photos and clips for case presentations.',
+      'A self-serve protocol any practice can run in-house to capture standardized before/after photos and clips for case presentations.',
     href: '/dental-photography/before-after',
     icon: <Award className="size-5" aria-hidden />,
   },
@@ -125,7 +125,7 @@ export default function DentalPhotographyPage() {
         <LandingHero
           eyebrow="Dental photography"
           title="pro photos that make every Prism deliverable hit harder."
-          description="we shoot cinematic photos inside your practice so websites feel bespoke, ads look premium, local listings stay fresh, and social media never runs out of material."
+          description="We shoot cinematic photos inside your practice so websites feel bespoke, ads look premium, local listings stay fresh, and social media never runs out of material."
           location="dental photography hero"
           ctaHref={WAITLIST_FOCUS_HREFS.content}
           secondary={{ label: 'Office + team photos', href: '/dental-photography/office-team' }}
@@ -176,7 +176,7 @@ export default function DentalPhotographyPage() {
                       </Button>
                       {isOfficeTeam ? (
                         <ArrowLink href={WAITLIST_FOCUS_HREFS.content} className="px-2">
-                          join the waitlist
+                          Join the waitlist
                         </ArrowLink>
                       ) : null}
                     </div>
@@ -194,7 +194,7 @@ export default function DentalPhotographyPage() {
                 id="dp-why-title"
                 eyebrow="Why it matters"
                 title="photos that sell dentistry."
-                description="patients judge the quality of your work before they ever call. our creative team directs real moments with your dentists, team, and patients so every pixel feels candid, modern, and clinically accurate."
+                description="Patients judge the quality of your work before they ever call. Our creative team directs real moments with your dentists, team, and patients so every pixel feels candid, modern, and clinically accurate."
               />
               <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2">
                 {proofPoints.map((item) => (
@@ -220,7 +220,7 @@ export default function DentalPhotographyPage() {
                 </div>
                 <CheckList className="mt-6" items={shotTypes} />
                 <p className="mt-6 rounded-xl border border-white/[0.07] bg-background/60 px-4 py-3 text-[14px] leading-6 text-muted-foreground">
-                  ready-to-publish folders land in your drive plus a highlight
+                  Ready-to-publish folders land in your drive plus a highlight
                   reel for quick approvals.
                 </p>
               </Card>
@@ -234,7 +234,7 @@ export default function DentalPhotographyPage() {
               id="dp-engines-title"
               eyebrow="Plugged into Prism"
               title="one shoot, four growth engines."
-              description="your photo library syncs straight into prism’s website sprints, ad builds, local listing optimizations, and social calendars so every campaign launches faster and stays on-brand."
+              description="Your photo library syncs straight into Prism’s website sprints, ad builds, local listing optimizations, and social calendars so every campaign launches faster and stays on-brand."
             />
           </Reveal>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -256,7 +256,7 @@ export default function DentalPhotographyPage() {
           location="dental photography final cta"
           href={WAITLIST_FOCUS_HREFS.content}
           title="pick the direction, we handle the shoot."
-          description="whether you want prism on-site for office + team photography or you’re following the before + after guide yourself, we make sure every asset lands where it needs to go."
+          description="Whether you want Prism on-site for office + team photography or you’re following the before + after guide yourself, we make sure every asset lands where it needs to go."
           secondary={{ label: 'Open the DIY guide', href: '/dental-photography/before-after' }}
         />
       </main>

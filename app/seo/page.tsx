@@ -101,7 +101,7 @@ const seoCaseStudies = SEO_CASE_STUDIES.flatMap(({ slug, summary }) => {
   ]
 })
 
-const SCORING_LEVERS = ["your pages", "your reputation", "the experience"] as const
+const SCORING_LEVERS = ["Your pages", "Your reputation", "The experience"] as const
 
 export default async function SeoPage() {
   const { hero, scoringQuestions, onPagePreview, offPagePreview, buildStages, benefits } = seoOverviewContent
@@ -191,7 +191,7 @@ export default async function SeoPage() {
             alt="Search Console performance detail screenshot"
             width={1975}
             height={1237}
-            caption="search console performance"
+            caption="Search Console performance"
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw"
           />
           <SeoExpandableImage
@@ -199,7 +199,7 @@ export default async function SeoPage() {
             alt="Keyword tracking performance in Semrush"
             width={1973}
             height={1235}
-            caption="keyword tracking"
+            caption="Keyword tracking"
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw"
             className="hidden md:block"
           />
@@ -208,7 +208,7 @@ export default async function SeoPage() {
             alt="Search Console performance detail for Prism"
             width={1970}
             height={1234}
-            caption="search console detail"
+            caption="Search Console detail"
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 100vw"
             className="hidden md:block"
           />
@@ -252,8 +252,8 @@ export default async function SeoPage() {
         <Reveal>
           <Card className="p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-eyebrow text-subtle">what they ask</p>
-              <p className="hidden text-eyebrow text-subtle sm:block">what answers it</p>
+              <p className="text-eyebrow text-subtle">What they ask</p>
+              <p className="hidden text-eyebrow text-subtle sm:block">What answers it</p>
             </div>
             <ol className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
               {scoringQuestions.map((question, index) => (
@@ -299,7 +299,7 @@ export default async function SeoPage() {
           alt="SEO competitor analysis overview"
           width={1002}
           height={384}
-          caption="competitor visibility map"
+          caption="Competitor visibility map"
           sizes="(min-width: 1024px) 560px, 100vw"
         />
         <BulletList
@@ -321,7 +321,7 @@ export default async function SeoPage() {
           alt="Toxic backlink audit overview"
           width={762}
           height={481}
-          caption="toxic link risk audit"
+          caption="Toxic link risk audit"
           sizes="(min-width: 1024px) 560px, 100vw"
         />
         <BulletList
@@ -385,7 +385,7 @@ export default async function SeoPage() {
               <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
                 {buildStages.map((stage, index) => (
                   <li key={stage.title} className="flex flex-col gap-3 bg-card p-6">
-                    <span className="text-[13px] tabular-nums text-subtle">stage 0{index + 1}</span>
+                    <span className="text-[13px] tabular-nums text-subtle">Stage 0{index + 1}</span>
                     <h3 className="text-heading text-foreground">{stage.title}</h3>
                     <p className="text-sm leading-6 text-muted-foreground">{stage.description}</p>
                   </li>
@@ -442,9 +442,9 @@ export default async function SeoPage() {
                       <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                         <Stethoscope aria-hidden="true" className="size-4 text-foreground" />
                       </span>
-                      <span className="text-eyebrow text-subtle">dental</span>
+                      <span className="text-eyebrow text-subtle">Dental</span>
                     </div>
-                    <h3 className="text-heading mt-4 text-foreground">seo for dental practices</h3>
+                    <h3 className="text-heading mt-4 text-foreground">SEO for dental practices</h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
                       Need{" "}
                       <Link href="/dental-practice-seo-expert" className="font-medium text-foreground underline decoration-white/25 underline-offset-4 hover:decoration-white/70">

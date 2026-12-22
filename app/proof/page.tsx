@@ -140,15 +140,15 @@ const DIFFERENT = [
 const DEPLOY_FIRST = [
   {
     title: 'Hero/Home “Trust Strip”',
-    body: 'reel + headline quote above the fold.',
+    body: 'Reel + headline quote above the fold.',
   },
   {
     title: 'Top Service Pages',
-    body: 'one 60s clip + 2-3 high-credibility quotes per page.',
+    body: 'One 60s clip + 2-3 high-credibility quotes per page.',
   },
   {
     title: 'Location Pages',
-    body: 'neighborhood-specific stories to win local intent.',
+    body: 'Neighborhood-specific stories to win local intent.',
   },
   {
     title: 'Booking Funnel',
@@ -287,7 +287,7 @@ export default function ProofPage() {
             <div className="space-y-12">
               <div className="grid gap-4 lg:grid-cols-6">
                 <Card className="p-6 lg:col-span-3">
-                  <p className="text-eyebrow text-subtle">capture</p>
+                  <p className="text-eyebrow text-subtle">Capture</p>
                   <h3 id="proof-included-title" className="text-heading mt-3 text-foreground">
                     Done-for-you Patient Story Flow
                   </h3>
@@ -306,7 +306,7 @@ export default function ProofPage() {
                   </div>
                 </Card>
                 <Card className="p-6 lg:col-span-3">
-                  <p className="text-eyebrow text-subtle">distribution kit</p>
+                  <p className="text-eyebrow text-subtle">Distribution kit</p>
                   <h3 className="text-heading mt-3 text-foreground">Editing &amp; Packaging</h3>
                   <BulletList
                     className="mt-4"
@@ -324,7 +324,7 @@ export default function ProofPage() {
 
               <div className="grid gap-4 border-t border-white/[0.08] pt-10 lg:grid-cols-2">
                 <Card className="p-6">
-                  <p className="text-eyebrow text-subtle">measurement</p>
+                  <p className="text-eyebrow text-subtle">Measurement</p>
                   <h3 id="proof-measure-title" className="text-heading mt-3 text-foreground">
                     what Prism measures.
                   </h3>
@@ -341,7 +341,7 @@ export default function ProofPage() {
                   </blockquote>
                 </Card>
                 <Card className="p-6">
-                  <p className="text-eyebrow text-subtle">placement &amp; compliance</p>
+                  <p className="text-eyebrow text-subtle">Placement &amp; compliance</p>
                   <h3 className="text-heading mt-3 text-foreground">where we deploy Proof first.</h3>
                   <ul className="mt-4 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                     {DEPLOY_FIRST.map((item) => (
@@ -360,7 +360,7 @@ export default function ProofPage() {
 
               <div className="grid gap-4 border-t border-white/[0.08] pt-10 lg:grid-cols-2">
                 <Card className="p-6">
-                  <p className="text-eyebrow text-subtle">the difference</p>
+                  <p className="text-eyebrow text-subtle">The difference</p>
                   <dl className="mt-3 divide-y divide-white/[0.08]">
                     {DIFFERENT.map((item) => (
                       <div key={item.title} className="py-3 first:pt-0 last:pb-0">
@@ -371,7 +371,7 @@ export default function ProofPage() {
                   </dl>
                 </Card>
                 <Card className="p-6">
-                  <p className="text-eyebrow text-subtle">scope &amp; flywheel</p>
+                  <p className="text-eyebrow text-subtle">Scope &amp; flywheel</p>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
                     Prism scopes Proof around your locations and goals during monthly intake. Proof supports Website Design, Content, Ads, or AEO.
                   </p>

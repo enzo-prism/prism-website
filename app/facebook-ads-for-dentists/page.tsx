@@ -43,17 +43,17 @@ const whatConverts = [
   {
     title: "one offer per campaign",
     description:
-      "pick one consult-worthy offer (implants consult, invisalign, emergency, whitening) so results are measurable, learnings are fast, and scaling is clean.",
+      "Pick one consult-worthy offer (implants consult, Invisalign, emergency, whitening) so results are measurable, learnings are fast, and scaling is clean.",
   },
   {
     title: "proof-first creative",
     description:
-      "patients don’t want stock ads. They want to see the team, the office, the process, and the calm reassurance that you’re the right fit.",
+      "Patients don’t want stock ads. They want to see the team, the office, the process, and the calm reassurance that you’re the right fit.",
   },
   {
     title: "a fast path to booking",
     description:
-      "every click leads to one next step: call, short form, or online booking. No confusion, no dead ends, no five-page detours.",
+      "Every click leads to one next step: call, short form, or online booking. No confusion, no dead ends, no five-page detours.",
   },
 ]
 
@@ -61,37 +61,37 @@ const whatYouGet = [
   {
     title: "dentist-specific strategy + targeting",
     description:
-      "campaign structure by service line + service area, with exclusions and guardrails that protect budget and keep targeting aligned with modern privacy expectations.",
+      "Campaign structure by service line + service area, with exclusions and guardrails that protect budget and keep targeting aligned with modern privacy expectations.",
     icon: Target,
   },
   {
     title: "patient-ready creative",
     description:
-      "ads that feel like calm education and real clinic proof, designed to reduce fear and make the next step obvious.",
+      "Ads that feel like calm education and real clinic proof, designed to reduce fear and make the next step obvious.",
     icon: Video,
   },
   {
     title: "lead capture that converts",
     description:
-      "the right mix of lead forms, landing pages, and booking flows so you capture demand without flooding your front desk with junk.",
+      "The right mix of lead forms, landing pages, and booking flows so you capture demand without flooding your front desk with junk.",
     icon: CheckCircle2,
   },
   {
     title: "tracking tied to calls + consults",
     description:
-      "we connect form fills and calls to campaigns so you can scale what’s working and cut waste fast.",
+      "We connect form fills and calls to campaigns so you can scale what’s working and cut waste fast.",
     icon: LineChart,
   },
   {
     title: "privacy-aware implementation",
     description:
-      "clean measurement and intake that avoids collecting sensitive info you don’t need, with clear ownership of your ad accounts.",
+      "Clean measurement and intake that avoids collecting sensitive info you don’t need, with clear ownership of your ad accounts.",
     icon: ShieldCheck,
   },
   {
     title: "weekly optimization + reporting",
     description:
-      "creative testing, budget shifts, and plain-english reports focused on outcomes, not vanity metrics.",
+      "Creative testing, budget shifts, and plain-English reports focused on outcomes, not vanity metrics.",
     icon: ClipboardList,
   },
 ]
@@ -100,37 +100,37 @@ const captureOptions = [
   {
     title: "Meta lead forms",
     description:
-      "best when you need speed and mobile completion. we qualify leads with the right questions and connect submissions to your follow-up system.",
-    bestFor: "emergency, specials, fast response teams",
+      "Best when you need speed and mobile completion. We qualify leads with the right questions and connect submissions to your follow-up system.",
+    bestFor: "Emergency, specials, fast response teams",
   },
   {
     title: "landing pages",
     description:
-      "best when trust and education matter. we use a single offer, clear objections, and an obvious next step so clicks don’t leak.",
-    bestFor: "implants, invisalign, cosmetics, high-trust consults",
+      "Best when trust and education matter. We use a single offer, clear objections, and an obvious next step so clicks don’t leak.",
+    bestFor: "Implants, Invisalign, cosmetics, high-trust consults",
   },
 ]
 
 const setupSteps = [
   {
     step: "audit",
-    description: "review your current ads (or start from scratch), your website, your offer, and your intake flow.",
+    description: "Review your current ads (or start from scratch), your website, your offer, and your intake flow.",
   },
   {
     step: "offer + creative plan",
-    description: "pick the offer, write angles, and map proof assets so creative tests are purposeful, not random.",
+    description: "Pick the offer, write angles, and map proof assets so creative tests are purposeful, not random.",
   },
   {
     step: "build + tracking",
-    description: "create campaigns, set up tracking for calls/forms, and align landing pages or lead forms to reduce junk.",
+    description: "Create campaigns, set up tracking for calls/forms, and align landing pages or lead forms to reduce junk.",
   },
   {
     step: "launch lean",
-    description: "start with clean targeting and a small creative set so we gather signal quickly without burning budget.",
+    description: "Start with clean targeting and a small creative set so we gather signal quickly without burning budget.",
   },
   {
     step: "optimize weekly",
-    description: "shift spend to winners, cut losers, iterate creative, and tighten follow-up so performance compounds.",
+    description: "Shift spend to winners, cut losers, iterate creative, and tighten follow-up so performance compounds.",
   },
 ]
 
@@ -148,7 +148,7 @@ const faqItems = [
   {
     question: "Should I use lead forms or a landing page?",
     answer:
-      "Lead forms are faster and can work well for urgent needs. Landing pages tend to win for high-trust consults (implants, invisalign) because you can educate and handle objections before the form.",
+      "Lead forms are faster and can work well for urgent needs. Landing pages tend to win for high-trust consults (implants, Invisalign) because you can educate and handle objections before the form.",
   },
   {
     question: "How fast will we see results?",
@@ -205,7 +205,7 @@ export default function FacebookAdsForDentistsPage() {
           title="Facebook ads for dentists."
           description={
             <>
-              prism helps dental practices turn Facebook &amp; Instagram (Meta) ads into booked demand with offer-first
+              Prism helps dental practices turn Facebook &amp; Instagram (Meta) ads into booked demand with offer-first
               strategy, patient-ready creative, conversion-focused lead capture, and reporting tied to calls and consults,
               not vanity metrics.
             </>
@@ -218,19 +218,19 @@ export default function FacebookAdsForDentistsPage() {
           descriptionClassName="max-w-[62ch]"
         >
           <Card className="mx-auto max-w-3xl p-6 text-left sm:p-8">
-            <p className="text-eyebrow text-subtle">meta strategy + creative + tracking, shipped by prism.</p>
+            <p className="text-eyebrow text-subtle">Meta strategy + creative + tracking, shipped by Prism.</p>
             <ul className="mt-4 space-y-2.5 text-[15px] leading-6 text-muted-foreground">
               <li>
-                want google-first intent too? pair this with{" "}
-                <TextLink href="/google/dental-ads">google ads for dentists</TextLink>.
+                Want Google-first intent too? Pair this with{" "}
+                <TextLink href="/google/dental-ads">Google ads for dentists</TextLink>.
               </li>
               <li>
-                want short-form scroll intent? see <TextLink href="/tiktok-ads-for-dentists">tiktok ads for dentists</TextLink>.
+                Want short-form scroll intent? See <TextLink href="/tiktok-ads-for-dentists">TikTok ads for dentists</TextLink>.
               </li>
               <li>
-                want the step-by-step plan? read{" "}
+                Want the step-by-step plan? Read{" "}
                 <TextLink href="/blog/facebook-ads-for-dentists-playbook">
-                  facebook ads for dentists: the 30-day playbook
+                  Facebook ads for dentists: the 30-day playbook
                 </TextLink>
                 .
               </li>
@@ -244,7 +244,7 @@ export default function FacebookAdsForDentistsPage() {
               id="fb-converts-title"
               eyebrow="The playbook"
               title="what converts on Facebook for dental practices."
-              description="dentistry is high-trust. the winners don’t look like ads. They look like calm, credible education with a clear next step."
+              description="Dentistry is high-trust. The winners don’t look like ads. They look like calm, credible education with a clear next step."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
@@ -271,7 +271,7 @@ export default function FacebookAdsForDentistsPage() {
               id="fb-get-title"
               eyebrow="What you get"
               title="what you get."
-              description="everything needed to run facebook ads for dentists without wasting spend: creative direction, conversion alignment, and clear reporting."
+              description="Everything needed to run Facebook ads for dentists without wasting spend: creative direction, conversion alignment, and clear reporting."
             />
           </Reveal>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -288,7 +288,7 @@ export default function FacebookAdsForDentistsPage() {
             ))}
           </div>
           <p className="mt-8 text-[15px] text-muted-foreground">
-            want a broader overview of our multi-channel ads system? see{" "}
+            Want a broader overview of our multi-channel ads system? See{" "}
             <TextLink href="/ads">paid ads management</TextLink>.
           </p>
         </Section>
@@ -300,10 +300,10 @@ export default function FacebookAdsForDentistsPage() {
                 id="fb-capture-title"
                 eyebrow="After the click"
                 title="lead forms vs landing pages."
-                description="most wasted spend happens after the click. we choose the lead path based on your service line, your front desk bandwidth, and how much trust patients need before they book."
+                description="Most wasted spend happens after the click. We choose the lead path based on your service line, your front desk bandwidth, and how much trust patients need before they book."
               />
               <p className="text-[15px] leading-7 text-muted-foreground">
-                want your landing pages to convert better (even before ads)? start with{" "}
+                Want your landing pages to convert better (even before ads)? Start with{" "}
                 <TextLink href="/dental-website">modern dental websites</TextLink>.
               </p>
             </Reveal>
@@ -313,11 +313,11 @@ export default function FacebookAdsForDentistsPage() {
                 return (
                   <Reveal key={item.title} delay={index * 100}>
                     <Shell beam={index === 1 ? true : undefined} className="flex h-full flex-col p-6 sm:p-7">
-                      <p className="text-eyebrow text-subtle">option {index + 1}</p>
+                      <p className="text-eyebrow text-subtle">Option {index + 1}</p>
                       <h3 className="text-heading mt-4 text-foreground">{item.title}</h3>
                       <p className="mt-3 flex-1 text-[15px] leading-7 text-muted-foreground">{item.description}</p>
                       <div className="mt-6 border-t border-white/[0.07] pt-4">
-                        <p className="text-eyebrow text-subtle">best for</p>
+                        <p className="text-eyebrow text-subtle">Best for</p>
                         <p className="mt-2 text-[14px] leading-6 text-foreground/90">{item.bestFor}</p>
                       </div>
                     </Shell>
@@ -334,7 +334,7 @@ export default function FacebookAdsForDentistsPage() {
               id="fb-setup-title"
               eyebrow="Setup"
               title="how we set up Meta campaigns, without guesswork."
-              description="start lean, learn fast, and scale only when lead quality and cost prove it."
+              description="Start lean, learn fast, and scale only when lead quality and cost prove it."
             />
           </Reveal>
           <Reveal delay={100} className="mt-12">
@@ -349,7 +349,7 @@ export default function FacebookAdsForDentistsPage() {
                 id="fb-proof-title"
                 eyebrow="Proof"
                 title="dental case studies."
-                description="real dental teams. real systems. websites, content, and marketing that compound."
+                description="Real dental teams. Real systems. Websites, content, and marketing that compound."
               />
               <ArrowLink href={secondaryCta.href} className="shrink-0">
                 {secondaryCta.label}
@@ -363,7 +363,7 @@ export default function FacebookAdsForDentistsPage() {
 
         <FAQSection
           title="Facebook ads questions."
-          subtitle="what most dentists ask before running Facebook and Instagram ads."
+          subtitle="What most dentists ask before running Facebook and Instagram ads."
           items={faqItems}
         />
 

@@ -147,7 +147,7 @@ export default function HomeCountUp({
       <span aria-hidden="true" className="invisible">
         {value}
       </span>
-      <span aria-hidden="true" className="absolute inset-0">
+      <span aria-hidden="true" className="absolute inset-0 whitespace-nowrap">
         {display}
       </span>
     </span>

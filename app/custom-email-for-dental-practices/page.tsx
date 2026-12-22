@@ -37,37 +37,37 @@ const benefits = [
   {
     title: 'look legit. build trust.',
     description:
-      'emails from hello@yourpractice.com match your website and signage. it is a small signal that patients and partners notice, and hiring portals recognize it too.',
+      'Emails from hello@yourpractice.com match your website and signage. It is a small signal that patients and partners notice, and hiring portals recognize it too.',
   },
   {
     title: 'better hiring and vendor verification.',
     description:
-      'platforms like handshake prefer company-domain emails for faster employer validation. generic mailboxes often face limited functionality or extra steps.',
+      'Platforms like Handshake prefer company-domain emails for faster employer validation. Generic mailboxes often face limited functionality or extra steps.',
   },
   {
     title: 'own the inbox, not the employee.',
     description:
-      'create or remove accounts in minutes. forward or archive safely when staff changes so resumes and treatment history never live in a personal gmail.',
+      'Create or remove accounts in minutes. Forward or archive safely when staff changes so resumes and treatment history never live in a personal Gmail.',
   },
   {
     title: 'fewer deliverability headaches.',
     description:
-      'with spf, dkim, and dmarc in place, receiving servers can verify that your messages are real. that reduces spam flags and blocks spoofers that target clinics.',
+      'With SPF, DKIM, and DMARC in place, receiving servers can verify that your messages are real. That reduces spam flags and blocks spoofers that target clinics.',
   },
   {
     title: 'security foundation for healthcare.',
     description:
-      'google workspace or microsoft 365 can be configured with baas and policies that support hipaa compliance when used correctly. hhs allows email with reasonable safeguards.',
+      'Google Workspace or Microsoft 365 can be configured with BAAs and policies that support HIPAA compliance when used correctly. HHS allows email with reasonable safeguards.',
   },
   {
     title: 'shared and role addresses that just work.',
     description:
-      'use addresses like frontdesk@, billing@, care@, and jobs@ that route to the right people and can be reassigned as your team changes.',
+      'Use addresses like frontdesk@, billing@, care@, and jobs@ that route to the right people and can be reassigned as your team changes.',
   },
   {
     title: 'simple to use with the same apps.',
     description:
-      'prefer gmail or outlook? keep the same interface, just with your own domain and the protections prism configures behind the scenes.',
+      'Prefer Gmail or Outlook? Keep the same interface, just with your own domain and the protections Prism configures behind the scenes.',
   },
 ]
 
@@ -95,7 +95,7 @@ const pricingOptions = [
   {
     name: 'Multi-location',
     description:
-      'everything above plus org-wide policies and location-specific routing.',
+      'Everything above plus org-wide policies and location-specific routing.',
   },
 ]
 
@@ -244,7 +244,7 @@ export default function CustomEmailDentalPage() {
             <SectionHeader
               id="ce-benefits-title"
               eyebrow="Benefits"
-              title="the benefits, explained in plain english."
+              title="the benefits, explained in plain English."
               description="Seven wins you feel the first week you switch from generic inboxes."
             />
           </Reveal>

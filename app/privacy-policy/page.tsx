@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
                   introduction
                 </h2>
                 <p>
-                  prism agency ("we," "our," or "us") is committed to protecting
+                  Prism agency ("we," "our," or "us") is committed to protecting
                   your privacy. This Privacy Policy explains how we collect,
                   use, disclose, and safeguard your information when you visit
                   our website design-prism.com, use our services, or engage with
@@ -344,7 +344,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <div className="mt-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 [&_p]:my-1">
                   <p className="font-semibold text-foreground">
-                    prism agency
+                    Prism agency
                   </p>
                   <p>
                     Email:{' '}
