@@ -219,7 +219,8 @@ feels out of reach; the site shows Prism making it temporary: the client's
   copy.
 - Phones get a brighter day: below `md` the paper is `#f3f5f8` and cards are
   white with a tighter shadow, because the desktop's cool grey reads as dull on
-  a small bright screen. `lib/light.ts` gives the browser bar the same color.
+  a small bright screen. `lib/light.ts` gives the browser bar
+  the matching color at each width.
   Night is unchanged.
 - **The spectrum** is the only brand color, and it is always light: the prism
   scene, the `caustic` a card throws on hover, chart marks, and the four

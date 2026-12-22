@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react'
 import {
   LIGHT_EVENT,
   LIGHT_STORAGE_KEY,
-  LIGHT_THEME_COLOR,
+  NIGHT_THEME_COLOR,
   type LightState,
 } from '@/lib/light'
 
@@ -25,8 +25,11 @@ export function useLights(): LightState {
 function applyLights(next: LightState) {
   document.documentElement.classList.toggle('dark', next === 'off')
   document
-    .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    ?.setAttribute('content', LIGHT_THEME_COLOR[next])
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      meta.content =
+        next === 'off' ? NIGHT_THEME_COLOR : (meta.dataset.day ?? meta.content)
+    })
   try {
     localStorage.setItem(LIGHT_STORAGE_KEY, next)
   } catch {
