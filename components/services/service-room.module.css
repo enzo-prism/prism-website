@@ -150,6 +150,12 @@
   content: '';
 }
 
+@media (max-width: 767px) {
+  .step {
+    padding: 0 0 2.25rem 3rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .step::after {

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 
 import { PrismIcon } from '@/components/light/icons'
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import TrackedLink from '@/components/tracked-link'
@@ -40,7 +41,7 @@ export const PRICING_PLAN_ICONS: Record<PricingOfferId, LucideIcon> = {
  */
 export function PricingPlans({ plans }: { plans: readonly PricingPlan[] }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <PhoneRail as="ul" className="md:grid md:grid-cols-2 md:gap-5 xl:grid-cols-4">
       {plans.map((plan, index) => (
         <li key={plan.offerId} className="min-w-0">
           <Reveal delay={index * 70} className="h-full">
@@ -50,7 +51,7 @@ export function PricingPlans({ plans }: { plans: readonly PricingPlan[] }) {
               className="flex h-full flex-col rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]"
             >
               <div
-                className="dark flex min-h-[15.5rem] flex-col rounded-t-3xl p-6 text-foreground"
+                className="dark flex min-h-[11.5rem] flex-col rounded-t-3xl p-6 md:min-h-[15.5rem] text-foreground"
                 style={{ background: PRISM_SERVICE_GROUNDS[plan.offerId] }}
               >
                 <PrismIcon
@@ -109,7 +110,7 @@ export function PricingPlans({ plans }: { plans: readonly PricingPlan[] }) {
           </Reveal>
         </li>
       ))}
-    </ul>
+    </PhoneRail>
   )
 }
 

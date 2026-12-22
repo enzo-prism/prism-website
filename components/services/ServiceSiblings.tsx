@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { SERVICE_STAGES } from '@/components/home/service-stage'
 import { PrismIcon } from '@/components/light/icons'
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import {
@@ -36,7 +37,7 @@ export function ServiceSiblings({ current }: { current: PrismServiceId }) {
         title="also from Prism."
         description={SIBLING_DESCRIPTIONS[current]}
       />
-      <ul className="mt-12 grid gap-5 md:grid-cols-3">
+      <PhoneRail as="ul" wrapperClassName="mt-7 md:mt-12" className="gap-5 md:grid md:grid-cols-3">
         {siblings.map((service, index) => {
           const Stage = SERVICE_STAGES[service.id]
           return (
@@ -56,7 +57,7 @@ export function ServiceSiblings({ current }: { current: PrismServiceId }) {
                     lit={PRISM_SERVICE_BANDS[service.id]}
                     className="size-9"
                   />
-                  <h3 className="mt-6 text-[1.75rem] font-semibold leading-none tracking-[-0.04em]">
+                  <h3 className="mt-6 text-[2rem] font-semibold leading-none md:text-[1.75rem] tracking-[-0.04em]">
                     <Link
                       href={service.href}
                       className="after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ring"
@@ -72,14 +73,14 @@ export function ServiceSiblings({ current }: { current: PrismServiceId }) {
                     <PrismIcon name="arrow" className="size-5" />
                   </span>
                 </div>
-                <div aria-hidden="true" className="relative aspect-[5/4] overflow-hidden rounded-b-3xl max-md:hidden">
+                <div aria-hidden="true" className="relative aspect-[5/4] overflow-hidden rounded-b-3xl">
                   <Stage />
                 </div>
               </article>
             </Reveal>
           )
         })}
-      </ul>
+      </PhoneRail>
     </Section>
   )
 }

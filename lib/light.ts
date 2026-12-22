@@ -9,7 +9,8 @@ export const LIGHT_EVENT = 'prism:lights'
 export type LightState = 'on' | 'off'
 
 export const LIGHT_THEME_COLOR: Record<LightState, string> = {
-  on: '#e4e7ec',
+  // Browsers paint this around the page on phones: the phone background.
+  on: '#f3f5f8',
   off: '#050607',
 }
 

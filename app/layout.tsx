@@ -109,7 +109,7 @@ export default function RootLayout({
         {/* Paint the floor before the stylesheets arrive, then apply the
           visitor's saved light (components/light/light-switch.tsx) before the
           first frame, so neither state ever flashes the other. */}
-        <style>{`html{background-color:#e4e7ec;color-scheme:light}html.dark{background-color:#050607;color-scheme:dark}`}</style>
+        <style>{`html{background-color:#e4e7ec;color-scheme:light}@media(max-width:767px){html:not(.dark){background-color:#f3f5f8}}html.dark{background-color:#050607;color-scheme:dark}`}</style>
         <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
         {IS_ANALYTICS_ENABLED && (
           <>
@@ -198,7 +198,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="format-detection" content="telephone=no" />
-        <meta name="theme-color" content="#e4e7ec" />
+        <meta name="theme-color" content="#f3f5f8" />
         {/* YouTube Embed Handler */}
         {/* YouTube embeds are now handled natively with iframe - no custom JavaScript needed */}
         {/* Preconnect to Cloudinary for faster image/video loading */}

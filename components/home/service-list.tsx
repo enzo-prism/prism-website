@@ -2,6 +2,8 @@
 
 import { useState, type ReactNode } from 'react'
 
+import { PhoneRail } from '@/components/prism/phone-rail'
+
 type ServiceListProps = {
   className?: string
   rows: ReadonlyArray<{ id: string; node: ReactNode }>
@@ -16,7 +18,7 @@ type ServiceListProps = {
 export function ServiceList({ className, rows, itemClassName }: ServiceListProps) {
   const [active, setActive] = useState(rows[0]?.id)
   return (
-    <ol className={className}>
+    <PhoneRail as="ol" className={className}>
       {rows.map((row) => (
         <li
           key={row.id}
@@ -28,6 +30,6 @@ export function ServiceList({ className, rows, itemClassName }: ServiceListProps
           {row.node}
         </li>
       ))}
-    </ol>
+    </PhoneRail>
   )
 }

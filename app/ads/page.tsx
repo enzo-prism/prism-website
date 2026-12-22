@@ -95,9 +95,9 @@ function AnatomyMarker({ index }: { index: number }) {
 /** Illustrative search ad, labeled as an example, annotated part by part. */
 function AdAnatomy() {
   return (
-    <div className="grid gap-4 border-t border-white/[0.06] px-6 pb-6 pt-5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] sm:items-center sm:gap-6 sm:px-7 sm:pb-7">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 border-t border-white/[0.06] px-6 pb-6 pt-5 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] sm:items-center sm:gap-6 sm:px-7 sm:pb-7">
       <div className="rounded-xl border border-white/[0.08] bg-background/70 p-4 shadow-[0_24px_60px_-30px_var(--shade)] sm:p-5">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:flex-nowrap">
           <span className="flex min-w-0 items-center gap-2.5">
             <span className="grid size-7 shrink-0 place-items-center rounded-[var(--radius-control)] bg-white/[0.06] text-[13px] font-semibold text-foreground">
               Y
@@ -477,14 +477,14 @@ export default function AdsPage() {
             />
           </Reveal>
           <Reveal delay={80}>
-            <div className="mt-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:mt-16">
+            <div className="mt-8 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] sm:mt-16">
               <div className="divide-y divide-white/[0.08]">
                 {PLATFORMS.map((platform) => (
                   <article
                     key={platform.name}
-                    className="grid gap-4 p-6 transition-colors hover:bg-white/[0.02] sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-10 sm:py-8"
+                    className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-3 p-5 transition-colors hover:bg-white/[0.02] sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-10 sm:py-8"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 self-start pt-0.5 sm:self-auto sm:pt-0">
                       {platform.logoBrands.map((brand) => (
                         <span
                           key={brand}
@@ -507,13 +507,13 @@ export default function AdsPage() {
                         {platform.why}
                       </p>
                     </div>
-                    <span className="w-fit rounded-[var(--radius-control)] bg-white/[0.06] px-3 py-1 text-[13px] text-muted-foreground">
+                    <span className="col-start-2 w-fit rounded-[var(--radius-control)] bg-white/[0.06] px-3 py-1 text-[13px] sm:col-start-auto text-muted-foreground">
                       {platform.role}
                     </span>
                   </article>
                 ))}
-                <article className="spectrum-rule relative grid gap-5 bg-white/[0.02] p-6 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-10 sm:py-8">
-                  <div className="flex items-center gap-2">
+                <article className="spectrum-rule relative grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-4 bg-white/[0.02] p-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-10 sm:py-8">
+                  <div className="flex items-center gap-2 self-start pt-0.5 sm:self-auto sm:pt-0">
                     <span className="grid shrink-0 place-items-start text-foreground [&_svg]:!size-7">
                       <BrandLogo
                         brand="openai"
@@ -533,7 +533,7 @@ export default function AdsPage() {
                       Prism&apos;s network.
                     </p>
                   </div>
-                  <Button asChild variant="outline" size="lg" className="w-fit">
+                  <Button asChild variant="outline" size="lg" className="col-start-2 w-fit sm:col-start-auto">
                     <TrackedLink
                       href="/chatgpt-ads"
                       label="see chatgpt ads"
@@ -557,7 +557,7 @@ export default function AdsPage() {
         />
 
         <Section aria-labelledby="ads-budget-title">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
             <Reveal>
               <SectionHeader
                 id="ads-budget-title"
@@ -574,14 +574,14 @@ export default function AdsPage() {
                     as="li"
                     key={guard.title}
                     delay={index * 60}
-                    className="flex flex-col gap-3 bg-card p-6 sm:p-7"
+                    className="flex flex-col gap-2 bg-card p-5 sm:gap-3 sm:p-7"
                   >
                     <Icon
                       aria-hidden="true"
                       className="size-5 text-foreground"
                       strokeWidth={1.6}
                     />
-                    <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-foreground">
+                    <h3 className="text-lg sm:mt-2 font-semibold tracking-[-0.02em] text-foreground">
                       {guard.title}
                     </h3>
                     <p className="text-pretty text-[15px] leading-7 text-muted-foreground">
@@ -600,7 +600,7 @@ export default function AdsPage() {
           className="scroll-mt-20"
         >
           <Reveal>
-            <div className="relative isolate grid gap-10 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12">
+            <div className="relative isolate grid gap-8 sm:gap-10 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14 lg:p-12">
               <div className="flex flex-col gap-5">
                 <SectionHeader
                   id="ads-founder-title"

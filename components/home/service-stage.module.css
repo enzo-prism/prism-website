@@ -1,9 +1,15 @@
 /* The services stage (components/home/HomeServices.tsx). */
 .list {
   position: relative;
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .list {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
 }
 
 .row {
@@ -64,6 +70,42 @@
   aspect-ratio: 5 / 4;
   overflow: hidden;
   border-radius: var(--radius-3xl);
+}
+
+/* Phones: each service is a card in its own room, the picture at its foot. */
+@media (max-width: 767px) {
+  .item {
+    display: flex;
+  }
+
+  .row {
+    width: 100%;
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius-3xl);
+    background: var(--ground);
+    color: #fff;
+  }
+
+  .rowCopy {
+    flex-direction: column;
+    gap: 1.125rem;
+    padding: 1.375rem 1.375rem 1.25rem;
+  }
+
+  .name {
+    font-size: 2rem;
+  }
+
+  .blurb {
+    color: rgb(255 255 255 / 80%);
+    font-size: 16px;
+  }
+
+  .stage {
+    border-radius: 0;
+  }
 }
 
 @media (max-width: 639px) {

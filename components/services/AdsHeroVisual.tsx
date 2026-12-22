@@ -97,7 +97,7 @@ export function AdsHeroVisual() {
           </span>
         </div>
 
-        <div className="grid gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <div className="rounded-2xl border border-white/[0.08] bg-background/60 p-4 text-left sm:p-5">
             <p className="text-[13px] font-medium tracking-[-0.01em] text-foreground/80">Channels</p>
             <ul

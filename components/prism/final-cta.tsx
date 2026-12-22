@@ -42,7 +42,7 @@ export function FinalCta({
       <div className="night-room absolute inset-0 -z-10" aria-hidden="true">
         <LightStill time="night" />
       </div>
-      <div className="prism-container flex min-h-[38rem] flex-col items-start justify-start pb-16 pt-20 max-md:min-h-[46rem] sm:pt-28">
+      <div className="prism-container phone-scene-foot flex flex-col items-start justify-start pt-16 md:pb-16 sm:pt-28 md:min-h-[38rem]">
         <h2 id={headingId} className="text-display max-w-[12ch] text-balance pb-1">
           {title ?? (
             <>
@@ -58,12 +58,12 @@ export function FinalCta({
             </>
           )}
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <WaitlistButton location={location} href={href} size="xl" />
+        <div className="mt-7 flex w-full flex-wrap items-center gap-x-3 gap-y-2 sm:mt-8">
+          <WaitlistButton location={location} href={href} size="xl" className="max-md:w-full" />
           {secondary ? (
             <Link
               href={secondary.href}
-              className="group/secondary inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] bg-black/45 px-4 text-base font-medium text-foreground backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-ring"
+              className="group/secondary inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] bg-black/45 px-4 text-base max-md:w-full max-md:justify-center font-medium text-foreground backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-ring"
             >
               {secondary.label}
               <PrismIcon

@@ -43,7 +43,7 @@ export function WallOfLoveHero() {
                 {clientNotes.length} client notes, {communityComments.length} community comments.
               </span>
             </p>
-            <WaitlistButton location="wall of love hero" size="xl" className="mt-7" />
+            <WaitlistButton location="wall of love hero" size="xl" className="mt-7 max-sm:w-full" />
           </div>
         </div>
 

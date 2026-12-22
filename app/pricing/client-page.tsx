@@ -311,14 +311,14 @@ export default function PricingPageClient() {
           title="four ways to work with Prism."
           titleClassName="max-w-none"
         />
-        <div className="mt-10">
+        <div className="mt-7 sm:mt-10">
           <PricingPlans plans={pricingSnapshot} />
         </div>
       </Section>
 
       {/* Proof */}
       <Section aria-labelledby="pricing-proof-heading" className="pt-0 sm:pt-0">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
           <Reveal>
             <SectionHeader
               id="pricing-proof-heading"
@@ -384,7 +384,7 @@ export default function PricingPageClient() {
             description="At a glance. Exact deliverables and pricing are confirmed when your intake opens."
           />
         </Reveal>
-        <Reveal className="mt-12">
+        <Reveal className="mt-8 sm:mt-12">
           <PricingComparison
             columns={pricingSnapshot.map((plan) => ({
               offerId: plan.offerId,
@@ -400,7 +400,7 @@ export default function PricingPageClient() {
       <Section aria-labelledby="pricing-growth-path-heading" className="pt-0 sm:pt-0">
         <div
           id="growth-path"
-          className="spectrum-rule relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-10 sm:py-16 lg:px-14"
+          className="spectrum-rule relative isolate overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-8 sm:px-10 sm:py-16 lg:px-14"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader
@@ -415,25 +415,25 @@ export default function PricingPageClient() {
             </p>
           </div>
 
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] lg:grid-cols-3">
+          <ol className="mt-8 grid sm:mt-12 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] lg:grid-cols-3">
             {growthPathSteps.map((step, index) => {
               const Icon = step.icon
               return (
                 <li key={step.stage} className="min-w-0 bg-card">
-                  <Reveal delay={index * 90} className="flex h-full flex-col p-6 sm:p-8">
+                  <Reveal delay={index * 90} className="flex h-full flex-col p-5 sm:p-8">
                     <div className="flex items-center justify-between gap-3">
                       <OfferIconTile>
                         <Icon aria-hidden="true" className="size-[18px]" />
                       </OfferIconTile>
                       <span className="text-[13px] text-subtle">{step.stage}</span>
                     </div>
-                    <h3 className="text-heading mt-8 text-foreground">
+                    <h3 className="text-heading mt-5 text-foreground sm:mt-8">
                       {step.title.toLowerCase()}
                     </h3>
-                    <Badge variant="outline" className="mt-4">
+                    <Badge variant="outline" className="mt-3 sm:mt-4">
                       {step.meta}
                     </Badge>
-                    <p className="mt-5 text-pretty text-[15px] leading-7 text-muted-foreground">
+                    <p className="mt-3 text-pretty text-[15px] leading-7 text-muted-foreground sm:mt-5">
                       {step.description}
                     </p>
                   </Reveal>
@@ -493,7 +493,7 @@ export default function PricingPageClient() {
 
       {/* FAQ */}
       <Section id="website-scope" aria-labelledby="pricing-faq-heading" className="scroll-mt-20 pt-4 sm:pt-6">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader
               id="pricing-faq-heading"

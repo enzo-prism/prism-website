@@ -25,7 +25,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('relative py-16 sm:py-24', className)}
+      className={cn('relative py-14 sm:py-24', className)}
       {...aria}
     >
       {bleed ? (
@@ -88,7 +88,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-5',
+        'flex flex-col gap-4 sm:gap-5',
         centered ? 'mx-auto items-center text-center' : 'items-start',
         className,
       )}

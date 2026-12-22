@@ -449,6 +449,24 @@ select {
     --dur-count: 700ms;
     --dur-refract: 1200ms;
   }
+  /* Phones are held outdoors and at arm's length, so the day is brighter there:
+     near-white paper, pure white cards, darker small print. */
+  @media (max-width: 767px) {
+    :root {
+      --background: #f3f5f8;
+      --card: #ffffff;
+      --popover: #ffffff;
+      --secondary: #e3e7ed;
+      --muted: #e9ecf1;
+      --accent: #e3e7ed;
+      --muted-foreground: #414752;
+      --subtle-foreground: #565d69;
+      --color-black: #ffffff;
+      --room-light: radial-gradient(120vw 90vw at 100% -10%, #ffffff, transparent 70%);
+      --shadow-rest: 0 1px 2px rgb(20 28 46 / 6%), 0 12px 28px -18px rgb(20 28 46 / 30%);
+      --edge-light: inset 0 0 0 1px rgb(20 28 46 / 4%);
+    }
+  }
   .dark,
   html[data-header-night] [data-site-header],
   html:has([data-night-top]) [data-site-header][data-solid='false'] {
@@ -705,6 +723,9 @@ select {
   letter-spacing: -0.045em;
   font-weight: 620;
   font-stretch: var(--display-width);
+  @media (max-width: 767px) {
+    font-size: min(11.8vw, 3.5rem);
+  }
   /* The narrowest phones: long words must still fit the column. */
   @media (max-width: 359px) {
     font-size: 2.2rem;
@@ -713,7 +734,7 @@ select {
 
 /* The homepage promise. */
 @utility text-hero {
-  font-size: min(14.2vw, 7.25rem);
+  font-size: min(15.6vw, 7.25rem);
   @media (min-width: 1024px) {
     font-size: min(7.6vw, 7.25rem);
   }
@@ -729,6 +750,9 @@ select {
   letter-spacing: -0.042em;
   font-weight: 620;
   font-stretch: var(--display-width);
+  @media (max-width: 767px) {
+    font-size: min(9.6vw, 2.75rem);
+  }
 }
 
 @utility text-heading {
@@ -823,11 +847,96 @@ select {
   max-width: 76rem;
   margin-inline: auto;
   /* Each side clears its own notch in landscape. */
-  padding-left: max(1.25rem, env(safe-area-inset-left));
-  padding-right: max(1.25rem, env(safe-area-inset-right));
+  --gutter-left: max(1.25rem, env(safe-area-inset-left));
+  --gutter-right: max(1.25rem, env(safe-area-inset-right));
+  padding-left: var(--gutter-left);
+  padding-right: var(--gutter-right);
   @media (min-width: 640px) {
-    padding-left: max(2rem, env(safe-area-inset-left));
-    padding-right: max(2rem, env(safe-area-inset-right));
+    --gutter-left: max(2rem, env(safe-area-inset-left));
+    --gutter-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+/* ---- Phone rail (components/prism/phone-rail.tsx) --------------------------
+   Below md a set of equal cards becomes one swipeable row that runs to both
+   screen edges, with the next card always peeking in. From md up the class
+   does nothing and the caller's own grid applies. Must sit inside a
+   `prism-container`, whose gutters it reaches past. */
+@media (max-width: 767px) {
+  .phone-rail {
+    display: flex;
+    gap: 0.75rem;
+    margin-left: calc(var(--gutter-left) * -1);
+    margin-right: calc(var(--gutter-right) * -1);
+    /* Room for the cards' shadows, which the scroller would clip. */
+    padding: 0.25rem var(--gutter-right) 1.75rem var(--gutter-left);
+    scroll-padding-inline: var(--gutter-left) var(--gutter-right);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-timeline: --phone-rail x;
+  }
+
+  .phone-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .phone-rail > * {
+    flex: 0 0 var(--rail-item, min(84%, 21rem));
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* A card off to the side never reaches the scroll reveal. */
+  .phone-rail [data-reveal],
+  .phone-rail[data-reveal],
+  .phone-rail > [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* How far along the row you are, drawn by the light. */
+.phone-rail-scope {
+  timeline-scope: --phone-rail;
+}
+
+.phone-rail-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) and (timeline-scope: --x) {
+  @media (max-width: 767px) {
+    .phone-rail-progress {
+      display: block;
+      width: 4.5rem;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--color-white) 12%, transparent);
+    }
+
+    .phone-rail-progress::before {
+      content: '';
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--spectrum);
+      transform: scaleX(0.25);
+      transform-origin: left;
+      animation: phone-rail-fill linear both;
+      animation-timeline: --phone-rail;
+    }
+  }
+}
+
+@keyframes phone-rail-fill {
+  from {
+    transform: scaleX(0.25);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -1590,6 +1699,14 @@ main :focus-visible {
   transform: none;
 }
 
+/* Touch has no hover, so the light rests under the primary button instead. */
+@media (hover: none) {
+  .prism-btn.caustic.bg-primary::after {
+    opacity: calc(var(--caustic-strength, 0.9) * 0.6);
+    transform: none;
+  }
+}
+
 /* Lift: the shared rise for cards and tiles. */
 .lift {
   transition:
@@ -1625,15 +1742,27 @@ main :focus-visible {
 }
 
 @media (max-width: 767px) {
+  /* The portrait frame is as wide as the phone, so its prism always starts
+     80vw above the foot: `phone-scene-foot` reserves that and a little air. */
   .night-room {
-    top: auto;
-    height: min(166.7vw, 86%);
+    inset: auto 0 -32vw;
+    height: 166.7vw;
     /* The beam enters below the copy and the button, never behind them. */
-    mask-image: linear-gradient(to bottom, transparent 40%, #000 64%);
+    mask-image: linear-gradient(to bottom, transparent 32%, #000 46%);
   }
 
   .night-room .light-still {
     object-position: 50% 100%;
+  }
+}
+
+/* Room at the foot of a section for the portrait prism scene. */
+@utility phone-scene-foot {
+  @media (max-width: 767px) {
+    padding-bottom: 84vw;
+  }
+  @media (max-width: 767px) and (max-height: 500px) {
+    padding-bottom: 60vw;
   }
 }
 
@@ -1660,6 +1789,13 @@ main :focus-visible {
 :is(a, button, summary, [data-icon-host]):is(:hover, :focus-visible) .prism-icon .ray,
 [data-icon-host][data-active='true'] .prism-icon .ray {
   stroke: var(--ray-lit, var(--spectrum-blue));
+}
+
+/* On touch the ray is always lit: there is no hover to wait for. */
+@media (hover: none) {
+  .prism-icon .ray {
+    stroke: var(--ray-lit, var(--spectrum-blue));
+  }
 }
 
 @keyframes prism-ray-draw {

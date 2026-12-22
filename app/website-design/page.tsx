@@ -341,7 +341,7 @@ export default function WebsiteDesignPage() {
 
         <Section aria-labelledby="website-design-visibility-title">
           <Reveal>
-            <div className="relative isolate grid gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div className="relative isolate grid gap-8 sm:gap-12 overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] px-5 py-8 sm:px-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
               <div className="flex flex-col gap-5">
                 <SectionHeader
                   id="website-design-visibility-title"
@@ -378,12 +378,12 @@ export default function WebsiteDesignPage() {
               </div>
               <ul
                 aria-label="Search and answer surfaces"
-                className="grid gap-2 sm:grid-cols-2"
+                className="grid grid-cols-2 gap-2"
               >
                 {WEBSITE_SURFACE_ICONS.map((icon) => (
                   <li
                     key={icon.label}
-                    className="flex min-h-14 items-center gap-3 rounded-xl border border-white/[0.08] bg-background/60 px-4 py-3 backdrop-blur-sm sm:last:col-span-2"
+                    className="flex min-h-14 items-center gap-2.5 rounded-xl border border-white/[0.08] bg-background/60 px-3 py-3 backdrop-blur-sm last:odd:col-span-2 sm:gap-3 sm:px-4 sm:last:col-span-2"
                   >
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
                       <TechStackIcon spec={icon} className="size-4" />
@@ -392,7 +392,7 @@ export default function WebsiteDesignPage() {
                       <span className="block text-[15px] font-medium leading-tight text-foreground">
                         {icon.label}
                       </span>
-                      <span className="block text-[13px] text-subtle">
+                      <span className="block text-[13px] text-subtle max-sm:leading-snug">
                         {SURFACE_NOTES[icon.label]}
                       </span>
                     </span>
@@ -425,7 +425,7 @@ export default function WebsiteDesignPage() {
               Getting traffic but no inquiries? Check the path.
             </Link>
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-12">
+          <div className="mt-8 grid gap-4 sm:mt-16 lg:grid-cols-12">
             <Reveal className="flex lg:col-span-4">
               <ProofMetricCard
                 value={wongClicks.value}
@@ -456,7 +456,7 @@ export default function WebsiteDesignPage() {
                   delay={160 + index * 80}
                   className="flex flex-1"
                 >
-                  <figure className="flex w-full flex-col justify-between gap-6 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-7">
+                  <figure className="flex w-full flex-col justify-between gap-4 rounded-2xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-5 sm:gap-6 sm:p-7">
                     <blockquote className="text-pretty text-lg leading-snug tracking-[-0.015em] text-foreground">
                       &ldquo;{quote.text}&rdquo;
                     </blockquote>

@@ -298,7 +298,7 @@ export default function ContentOsPage() {
           className="scroll-mt-20 overflow-x-clip"
         >
           <div className="prism-container">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
+            <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
               <Reveal>
                 <SectionHeader
                   id="content-proof-title"

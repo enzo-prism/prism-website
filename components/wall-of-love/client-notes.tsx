@@ -1,5 +1,6 @@
 import { ArrowRight, Quote } from 'lucide-react'
 
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { SpotlightCard } from '@/components/prism/spotlight-card'
@@ -26,7 +27,7 @@ const LAYOUT: Record<number, { span: string; size: 'feature' | 'large' | 'base' 
   10: { span: 'lg:col-span-3', size: 'base' },
   5: { span: 'lg:col-span-3', size: 'base' },
   4: { span: 'lg:col-span-5', size: 'large' },
-  8: { span: 'sm:col-span-2 lg:col-span-7', size: 'large' },
+  8: { span: 'md:col-span-2 lg:col-span-7', size: 'large' },
 }
 
 const ORDER = [3, 1, 6, 2, 10, 5, 4, 8]
@@ -40,7 +41,7 @@ function orderNotes(notes: ClientNote[]) {
 }
 
 const textSize = {
-  feature: 'text-[1.75rem] leading-[1.15] tracking-[-0.035em] sm:text-[2.35rem] lg:text-[2.6rem]',
+  feature: 'text-[1.6rem] leading-[1.15] tracking-[-0.035em] sm:text-[2.35rem] lg:text-[2.6rem]',
   large: 'text-[1.4rem] leading-[1.25] tracking-[-0.03em] sm:text-[1.75rem]',
   base: 'text-[1.2rem] leading-[1.3] tracking-[-0.025em] sm:text-[1.35rem]',
 } as const
@@ -100,7 +101,7 @@ function ClientNoteCard({ note, index }: { note: ClientNote; index: number }) {
   return (
     <Reveal
       delay={(index % 4) * 70}
-      className={cn('flex', featured && 'sm:col-span-2', layout.span)}
+      className={cn('flex', featured && 'md:col-span-2', layout.span)}
     >
       <SpotlightCard
         beam={featured}
@@ -135,7 +136,7 @@ export function ClientNotes() {
 
   return (
     <Section id="from-clients" aria-labelledby="from-clients-title" className="pt-8 sm:pt-12">
-      <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col items-start justify-between gap-3 sm:gap-6 lg:flex-row lg:items-end">
         <SectionHeader
           id="from-clients-title"
           eyebrow="from clients"
@@ -147,11 +148,14 @@ export function ClientNotes() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-12">
+      <PhoneRail
+        wrapperClassName="mt-6 md:mt-16"
+        className="md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-12"
+      >
         {notes.map((note, index) => (
           <ClientNoteCard key={note.id} note={note} index={index} />
         ))}
-      </div>
+      </PhoneRail>
     </Section>
   )
 }

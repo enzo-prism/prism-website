@@ -133,8 +133,8 @@ export default function Footer({
       data-night=""
       className="dark relative isolate overflow-hidden bg-background [html[data-action-bar=on]_&]:pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:[html[data-action-bar=on]_&]:pb-0"
     >
-      <div className="prism-container pt-16 sm:pt-20">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
+      <div className="prism-container pt-12 sm:pt-20">
+        <div className="grid gap-10 sm:gap-14 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
           <div className="flex flex-col gap-6">
             <Link
               href="/"
@@ -148,7 +148,9 @@ export default function Footer({
               and choose your business.
             </p>
             {showWaitlistCta ? (
-              <div>
+              // Phones: the closing band sits right above and the action bar
+              // right below, so the footer does not ask a third time.
+              <div className="max-md:hidden">
                 <p className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground">
                   <span
                     className="prism-live-dot mt-[7px]"
@@ -202,7 +204,7 @@ export default function Footer({
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-white/[0.07] pt-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t sm:mt-16 sm:gap-6 border-white/[0.07] pt-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-3 text-subtle sm:flex-row sm:items-center sm:gap-5">
             <p className="text-[13px]">
               Prism © 2023-{currentYear}. Impossible is temporary.

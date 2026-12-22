@@ -40,7 +40,7 @@ export default function HomeFinale() {
           <WaitlistButton
             location="homepage final cta"
             size="xl"
-            className="mt-8 w-fit"
+            className="mt-7 w-full sm:mt-8 md:w-fit"
           />
         </div>
       </div>
