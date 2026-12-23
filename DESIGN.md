@@ -355,10 +355,18 @@ The phone has its own compositions, not the desktop stacked in one column
 
 - Display type is sized in `vw`, so a headline fills the screen at 320 and at
   430. The primary action in a hero or closing band is full width.
+- The narrowest phone we design for is 320px. Many Android
+  phones are 360px. Below 375px a button may drop its trailing arrow
+  (`max-[374px]:[&>svg]:hidden`) and a tile may stack, but words
+  never touch or cross the edge of the box that holds them. A grid that holds a
+  button or truncated text needs `minmax(0, 1fr)`, or it grows past the screen.
 - `PhoneRail` (`components/prism/phone-rail.tsx`) turns a set of equal cards
   into one swipe row below `md`, with the next card showing at the edge and a
   spectrum line that follows the scroll. From `md` it is the caller's grid.
   Use it for three or more cards; keep one lead card or numbers in the flow.
+- iPhone Safari colors the status bar from the `.status-strip` bars in the
+  navbar. A page that opens on its own ground, like a service room, needs its
+  own bar there, or a pale strip shows above it. `theme-color` does not do it.
 - The portrait prism is as wide as the phone and measured in `vw`. Its prism
   starts about 80vw above the foot of the section, and the section reserves
   84vw (`phone-scene-foot`), so words and buttons never cross it.

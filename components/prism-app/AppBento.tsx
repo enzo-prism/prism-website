@@ -180,7 +180,7 @@ export function AppBento() {
             body="Each submission to a connected form counts as one lead. Slide across the chart to read a day."
           />
           <AppArm count className="mt-auto pt-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 md:max-lg:flex-col md:max-lg:items-stretch">
               <p className="leading-none">
                 <strong className="block text-[4.5rem] font-semibold leading-none tracking-[-0.05em] tabular-nums text-foreground">
                   <span data-count={DEMO_LEAD_TOTAL}>{DEMO_LEAD_TOTAL}</span>
@@ -189,7 +189,7 @@ export function AppBento() {
                   {DEMO_LEADS.period} · demo
                 </span>
               </p>
-              <dl className="min-w-0 divide-y divide-white/10 text-[14px] sm:max-w-[15rem] sm:flex-1">
+              <dl className="min-w-0 divide-y divide-white/10 text-[14px] sm:max-w-[15rem] sm:flex-1 md:max-lg:max-w-none">
                 {DEMO_LEADS.byForm.map(({ name, count }) => (
                   <div
                     key={name}
@@ -227,9 +227,9 @@ export function AppBento() {
                 <span className={styles.bentoAlertIcon}>
                   <Icon className="size-4" />
                 </span>
-                <p className="min-w-0">
+                <p className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className="truncate text-[14px] font-semibold text-foreground">
+                    <span className="truncate text-[14px] max-[389px]:whitespace-normal max-[389px]:leading-5 font-semibold text-foreground">
                       {title}
                     </span>
                     <span className="shrink-0 text-[12px] text-subtle">

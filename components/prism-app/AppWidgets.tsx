@@ -86,7 +86,10 @@ function Metric({
         {value}
       </p>
       <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground">
-        {caption} · <Change value={change} />
+        {caption}
+        <span className="inline-flex items-center gap-1 max-sm:hidden">
+          · <Change value={change} />
+        </span>
       </p>
     </div>
   )
@@ -128,9 +131,8 @@ export function AppWidgets() {
           </p>
         </Drop>
 
-        {/* Lines truncate the way a Lock Screen widget does in a narrow slot. */}
         <Drop area="lock" delay={140} className="min-w-0 max-w-full self-center">
-          <div className="rounded-2xl bg-white/[0.08] px-3.5 py-2.5 text-xs leading-[1.45] text-foreground/85 sm:px-4">
+          <div className="rounded-2xl bg-white/[0.08] px-3.5 py-2.5 text-xs max-[374px]:px-3 leading-[1.45] text-foreground/85 sm:px-4">
             <p className="truncate text-[13px] font-semibold text-foreground">
               {SITE}
             </p>
@@ -142,7 +144,8 @@ export function AppWidgets() {
           </div>
         </Drop>
 
-        <Drop area="small" delay={260}>
+        {/* Phones show one Home Screen widget; the wide one has the same count. */}
+        <Drop area="small" delay={260} className="max-sm:hidden">
           <div className={cn(SURFACE, 'flex aspect-square w-36 flex-col sm:w-40')}>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-spectrum-blue">
               <ChartColumn aria-hidden="true" className="size-3.5" />
@@ -186,7 +189,7 @@ export function AppWidgets() {
                 caption={`28d to ${CLICKS_THROUGH}`}
                 change="15%"
               />
-              <div className="flex h-14 min-w-0 flex-1 items-end gap-px sm:gap-[2px]">
+              <div className="flex h-14 min-w-0 flex-1 items-end gap-px max-[374px]:hidden sm:gap-[2px]">
                 {DAILY_VISITS.map((value, index) => (
                   <span
                     key={index}

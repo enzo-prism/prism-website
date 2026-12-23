@@ -31,7 +31,12 @@ import {
   WAITLIST_CTA,
   type WaitlistFocus,
 } from '@/lib/waitlist'
-import { PRISM_SERVICE_BANDS, PRISM_SERVICES } from '@/lib/services'
+import { routeSurfaceForPath } from '@/lib/route-surface'
+import {
+  PRISM_SERVICE_BANDS,
+  PRISM_SERVICE_GROUNDS,
+  PRISM_SERVICES,
+} from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { trackNavigation } from '@/utils/analytics'
 
@@ -397,6 +402,9 @@ export default function Navbar() {
   }
 
   const solid = isScrolled || isMobileMenuOpen
+  const room = PRISM_SERVICES.find((service) => service.href === pathname)
+  const surface = routeSurfaceForPath(pathname)
+  const isChatGptAds = surface === 'chatgpt-ads'
 
   const mobilePanel = isMobileMenuOpen ? (
     <div
@@ -505,6 +513,26 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Safari colors the iPhone status bar from these (app/globals.css). */}
+      <span
+        key={`day-${surface}`}
+        aria-hidden="true"
+        className="status-strip status-strip-day"
+        style={isChatGptAds ? { backgroundColor: '#f7f6f2' } : undefined}
+      />
+      <span
+        key={`night-${surface}`}
+        aria-hidden="true"
+        className="status-strip status-strip-night dark"
+        style={isChatGptAds ? { backgroundColor: '#0d0d0c' } : undefined}
+      />
+      {room && !solid ? (
+        <span
+          aria-hidden="true"
+          className="status-strip"
+          style={{ backgroundColor: PRISM_SERVICE_GROUNDS[room.id] }}
+        />
+      ) : null}
       <header
         ref={headerRef}
         data-site-header=""

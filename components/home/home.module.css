@@ -559,6 +559,21 @@
   }
 }
 
+/* Tablets: five stills fan out inside their column, clear of the words. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .stills img {
+    margin-right: min(-2.35rem, calc((100% - 4.25rem) / 4 - 4.25rem));
+  }
+
+  .stills img:nth-child(5) {
+    margin-right: 0;
+  }
+
+  .stills img:nth-child(n + 6) {
+    display: none;
+  }
+}
+
 /* ---- Quotes -------------------------------------------------------------- */
 .love,
 .direct {

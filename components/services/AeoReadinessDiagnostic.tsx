@@ -228,7 +228,7 @@ export function AeoReadinessDiagnostic() {
                 location="aeo readiness diagnostic"
                 href={AEO_WAITLIST_CTA.href}
                 size="lg"
-                className="w-full justify-center max-[400px]:px-2"
+                className="w-full justify-center max-[400px]:px-2 max-[400px]:[&>svg]:hidden"
               />
               <a
                 href="/blog/smb-website-traffic-benchmark-2026"
