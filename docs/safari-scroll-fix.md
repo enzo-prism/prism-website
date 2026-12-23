@@ -6,8 +6,10 @@
 > browsers** (Chromium, Firefox), so the "Safari-only" `!important` overflow overrides
 > applied everywhere and defeated every modal scroll lock (the mobile nav panel and the
 > `/websites` order dialog lock `overflow: hidden` on `html`+`body`). The JavaScript
-> portions (sections 1, 3, 4) remain live in `utils/scroll-optimization.ts` and
-> `components/scroll-manager.tsx`. The global `overscroll-behavior: none` was also
+> portions (sections 1, 3, 4) were removed in December 2026 with
+> `utils/scroll-optimization.ts` and `components/scroll-manager.tsx`: the one part a
+> stylesheet still read, the `touch-device` class, is now set in the head
+> (`TOUCH_SCRIPT` in `lib/light.ts`). The global `overscroll-behavior: none` was also
 > removed to restore pull-to-refresh; only scoped utilities remain.
 
 ## Issue Summary

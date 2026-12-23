@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { BlogPostErrorBoundary } from '@/components/blog-error-boundary'

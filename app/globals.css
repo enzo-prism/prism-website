@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+/* Class names come only from the folders listed in tailwind.config.cjs. Without
+   source(none) Tailwind also reads docs, tests and scripts, and every page
+   downloads the classes it finds there before it can paint. */
+@import 'tailwindcss' source(none);
 
 /* The lights are a class, not an OS setting, and work on any subtree. */
 @custom-variant dark (&:is(.dark, .dark *));
@@ -323,29 +326,10 @@ select {
     text-wrap: balance;
   }
 
-  /* Mobile-specific animation optimizations.
-     Do not reintroduce a blanket animation-duration clamp here: forcing all
-     animations to a short duration multiplies the frequency of infinite
+  /* Do not reintroduce a blanket animation-duration clamp for phones: forcing
+     all animations to a short duration multiplies the frequency of infinite
      ambient loops (scan-lines, pulses, spins), which strobes on mobile.
      Slow or disable specific animations by class instead. */
-  @media (max-width: 768px) {
-    /* Disable complex animations during scroll */
-    .is-scrolling [class*='parallax'] {
-      transform: none !important;
-      animation: none !important;
-    }
-
-    /* Disable blur effects on mobile */
-    .is-scrolling [style*='blur'],
-    .is-scrolling [class*='blur'] {
-      filter: none !important;
-    }
-
-    /* Disable box shadows during scroll */
-    .is-scrolling [class*='shadow'] {
-      box-shadow: none !important;
-    }
-  }
 
   /* Touch device optimizations */
   .touch-device {
@@ -466,7 +450,7 @@ select {
     --sidebar-accent-foreground: var(--accent-foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
-    --prism-header-height: 64px;
+    --prism-header-height: 65px;
 
     /* Motion tokens (DESIGN.md "Motion"). Every transition and keyframe uses
        one of these curves; raw cubic-bezier values outside this block are
@@ -502,7 +486,9 @@ select {
   }
   .dark,
   html[data-header-night] [data-site-header],
-  html:has([data-night-top]) [data-site-header][data-solid='false'] {
+  /* A service page opens in its dark room. The header says so itself: asking
+     with :has() restyled the whole page for every node added to it. */
+  html [data-site-header][data-over-room][data-solid='false'] {
     color-scheme: dark only;
     color: var(--foreground);
     --background: #050607;
@@ -684,15 +670,6 @@ select {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Mobile-first component optimizations */
-@media (max-width: 768px) {
-  .mobile-optimized {
-    padding: 1rem;
-    margin: 0.5rem;
-    border-radius: 0.75rem;
-  }
-}
-
 /* Recharts tooltip styling and z-index management */
 .recharts-tooltip-wrapper {
   z-index: 9999 !important;
@@ -743,7 +720,9 @@ select {
 /* The light spill reaches past the hero it sits in. Whatever follows that hero
    is positioned, so the light falls behind its words and never on them. */
 @layer base {
-  :has(> [data-light-spill]) ~ * {
+  /* Named hosts only: a bare :has() makes the browser restyle the whole page
+     whenever anything is added to it. */
+  :where(section, header, main):has(> [data-light-spill]) ~ * {
     position: relative;
   }
 }

@@ -30,7 +30,7 @@ import {
   Video,
 } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { buildRouteMetadata } from '@/lib/seo/metadata'
 import { WAITLIST_CTA } from '@/lib/waitlist'
 

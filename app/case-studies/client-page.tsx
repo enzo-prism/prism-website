@@ -1,5 +1,5 @@
 import { OwnerDecision } from '@/components/prism/owner-decision'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { ArrowDown, ArrowRight, BadgeCheck } from 'lucide-react'
 
 import CaseStudiesList from '@/components/case-studies/CaseStudiesList'

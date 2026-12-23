@@ -1,6 +1,6 @@
 import { OwnerDecision } from '@/components/prism/owner-decision'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import {
   ArrowRight,
   BarChart3,

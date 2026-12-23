@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { ChevronRight, Home } from 'lucide-react'
 import { BreadcrumbSchema } from '@/components/schema-markup'
 import { canonicalUrl } from '@/lib/canonical'

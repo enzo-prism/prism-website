@@ -61,7 +61,6 @@ export function ServiceHero({
     <section
       aria-labelledby="service-hero-title"
       data-night=""
-      data-night-top=""
       className={cn('dark text-foreground', styles.room, className)}
       style={
         {

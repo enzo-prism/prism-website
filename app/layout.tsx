@@ -9,7 +9,12 @@ import { GlobalSchemaGraph } from "@/components/schema-markup"
 import { BLOG_FEED_ALTERNATE } from "@/lib/seo/rules"
 import RuntimeClientShell from "@/components/runtime-client-shell"
 import SkipToContent from "@/components/skip-to-content"
-import { DAY_COLOR_SCHEME, DAY_THEME_COLORS, LIGHT_SCRIPT } from "@/lib/light"
+import {
+  DAY_COLOR_SCHEME,
+  DAY_THEME_COLORS,
+  LIGHT_SCRIPT,
+  TOUCH_SCRIPT,
+} from "@/lib/light"
 import { LightField } from "@/components/light/light-field"
 import { LoopVisibility } from "@/components/prism/loop-visibility"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -110,7 +115,9 @@ export default function RootLayout({
           visitor's saved light (components/light/light-switch.tsx) before the
           first frame, so neither state ever flashes the other. */}
         <style>{`html{background-color:#e4e7ec;color-scheme:light only}@media(max-width:767px){html:not(.dark){background-color:#f3f5f8}}html.dark{background-color:#050607;color-scheme:dark only}`}</style>
-        <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: `${LIGHT_SCRIPT};${TOUCH_SCRIPT}` }}
+        />
         {IS_ANALYTICS_ENABLED && (
           <>
             {/* Google tag (gtag.js) */}

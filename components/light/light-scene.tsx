@@ -9,6 +9,7 @@ import {
   type LightTime,
   type LightView,
 } from '@/components/light/light-frames'
+import { afterPageLoad } from '@/lib/after-page-load'
 import { LIGHT_EVENT } from '@/lib/light'
 
 /** Decoded frames kept in memory around the current one. */
@@ -32,7 +33,7 @@ function loadOrder(count: number, first: number) {
 
 /**
  * Moves the sun. The still behind this canvas is the finished picture; once
- * the page is idle the canvas loads the rest of the sequence and lets the
+ * the page has loaded and is idle the canvas loads the rest of the sequence and lets the
  * visitor steer it: the pointer on desktop, scrolling on a phone. It opens
  * with one short sweep and never loops, so there is nothing to pause.
  * Reduced motion and Save-Data keep the still.
@@ -264,7 +265,10 @@ export function LightScene() {
         while (queue.length && !disposed && mine === generation) {
           const index = queue.shift() as number
           try {
-            const response = await fetch(lightFrameSrc(time, view, width, index))
+            const response = await fetch(
+              lightFrameSrc(time, view, width, index),
+              { priority: 'low' },
+            )
             if (!response.ok) continue
             const blob = await response.blob()
             if (disposed || mine !== generation) return
@@ -360,15 +364,12 @@ export function LightScene() {
     tallQuery.addEventListener('change', syncView)
 
     resize()
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(syncTime, { timeout: 2500 })
-      : window.setTimeout(syncTime, 600)
+    const cancelStart = afterPageLoad(syncTime)
 
     return () => {
       disposed = true
       if (raf) cancelAnimationFrame(raf)
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle as number)
-      else window.clearTimeout(idle as number)
+      cancelStart()
       observer.disconnect()
       sizes.disconnect()
       densityQuery?.removeEventListener('change', onDensity)

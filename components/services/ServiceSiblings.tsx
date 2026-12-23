@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 
 import { SERVICE_STAGES } from '@/components/home/service-stage'
 import { PrismIcon } from '@/components/light/icons'

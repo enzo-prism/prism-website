@@ -372,11 +372,17 @@ export default function Navbar() {
     const header = headerRef.current
     if (!header) return
 
+    // Writing a variable on the root restyles the whole page, so skip it when
+    // the height is the one already in use (the default is in globals.css).
+    const root = document.documentElement
     const updateHeaderHeight = () => {
-      document.documentElement.style.setProperty(
-        '--prism-header-height',
-        `${header.getBoundingClientRect().height}px`,
-      )
+      const height = `${header.getBoundingClientRect().height}px`
+      const current = getComputedStyle(root)
+        .getPropertyValue('--prism-header-height')
+        .trim()
+      if (current !== height) {
+        root.style.setProperty('--prism-header-height', height)
+      }
     }
 
     updateHeaderHeight()
@@ -537,6 +543,7 @@ export default function Navbar() {
         ref={headerRef}
         data-site-header=""
         data-solid={solid ? 'true' : 'false'}
+        data-over-room={room ? '' : undefined}
         // No overflow clip on the header: Safari applies `overflow-x: clip`
         // to both axes once the Services panel is composited, slicing the
         // open panel off just below the bar. The body already clips

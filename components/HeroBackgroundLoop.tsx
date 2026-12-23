@@ -196,7 +196,6 @@ export default function HeroBackgroundLoop({
           disableRemotePlayback
           tabIndex={-1}
           draggable={false}
-          poster={posterSrc}
           preload={preload}
           aria-hidden="true"
           data-hero-loop="true"

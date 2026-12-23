@@ -1,5 +1,7 @@
 "use client"
 
+import { afterPageLoad } from "@/lib/after-page-load"
+
 // Lazy-load the curated Sentry surface (utils/sentry-lean.ts) instead of the
 // full `@sentry/nextjs` namespace so unused SDK features (Replay, Feedback)
 // are tree-shaken out of the client chunk.
@@ -67,17 +69,36 @@ export async function initSentryClient(): Promise<SentryModule | null> {
   return initPromise
 }
 
+/** Errors kept from before the SDK is ready. */
+const MAX_EARLY_ERRORS = 10
+
+/**
+ * Loads Sentry after the page has loaded. Until then a tiny listener keeps any
+ * error, and the first one brings the SDK in at once, so nothing goes missing.
+ */
 export function scheduleSentryInit() {
   if (typeof window === "undefined") return
   if (initialized || initPromise) return
 
-  const schedule =
-    "requestIdleCallback" in window
-      ? (cb: () => void) => (window as any).requestIdleCallback(cb, { timeout: 2500 })
-      : (cb: () => void) => window.setTimeout(cb, 1500)
+  const early: unknown[] = []
+  const keep = (error: unknown) => {
+    if (error && early.length < MAX_EARLY_ERRORS) early.push(error)
+    start()
+  }
+  const onError = (event: ErrorEvent) => keep(event.error)
+  const onRejection = (event: PromiseRejectionEvent) => keep(event.reason)
 
-  schedule(() => {
-    void initSentryClient()
-  })
+  const start = () => {
+    cancel()
+    void initSentryClient().then((Sentry) => {
+      // From here the SDK's own handlers see every error.
+      window.removeEventListener("error", onError)
+      window.removeEventListener("unhandledrejection", onRejection)
+      early.splice(0).forEach((error) => Sentry?.captureException(error))
+    })
+  }
+
+  window.addEventListener("error", onError)
+  window.addEventListener("unhandledrejection", onRejection)
+  const cancel = afterPageLoad(start)
 }
-

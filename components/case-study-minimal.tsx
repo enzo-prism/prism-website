@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { notFound } from 'next/navigation'
 import { Archive, ArrowRight, BadgeCheck, Briefcase, MapPin, Play } from 'lucide-react'
 
