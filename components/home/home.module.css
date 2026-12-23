@@ -559,6 +559,20 @@
   }
 }
 
+/* Wide cards (small tablets, phones on their side): the stills stay a fanned
+   stack instead of drifting apart, with air above the words. */
+@media (min-width: 480px) and (max-width: 767px) {
+  .statText {
+    padding-top: 0.875rem;
+  }
+
+  .stills img {
+    width: 3.25rem;
+    height: 2.125rem;
+    margin-right: min(-0.875rem, calc((100% - 3.25rem) / 4 - 3.25rem));
+  }
+}
+
 /* Tablets: five stills fan out inside their column, clear of the words. */
 @media (min-width: 768px) and (max-width: 1099px) {
   .stills img {
