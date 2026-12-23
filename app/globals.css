@@ -1633,7 +1633,7 @@ select {
    it. `scroll-mt-*` on an element still wins. */
 @layer base {
   /* Firefox draws this typeface's underline much thicker than the others. */
-  :where(a) {
+  a {
     text-decoration-thickness: max(1px, 0.06em);
   }
   :where(main [id]) {
