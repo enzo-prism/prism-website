@@ -50,7 +50,8 @@ html {
   /* Canvas background lives on `html` so the global grid can sit behind content. */
   background-color: var(--background);
   color: var(--foreground);
-  color-scheme: light;
+  /* `only` keeps the browser from repainting the day (lib/light.ts). */
+  color-scheme: light only;
   /* Remove height: 100% to fix Safari scrolling */
 }
 
@@ -98,7 +99,7 @@ body {
 
 html[data-route-surface='chatgpt-ads'] {
   background-color: #f6f5f1;
-  color-scheme: light;
+  color-scheme: light only;
 }
 
 html[data-route-surface='chatgpt-ads']::before {
@@ -470,7 +471,7 @@ select {
   .dark,
   html[data-header-night] [data-site-header],
   html:has([data-night-top]) [data-site-header][data-solid='false'] {
-    color-scheme: dark;
+    color-scheme: dark only;
     color: var(--foreground);
     --background: #050607;
     --foreground: oklch(0.985 0 0);

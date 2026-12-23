@@ -3,8 +3,10 @@
 import { useSyncExternalStore } from 'react'
 
 import {
+  DAY_COLOR_SCHEME,
   LIGHT_EVENT,
   LIGHT_STORAGE_KEY,
+  NIGHT_COLOR_SCHEME,
   NIGHT_THEME_COLOR,
   type LightState,
 } from '@/lib/light'
@@ -29,6 +31,11 @@ function applyLights(next: LightState) {
     .forEach((meta) => {
       meta.content =
         next === 'off' ? NIGHT_THEME_COLOR : (meta.dataset.day ?? meta.content)
+    })
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="color-scheme"]')
+    .forEach((meta) => {
+      meta.content = next === 'off' ? NIGHT_COLOR_SCHEME : DAY_COLOR_SCHEME
     })
   try {
     localStorage.setItem(LIGHT_STORAGE_KEY, next)

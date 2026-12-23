@@ -222,6 +222,12 @@ feels out of reach; the site shows Prism making it temporary: the client's
   a small bright screen. `lib/light.ts` gives the browser bar
   the matching color at each width.
   Night is unchanged.
+- The browser never makes its own dark version. Every `color-scheme` carries
+  `only` (`light only`, `dark only`), in the CSS and in the meta tag from
+  `lib/light.ts`. Without it, Safari 27.3 and Chrome on Android repaint the day
+  on a phone in dark mode and leave the prism pictures light, so the words over
+  them disappear. Check a color change with Chrome's "Enable automatic dark
+  mode" rendering option on: the day must look the same.
 - **The spectrum** is the only brand color, and it is always light: the prism
   scene, the `caustic` a card throws on hover, chart marks, and the four
   service rooms. Never a text fill, a gradient wash or a blurred blob.
