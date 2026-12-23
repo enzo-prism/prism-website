@@ -33,7 +33,7 @@ function ChannelCard({
   return (
     <div
       className={cn(
-        'relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-background/60 p-5 sm:p-6',
+        'relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-background/60 p-5 max-[359px]:p-3 sm:p-6',
         className,
       )}
     >
@@ -44,8 +44,8 @@ function ChannelCard({
           glowClassName,
         )}
       />
-      <div className="flex items-center gap-2.5">
-        <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
+      <div className="flex items-center gap-2.5 max-[359px]:gap-1.5">
+        <span className="grid size-8 shrink-0 max-[359px]:size-6 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
           <BrandLogo brand={brand} theme="dark" decorative className="size-4" />
         </span>
         <span className="text-sm font-medium text-foreground">{platform}</span>
@@ -63,7 +63,7 @@ function ChannelCard({
               <dt className="mt-2 text-sm text-muted-foreground">
                 {stat.label}
               </dt>
-              <dd className="text-[clamp(2.5rem,1.9rem+2.2vw,3.75rem)] font-semibold leading-none tracking-[-0.05em] text-foreground tabular-nums">
+              <dd className="text-[clamp(2.5rem,1.9rem+2.2vw,3.75rem)] max-[359px]:text-[2.25rem] font-semibold leading-none tracking-[-0.05em] text-foreground tabular-nums">
                 {stat.value}
               </dd>
             </div>
@@ -71,7 +71,7 @@ function ChannelCard({
         </dl>
       ) : (
         <>
-          <p className="mt-auto pt-8 text-[2.5rem] font-semibold leading-none tracking-[-0.05em] text-foreground tabular-nums">
+          <p className="mt-auto pt-8 text-[2.5rem] font-semibold leading-none tracking-[-0.05em] text-foreground tabular-nums max-[359px]:text-[2.125rem]">
             {primary.value}
           </p>
           <p className="mt-2 text-sm text-muted-foreground">{primary.label}</p>

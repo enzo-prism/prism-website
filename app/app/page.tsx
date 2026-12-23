@@ -156,7 +156,7 @@ export default function PrismAppPage() {
             beam
             className="overflow-hidden rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)] p-6 sm:p-10 lg:p-14"
           >
-            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
               <div>
                 <SectionHeader
                   id="prism-app-start-title"

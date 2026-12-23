@@ -204,7 +204,7 @@ export default function Footer({
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t sm:mt-16 sm:gap-6 border-white/[0.07] pt-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t sm:mt-16 sm:gap-6 border-white/[0.07] pt-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 text-subtle sm:flex-row sm:items-center sm:gap-5">
             <p className="text-[13px]">
               Prism © 2023-{currentYear}. Impossible is temporary.
@@ -227,8 +227,10 @@ export default function Footer({
             </div>
           </div>
 
-          <div className="-ml-2.5 flex flex-wrap items-center gap-1 md:-mr-2.5 md:ml-0">
-            <LightSwitch labelled className="mr-2 text-muted-foreground" />
+          <div className="-ml-2.5 flex flex-wrap items-center gap-1 lg:-mr-2.5 lg:ml-0">
+            <span className="mr-2 max-[359px]:basis-full">
+              <LightSwitch labelled className="text-muted-foreground" />
+            </span>
             {socialLinks.map((social) => (
               <Link
                 key={social.id}

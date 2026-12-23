@@ -233,7 +233,9 @@ function AnswerFirstPage() {
     <div className="px-6 pb-6 sm:px-7 sm:pb-7">
       <div className="rounded-xl border border-white/[0.08] bg-background/60 p-4">
         <p className="font-mono text-[13px] text-subtle">
-          yourbusiness.com/invisalign
+          yourbusiness.com
+          <wbr />
+          /invisalign
         </p>
         <p className="mt-2 text-[14px] font-medium leading-snug text-foreground">
           How much does Invisalign cost?
@@ -258,12 +260,12 @@ const CRAWLER_RULES = ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot']
 function CrawlerRules() {
   return (
     <div className="px-6 pb-6 sm:px-7 sm:pb-7">
-      <pre className="overflow-hidden rounded-xl border border-white/[0.08] bg-background/70 p-4 font-mono text-[13px] leading-6">
+      <pre className="overflow-hidden whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-background/70 p-4 font-mono text-[13px] leading-6">
         <span className="text-subtle"># robots.txt</span>
         {CRAWLER_RULES.map((bot) => (
           <span key={bot} className="block">
             <span className="text-subtle">User-agent: </span>
-            <span className="text-foreground">{bot}</span>
+            <span className="inline-block text-foreground">{bot}</span>
             {'\n'}
             <span className="text-subtle">Allow: </span>
             <span className="text-muted-foreground">/</span>
@@ -323,7 +325,7 @@ function AiReferrals() {
       {AI_REFERRERS.map((referrer) => (
         <li
           key={referrer}
-          className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[13px] text-muted-foreground"
+          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[13px] text-muted-foreground"
         >
           <span className="font-mono text-[13px]">{referrer}</span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-subtle">

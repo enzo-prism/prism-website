@@ -120,6 +120,7 @@
   position: relative;
   z-index: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.75rem;
   padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
 }
@@ -598,6 +599,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
+}
+
+@media (max-width: 359px) {
+  .demoTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .demoTab {
@@ -1608,10 +1615,10 @@ button.metric:hover {
 .widgetGrid {
   display: grid;
   grid-template-areas:
-    'time time'
-    'small lock'
-    'medium medium';
-  grid-template-columns: auto minmax(0, 1fr);
+    'time'
+    'lock'
+    'medium';
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   justify-items: center;
 }
@@ -1719,6 +1726,7 @@ button.metric:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .bentoAlerts,
   .bentoWidgets,
   .bentoAsk {
     grid-column: 1 / -1;
@@ -1781,6 +1789,7 @@ button.metric:hover {
 
 .bentoAlertStack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 

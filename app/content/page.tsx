@@ -98,14 +98,14 @@ function DraftQueue() {
               index === 2 && 'sm:ml-12',
             )}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground max-[359px]:hidden">
               <Icon aria-hidden="true" className="size-4" strokeWidth={1.7} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium text-foreground">
                 {draft.title}
               </span>
-              <span className="block truncate text-[13px] text-subtle">
+              <span className="block text-pretty text-[13px] leading-snug text-subtle">
                 {draft.meta}
               </span>
             </span>
