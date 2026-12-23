@@ -19,5 +19,15 @@ export const DAY_THEME_COLORS = [
 ] as const
 export const NIGHT_THEME_COLOR = '#050607'
 
+/**
+ * Both papers are ours, so the browser must not make its own. Without `only`,
+ * Safari 27.3 (Adaptive Dark Mode) and Chrome on Android (Auto Dark Theme)
+ * repaint the day for visitors whose phone is dark: the paper and some words
+ * turn, the canvas and the prism stills cannot, and the page ends up half and
+ * half. `only` opts out. Keep it on every `color-scheme` in the CSS as well.
+ */
+export const DAY_COLOR_SCHEME = 'light only'
+export const NIGHT_COLOR_SCHEME = 'dark only'
+
 /** Runs in <head> before first paint. */
-export const LIGHT_SCRIPT = `try{if(localStorage.getItem('${LIGHT_STORAGE_KEY}')==='off'){document.documentElement.classList.add('dark');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='${NIGHT_THEME_COLOR}'})}}catch(e){}`
+export const LIGHT_SCRIPT = `try{if(localStorage.getItem('${LIGHT_STORAGE_KEY}')==='off'){document.documentElement.classList.add('dark');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='${NIGHT_THEME_COLOR}'});document.querySelectorAll('meta[name="color-scheme"]').forEach(function(m){m.content='${NIGHT_COLOR_SCHEME}'})}}catch(e){}`

@@ -2,7 +2,7 @@
    same semantic tokens, with its own lights-off values. */
 
 .page {
-  color-scheme: light;
+  color-scheme: light only;
   min-height: 100svh;
   background: #f7f6f2;
   color: #101010;
@@ -43,7 +43,7 @@
 
 /* Lights off. */
 :global(.dark) .page {
-  color-scheme: dark;
+  color-scheme: dark only;
   background: #0d0d0c;
   color: #f7f6f2;
 }
@@ -86,11 +86,11 @@
 .surface :global(input),
 .surface :global(textarea),
 .surface :global(button) {
-  color-scheme: light;
+  color-scheme: light only;
 }
 
 :global(.dark) .surface :global(:is(input, textarea, button)) {
-  color-scheme: dark;
+  color-scheme: dark only;
 }
 
 .heroBackdrop {
