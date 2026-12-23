@@ -67,6 +67,27 @@
   }
 }
 
+/* iPhone Safari paints the status bar in the plain ground (.status-strip in
+   app/globals.css), so the ray fades in below it instead of meeting a line. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px) {
+    .room::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 7rem;
+      pointer-events: none;
+      background: linear-gradient(
+        var(--ground) 6px,
+        color-mix(in srgb, var(--ground) 72%, transparent) 32%,
+        color-mix(in srgb, var(--ground) 28%, transparent) 66%,
+        transparent
+      );
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ray {
     animation: ray-in var(--dur-refract) var(--ease-out) backwards;
