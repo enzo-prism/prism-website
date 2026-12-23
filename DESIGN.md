@@ -363,6 +363,9 @@ The phone has its own compositions, not the desktop stacked in one column
   into one swipe row below `md`, with the next card showing at the edge and a
   spectrum line that follows the scroll. From `md` it is the caller's grid.
   Use it for three or more cards; keep one lead card or numbers in the flow.
+- iPhone Safari colors the status bar from the `.status-strip` bars in the
+  navbar. A page that opens on its own ground, like a service room, needs its
+  own bar there, or a pale strip shows above it. `theme-color` does not do it.
 - The portrait prism is as wide as the phone and measured in `vw`. Its prism
   starts about 80vw above the foot of the section, and the section reserves
   84vw (`phone-scene-foot`), so words and buttons never cross it.
