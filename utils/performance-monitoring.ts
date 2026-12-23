@@ -141,7 +141,7 @@ export function trackWebVitals() {
     })
     
     try {
-      observer.observe({ entryTypes: ['paint'] })
+      observer.observe({ type: 'paint', buffered: true })
       
       // Separate observer for LCP
       try {
@@ -159,7 +159,7 @@ export function trackWebVitals() {
             })
           }
         })
-        lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] })
+        lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true })
       } catch {
         // LCP observer not supported
       }
@@ -196,7 +196,7 @@ export function trackWebVitals() {
         }
       })
       
-      clsObserver.observe({ entryTypes: ['layout-shift'] })
+      clsObserver.observe({ type: 'layout-shift', buffered: true })
     } catch (error) {
       console.warn('CLS observer not supported:', error)
     }
@@ -427,7 +427,7 @@ export function trackComponentRender(
 export function trackResourceLoadingPerformance() {
   if (typeof window === "undefined" || !isSentryInitialized()) return
   
-  window.addEventListener('load', () => {
+  const reportResources = () => {
     if ('performance' in window && 'getEntriesByType' in window.performance) {
       const resources = window.performance.getEntriesByType('resource')
       
@@ -465,7 +465,14 @@ export function trackResourceLoadingPerformance() {
         }
       }
     }
-  })
+  }
+
+  // Monitoring starts after the load event, which will not fire again.
+  if (document.readyState === 'complete') {
+    reportResources()
+  } else {
+    window.addEventListener('load', reportResources, { once: true })
+  }
 }
 
 /**
