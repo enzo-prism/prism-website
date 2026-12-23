@@ -132,7 +132,7 @@ export function AppWidgets() {
         </Drop>
 
         <Drop area="lock" delay={140} className="min-w-0 max-w-full self-center">
-          <div className="rounded-2xl bg-white/[0.08] px-3.5 py-2.5 text-xs max-[359px]:px-3 leading-[1.45] text-foreground/85 sm:px-4">
+          <div className="rounded-2xl bg-white/[0.08] px-3.5 py-2.5 text-xs max-[374px]:px-3 leading-[1.45] text-foreground/85 sm:px-4">
             <p className="truncate text-[13px] font-semibold text-foreground">
               {SITE}
             </p>
@@ -189,7 +189,7 @@ export function AppWidgets() {
                 caption={`28d to ${CLICKS_THROUGH}`}
                 change="15%"
               />
-              <div className="flex h-14 min-w-0 flex-1 items-end gap-px max-[359px]:hidden sm:gap-[2px]">
+              <div className="flex h-14 min-w-0 flex-1 items-end gap-px max-[374px]:hidden sm:gap-[2px]">
                 {DAILY_VISITS.map((value, index) => (
                   <span
                     key={index}

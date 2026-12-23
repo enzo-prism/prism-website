@@ -38,7 +38,7 @@ export function AppStoreButton({
       asChild
       size={size}
       variant={variant}
-      className={cn('group/cta max-[359px]:gap-1.5 max-[359px]:px-3', className)}
+      className={cn('group/cta max-[374px]:gap-1.5 max-[374px]:px-3', className)}
     >
       <TrackedLink
         href={PRISM_APP_STORE_URL}
@@ -60,7 +60,7 @@ export function AppStoreButton({
         {LABEL}
         <ArrowUpRight
           aria-hidden="true"
-          className="transition-transform duration-200 max-[359px]:hidden group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+          className="transition-transform duration-200 max-[374px]:hidden group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
         />
       </TrackedLink>
     </Button>

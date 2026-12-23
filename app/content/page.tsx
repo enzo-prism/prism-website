@@ -98,7 +98,7 @@ function DraftQueue() {
               index === 2 && 'sm:ml-12',
             )}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground max-[359px]:hidden">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground max-[374px]:hidden">
               <Icon aria-hidden="true" className="size-4" strokeWidth={1.7} />
             </span>
             <span className="min-w-0 flex-1">

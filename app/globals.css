@@ -1632,6 +1632,10 @@ select {
 /* Any section a link can point at stops below the sticky header, not under
    it. `scroll-mt-*` on an element still wins. */
 @layer base {
+  /* Firefox draws this typeface's underline much thicker than the others. */
+  :where(a) {
+    text-decoration-thickness: max(1px, 0.06em);
+  }
   :where(main [id]) {
     scroll-margin-block-start: var(--prism-header-height, 64px);
   }

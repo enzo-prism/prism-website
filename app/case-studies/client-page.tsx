@@ -114,7 +114,7 @@ function LedgerCell({
   const count = (
     <HomeCountUp
       value={value}
-      className="text-5xl max-[359px]:text-[2.5rem] font-semibold leading-none tracking-[-0.055em] text-foreground [font-stretch:var(--display-width)] sm:text-6xl"
+      className="text-5xl max-[374px]:text-[2.5rem] font-semibold leading-none tracking-[-0.055em] text-foreground [font-stretch:var(--display-width)] sm:text-6xl"
     />
   )
   return (
@@ -130,7 +130,7 @@ function LedgerCell({
             {count}
             <ArrowRight
               aria-hidden="true"
-              className="size-4 shrink-0 text-subtle max-[359px]:size-3.5 transition-[transform,color] duration-300 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
+              className="size-4 shrink-0 text-subtle max-[374px]:size-3.5 transition-[transform,color] duration-300 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
             />
           </Link>
         ) : count}

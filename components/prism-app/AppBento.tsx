@@ -229,7 +229,7 @@ export function AppBento() {
                 </span>
                 <p className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className="truncate text-[14px] max-[359px]:whitespace-normal max-[359px]:leading-5 font-semibold text-foreground">
+                    <span className="truncate text-[14px] max-[389px]:whitespace-normal max-[389px]:leading-5 font-semibold text-foreground">
                       {title}
                     </span>
                     <span className="shrink-0 text-[12px] text-subtle">

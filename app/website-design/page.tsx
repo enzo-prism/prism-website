@@ -179,11 +179,11 @@ const SURFACE_NOTES: Record<string, string> = {
 
 function DesignSpecimen() {
   return (
-    <div className="flex items-end justify-between gap-6 border-t border-white/[0.06] px-6 pb-6 pt-6 max-[359px]:flex-col max-[359px]:items-start sm:px-7 sm:pb-7">
+    <div className="flex items-end justify-between gap-6 border-t border-white/[0.06] px-6 pb-6 pt-6 max-[374px]:flex-col max-[374px]:items-start sm:px-7 sm:pb-7">
       <span className="text-[clamp(4rem,3rem+3vw,6.5rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-foreground">
         Aa
       </span>
-      <div className="flex flex-1 flex-col items-end gap-3 max-[359px]:items-start">
+      <div className="flex flex-1 flex-col items-end gap-3 max-[374px]:items-start">
         <div className="flex gap-1.5">
           {[
             'bg-foreground',
@@ -198,7 +198,7 @@ function DesignSpecimen() {
             />
           ))}
         </div>
-        <div className="flex flex-wrap justify-end gap-1.5 max-[359px]:justify-start">
+        <div className="flex flex-wrap justify-end gap-1.5 max-[374px]:justify-start">
           {['Typography', 'Color', 'Spacing', 'Motion'].map((token) => (
             <span
               key={token}
@@ -383,13 +383,13 @@ export default function WebsiteDesignPage() {
                 {WEBSITE_SURFACE_ICONS.map((icon) => (
                   <li
                     key={icon.label}
-                    className="flex min-h-14 items-center gap-2.5 max-[359px]:flex-col max-[359px]:items-start rounded-xl border border-white/[0.08] bg-background/60 px-3 py-3 backdrop-blur-sm last:odd:col-span-2 sm:gap-3 sm:px-4 sm:last:col-span-2"
+                    className="flex min-h-14 items-center gap-2.5 max-[374px]:flex-col max-[374px]:items-start rounded-xl border border-white/[0.08] bg-background/60 px-3 py-3 backdrop-blur-sm last:odd:col-span-2 sm:gap-3 sm:px-4 sm:last:col-span-2"
                   >
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
                       <TechStackIcon spec={icon} className="size-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-medium leading-tight text-foreground max-[359px]:text-[14px]">
+                      <span className="block text-[15px] font-medium leading-tight text-foreground max-[374px]:text-[14px]">
                         {icon.label}
                       </span>
                       <span className="block text-[13px] text-subtle max-sm:leading-snug">

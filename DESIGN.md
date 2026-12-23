@@ -355,8 +355,9 @@ The phone has its own compositions, not the desktop stacked in one column
 
 - Display type is sized in `vw`, so a headline fills the screen at 320 and at
   430. The primary action in a hero or closing band is full width.
-- The narrowest phone we design for is 320px. Below 360px a button may drop its
-  trailing arrow (`max-[359px]:[&>svg]:hidden`) and a tile may stack, but words
+- The narrowest phone we design for is 320px. Many Android
+  phones are 360px. Below 375px a button may drop its trailing arrow
+  (`max-[374px]:[&>svg]:hidden`) and a tile may stack, but words
   never touch or cross the edge of the box that holds them. A grid that holds a
   button or truncated text needs `minmax(0, 1fr)`, or it grows past the screen.
 - `PhoneRail` (`components/prism/phone-rail.tsx`) turns a set of equal cards

@@ -66,11 +66,7 @@ export function PricingComparison({ columns, rows }: PricingComparisonProps) {
         className="md:hidden"
       />
       <div className="relative hidden overflow-hidden rounded-2xl bg-card shadow-[var(--edge-light)] md:block">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-8 bg-gradient-to-l from-card via-card/70 to-transparent lg:hidden"
-        />
-        <Table className="min-w-[46rem] table-fixed">
+        <Table className="table-fixed">
           <caption className="sr-only">
             What each Prism offer includes. No public prices; every plan is
             scoped from the waitlist.
@@ -87,7 +83,7 @@ export function PricingComparison({ columns, rows }: PricingComparisonProps) {
                   key={column.offerId}
                   scope="col"
                   className={cn(
-                    'h-14 px-4 text-[14px] font-semibold tracking-[-0.01em] text-foreground',
+                    'h-14 px-3 lg:px-4 text-[14px] font-semibold tracking-[-0.01em] text-foreground',
                     column.featured && 'bg-white/[0.025]',
                   )}
                 >
@@ -112,7 +108,7 @@ export function PricingComparison({ columns, rows }: PricingComparisonProps) {
                   <TableCell
                     key={column.offerId}
                     className={cn(
-                      'px-4 py-4 align-middle',
+                      'px-3 py-4 lg:px-4 align-middle',
                       column.featured && 'bg-white/[0.025]',
                     )}
                   >

@@ -228,7 +228,7 @@ export default function Footer({
           </div>
 
           <div className="-ml-2.5 flex flex-wrap items-center gap-1 lg:-mr-2.5 lg:ml-0">
-            <span className="mr-2 max-[359px]:basis-full">
+            <span className="mr-2 max-[374px]:basis-full">
               <LightSwitch labelled className="text-muted-foreground" />
             </span>
             {socialLinks.map((social) => (
