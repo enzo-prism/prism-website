@@ -45,21 +45,18 @@ describe('case study site walkthroughs', () => {
         )
         expect(video).toHaveAttribute(
           'poster',
-          prefix + '-home-' + view.toLowerCase() + '.jpg',
+          expect.stringContaining(
+            encodeURIComponent(prefix + '-home-' + view.toLowerCase() + '.jpg'),
+          ),
         )
         expect(video.querySelector('track')).toHaveAttribute(
           'src',
           prefix + '.vtt',
         )
-        for (const attribute of ['src', 'poster']) {
+        const poster = new URL(video.poster).searchParams.get('url')
+        for (const file of [video.getAttribute('src')!, poster!]) {
           expect(
-            fs.existsSync(
-              path.join(
-                process.cwd(),
-                'public',
-                video.getAttribute(attribute)!,
-              ),
-            ),
+            fs.existsSync(path.join(process.cwd(), 'public', file)),
           ).toBe(true)
         }
         video.play = jest.fn().mockResolvedValue(undefined)

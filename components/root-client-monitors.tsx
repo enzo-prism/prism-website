@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic"
 
-const ScrollManager = dynamic(() => import("@/components/scroll-manager"), { ssr: false })
 const PerformanceMonitor = dynamic(() => import("@/components/performance-monitor"), { ssr: false })
 const MCPHealthMonitor =
   process.env.NODE_ENV !== "production"
@@ -12,7 +11,6 @@ const MCPHealthMonitor =
 export default function RootClientMonitors() {
   return (
     <>
-      <ScrollManager />
       <MCPHealthMonitor />
       <PerformanceMonitor />
     </>

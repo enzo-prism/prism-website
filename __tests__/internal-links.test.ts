@@ -86,8 +86,12 @@ describe('page navigation', () => {
   it('never slides the whole page after a link or the back button', () => {
     // `scroll-behavior: smooth` on the root made phones open the next page far
     // down and glide to the top.
-    const manager = sources.get('components/scroll-manager.tsx') ?? ''
-    expect(manager).not.toMatch(/scrollBehavior/)
+    const offenders = [...sources]
+      .filter(([, source]) =>
+        /(?:documentElement|body)\.style\.scrollBehavior|scroll-behavior['"]?,/.test(source),
+      )
+      .map(([file]) => file)
+    expect(offenders).toEqual([])
   })
 
   it('opens the thank-you links as real links, not pop-ups', () => {

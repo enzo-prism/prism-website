@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { ArrowRight } from 'lucide-react'
 
 import HomeCountUp from '@/components/home/HomeCountUp'

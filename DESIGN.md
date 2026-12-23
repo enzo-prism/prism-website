@@ -274,8 +274,8 @@ feels out of reach; the site shows Prism making it temporary: the client's
 Clear at the top of every page, then a blurred bar after 8px of scroll: logo,
 `NavigationMenu` (Work, Services, Wall of Love, How we work, Pricing), the
 lights switch, then the primary "Tell us about your business" button. It turns
-dark while a `[data-night]` section is behind it; a page that opens dark also
-sets `data-night-top`, which CSS reads for the first paint. The Services menu
+dark while a `[data-night]` section is behind it; on a service page the
+header also carries `data-over-room`, which CSS reads for the first paint. The Services menu
 lists the four services, AEO first, with their `PrismIcon`, an "All services"
 link and the waitlist card. Below `md` the bar is the logo, the lights switch
 and the 44px menu button; the waitlist moves to the bottom action bar. The

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { BookOpenCheck, MapPin, ShieldCheck, Star } from 'lucide-react'
 
 import DentalClientsSection from '@/components/dental-clients-section'

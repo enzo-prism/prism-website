@@ -31,3 +31,9 @@ export const NIGHT_COLOR_SCHEME = 'dark only'
 
 /** Runs in <head> before first paint. */
 export const LIGHT_SCRIPT = `try{if(localStorage.getItem('${LIGHT_STORAGE_KEY}')==='off'){document.documentElement.classList.add('dark');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content='${NIGHT_THEME_COLOR}'});document.querySelectorAll('meta[name="color-scheme"]').forEach(function(m){m.content='${NIGHT_COLOR_SCHEME}'})}}catch(e){}`
+
+/**
+ * Also in <head>: marks touch screens for the hover rules in app/globals.css.
+ * Doing it here, not after load, saves restyling the whole page.
+ */
+export const TOUCH_SCRIPT = `if('ontouchstart' in window||navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches)document.documentElement.classList.add('touch-device')`

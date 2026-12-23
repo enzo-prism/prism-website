@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { getImageProps } from 'next/image'
 import { Monitor, Play, Smartphone } from 'lucide-react'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { useMobile } from '@/hooks/use-mobile'
@@ -25,6 +26,16 @@ export default function SiteWalkthrough({
   const [active, setActive] = useState(0)
   const player = useRef<HTMLVideoElement>(null)
   const base = '/case-studies/' + slug
+
+  // The capture is a large original: serve the poster through the image
+  // optimizer like every other picture. It also gives the phone player its
+  // width, so do not leave it out until the player is near.
+  const poster = getImageProps({
+    src: base + '-home-' + view + '.jpg',
+    alt: '',
+    width: view === 'desktop' ? 1280 : 600,
+    height: view === 'desktop' ? 800 : 1300,
+  }).props.src
 
   function jump(at: number) {
     const video = player.current
@@ -86,7 +97,7 @@ export default function SiteWalkthrough({
               playsInline
               preload="none"
               muted
-              poster={base + '-home-' + view + '.jpg'}
+              poster={poster}
               src={base + '-' + view + '.mp4'}
               onPlay={() => setView(view)}
               onTimeUpdate={(event) => {

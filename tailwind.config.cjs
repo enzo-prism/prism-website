@@ -7,7 +7,7 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
-    "./content/**/*.{md,mdx}",
+    "./content/**/*.{md,mdx,ts,tsx}",
   ],
   theme: {
     extend: {

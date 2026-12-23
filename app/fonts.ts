@@ -1,14 +1,16 @@
 import localFont from 'next/font/local'
 
-// Mona Sans variable: weight 200-900 and width 75-125%. Headlines use the
+// Mona Sans variable: weight 400-900 and width 100-125%, the parts of its
+// 200-900 and 75-125% ranges the site uses (the rest was cut from the file
+// with fontTools' instancer to make the first load lighter). Headlines use the
 // expanded end of the width axis (globals.css `--display-width`), body copy
 // sits at 100%. Rare glyphs fall through to MonaSansExt in globals.css
 // without preloading it.
 export const MonaSans = localFont({
   src: './fonts/MonaSans-latin.woff2',
   variable: '--font-mona-sans',
-  weight: '200 900',
-  declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
+  weight: '400 900',
+  declarations: [{ prop: 'font-stretch', value: '100% 125%' }],
   // Next inserts its adjusted Arial before custom fallbacks. Put ours last
   // so it cannot intercept extended characters.
   adjustFontFallback: false,

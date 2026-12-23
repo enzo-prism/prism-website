@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/intent-link'
 import { useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {

@@ -248,7 +248,6 @@ export default function HeroLoopingVideo({
             disableRemotePlayback
             tabIndex={-1}
             draggable={false}
-            poster={posterSrc}
             preload="metadata"
             aria-hidden="true"
             data-hero-loop="true"
