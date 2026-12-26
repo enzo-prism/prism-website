@@ -124,9 +124,9 @@ const lockedRoutes = [
   {
     name: 'home',
     path: '/',
-    readyHeading: /^your growth team\.$/i,
+    readyHeading: /^turn attention into growth\.$/i,
     mustContain: [
-      /designers, engineers, and marketers for small businesses/i,
+      /you built something people love\. we help the right people find it and choose it\./i,
       /loved by b2b and consumer brands/i,
       /waitlist open for [a-z]+/i,
       /prism is fully booked right now\./i,
@@ -294,7 +294,7 @@ test('home numbers section snapshot stays stable', async ({ page }) => {
 test('home services section snapshot stays stable', async ({ page }) => {
   await snapshotHomeSection(
     page,
-    /four services\. one team\./i,
+    /four services\. one job\./i,
     'home-services-section.png',
   )
 })
@@ -327,7 +327,7 @@ test('home cards stay contained across responsive breakpoints', async ({
 
   const sections = [
     {
-      heading: /four services\. one team\./i,
+      heading: /four services\. one job\./i,
       cardSelector: '[data-home-service-card]',
       expectedCount: 4,
     },
@@ -435,7 +435,7 @@ test('home hero layout stays readable across responsive breakpoints', async ({
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: /^your growth team\.$/i,
+        name: /^turn attention into growth\.$/i,
       }),
     ).toBeVisible({ timeout: 20_000 })
 

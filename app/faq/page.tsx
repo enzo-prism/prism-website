@@ -48,7 +48,12 @@ const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: 'What makes Prism different?',
         answer:
-          'We bring website design, engineering, content, ads, and AEO together around your business goals. You get a team that can build the work and help you understand its performance. Our case studies show dated results and their sources.',
+          'We start with what your business needs, not a list of deliverables. We look for the weakest link between someone discovering you and choosing you, then use website design, content, ads, or AEO to fix it. Our case studies show dated results and their sources.',
+      },
+      {
+        question: 'Who is a good fit for Prism?',
+        answer:
+          'Owners and teams with a product or service their customers already love, room to take on more of them, and the time to follow up when people reach out. More attention won’t fix an offer that isn’t working yet, and we’ll say so if that’s what we see.',
       },
       {
         question: 'Do you work with small businesses?',
@@ -136,7 +141,7 @@ const FAQ_TOPICS: readonly FaqTopic[] = [
       {
         question: 'How do you measure success?',
         answer:
-          'We choose measures that match your goals, such as search visibility, website inquiries, calls, or bookings. We review the available data with you and distinguish observed results from estimates or gaps in tracking.',
+          'We choose measures that match your goals, such as search visibility, website inquiries, calls, or bookings, and count each one separately. An inquiry is not a booked appointment, and a booking is not a paying customer. We review the data with you and say what is an estimate or still unknown.',
       },
     ],
   },

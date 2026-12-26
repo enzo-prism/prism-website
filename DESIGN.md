@@ -144,7 +144,7 @@ the beam meets glass it becomes the spectrum, and each service is one ray of
 it. The visitor can turn the lights off, and every page ends in the dark with
 the beam still on.
 
-The brand tagline is **"impossible is temporary."** It is the founder’s motto and closes the footer. The homepage H1 is **"your growth team."** Every business has something that
+The brand tagline is **"impossible is temporary."** It is the founder’s motto and closes the footer. The homepage H1 is **"turn attention into growth."** (on phones it is set at 14vw so “turn attention” fits one line). Every business has something that
 feels out of reach; the site shows Prism making it temporary: the client's
 "impossible" in each featured story, the founder's motto, and the closing
 "tell us your impossible." Use the tagline as written, never paraphrased.
@@ -298,7 +298,7 @@ shows as a thin strip under the bar.
 
 ### Hero
 
-The homepage is one picture: “your growth team.” in a room with a glass prism
+The homepage is one picture: “turn attention into growth.” in a room with a glass prism
 and one sunbeam. The picture is a path-traced sequence (`public/light/`): 48
 landscape and 40 portrait frames for day and again for night. The matching
 still is in the server HTML and is the finished picture. `LightScene` loads

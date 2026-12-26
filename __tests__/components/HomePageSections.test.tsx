@@ -60,7 +60,7 @@ describe('ClientPage homepage flow', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /^your growth team\.$/i,
+        name: /^turn attention into growth\.$/i,
       }),
     ).toBeInTheDocument()
 
@@ -72,7 +72,7 @@ describe('ClientPage homepage flow', () => {
     expect(headings).toEqual([
       'every business has an impossible.',
       'numbers, not adjectives.',
-      'four services. one team.',
+      'four services. one job.',
       'in their words.',
       'a direct line to the people doing the work.',
       'fully booked. here’s how to get in.',
@@ -125,7 +125,7 @@ describe('ClientPage homepage flow', () => {
     ).toHaveLength(1)
 
     expect(hero).toHaveTextContent(
-      /designers, engineers, and marketers for small businesses/i,
+      /you built something people love\. we help the right people find it and choose it\./i,
     )
   })
 

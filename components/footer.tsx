@@ -144,8 +144,7 @@ export default function Footer({
               <PrismLogo />
             </Link>
             <p className="max-w-sm text-pretty text-[15px] leading-7 text-muted-foreground">
-              Website design, content, ads, and AEO that help customers find
-              and choose your business.
+              We help great businesses get attention and turn it into growth.
             </p>
             {showWaitlistCta ? (
               // Phones: the closing band sits right above and the action bar

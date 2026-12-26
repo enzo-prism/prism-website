@@ -54,7 +54,7 @@ describe('Footer', () => {
 
     expect(
       screen.getByText(
-        /website design, content, ads, and AEO that help customers find and choose your business\./i,
+        /we help great businesses get attention and turn it into growth\./i,
       ),
     ).toBeInTheDocument()
     expect(
