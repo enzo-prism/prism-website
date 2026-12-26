@@ -4,7 +4,7 @@ import { buildRouteMetadata } from "@/lib/seo/metadata"
 
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'About Design Prism and Enzo Sison',
-  description: 'Meet Enzo Sison, founder of Prism (Design Prism), and the work behind our website design, content, ads, and AEO for small businesses.',
+  description: 'Meet Enzo Sison, founder of Prism (Design Prism). Why we help great small businesses get attention and turn it into growth, and how we work.',
   path: "/about",
 })
 

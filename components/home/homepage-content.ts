@@ -31,9 +31,10 @@ const CURRENT_CASE_STUDIES = CASE_STUDIES.filter(
 )
 
 export const HOMEPAGE_HERO = {
-  titleLead: 'your growth',
-  titleAccent: 'team.',
-  subheading: 'Designers, engineers, and marketers for small businesses.',
+  titleLead: 'turn attention',
+  titleAccent: 'into growth.',
+  subheading:
+    'You built something people love. We help the right people find it and choose it.',
   primaryCta: { label: 'Tell us about your business', href: '/waitlist' },
   secondaryCta: { label: 'See the work', href: '#work' },
   /** Client logo rail under the refraction scene. */
@@ -76,8 +77,8 @@ export const HOMEPAGE_NUMBERS = {
 /** "what we do": the four services, one row each (HomeServices). */
 export const HOMEPAGE_SERVICES = {
   eyebrow: 'what we do',
-  title: 'four services. one team.',
-  description: 'Start with the one you need. Add the rest as you grow.',
+  title: 'four services. one job.',
+  description: 'Get the right people to find you, then make it easy to choose you.',
   allServices: 'All services',
 } as const
 
@@ -231,12 +232,22 @@ export const HOMEPAGE_FAQ_ITEMS: HomepageFAQItem[] = [
     ],
   },
   {
+    question: 'Who is a good fit for Prism?',
+    answer: [
+      {
+        type: 'paragraph',
+        content:
+          'Owners and teams with a product or service their customers already love, room to take on more of them, and the time to follow up when people reach out. More attention won’t fix an offer that isn’t working yet, and we’ll say so if that’s what we see.',
+      },
+    ],
+  },
+  {
     question: 'What do you review when I join the waitlist?',
     answer: [
       {
         type: 'paragraph',
         content:
-          'Your site, search visibility, reviews, and tracking. We look for the clearest gaps between the caliber of your business and how it shows up online.',
+          'Your site, search visibility, reviews, and tracking. We look for the weakest link between someone discovering your business and choosing it, because that is where we would start.',
       },
     ],
   },
@@ -246,7 +257,7 @@ export const HOMEPAGE_FAQ_ITEMS: HomepageFAQItem[] = [
       {
         type: 'paragraph',
         content:
-          'No. We handle strategy and execution end to end, and report what matters in plain language.',
+          'No. Those are our tools, and they keep changing. We choose the ones your business needs, do the work, and report what changed in plain language.',
       },
     ],
   },

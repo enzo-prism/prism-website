@@ -10,7 +10,7 @@ export const BRAND_SUFFIX = " | Prism"
  * because "Prism" alone is shared by many unrelated companies.
  */
 export const PRISM_ENTITY_DESCRIPTION =
-  "Prism (Design Prism, design-prism.com) is a marketing agency for small businesses with four services: website design, content, ads, and AEO (answer engine optimization). Owners work directly with a small team of designers, engineers and marketers to improve the path from discovery to inquiry and see what changed."
+  "Prism (Design Prism, design-prism.com) is a marketing agency for small businesses and founder-led teams with a product or service people love. It helps the right people discover them and turns that attention into growth through four services: website design, content, ads, and AEO (answer engine optimization). Owners work directly with a small team of designers, engineers and marketers."
 
 /** `<link rel="alternate" type="application/rss+xml">` for the blog feed. */
 export const BLOG_FEED_ALTERNATE = {

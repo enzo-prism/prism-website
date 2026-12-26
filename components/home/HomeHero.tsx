@@ -27,7 +27,7 @@ export default function HomeHero() {
       <div className={`prism-container ${styles.heroInner}`}>
         <div className={styles.heroCopy}>
           <WaitlistStatus className="min-h-11" />
-          <h1 id="home-hero-title" className="text-hero mt-2 sm:mt-6">
+          <h1 id="home-hero-title" className="text-hero mt-2 max-md:text-[14vw] sm:mt-6">
             <span className="block whitespace-nowrap">
               {HOMEPAGE_HERO.titleLead}
             </span>{' '}

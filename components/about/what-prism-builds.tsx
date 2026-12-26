@@ -16,7 +16,8 @@ export function WhatPrismBuilds() {
       <div className="grid gap-8 sm:gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <SectionHeader
           id="what-prism-builds-title"
-          title="what Prism builds."
+          title="the tools will change. the job won’t."
+          description="The people we work with already built something their customers love. Our job is to help more of the right people discover it, then make it easy to choose. Today we do that four ways."
         />
 
         <ul className="border-t border-white/[0.08]">

@@ -190,16 +190,16 @@ const WORKFLOW = [
     body: 'Share your site and goal.',
   },
   {
-    title: 'map the system',
-    body: 'Find the highest-leverage fix first.',
+    title: 'find where people drop off',
+    body: 'Finding you, trusting you, or reaching you.',
   },
   {
-    title: 'build the core',
-    body: 'Ship the site, proof, and tracking.',
+    title: 'fix it',
+    body: 'Build it, ship it, and track it.',
   },
   {
-    title: 'improve and report',
-    body: 'Layer channels and measure what moves.',
+    title: 'measure and repeat',
+    body: 'See what changed and pick the next fix.',
   },
 ] as const
 
@@ -232,12 +232,12 @@ const faqItems = [
   {
     question: 'Do I need every service to work with Prism?',
     answer:
-      'No. Most clients begin with website design or local visibility, then layer in content, ads, or AEO once the foundation is solid.',
+      'No. We start where your business is losing people. Most clients begin with website design or local visibility, then add content, ads, or AEO when it would help.',
   },
   {
     question: 'How do you decide what to prioritize first?',
     answer:
-      'When your intake opens, we audit your site, listings, campaigns, and analytics, then align on the highest-leverage starting point for your market.',
+      'When your intake opens, we look at your site, listings, campaigns, and analytics to see where people drop off: finding you, trusting you, reaching out, or hearing back. Then we agree on one outcome to improve first.',
   },
   {
     question: 'What industries do you work with?',
@@ -247,7 +247,7 @@ const faqItems = [
   {
     question: 'How do you measure success?',
     answer:
-      'We track the calls, website inquiries, and bookings your tools report, then walk through what is driving results in plain English.',
+      'We count each step separately, because an inquiry is not a booked appointment and a booking is not a paying customer. We report the inquiries and bookings your tools record, use your own records for what happened next, and tell you what we still can’t see.',
   },
   {
     question: 'Can you collaborate with our internal team?',
@@ -275,7 +275,7 @@ const inlineLinkClassName =
 export const metadata: Metadata = buildRouteMetadata({
   titleStem: 'Outsourced growth team for small businesses',
   description:
-    'See how a small team scopes website design, content, advertising, and AEO around the customers your business wants to reach.',
+    'Website design, content, ads, and AEO from one small team. We start with the weakest link between people discovering your business and choosing it.',
   path: '/services',
   ogImage: '/prism-opengraph.png',
 })
@@ -304,8 +304,8 @@ export default function ServicesPage() {
             </div>
             <div className="prism-rise min-w-0 lg:pb-3" style={rise(120)}>
               <p className="text-lead max-w-[36ch] text-pretty text-muted-foreground">
-                Design, engineering, and marketing for small businesses. One
-                senior team, built to convert.
+                We find the weakest link between people discovering you and
+                choosing you. Then we put the right service on it.
               </p>
               <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start">
                 <WaitlistButton location="services hero" size="xl" className="w-full sm:w-auto" />
@@ -461,7 +461,7 @@ export default function ServicesPage() {
         {/* How it works */}
         <ServiceSteps
           idPrefix="services"
-          title="foundation first, then growth."
+          title="start with the weakest link."
           steps={WORKFLOW}
         >
           <TrackedLink
@@ -486,7 +486,7 @@ export default function ServicesPage() {
               one senior team across industries and search channels.
             </h2>
             <p className="mt-2 max-w-[68ch] text-pretty text-sm leading-6 text-muted-foreground">
-              Prism (Design Prism) builds custom websites, content systems, paid ads, and answer engine optimization (AEO) for independent small businesses. Explore how our system adapts by industry or specialist channel:
+              Prism (Design Prism) helps independent small businesses get attention and turn it into growth with custom websites, content systems, paid ads, and answer engine optimization (AEO). Explore how our system adapts by industry or specialist channel:
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {[
@@ -604,7 +604,7 @@ export default function ServicesPage() {
 
         <OwnerDecision
           eyebrow="Choosing a partner"
-          title="start with the highest-leverage fix."
+          title="start where you’re losing people."
           links={[
             { label: "In-house or outsourced?", href: "/blog/who-prism-is-for" },
             { label: "How we scope the work", href: "/pricing" },
