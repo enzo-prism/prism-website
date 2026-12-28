@@ -13,7 +13,11 @@ type LightStillProps = {
 }
 
 /** One finished frame of the scene: portrait on phones, landscape above. */
-export function LightStill({ time, className, priority = false }: LightStillProps) {
+export function LightStill({
+  time,
+  className,
+  priority = false,
+}: LightStillProps) {
   return (
     <picture>
       <source

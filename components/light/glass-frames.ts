@@ -12,7 +12,7 @@ export const GLASS = {
   still: 8,
   width: 960,
   height: 827,
-  stillWidths: [800, 1600],
+  stillWidths: [800, 1200, 1600],
 } as const
 
 export const glassFrameSrc = (

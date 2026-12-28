@@ -19,8 +19,9 @@ type NavigatorWithConnection = Navigator & {
  * Turns the glass over its still. On a mouse it follows the pointer across
  * the card; elsewhere it turns as the card crosses the screen. Every rest is
  * one whole traced frame, and the middle one hands back to the sharp still.
- * Frames load when the card is about to arrive. Reduced motion and Save-Data
- * keep the still.
+ * Frames load on the first turn, never with the page: when the pointer comes
+ * in, or when a visitor scrolls to the card. Reduced motion and Save-Data keep
+ * the still.
  */
 export function GlassTurn({
   id,
@@ -64,6 +65,7 @@ export function GlassTurn({
     let target = middle
     let raf = 0
     let previous = 0
+    let cancelStart: (() => void) | undefined
 
     const release = () => {
       generation += 1
@@ -104,7 +106,7 @@ export function GlassTurn({
           }
         }
       }
-      await Promise.all([worker(), worker()])
+      await Promise.all(Array.from({ length: mouse ? 4 : 2 }, worker))
     }
 
     const nearest = (map: Map<number, unknown>, at: number) => {
@@ -187,6 +189,7 @@ export function GlassTurn({
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
+      void load()
       const rect = host.getBoundingClientRect()
       turnTo((event.clientX - rect.left) / rect.width)
     }
@@ -196,23 +199,19 @@ export function GlassTurn({
     }
     const onScroll = () => {
       if (!near) return
+      cancelStart ??= afterPageLoad(() => void load())
       const rect = host.getBoundingClientRect()
       const across = (rect.left + rect.width / 2) / window.innerWidth
       const down = (rect.top + rect.height / 2) / window.innerHeight
       turnTo(0.5 + (0.5 - down) * 0.9 + (0.5 - across) * 0.55)
     }
 
-    let cancelStart = () => {}
     const observer = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting
-        if (!near) return
-        cancelStart()
-        cancelStart = afterPageLoad(() => void load())
-        if (!mouse) onScroll()
         wake()
       },
-      { rootMargin: '30% 0px' },
+      { rootMargin: '20% 0px' },
     )
     observer.observe(host)
 
@@ -234,7 +233,7 @@ export function GlassTurn({
     return () => {
       disposed = true
       if (raf) cancelAnimationFrame(raf)
-      cancelStart()
+      cancelStart?.()
       observer.disconnect()
       window.removeEventListener(LIGHT_EVENT, onLight)
       host.removeEventListener('pointermove', onMove)

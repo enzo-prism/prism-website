@@ -178,7 +178,8 @@ export function LightScene() {
       const { count } = LIGHT_VIEWS[view]
       const raw = position * (count - 1)
       // Whole frames survive the floating point division above.
-      const exact = Math.abs(raw - Math.round(raw)) < 0.001 ? Math.round(raw) : raw
+      const exact =
+        Math.abs(raw - Math.round(raw)) < 0.001 ? Math.round(raw) : raw
       const low = nearestBlob(Math.floor(exact))
       const high = nearestBlob(Math.min(count - 1, Math.floor(exact) + 1))
       if (low < 0) return false
@@ -220,7 +221,8 @@ export function LightScene() {
         const t = Math.min(1, (now - sweepStart) / 2600)
         const eased = 1 - Math.pow(1 - t, 3)
         const rest = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
-        target = rest + Math.sin(eased * Math.PI * 2) * 0.24 * (1 - eased * 0.35)
+        target =
+          rest + Math.sin(eased * Math.PI * 2) * 0.24 * (1 - eased * 0.35)
         if (t >= 1) {
           sweepStart = 0
           target = rest
@@ -287,7 +289,9 @@ export function LightScene() {
     }
 
     const syncTime = () => {
-      const next: LightTime = document.documentElement.classList.contains('dark')
+      const next: LightTime = document.documentElement.classList.contains(
+        'dark',
+      )
         ? 'night'
         : 'day'
       if (next === time && blobs.size) return
@@ -327,7 +331,10 @@ export function LightScene() {
       if (view !== 'tall') return
       sweepStart = 0
       const { count, still } = LIGHT_VIEWS[view]
-      const progress = Math.min(1, window.scrollY / Math.max(1, host.clientHeight))
+      const progress = Math.min(
+        1,
+        window.scrollY / Math.max(1, host.clientHeight),
+      )
       const rest = still / (count - 1)
       target = restOn(rest + progress * (1 - rest))
       wake()

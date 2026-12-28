@@ -137,7 +137,13 @@ type PrismIconProps = Omit<SVGProps<SVGSVGElement>, 'name'> & {
   lit?: string
 }
 
-export function PrismIcon({ name, lit, className, style, ...props }: PrismIconProps) {
+export function PrismIcon({
+  name,
+  lit,
+  className,
+  style,
+  ...props
+}: PrismIconProps) {
   const glyph: Glyph = GLYPHS[name]
   return (
     <svg

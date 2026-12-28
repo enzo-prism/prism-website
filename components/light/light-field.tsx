@@ -14,17 +14,19 @@ function useHeaderNight() {
     let frame = 0
     const update = () => {
       frame = 0
-      const night = Array.from(
-        document.querySelectorAll('[data-night]'),
-      ).some((section) => {
-        const rect = section.getBoundingClientRect()
-        // Only a pinned section, taller than the screen, turns dark part way.
-        const start =
-          rect.height > window.innerHeight * 1.5
-            ? Number.parseFloat((section as HTMLElement).dataset.nightFrom ?? '0')
-            : 0
-        return rect.top + rect.height * start <= 32 && rect.bottom > 32
-      })
+      const night = Array.from(document.querySelectorAll('[data-night]')).some(
+        (section) => {
+          const rect = section.getBoundingClientRect()
+          // Only a pinned section, taller than the screen, turns dark part way.
+          const start =
+            rect.height > window.innerHeight * 1.5
+              ? Number.parseFloat(
+                  (section as HTMLElement).dataset.nightFrom ?? '0',
+                )
+              : 0
+          return rect.top + rect.height * start <= 32 && rect.bottom > 32
+        },
+      )
       root.toggleAttribute('data-header-night', night)
     }
     const queue = () => {
@@ -64,7 +66,10 @@ export function LightField() {
       if (!host) return
       const rect = host.getBoundingClientRect()
       if (!rect.width) return
-      const x = Math.min(1, Math.max(0, (last.clientX - rect.left) / rect.width))
+      const x = Math.min(
+        1,
+        Math.max(0, (last.clientX - rect.left) / rect.width),
+      )
       host.style.setProperty('--cx', x.toFixed(3))
     }
     const onMove = (event: PointerEvent) => {
