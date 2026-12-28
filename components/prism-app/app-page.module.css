@@ -558,6 +558,7 @@
     .heroScroll {
       animation: app-hero-exit linear both;
       animation-timeline: scroll(root);
+      --scroll-play: running;
       animation-range: 0px 640px;
     }
   }
@@ -1957,6 +1958,7 @@ button.metric:hover {
     .timelineFill {
       animation: app-rail-fill linear both;
       animation-timeline: --app-releases;
+      --scroll-play: running;
       animation-range: entry 30% cover 65%;
     }
   }

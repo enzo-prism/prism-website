@@ -328,6 +328,9 @@ screen and thins itself when frames run slow. The captions and service links
 are HTML. Reduced motion, no script and no WebGL2 get a plain section over a
 still (`public/film/`). Every scene must show the idea its caption names.
 
+Every rule that sets `animation-timeline` also sets `--scroll-play: running`,
+so the off-screen pause skips it. A paused scroll animation comes back stuck.
+
 ### Glass objects
 
 Each service is an object in its own coloured glass: a site window, a play

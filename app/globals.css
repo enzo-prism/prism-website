@@ -939,6 +939,7 @@ select {
       transform-origin: left;
       animation: phone-rail-fill linear both;
       animation-timeline: --phone-rail;
+      --scroll-play: running;
     }
   }
 }
@@ -1164,11 +1165,18 @@ select {
    components/prism/loop-visibility.tsx marks every [data-loop] container
    (and every .prism-marquee) data-offscreen="true" while it is outside the
    viewport, so infinite loops never spend GPU time where nobody can see them. */
+/* A scroll-driven animation must never pause: it would come back holding its
+   old position and stay stuck there. Each one sets --scroll-play: running. */
+@property --scroll-play {
+  syntax: '*';
+  inherits: false;
+}
+
 [data-offscreen='true'],
 [data-offscreen='true'] *,
 [data-offscreen='true'] *::before,
 [data-offscreen='true'] *::after {
-  animation-play-state: paused !important;
+  animation-play-state: var(--scroll-play, paused) !important;
 }
 
 /* ---- Band transition (route morph) ----------------------------------------
@@ -1646,6 +1654,7 @@ main :focus-visible {
     .prism-facets {
       animation: prism-facets-in linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: entry 0% entry 85%;
     }
     @keyframes prism-facets-in {
@@ -1932,6 +1941,7 @@ html[data-lights-changing]::view-transition-new(root) {
       .footer-wordmark p + p {
         animation: wordmark-ray 1ms linear both;
         animation-timeline: view();
+        --scroll-play: running;
         animation-range: entry 0% entry 100%;
       }
     }

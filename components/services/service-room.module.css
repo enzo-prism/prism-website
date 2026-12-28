@@ -98,6 +98,7 @@
     .visual {
       animation: drift linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: exit 0% exit 100%;
     }
   }
@@ -191,12 +192,14 @@
     .step::after {
       animation: fill linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: contain 0% contain 90%;
     }
 
     .dot::after {
       animation: light-dot linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: cover 22% cover 36%;
     }
   }

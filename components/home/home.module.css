@@ -377,6 +377,7 @@
     .slot:not([data-slot='2']) .tile {
       animation: tile-recede 1ms linear both;
       animation-timeline: var(--next);
+      --scroll-play: running;
       animation-range: cover 12% cover 92%;
       transform-origin: 50% 0;
     }
@@ -393,6 +394,7 @@
     .slot:not([data-slot='2']) .tileClip::after {
       animation: tile-dim 1ms linear both;
       animation-timeline: var(--next);
+      --scroll-play: running;
       animation-range: cover 30% cover 95%;
     }
   }
@@ -402,6 +404,7 @@
     .media {
       animation: site-rise 1ms var(--ease-out) both;
       animation-timeline: var(--here);
+      --scroll-play: running;
       animation-range: cover 0% cover 92%;
     }
 
@@ -409,6 +412,7 @@
     .slot:not([data-slot='2']) .capture {
       animation: site-scroll 1ms linear both;
       animation-timeline: var(--next);
+      --scroll-play: running;
       animation-range: cover 0% cover 90%;
     }
   }
@@ -855,6 +859,7 @@
       transform-origin: left;
       animation: ray-runs 1ms linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: entry 60% cover 58%;
     }
   }
@@ -963,6 +968,7 @@
       background: #e4e7ec;
       animation: lights-out 1ms linear both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 55% contain 75%;
     }
 
@@ -973,6 +979,7 @@
       background: #e4e7ec;
       animation: lights-out 1ms linear both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 55% contain 75%;
     }
 
@@ -984,6 +991,7 @@
       color: #0c0e12;
       animation: lights-out 1ms linear both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 52% contain 62%;
     }
 
@@ -996,24 +1004,28 @@
       transform-origin: 50% 100%;
       animation: im-leaves 1ms var(--ease-in) both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 10% contain 30%;
     }
 
     .finaleRest {
       animation: lights-out 1ms linear both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 14% contain 27%;
     }
 
     .finalePossible {
       animation: possible-stays 1ms var(--ease-in-out) both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 20% contain 36%;
     }
 
     .finaleCopy {
       animation: lights-in 1ms linear both;
       animation-timeline: --finale;
+      --scroll-play: running;
       animation-range: contain 69% contain 85%;
     }
   }

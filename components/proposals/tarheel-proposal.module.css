@@ -400,12 +400,14 @@
     .frame {
       animation: th-frame-tilt linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: entry 0% cover 38%;
     }
 
     .heardLine {
       animation: th-heard linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: entry 0% cover 34%;
     }
   }
@@ -416,6 +418,7 @@
       transform-origin: 0 50%;
       animation: th-progress linear both;
       animation-timeline: scroll(root block);
+      --scroll-play: running;
     }
   }
 

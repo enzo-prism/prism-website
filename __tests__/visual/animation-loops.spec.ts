@@ -105,3 +105,19 @@ test('a service row opens its room', async ({ page }) => {
   await expect(page).toHaveURL(/\/aeo$/)
   await expect(page.locator('#service-hero-title')).toBeVisible()
 })
+
+test('a story card comes back lit after scrolling past it', async ({ page }) => {
+  await page.goto('/')
+  const dim = () =>
+    page.locator('#work [data-slot="0"]').evaluate((slot) => {
+      const clip = slot.querySelector('[class*="tileClip"]')
+      return clip ? Number(getComputedStyle(clip, '::after').opacity) : 1
+    })
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(400)
+  await page.locator('#work h2').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  expect(await dim()).toBeLessThan(0.05)
+})

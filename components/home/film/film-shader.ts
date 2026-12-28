@@ -232,7 +232,8 @@ void main() {
   /* The pointer draws the crowd in, then parts whatever it has become. */
   vec2 away = p - uPointer;
   float near = exp(-dot(away, away) * 11.) * uPresence;
-  p += normalize(away + 1e-4) * near * mix(-.16 * (1. - exp(-dot(away, away) * 60.)), .085, m1) ;
+  float part = mix(.085, .035, smoothstep(1., 2., uScene));
+  p += normalize(away + 1e-4) * near * mix(-.16 * (1. - exp(-dot(away, away) * 60.)), part, m1);
 
   vColor = c;
   gl_Position = vec4(p.x / uAspect, p.y, 0., 1.);
