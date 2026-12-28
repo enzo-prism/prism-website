@@ -119,6 +119,9 @@ export function AttentionCanvas() {
     let clock = 0
     let scene = -1
     let slow = 0
+    let pace = 16
+    let paceBefore = 0
+    let settled = false
     let aspect = 1
     let night = document.documentElement.classList.contains('dark') ? 1 : 0
     let blinkAt = 2.4
@@ -196,10 +199,19 @@ export function AttentionCanvas() {
       if (!canvas.dataset.ready) canvas.dataset.ready = 'true'
 
       // Seeds are random in order, so drawing fewer thins every shape evenly.
+      // If thinning did not help, the browser caps the frame rate (a phone
+      // saving battery): give the points back and stop trying.
+      pace += (elapsed - pace) * 0.1
       slow = elapsed > 26 ? slow + 1 : Math.max(0, slow - 1)
-      if (slow > 24 && drawn > 12000) {
-        drawn = Math.round(drawn * 0.7)
+      if (slow > 24 && !settled) {
         slow = 0
+        if (paceBefore && pace > paceBefore * 0.85) {
+          drawn = count
+          settled = true
+        } else if (drawn > 12000) {
+          paceBefore = pace
+          drawn = Math.round(drawn * 0.6)
+        }
       }
       wake()
     }
