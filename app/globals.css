@@ -91,11 +91,11 @@ html::before {
     }
 
     .status-strip-night,
-    html:is(.dark, [data-header-night]) .status-strip-day {
+    html:is(.dark, [data-header-night]:not([data-mobile-nav-open])) .status-strip-day {
       display: none;
     }
 
-    html:is(.dark, [data-header-night]) .status-strip-night {
+    html:is(.dark, [data-header-night]:not([data-mobile-nav-open])) .status-strip-night {
       display: block;
     }
   }
@@ -301,6 +301,28 @@ select {
 
 /* Mobile nav panel entrance (transform/opacity only; motion-safe gated at
    the call site). */
+/* A service's glass object in the corner of its menu tile. The tile supplies
+   the ground, and the picture only adds its light or its shadow to it. */
+.nav-glass {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -7%;
+  width: 72%;
+  aspect-ratio: 960 / 827;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(56% 60% at 60% 42%, #000 50%, transparent);
+  transform: translateY(-58%);
+}
+.nav-glass-small {
+  right: -0.75rem;
+  width: 6.25rem;
+}
+.dark .nav-glass {
+  mix-blend-mode: screen;
+}
+
 @keyframes nav-panel-in {
   from {
     opacity: 0;
@@ -485,7 +507,7 @@ select {
     }
   }
   .dark,
-  html[data-header-night] [data-site-header],
+  html[data-header-night]:not([data-mobile-nav-open]) [data-site-header],
   /* A service page opens in its dark room. The header says so itself: asking
      with :has() restyled the whole page for every node added to it. */
   html [data-site-header][data-over-room][data-solid='false'] {
@@ -1789,6 +1811,13 @@ main :focus-visible {
 }
 
 /* The night scene behind closing sections. */
+/* On a dark page the sunbeam comes out of the dark, not from a cut edge. */
+@media (min-width: 768px) {
+  html.dark .night-room {
+    mask-image: linear-gradient(transparent, #000 9rem);
+  }
+}
+
 .night-room .light-still {
   object-fit: cover;
   object-position: 72% 42%;
@@ -1902,9 +1931,10 @@ html[data-lights-changing]::view-transition-new(root) {
 .footer-wordmark p {
   grid-area: 1 / 1;
   margin: 0 auto -0.14em;
-  padding: 0 0.1em;
+  /* The tight tracking leaves its gap on the right. */
+  padding: 0 0.12em 0 0.08em;
   color: rgb(255 255 255 / 9%);
-  font-size: clamp(6rem, 27vw, 24rem);
+  font-size: clamp(6rem, 35vw, 28.5rem);
   font-stretch: var(--display-width);
   font-weight: 600;
   letter-spacing: -0.075em;

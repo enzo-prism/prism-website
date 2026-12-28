@@ -38,7 +38,7 @@ for (const id of ['website', 'content', 'ads', 'aeo']) {
     const name = `${id}-${time}`
     const still = path.join(from, `still-${name}.png`)
     if (existsSync(still)) {
-      for (const width of [800, 1200, 1600]) {
+      for (const width of [400, 800, 1200, 1600]) {
         jobs.push([
           still,
           width,

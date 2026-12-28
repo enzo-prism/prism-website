@@ -141,3 +141,23 @@ test('the arrow on a service card opens the service too', async ({ page }) => {
   })
   expect(hit).toBe('/website-design')
 })
+
+test('the turning glass and the film wait for the visitor', async ({ page }) => {
+  const frames: string[] = []
+  page.on('request', (request) => {
+    if (/\/glass\/\w+-(day|night)\/\d+\.avif/.test(request.url()))
+      frames.push(request.url())
+  })
+  await page.goto('/services', { waitUntil: 'load' })
+  await page.waitForTimeout(1500)
+  expect(frames).toEqual([])
+
+  const mouse = await page.evaluate(
+    () => matchMedia('(hover: hover) and (pointer: fine)').matches,
+  )
+  const card = page.locator('[data-glass-host]').first()
+  await card.scrollIntoViewIfNeeded()
+  if (mouse) await card.hover()
+  else await page.evaluate(() => window.scrollBy(0, 40))
+  await expect.poll(() => frames.length).toBeGreaterThan(3)
+})

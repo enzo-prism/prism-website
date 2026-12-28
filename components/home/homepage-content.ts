@@ -56,7 +56,7 @@ export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. The portfolio count includes published case studies for current clients.`,
+  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them. The portfolio count includes published case studies for current clients.`,
   stats: [
     {
       value: DR_WONG_SEARCH_METRIC.value,

@@ -536,6 +536,12 @@
   transform-origin: left;
 }
 
+.crowd {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+}
+
 .stills {
   display: flex;
 }
@@ -569,6 +575,15 @@
 
   .barLight {
     transition: transform var(--dur-refract) var(--ease-out) 260ms;
+  }
+
+  [data-reveal='hidden'] .crowd {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .crowd {
+    clip-path: inset(0);
+    transition: clip-path var(--dur-refract) var(--ease-out) 260ms;
   }
 }
 
@@ -992,10 +1007,11 @@
       animation: lights-out 1ms linear both;
       animation-timeline: --finale;
       --scroll-play: running;
-      animation-range: contain 52% contain 62%;
+      animation-range: contain 70% contain 75%;
     }
 
     .finaleLine span span {
+      position: relative;
       display: inline-block;
       white-space: pre;
     }
@@ -1022,11 +1038,28 @@
       animation-range: contain 20% contain 36%;
     }
 
+    /* The word that stays takes the light with it: ink in the day, its own
+       spectrum while the room goes dark. */
+    .finalePossible::after {
+      content: 'possible';
+      position: absolute;
+      inset: -0.1em -0.06em -0.24em 0;
+      padding-top: 0.1em;
+      background: var(--spectrum);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: light-fills 1ms linear both;
+      animation-timeline: --finale;
+      --scroll-play: running;
+      animation-range: contain 40% contain 54%;
+    }
+
     .finaleCopy {
       animation: lights-in 1ms linear both;
       animation-timeline: --finale;
       --scroll-play: running;
-      animation-range: contain 69% contain 85%;
+      animation-range: contain 74% contain 87%;
     }
   }
 
@@ -1090,6 +1123,15 @@
 @keyframes lights-out {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes light-fills {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 

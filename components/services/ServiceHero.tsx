@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import styles from './service-room.module.css'
 import { BandTransition } from '@/components/prism/band-transition'
+import { GlassArt } from '@/components/light/glass-art'
 import { PrismIcon } from '@/components/light/icons'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { WaitlistStatus } from '@/components/prism/waitlist-status'
@@ -43,7 +44,8 @@ function rise(delay: number): CSSProperties {
 /**
  * Shared hero for /website-design, /content, /ads, and /aeo. The page opens
  * in a room tinted by the service's band of the spectrum, with that one ray
- * crossing it and the product standing in the light.
+ * crossing it, its glass object in the ray and the product in the light it
+ * throws.
  */
 export function ServiceHero({
   title,
@@ -61,6 +63,7 @@ export function ServiceHero({
     <section
       aria-labelledby="service-hero-title"
       data-night=""
+      data-glass-host=""
       className={cn('dark text-foreground', styles.room, className)}
       style={
         {
@@ -75,25 +78,29 @@ export function ServiceHero({
       <span aria-hidden="true" className={styles.pool} />
 
       <div className="prism-container pb-14 sm:pb-20">
-        <div className="grid gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end">
-          <div className="flex min-w-0 flex-col items-start">
-            <div className="prism-rise" style={rise(0)}>
-              <WaitlistStatus />
-            </div>
-            <h1
-              id="service-hero-title"
-              className={cn('text-display mt-6 max-w-[14ch] text-balance pb-2', titleClassName)}
-            >
-              {title}
-            </h1>
+        <div className="flex min-w-0 flex-col items-start lg:max-w-[42rem]">
+          <div className="prism-rise" style={rise(0)}>
+            <WaitlistStatus />
           </div>
-          <div className="prism-rise flex min-w-0 flex-col items-start lg:pb-3" style={rise(120)}>
-            <p className="text-lead max-w-[40ch] text-pretty text-foreground/85">
+          <h1
+            id="service-hero-title"
+            className={cn(
+              'text-display mt-6 max-w-[14ch] text-balance pb-2',
+              titleClassName,
+            )}
+          >
+            {title}
+          </h1>
+          <div
+            className="prism-rise mt-5 flex w-full min-w-0 flex-col items-start lg:mt-6"
+            style={rise(120)}
+          >
+            <p className="text-lead max-w-[44ch] text-pretty text-foreground/85">
               {description}
             </p>
-            <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:flex-col lg:items-start">
+            <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <WaitlistButton location={location} href={ctaHref} size="xl" />
-              <Button asChild size="xl" variant="ghost" className="lg:-ml-6">
+              <Button asChild size="xl" variant="ghost">
                 <TrackedLink
                   href={secondary.href}
                   label={secondary.trackingLabel}
@@ -107,7 +114,19 @@ export function ServiceHero({
           </div>
         </div>
 
-        <div className={cn('prism-rise relative mt-8 sm:mt-16', styles.visual)} style={rise(300)}>
+        {/* The service itself, in glass, throwing its light at the product. */}
+        <div className={styles.glass}>
+          <GlassArt
+            id={band}
+            light="room"
+            turns
+            first
+            position="50% 50%"
+            sizes="(min-width: 1024px) 50rem, (min-width: 640px) 40rem, 98vw"
+          />
+        </div>
+
+        <div className={cn('prism-rise relative', styles.visual)} style={rise(300)}>
           {visual}
         </div>
 

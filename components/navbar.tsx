@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import Breadcrumbs from '@/components/breadcrumbs'
+import { GlassArt } from '@/components/light/glass-art'
 import { PrismIcon } from '@/components/light/icons'
 import { LightSwitch } from '@/components/light/light-switch'
 import { MobileActionBar } from '@/components/prism/mobile-action-bar'
@@ -33,7 +34,6 @@ import {
 } from '@/lib/waitlist'
 import { routeSurfaceForPath } from '@/lib/route-surface'
 import {
-  PRISM_SERVICE_BANDS,
   PRISM_SERVICE_GROUNDS,
   PRISM_SERVICES,
 } from '@/lib/services'
@@ -177,7 +177,7 @@ function ServicesMenu({
       </NavigationMenuTrigger>
       {/* pr-2 evens out the stock content padding (p-2 pr-2.5). */}
       <NavigationMenuContent className="max-h-[calc(100dvh-var(--prism-header-height)-env(safe-area-inset-bottom)-1.5rem)] overflow-y-auto overscroll-contain pr-2">
-        <ul className="grid w-[min(92vw,560px)] grid-cols-2 gap-1 p-1">
+        <ul className="grid w-[min(92vw,640px)] grid-cols-2 gap-1 p-1">
           {NAV_MENU_SERVICE_ITEMS.map((item) => (
             <li key={item.href}>
               <NavigationMenuLink
@@ -185,27 +185,25 @@ function ServicesMenu({
                 active={isNavItemActive(pathname, item.href)}
                 className={cn(
                   MENU_LINK,
-                  'h-full flex-col items-start gap-0 p-4',
+                  'group/service relative isolate h-full min-h-44 flex-col items-start justify-end gap-0 overflow-hidden bg-white/[0.04] p-4',
                   isNavItemActive(pathname, item.href) && HEADER_LINK_ACTIVE,
                 )}
               >
                 <Link
                   href={item.href}
-                  data-icon-host=""
+                  data-glass-host=""
                   aria-current={
                     isNavItemActive(pathname, item.href) ? 'page' : undefined
                   }
                   onClick={() => onNavigate(item.label, item.href)}
                 >
-                  <PrismIcon
-                    name={item.icon}
-                    lit={PRISM_SERVICE_BANDS[item.icon]}
-                    className="!size-7 text-foreground"
-                  />
-                  <span className="mt-4 text-[17px] font-semibold tracking-[-0.02em] text-foreground">
+                  <span className="nav-glass" aria-hidden="true">
+                    <GlassArt id={item.icon} sizes="260px" turns />
+                  </span>
+                  <span className="text-[17px] font-semibold tracking-[-0.02em] text-foreground">
                     {item.label}
                   </span>
-                  <span className="mt-1.5 text-pretty text-[15px] leading-snug text-muted-foreground">
+                  <span className="mt-1 max-w-[17ch] text-pretty text-[15px] leading-snug text-foreground/75">
                     {item.description}
                   </span>
                 </Link>
@@ -457,16 +455,15 @@ export default function Navbar() {
                   aria-current={active ? 'page' : undefined}
                   onClick={() => handleNavigate(item.label, item.href)}
                   className={cn(
-                    'flex h-full min-h-14 items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2.5 text-[15px] font-medium leading-tight text-foreground transition-[background-color,border-color,scale] duration-(--dur-press) ease-(--ease-out) active:scale-[0.97]',
+                    'relative isolate flex h-full min-h-16 items-center overflow-hidden rounded-[var(--radius-control)] py-2.5 pl-3.5 pr-12 text-[15px] font-medium leading-tight text-foreground transition-[background-color,border-color,scale] duration-(--dur-press) ease-(--ease-out) active:scale-[0.97]',
                     active
                       ? 'bg-white/[0.12]'
                       : 'bg-card shadow-[var(--edge-light),var(--shadow-rest)]',
                   )}
                 >
-                  <PrismIcon
-                    name={item.icon}
-                    lit={PRISM_SERVICE_BANDS[item.icon]}
-                  />
+                  <span className="nav-glass nav-glass-small" aria-hidden="true">
+                    <GlassArt id={item.icon} sizes="140px" />
+                  </span>
                   {item.label}
                 </Link>
               </li>

@@ -12,7 +12,7 @@ export const GLASS = {
   still: 8,
   width: 960,
   height: 827,
-  stillWidths: [800, 1200, 1600],
+  stillWidths: [400, 800, 1200, 1600],
 } as const
 
 export const glassFrameSrc = (
@@ -24,7 +24,7 @@ export const glassFrameSrc = (
 export const glassStillSrc = (
   id: PrismServiceId,
   time: LightTime,
-  width: number = GLASS.stillWidths[0],
+  width: number = 800,
 ) => `/glass/${id}-${time}-${width}.avif`
 
 export const glassStillSrcSet = (id: PrismServiceId, time: LightTime) =>

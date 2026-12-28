@@ -14,10 +14,11 @@ type GlassArtProps = {
   light?: 'page' | 'room'
   /** Turns with the pointer, or with the scroll where there is none. */
   turns?: boolean
+  /** On the first screen: loads with the page, but behind its words. */
+  first?: boolean
   sizes?: string
   /** Where the picture is held when the box crops it. */
   position?: string
-  priority?: boolean
   className?: string
 }
 
@@ -29,9 +30,9 @@ export function GlassArt({
   id,
   light = 'page',
   turns = false,
+  first = false,
   sizes = '(min-width: 768px) 640px, 92vw',
   position = '60% 50%',
-  priority = false,
   className,
 }: GlassArtProps) {
   const still = (time: LightTime, visibility?: string) => (
@@ -43,7 +44,8 @@ export function GlassArt({
       alt=""
       width={GLASS.width}
       height={GLASS.height}
-      loading={priority ? 'eager' : 'lazy'}
+      loading={first ? 'eager' : 'lazy'}
+      fetchPriority={first ? 'auto' : 'low'}
       decoding="async"
       style={{ objectPosition: position }}
       className={cn('absolute inset-0 size-full object-cover', visibility)}

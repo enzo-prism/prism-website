@@ -7,9 +7,9 @@ import { CAPACITY_MESSAGE } from '@/lib/waitlist'
 
 /**
  * The close. The hero's room again, and the motto proves itself: "impossible
- * is temporary." loses its first two letters, "possible" is what stays, and
- * the lights go out on the invitation. Browsers without scroll
- * timelines, and reduced motion, open on the night frame.
+ * is temporary." loses its first two letters, "possible" is what stays, fills
+ * with light as the room goes dark, and makes way for the invitation. Browsers
+ * without scroll timelines, and reduced motion, open on the night frame.
  */
 export default function HomeFinale() {
   return (
