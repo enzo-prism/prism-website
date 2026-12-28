@@ -326,7 +326,8 @@ stored state, so any scroll position is a finished frame and it plays both
 ways. Ink on the page by day, light on black at night. It draws only while on
 screen and thins itself when frames run slow. The captions and service links
 are HTML. Reduced motion, no script and no WebGL2 get a plain section over a
-still (`public/film/`). Every scene must show the idea its caption names.
+still (`public/film/`). The film is its own chunk: it loads once the page has
+settled, or at once if the visitor gets there first. Every scene must show the idea its caption names.
 
 Every rule that sets `animation-timeline` also sets `--scroll-play: running`,
 so the off-screen pause skips it. A paused scroll animation comes back stuck.
@@ -340,12 +341,16 @@ The colour on the floor is traced light, not a drop shadow
 `light="room"` is the night picture blended into a dark service room. With
 `turns`, the object follows the pointer across its `[data-glass-host]` card,
 or the scroll on a phone, and rests on whole frames. Use them for the four
-services only, one per card, below the words and never behind them. Reduced
-motion and Save-Data keep the still.
+services only, one per card, beside or below the words and never behind them.
+Reduced motion and Save-Data keep the still.
+
+The stills come in four widths; the frames of a turn load on the first hover, or
+when a visitor scrolls to the card on a phone, never with the page. A small
+object in the Services menu (`.nav-glass`) blends into its tile.
 
 The homepage closes with `HomeFinale`: "impossible is temporary." loses its
-"im" on scroll, "possible" holds alone, the day scene goes dark, then the
-waitlist. Other core routes close
+"im" on scroll, "possible" holds alone, fills with the spectrum and carries
+the light while the day scene goes dark, then the waitlist. Other core routes close
 with `FinalCta`, the same night scene. The footer is always dark.
 
 Service pages use `ServiceHero` (see Service rooms). Long-tail pages use
@@ -639,7 +644,7 @@ Use the prism-writing skill, `prism-brand` pack.
 ## Do not
 
 - invent proof, urgency, or testimonials
-- use gradient text (footer wordmark aside), blurred color blobs, grid or noise backdrops
+- use gradient text (the footer wordmark and the closing "possible" aside), blurred color blobs, grid or noise backdrops
 - put icons in boxed tiles, or labels in tracked capitals
 - outline cards with hairlines
 - hide content behind animation
