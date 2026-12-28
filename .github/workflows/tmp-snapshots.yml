@@ -1,0 +1,31 @@
+# Temporary: records the locked mobile snapshots with WebKit. Removed before merge.
+name: Record locked snapshots
+on:
+  push:
+    branches: [claude/project-thread-jf18s7]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-jammy
+    steps:
+      - uses: actions/checkout@v6
+      - run: corepack enable && corepack prepare pnpm@10.0.0 --activate
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: PLAYWRIGHT_PORT=3300 pnpm exec playwright test -c playwright.locked.config.ts > check.log 2>&1 || true
+      - run: PLAYWRIGHT_PORT=3300 pnpm exec playwright test -c playwright.locked.config.ts --update-snapshots=changed > update.log 2>&1 || true
+      - run: PLAYWRIGHT_PORT=3320 pnpm exec playwright test -c playwright.animations.config.ts > anim.log 2>&1 || true
+      - run: PLAYWRIGHT_PORT=3330 pnpm exec playwright test -c playwright.mobile-navbar.config.ts > nav.log 2>&1 || true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: snapshots
+          path: |
+            *.log
+            __tests__/visual/locked-routes.spec.ts-snapshots

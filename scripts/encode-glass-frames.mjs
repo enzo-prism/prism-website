@@ -48,7 +48,7 @@ for (const id of ['website', 'content', 'ads', 'aeo']) {
       }
     } else console.warn(`missing ${still}`)
     await mkdir(path.join(OUT, name), { recursive: true })
-    for (let index = 0; index < 25; index += 1) {
+    for (let index = 0; index < 17; index += 1) {
       const file = `${String(index).padStart(2, '0')}`
       const frame = path.join(from, name, `${file}.png`)
       if (existsSync(frame))
