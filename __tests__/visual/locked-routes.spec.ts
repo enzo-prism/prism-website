@@ -262,12 +262,16 @@ async function snapshotHomeSection(
   await section.scrollIntoViewIfNeeded()
 
   // Only wait for images this width shows: a lazy image that is display: none
-  // never loads, so its decode() would never settle.
+  // never loads, so its decode() would never settle. Cards waiting off the side
+  // of a swipe row are lazy too, and WebKit leaves them until they are swiped.
   await section.locator('img').evaluateAll((images) =>
     Promise.all(
       images
         .filter((image) => image.getClientRects().length > 0)
-        .map((image) => (image as HTMLImageElement).decode()),
+        .map((image) => {
+          ;(image as HTMLImageElement).loading = 'eager'
+          return (image as HTMLImageElement).decode()
+        }),
     ),
   )
   await stabilizePage(page)
