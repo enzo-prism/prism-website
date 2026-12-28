@@ -124,3 +124,20 @@ test('a story card comes back lit after scrolling past it', async ({ page }) => 
   await page.waitForTimeout(400)
   expect(await dim()).toBeLessThan(0.05)
 })
+
+test('the arrow on a service card opens the service too', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('#services [data-home-service-card]').first()
+  await card.scrollIntoViewIfNeeded()
+  const hit = await card.evaluate((element) => {
+    element.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const arrow = element.querySelector(':scope > span') as HTMLElement
+    const box = arrow.getBoundingClientRect()
+    const target = document.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2,
+    )
+    return target?.closest('a')?.getAttribute('href')
+  })
+  expect(hit).toBe('/website-design')
+})

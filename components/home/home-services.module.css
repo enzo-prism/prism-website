@@ -63,6 +63,8 @@
 }
 
 .go {
+  /* Drawn over the link's hit area, so clicks must fall through to it. */
+  pointer-events: none;
   position: absolute;
   right: 1.25rem;
   bottom: 1.25rem;
