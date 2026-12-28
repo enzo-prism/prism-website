@@ -111,7 +111,10 @@ test('a story card comes back lit after scrolling past it', async ({ page }) => 
   const dim = () =>
     page.locator('#work [data-slot="0"]').evaluate((slot) => {
       const clip = slot.querySelector('[class*="tileClip"]')
-      return clip ? Number(getComputedStyle(clip, '::after').opacity) : 1
+      if (!clip) return 1
+      const shade = getComputedStyle(clip, '::after')
+      // Browsers without scroll timelines get no shade at all.
+      return shade.content === 'none' ? 0 : Number(shade.opacity)
     })
   await page.locator('footer').scrollIntoViewIfNeeded()
   await page.waitForTimeout(400)
