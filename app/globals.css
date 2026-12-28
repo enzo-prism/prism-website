@@ -1868,3 +1868,81 @@ html[data-lights-changing]::view-transition-new(root) {
     clip-path: circle(var(--light-r, 150vmax) at var(--light-x, 50%) var(--light-y, 50%));
   }
 }
+
+/* The turning glass (components/light/glass-turn.tsx) covers its still only
+   while it is away from the middle frame. No fade: two frames of glass
+   blended together double every edge. */
+.glass-turn {
+  visibility: hidden;
+}
+
+.glass-turn[data-on='true'] {
+  visibility: visible;
+}
+
+/* The footer wordmark: dark glass with a ray inside it. */
+.footer-wordmark {
+  position: relative;
+  display: grid;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-wordmark p {
+  grid-area: 1 / 1;
+  margin: 0 auto -0.14em;
+  padding: 0 0.1em;
+  color: rgb(255 255 255 / 9%);
+  font-size: clamp(6rem, 27vw, 24rem);
+  font-stretch: var(--display-width);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.8;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 94%);
+}
+
+.footer-wordmark p + p {
+  background: linear-gradient(
+      105deg,
+      transparent 8%,
+      var(--spectrum-red),
+      var(--spectrum-orange),
+      var(--spectrum-yellow),
+      var(--spectrum-green),
+      var(--spectrum-blue),
+      var(--spectrum-violet),
+      transparent 92%
+    )
+    no-repeat calc(var(--cx, 0.5) * 100%) 0 / 62% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark p + p {
+    transition: background-position var(--dur-refract) var(--ease-out);
+  }
+
+  /* No pointer: the ray crosses as the page comes to its end. */
+  @media (hover: none) {
+    @supports (animation-timeline: scroll()) {
+      .footer-wordmark p + p {
+        animation: wordmark-ray 1ms linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}
+
+@keyframes wordmark-ray {
+  from {
+    background-position: -160% 0;
+  }
+  to {
+    background-position: 60% 0;
+  }
+}

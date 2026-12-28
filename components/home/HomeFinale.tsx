@@ -6,8 +6,9 @@ import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
 import { CAPACITY_MESSAGE } from '@/lib/waitlist'
 
 /**
- * The close. The hero's room again, and as it scrolls the lights go out: the
- * same frame at night, with the invitation in it. Browsers without scroll
+ * The close. The hero's room again, and the motto proves itself: "impossible
+ * is temporary." loses its first two letters, "possible" is what stays, and
+ * the lights go out on the invitation. Browsers without scroll
  * timelines, and reduced motion, open on the night frame.
  */
 export default function HomeFinale() {
@@ -15,7 +16,7 @@ export default function HomeFinale() {
     <section
       aria-labelledby="home-finale-title"
       data-night=""
-      data-night-from="0.42"
+      data-night-from="0.43"
       className={`dark ${styles.finale}`}
     >
       <div className={styles.finaleStage}>
@@ -26,8 +27,12 @@ export default function HomeFinale() {
           </div>
         </div>
         <p className={`text-hero ${styles.finaleLine}`} aria-hidden="true">
-          <span className="block">impossible is</span>
-          <span className="block">temporary.</span>
+          <span className="block whitespace-nowrap">
+            <span className={styles.finaleIm}>im</span>
+            <span className={styles.finalePossible}>possible</span>
+            <span className={styles.finaleRest}> is</span>
+          </span>
+          <span className={`block ${styles.finaleRest}`}>temporary.</span>
         </p>
         <div className={`prism-container ${styles.finaleCopy}`}>
           <h2 id="home-finale-title" className="text-display max-w-[11ch]">

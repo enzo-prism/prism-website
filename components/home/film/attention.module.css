@@ -1,0 +1,347 @@
+/* The attention film (HomeAttention.tsx). The tall, pinned layout is the
+   default from the first paint; browsers that cannot play it get the same
+   words as a normal section. */
+.film {
+  position: relative;
+  height: 460svh;
+  /* Room for the first scene to gather before it pins. */
+  margin-top: 4rem;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.picture,
+.picture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picture {
+  /* The crowd meets the page above and below without an edge. */
+  mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
+}
+
+.picture canvas {
+  opacity: 0;
+  transition: opacity var(--dur-refract) var(--ease-out);
+}
+
+.picture canvas[data-ready] {
+  opacity: 1;
+}
+
+.captions {
+  position: relative;
+  height: 100%;
+  padding-top: calc(
+    var(--prism-header-height, 64px) + clamp(1.5rem, 7svh, 5rem)
+  );
+  pointer-events: none;
+}
+
+.captions ol {
+  display: grid;
+}
+
+.captions li {
+  grid-area: 1 / 1;
+}
+
+.line {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 1rem + 4.6vw, 5.5rem);
+  text-wrap: balance;
+}
+
+.note {
+  margin-top: 1.25rem;
+  max-width: 30ch;
+  text-wrap: balance;
+  color: var(--muted-foreground);
+}
+
+.line,
+.note {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--dur-sheet) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out);
+}
+
+.film[data-scene='0'] [data-beat='0'] :is(.line, .note),
+.film[data-scene='1'] [data-beat='1'] :is(.line, .note),
+.film[data-scene='2'] [data-beat='2'] :is(.line, .note),
+.film[data-scene='3'] [data-beat='3'] :is(.line, .note) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.film .note {
+  transition-duration: var(--dur-enter);
+}
+
+/* The four rays carry their names, and lead to their pages. */
+.rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rays li {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out),
+    visibility 0s var(--dur-enter);
+}
+
+.rays a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: var(--radius-control);
+  background: var(--card);
+  box-shadow: var(--edge-light), var(--shadow-lift);
+  padding: 0 1rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.rays a::before {
+  content: '';
+  width: 0.3rem;
+  height: 1.1rem;
+  border-radius: 1rem;
+  background: var(--band);
+}
+
+.film[data-scene='2'] .rays li {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay:
+    calc(180ms + var(--i) * 70ms), calc(180ms + var(--i) * 70ms), 0s;
+}
+
+@media (hover: hover) {
+  .rays a:hover {
+    transform: translateX(4px);
+  }
+}
+
+@media (min-aspect-ratio: 85 / 100) {
+  .rays li {
+    left: 78%;
+    /* Each name sits on its ray (film-shader.ts, scene 2). */
+    top: calc(
+      60% + (var(--i) - 1.5) * min(9.61vw - 1.7svh, 13.9svh) - 1.375rem
+    );
+    transform: translate3d(-2rem, 0, 0);
+  }
+}
+
+@media (max-aspect-ratio: 85 / 100) {
+  .rays li {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    left: calc((var(--i) + 0.5) * 25%);
+    transform: translate3d(-50%, -1rem, 0);
+  }
+
+  .film[data-scene='2'] .rays li {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .rays a {
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 22vw;
+    min-height: 3.75rem;
+    justify-content: center;
+    padding: 0.4rem 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .rays a::before {
+    width: 1.4rem;
+    height: 0.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .film {
+    height: 400svh;
+    margin-top: 1.5rem;
+  }
+
+  .captions {
+    padding-top: calc(var(--prism-header-height, 64px) + 1.25rem);
+  }
+
+  .line {
+    font-size: min(11.8vw, 4.5rem);
+  }
+
+  .note {
+    margin-top: 0.75rem;
+  }
+}
+
+/* The plain version: the four lines as a list beside one finished picture. */
+.film[data-film='still'] {
+  height: auto;
+  margin-top: 0;
+  padding-block: 3.5rem;
+}
+
+.film[data-film='still'] .stage {
+  position: relative;
+  height: auto;
+}
+
+.film[data-film='still'] .captions {
+  height: auto;
+  padding-top: 0;
+}
+
+.film[data-film='still'] .captions ol {
+  gap: 2rem;
+}
+
+.film[data-film='still'] .captions li {
+  grid-area: auto;
+}
+
+.film[data-film='still'] :is(.line, .note) {
+  max-width: none;
+  opacity: 1;
+  transform: none;
+}
+
+.film[data-film='still'] .line {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+
+.film[data-film='still'] .note {
+  margin-top: 0.35rem;
+}
+
+.film[data-film='still'] .rays {
+  display: none;
+}
+
+.film[data-film='still'] .picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin-bottom: 2rem;
+  background: url('/film/prism-day.webp') center / cover no-repeat;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+:global(html.dark) .film[data-film='still'] .picture {
+  background-image: url('/film/prism-night.webp');
+}
+
+.film[data-film='still'] canvas {
+  display: none;
+}
+
+/* The same, before any script runs. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .film.film {
+    height: auto;
+    margin-top: 0;
+    padding-block: 3.5rem;
+  }
+
+  .film.film .stage {
+    position: relative;
+    height: auto;
+  }
+
+  .film.film .captions {
+    height: auto;
+    padding-top: 0;
+  }
+
+  .film.film .captions ol {
+    gap: 2rem;
+  }
+
+  .film.film .captions li {
+    grid-area: auto;
+  }
+
+  .film.film :is(.line, .note) {
+    max-width: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .film.film .line {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  }
+
+  .film.film .note {
+    margin-top: 0.35rem;
+  }
+
+  .film.film .rays {
+    display: none;
+  }
+
+  .film.film .picture {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin-bottom: 2rem;
+    background: url('/film/prism-day.webp') center / cover no-repeat;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  :global(html.dark) .film.film .picture {
+    background-image: url('/film/prism-night.webp');
+  }
+
+  .film.film canvas {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce),
+  (min-width: 768px) and (scripting: none) {
+  .film.film .picture {
+    aspect-ratio: 21 / 9;
+  }
+}

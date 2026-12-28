@@ -41,6 +41,17 @@ export const HOMEPAGE_HERO = {
   logosLabel: 'Loved by B2B and consumer brands',
 } as const
 
+/** The film under the logos (HomeAttention): the h1, one scene at a time. */
+export const HOMEPAGE_ATTENTION = {
+  title: 'how attention becomes growth.',
+  scenes: [
+    { line: 'attention is everywhere.', note: 'Most of it scrolls right past.' },
+    { line: 'we make it look at you.', note: 'Work worth stopping for, in front of the right people.' },
+    { line: 'then we put it to work.', note: 'Four services, each doing its part of one job.' },
+    { line: 'and turn it into growth.', note: 'You see what changed, every week.' },
+  ],
+} as const
+
 export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',

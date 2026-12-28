@@ -40,7 +40,7 @@ function useHeaderNight() {
 }
 
 /**
- * One delegated listener for the whole site: tells the `.caustic` under the
+ * One delegated listener for the whole site: tells the `.caustic` (or `[data-lit]`) under the
  * pointer where the light is (`--cx`, 0 to 1), so the spectrum it throws
  * leans with the mouse. Touch and keyboard get the centred version.
  */
@@ -58,7 +58,7 @@ export function LightField() {
       frame = 0
       const target = last?.target
       if (!last || !(target instanceof Element)) return
-      const host = target.closest<HTMLElement>('.caustic')
+      const host = target.closest<HTMLElement>('.caustic, [data-lit]')
       if (!host) return
       const rect = host.getBoundingClientRect()
       if (!rect.width) return

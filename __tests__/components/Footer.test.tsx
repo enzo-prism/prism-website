@@ -118,7 +118,7 @@ describe('Footer', () => {
     render(<Footer />)
 
     const year = new Date().getFullYear()
-    expect(screen.getByText('prism')).toBeInTheDocument()
+    expect(screen.getAllByText('prism')[0]).toBeInTheDocument()
     expect(screen.getByText(/impossible is temporary/i)).toBeInTheDocument()
     expect(
       screen.getByText(new RegExp(`Prism © 2023-${year}\\.`, 'i')),

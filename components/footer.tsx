@@ -250,14 +250,11 @@ export default function Footer({
         </div>
       </div>
 
-      {/* Oversized wordmark that sinks below the fold of the page. */}
-      <div
-        aria-hidden="true"
-        className="relative mt-6 select-none overflow-hidden"
-      >
-        <p className="mx-auto -mb-[0.14em] text-center text-[clamp(6rem,27vw,24rem)] font-semibold leading-[0.8] tracking-[-0.075em] text-white/[0.09] [font-stretch:var(--display-width)] [mask-image:linear-gradient(to_bottom,black_35%,transparent_92%)]">
-          prism
-        </p>
+      {/* Oversized wordmark that sinks below the fold of the page. The light
+          inside it follows the pointer, or the scroll. */}
+      <div aria-hidden="true" data-lit="" className="footer-wordmark">
+        <p>prism</p>
+        <p>prism</p>
       </div>
     </footer>
   )

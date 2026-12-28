@@ -6,13 +6,14 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { GlassArt } from '@/components/light/glass-art'
 import { PrismIcon } from '@/components/light/icons'
 import { PhoneRail } from '@/components/prism/phone-rail'
 import { Reveal } from '@/components/prism/reveal'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import TrackedLink from '@/components/tracked-link'
 import type { PricingOfferId } from '@/lib/pricing-model'
-import { PRISM_SERVICE_BANDS, PRISM_SERVICE_GROUNDS } from '@/lib/services'
+import { PRISM_SERVICE_GROUNDS } from '@/lib/services'
 
 export type PricingPlan = {
   offerId: PricingOfferId
@@ -48,18 +49,23 @@ export function PricingPlans({ plans }: { plans: readonly PricingPlan[] }) {
             <article
               data-slot="card"
               data-icon-host=""
+              data-glass-host=""
               className="flex h-full flex-col rounded-3xl bg-card shadow-[var(--edge-light),var(--shadow-rest)]"
             >
               <div
-                className="dark flex min-h-[11.5rem] flex-col rounded-t-3xl p-6 md:min-h-[15.5rem] text-foreground"
+                className="dark relative isolate flex flex-col overflow-hidden rounded-t-3xl p-6 text-foreground"
                 style={{ background: PRISM_SERVICE_GROUNDS[plan.offerId] }}
               >
-                <PrismIcon
-                  name={plan.offerId}
-                  lit={PRISM_SERVICE_BANDS[plan.offerId]}
-                  className="size-10"
-                />
-                <h3 className="mt-auto pt-8 text-[1.75rem] font-semibold leading-none tracking-[-0.045em] [font-stretch:var(--display-width)]">
+                <div className="relative -mx-6 -mt-6 aspect-[5/4] md:max-xl:aspect-[16/10]">
+                  <GlassArt
+                    id={plan.offerId}
+                    light="room"
+                    turns
+                    sizes="(min-width: 1280px) 320px, (min-width: 768px) 50vw, 92vw"
+                    className="[mask-image:linear-gradient(#000_70%,transparent)]"
+                  />
+                </div>
+                <h3 className="mt-auto pt-3 text-[1.75rem] font-semibold leading-none tracking-[-0.045em] [font-stretch:var(--display-width)]">
                   {plan.name}
                 </h3>
                 <p className="mt-3 text-pretty text-[15px] leading-snug text-foreground/80">

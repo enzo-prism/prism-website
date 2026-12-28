@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import Image from 'next/image'
 
 import styles from './home.module.css'
@@ -7,7 +7,6 @@ import type { HomepageStory } from '@/components/home/homepage-content'
 import { getCaptureSize } from '@/components/home/stories/capture-sizes'
 import { PrismIcon } from '@/components/light/icons'
 import { SiteFilm } from '@/components/light/site-film'
-import { Reveal } from '@/components/prism/reveal'
 import { SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
 import { cn } from '@/lib/utils'
@@ -61,11 +60,9 @@ function Frame({ host, children }: { host: string; children: ReactNode }) {
   )
 }
 
-function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
+function StoryMedia({ story }: { story: HomepageStory }) {
   const film = LOOKS[story.slug]?.film
-  const sizes = wide
-    ? '(min-width: 1024px) 760px, 92vw'
-    : '(min-width: 1024px) 560px, 92vw'
+  const sizes = '(min-width: 1280px) 860px, (min-width: 768px) 66vw, 92vw'
   return (
     <div className={styles.media}>
       <Frame host={story.host}>
@@ -80,7 +77,7 @@ function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
             sizes={sizes}
           />
         ) : (
-          // No film: the full-page capture scrolls while the tile is hovered.
+          // No film: the full-page capture scrolls as the next story comes up.
           <div className={styles.scroller}>
             <Image
               src={story.desktopImage}
@@ -93,8 +90,7 @@ function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
           </div>
         )}
       </Frame>
-      {wide ? (
-        <div className={styles.phone} aria-hidden="true">
+      <div className={styles.phone} aria-hidden="true">
           <Image
             src={`/case-studies/${story.slug}-home-mobile.jpg`}
             alt=""
@@ -103,7 +99,6 @@ function StoryMedia({ story, wide }: { story: HomepageStory; wide: boolean }) {
             sizes="220px"
           />
         </div>
-      ) : null}
     </div>
   )
 }
@@ -135,15 +130,14 @@ function StoryPocket({ story }: { story: HomepageStory }) {
   )
 }
 
-function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
+function StoryTile({ story }: { story: HomepageStory }) {
   const look = LOOKS[story.slug]
   return (
     <article
       data-film-host=""
       data-icon-host=""
-      data-wide={wide}
       style={{ '--ground': look?.ground, '--glow': look?.glow } as CSSProperties}
-      className={cn('dark caustic lift group/story', styles.tile)}
+      className={cn('dark caustic group/story', styles.tile)}
     >
       <div className={styles.tileClip}>
         <div className={styles.tileCopy}>
@@ -156,7 +150,7 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
                 {SELLS_TO_LABEL[story.sellsTo]}
               </p>
             </div>
-            <p className={styles.impossible}>{keepCompounds(story.impossible)}</p>
+            <p className={styles.impossible} data-long={story.impossible.length > 64}>{keepCompounds(story.impossible)}</p>
           </div>
           <div className={styles.tileFoot}>
             <p className={cn(styles.now, 'max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80')}>
@@ -177,7 +171,7 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
             </TrackedLink>
           </div>
         </div>
-        <StoryMedia story={story} wide={wide} />
+        <StoryMedia story={story} />
         <StoryPocket story={story} />
       </div>
     </article>
@@ -185,7 +179,7 @@ function StoryTile({ story, wide }: { story: HomepageStory; wide: boolean }) {
 }
 
 /**
- * #work: three client stories as full-colour tiles. The line on each tile is
+ * #work: three client stories as a deck of full-colour tiles. The line on each tile is
  * the thing that felt out of reach; the picture is what is live now.
  */
 export default function HomeStories() {
@@ -219,12 +213,19 @@ export default function HomeStories() {
           </TrackedLink>
         </div>
 
+        {/* A deck: each story pins, and the next one slides over it. The
+            marks are unpinned, so their view timelines tell each tile when it
+            arrives and when it is being covered. */}
         <div className={styles.tiles}>
           {stories.map((story, index) => (
-            <Reveal key={story.slug} className={index === 0 ? styles.tileWide : undefined}>
-              <StoryTile story={story} wide={index === 0} />
-            </Reveal>
+            <Fragment key={story.slug}>
+              <span aria-hidden="true" className={styles.mark} data-mark={index} />
+              <div className={styles.slot} data-slot={index}>
+                <StoryTile story={story} />
+              </div>
+            </Fragment>
           ))}
+          <span aria-hidden="true" className={styles.mark} data-mark={stories.length} />
         </div>
       </div>
     </section>
