@@ -278,7 +278,7 @@ Clear at the top of every page, then a blurred bar after 8px of scroll: logo,
 lights switch, then the primary "Tell us about your business" button. It turns
 dark while a `[data-night]` section is behind it; on a service page the
 header also carries `data-over-room`, which CSS reads for the first paint. The Services menu
-lists the four services, AEO first, with their `PrismIcon`, an "All services"
+lists the four services, AEO first, each with its glass object, an "All services"
 link and the waitlist card. Below `md` the bar is the logo, the lights switch
 and the 44px menu button; the waitlist moves to the bottom action bar. The
 phone menu is a portaled full-height panel with focus, Escape, scroll-lock and
