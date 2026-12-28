@@ -1,24 +1,20 @@
 import type { CSSProperties } from 'react'
 
-import styles from './service-stage.module.css'
+import styles from './home-services.module.css'
 import { HOMEPAGE_SERVICES } from '@/components/home/homepage-content'
-import { ServiceList } from '@/components/home/service-list'
-import { SERVICE_STAGES } from '@/components/home/service-stage'
+import { GlassArt } from '@/components/light/glass-art'
 import { PrismIcon } from '@/components/light/icons'
+import { PhoneRail } from '@/components/prism/phone-rail'
 import { Section, SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
-import {
-  PRISM_SERVICES,
-  PRISM_SERVICE_BANDS,
-  PRISM_SERVICE_GROUNDS,
-} from '@/lib/services'
+import { PRISM_SERVICES, PRISM_SERVICE_BANDS } from '@/lib/services'
 
 const LOCATION = 'homepage services'
 
 /**
- * The four services as four big names. On desktop they share one stage and
- * the picture follows the pointer or the keyboard; on phones each one is a
- * card in its own room, in one swipe row.
+ * The four services as four glass objects, each throwing its own light. They
+ * turn with the pointer, or with the scroll on a phone, where the cards are
+ * one swipe row.
  */
 export default function HomeServices() {
   return (
@@ -44,54 +40,44 @@ export default function HomeServices() {
         </TrackedLink>
       </div>
 
-      <ServiceList
-        className={styles.list}
-        itemClassName={styles.item}
-        rows={PRISM_SERVICES.map((service) => {
-          const Stage = SERVICE_STAGES[service.id]
-          return {
-            id: service.id,
-            node: (
-              <div
-                data-home-service-card=""
-                data-icon-host=""
-                data-service-band={service.id}
-                style={
-                  {
-                    '--band': PRISM_SERVICE_BANDS[service.id],
-                    '--ground': PRISM_SERVICE_GROUNDS[service.id],
-                  } as CSSProperties
-                }
-                className={styles.row}
-              >
-                <div className={styles.rowCopy}>
-                  <PrismIcon
-                    name={service.id}
-                    lit="var(--band)"
-                    className={styles.rowIcon}
-                  />
-                  <div className="min-w-0">
-                    <h3 className={styles.name}>
-                      <TrackedLink
-                        href={service.href}
-                        label={service.name}
-                        location={LOCATION}
-                        className={styles.rowLink}
-                      >
-                        {service.name}
-                      </TrackedLink>
-                    </h3>
-                    <p className={styles.blurb}>{service.description}</p>
-                  </div>
-                </div>
-                <div aria-hidden="true" className={styles.stage}>
-                  <Stage />
-                </div>
+      <PhoneRail as="ol" className={styles.list}>
+        {PRISM_SERVICES.map((service) => (
+          <li key={service.id} className={styles.item}>
+            <div
+              data-home-service-card=""
+              data-glass-host=""
+              data-icon-host=""
+              data-service-band={service.id}
+              style={{ '--band': PRISM_SERVICE_BANDS[service.id] } as CSSProperties}
+              className={`caustic ${styles.card}`}
+            >
+              <GlassArt
+                id={service.id}
+                turns
+                sizes="(min-width: 1280px) 640px, (min-width: 768px) 52vw, 118vw"
+                position="66% 60%"
+                className={styles.art}
+              />
+              <div className={styles.copy}>
+                <h3 className={styles.name}>
+                  <TrackedLink
+                    href={service.href}
+                    label={service.name}
+                    location={LOCATION}
+                    className={styles.link}
+                  >
+                    {service.name}
+                  </TrackedLink>
+                </h3>
+                <p className={styles.blurb}>{service.homeTitle}</p>
               </div>
-            ),
-          }
-        })}
-      />
+              <span aria-hidden="true" className={styles.go}>
+                <PrismIcon name="arrow" className="size-5" />
+              </span>
+            </div>
+          </li>
+        ))}
+      </PhoneRail>
     </Section>
   )
 }

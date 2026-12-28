@@ -197,7 +197,7 @@ feels out of reach; the site shows Prism making it temporary: the client's
     `data-offscreen` so their animations pause off screen)
 - `components/navbar.tsx`, `components/footer.tsx`: shared chrome.
 - `components/home/*`: homepage sections. Larger sections keep their parts
-  and CSS modules beside them (`home.module.css`, `service-stage`).
+  and CSS modules beside them (`home.module.css`, `home-services.module.css`, `film/`).
 
 ## Color
 
@@ -244,7 +244,9 @@ feels out of reach; the site shows Prism making it temporary: the client's
 - Headlines are **lowercase** (Prism house style, see the prism-writing
   skill), short, and end with a period. Proper nouns keep their capitals.
   Body copy uses normal sentence case.
-- Headline color is solid. No gradient text.
+- Headline color is solid. No gradient text. The one exception is the footer's
+  oversized wordmark, which is decoration: a ray of the spectrum passes
+  through it under the pointer or the scroll.
 - Labels are 13px or larger, sentence case. No tracked capitals. Skip the
   label above a headline unless it adds a fact.
 - Balance display headlines (`text-balance`), `text-pretty` for body.
@@ -276,7 +278,7 @@ Clear at the top of every page, then a blurred bar after 8px of scroll: logo,
 lights switch, then the primary "Tell us about your business" button. It turns
 dark while a `[data-night]` section is behind it; on a service page the
 header also carries `data-over-room`, which CSS reads for the first paint. The Services menu
-lists the four services, AEO first, with their `PrismIcon`, an "All services"
+lists the four services, AEO first, each with its glass object, an "All services"
 link and the waitlist card. Below `md` the bar is the logo, the lights switch
 and the 44px menu button; the waitlist moves to the bottom action bar. The
 phone menu is a portaled full-height panel with focus, Escape, scroll-lock and
@@ -314,8 +316,41 @@ decorative and is not the Prism mark.
 as a circle from the control (View Transitions) and is remembered in `localStorage`. An
 inline script sets it before first paint. Day is the default.
 
-The homepage closes with `HomeFinale`: "impossible is temporary." while the
-day scene goes dark on scroll, then the waitlist. Other core routes close
+### The attention film
+
+`HomeAttention` (`components/home/film/`) shows the promise in the h1 right
+after the logos: a scattered crowd of points becomes an eye, the eye a beam,
+the beam goes through the prism and leaves as the four services, and the
+services bend up into growth. It is one WebGL2 draw call whose points have no
+stored state, so any scroll position is a finished frame and it plays both
+ways. Ink on the page by day, light on black at night. It draws only while on
+screen and thins itself when frames run slow. The captions and service links
+are HTML. Reduced motion, no script and no WebGL2 get a plain section over a
+still (`public/film/`). The film is its own chunk: it loads once the page has
+settled, or at once if the visitor gets there first. Every scene must show the idea its caption names.
+
+Every rule that sets `animation-timeline` also sets `--scroll-play: running`,
+so the off-screen pause skips it. A paused scroll animation comes back stuck.
+
+### Glass objects
+
+Each service is an object in its own coloured glass: a site window, a play
+mark, a megaphone, a chat bubble (`GlassArt`, `components/light/glass-art.tsx`).
+The colour on the floor is traced light, not a drop shadow
+(`scripts/glass-scene/`). `light="page"` follows the lights switch;
+`light="room"` is the night picture blended into a dark service room. With
+`turns`, the object follows the pointer across its `[data-glass-host]` card,
+or the scroll on a phone, and rests on whole frames. Use them for the four
+services only, one per card, beside or below the words and never behind them.
+Reduced motion and Save-Data keep the still.
+
+The stills come in four widths; the frames of a turn load on the first hover, or
+when a visitor scrolls to the card on a phone, never with the page. A small
+object in the Services menu (`.nav-glass`) blends into its tile.
+
+The homepage closes with `HomeFinale`: "impossible is temporary." loses its
+"im" on scroll, "possible" holds alone, fills with the spectrum and carries
+the light while the day scene goes dark, then the waitlist. Other core routes close
 with `FinalCta`, the same night scene. The footer is always dark.
 
 Service pages use `ServiceHero` (see Service rooms). Long-tail pages use
@@ -609,7 +644,7 @@ Use the prism-writing skill, `prism-brand` pack.
 ## Do not
 
 - invent proof, urgency, or testimonials
-- use gradient text, blurred color blobs, grid or noise backdrops
+- use gradient text (the footer wordmark and the closing "possible" aside), blurred color blobs, grid or noise backdrops
 - put icons in boxed tiles, or labels in tracked capitals
 - outline cards with hairlines
 - hide content behind animation

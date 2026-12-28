@@ -91,11 +91,11 @@ html::before {
     }
 
     .status-strip-night,
-    html:is(.dark, [data-header-night]) .status-strip-day {
+    html:is(.dark, [data-header-night]:not([data-mobile-nav-open])) .status-strip-day {
       display: none;
     }
 
-    html:is(.dark, [data-header-night]) .status-strip-night {
+    html:is(.dark, [data-header-night]:not([data-mobile-nav-open])) .status-strip-night {
       display: block;
     }
   }
@@ -301,6 +301,28 @@ select {
 
 /* Mobile nav panel entrance (transform/opacity only; motion-safe gated at
    the call site). */
+/* A service's glass object in the corner of its menu tile. The tile supplies
+   the ground, and the picture only adds its light or its shadow to it. */
+.nav-glass {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -7%;
+  width: 72%;
+  aspect-ratio: 960 / 827;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(56% 60% at 60% 42%, #000 50%, transparent);
+  transform: translateY(-58%);
+}
+.nav-glass-small {
+  right: -0.75rem;
+  width: 6.25rem;
+}
+.dark .nav-glass {
+  mix-blend-mode: screen;
+}
+
 @keyframes nav-panel-in {
   from {
     opacity: 0;
@@ -485,7 +507,7 @@ select {
     }
   }
   .dark,
-  html[data-header-night] [data-site-header],
+  html[data-header-night]:not([data-mobile-nav-open]) [data-site-header],
   /* A service page opens in its dark room. The header says so itself: asking
      with :has() restyled the whole page for every node added to it. */
   html [data-site-header][data-over-room][data-solid='false'] {
@@ -939,6 +961,7 @@ select {
       transform-origin: left;
       animation: phone-rail-fill linear both;
       animation-timeline: --phone-rail;
+      --scroll-play: running;
     }
   }
 }
@@ -1164,11 +1187,18 @@ select {
    components/prism/loop-visibility.tsx marks every [data-loop] container
    (and every .prism-marquee) data-offscreen="true" while it is outside the
    viewport, so infinite loops never spend GPU time where nobody can see them. */
+/* A scroll-driven animation must never pause: it would come back holding its
+   old position and stay stuck there. Each one sets --scroll-play: running. */
+@property --scroll-play {
+  syntax: '*';
+  inherits: false;
+}
+
 [data-offscreen='true'],
 [data-offscreen='true'] *,
 [data-offscreen='true'] *::before,
 [data-offscreen='true'] *::after {
-  animation-play-state: paused !important;
+  animation-play-state: var(--scroll-play, paused) !important;
 }
 
 /* ---- Band transition (route morph) ----------------------------------------
@@ -1646,6 +1676,7 @@ main :focus-visible {
     .prism-facets {
       animation: prism-facets-in linear both;
       animation-timeline: view();
+      --scroll-play: running;
       animation-range: entry 0% entry 85%;
     }
     @keyframes prism-facets-in {
@@ -1780,6 +1811,13 @@ main :focus-visible {
 }
 
 /* The night scene behind closing sections. */
+/* On a dark page the sunbeam comes out of the dark, not from a cut edge. */
+@media (min-width: 768px) {
+  html.dark .night-room {
+    mask-image: linear-gradient(transparent, #000 9rem);
+  }
+}
+
 .night-room .light-still {
   object-fit: cover;
   object-position: 72% 42%;
@@ -1866,5 +1904,85 @@ html[data-lights-changing]::view-transition-new(root) {
   }
   to {
     clip-path: circle(var(--light-r, 150vmax) at var(--light-x, 50%) var(--light-y, 50%));
+  }
+}
+
+/* The turning glass (components/light/glass-turn.tsx) covers its still only
+   while it is away from the middle frame. No fade: two frames of glass
+   blended together double every edge. */
+.glass-turn {
+  visibility: hidden;
+}
+
+.glass-turn[data-on='true'] {
+  visibility: visible;
+}
+
+/* The footer wordmark: dark glass with a ray inside it. */
+.footer-wordmark {
+  position: relative;
+  display: grid;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-wordmark p {
+  grid-area: 1 / 1;
+  margin: 0 auto -0.14em;
+  /* The tight tracking leaves its gap on the right. */
+  padding: 0 0.12em 0 0.08em;
+  color: rgb(255 255 255 / 9%);
+  font-size: clamp(6rem, 35vw, 28.5rem);
+  font-stretch: var(--display-width);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.8;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 94%);
+}
+
+.footer-wordmark p + p {
+  background: linear-gradient(
+      105deg,
+      transparent 8%,
+      var(--spectrum-red),
+      var(--spectrum-orange),
+      var(--spectrum-yellow),
+      var(--spectrum-green),
+      var(--spectrum-blue),
+      var(--spectrum-violet),
+      transparent 92%
+    )
+    no-repeat calc(var(--cx, 0.5) * 100%) 0 / 62% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark p + p {
+    transition: background-position var(--dur-refract) var(--ease-out);
+  }
+
+  /* No pointer: the ray crosses as the page comes to its end. */
+  @media (hover: none) {
+    @supports (animation-timeline: scroll()) {
+      .footer-wordmark p + p {
+        animation: wordmark-ray 1ms linear both;
+        animation-timeline: view();
+        --scroll-play: running;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}
+
+@keyframes wordmark-ray {
+  from {
+    background-position: -160% 0;
+  }
+  to {
+    background-position: 60% 0;
   }
 }

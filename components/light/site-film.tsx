@@ -47,9 +47,13 @@ export function SiteFilm({
   useEffect(() => {
     const root = rootRef.current
     if (!root || !window.matchMedia) return
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection?.saveData
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) {
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      saveData
+    ) {
       return
     }
 
@@ -139,7 +143,12 @@ export function SiteFilm({
           controlClassName,
         )}
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="size-4" fill="currentColor">
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          className="size-4"
+          fill="currentColor"
+        >
           {playing ? (
             <path d="M5 3.5h3.25v13H5zM11.75 3.5H15v13h-3.25z" />
           ) : (

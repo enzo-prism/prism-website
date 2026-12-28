@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 
 import Footer from '@/components/footer'
-import { SERVICE_STAGES } from '@/components/home/service-stage'
+import { GlassArt } from '@/components/light/glass-art'
 import { PrismIcon } from '@/components/light/icons'
 import Navbar from '@/components/navbar'
 import ServiceSteps from '@/components/services/ServiceSteps'
@@ -327,12 +327,12 @@ export default function ServicesPage() {
           </h2>
           <ul className="prism-container grid gap-5 md:grid-cols-2">
             {PRISM_SERVICES.map((service, index) => {
-              const Stage = SERVICE_STAGES[service.id]
               return (
                 <Reveal as="li" key={service.id} delay={(index % 2) * 80} className="flex min-w-0">
                   <article
                     data-icon-host=""
-                    className="dark caustic lift relative flex w-full flex-col rounded-3xl text-foreground"
+                    data-glass-host=""
+                    className="dark caustic lift relative isolate flex w-full flex-col rounded-3xl text-foreground"
                     style={{ background: PRISM_SERVICE_GROUNDS[service.id] }}
                   >
                     <div className="flex flex-1 flex-col p-6 sm:p-9">
@@ -376,8 +376,13 @@ export default function ServicesPage() {
                         </TrackedLink>
                       </div>
                     </div>
-                    <div aria-hidden="true" className="relative aspect-[1/1.02] overflow-hidden rounded-b-3xl sm:aspect-[4/3]">
-                      <Stage />
+                    <div className="relative aspect-[5/4] sm:aspect-[16/11]">
+                      <GlassArt
+                        id={service.id}
+                        light="room"
+                        turns
+                        className="rounded-b-3xl [mask-image:linear-gradient(transparent,#000_26%)]"
+                      />
                     </div>
                   </article>
                 </Reveal>

@@ -105,3 +105,59 @@ test('a service row opens its room', async ({ page }) => {
   await expect(page).toHaveURL(/\/aeo$/)
   await expect(page.locator('#service-hero-title')).toBeVisible()
 })
+
+test('a story card comes back lit after scrolling past it', async ({ page }) => {
+  await page.goto('/')
+  const dim = () =>
+    page.locator('#work [data-slot="0"]').evaluate((slot) => {
+      const clip = slot.querySelector('[class*="tileClip"]')
+      if (!clip) return 1
+      const shade = getComputedStyle(clip, '::after')
+      // Browsers without scroll timelines get no shade at all.
+      return shade.content === 'none' ? 0 : Number(shade.opacity)
+    })
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(400)
+  await page.locator('#work h2').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  expect(await dim()).toBeLessThan(0.05)
+})
+
+test('the arrow on a service card opens the service too', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('#services [data-home-service-card]').first()
+  await card.scrollIntoViewIfNeeded()
+  const hit = await card.evaluate((element) => {
+    element.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const arrow = element.querySelector(':scope > span') as HTMLElement
+    const box = arrow.getBoundingClientRect()
+    const target = document.elementFromPoint(
+      box.left + box.width / 2,
+      box.top + box.height / 2,
+    )
+    return target?.closest('a')?.getAttribute('href')
+  })
+  expect(hit).toBe('/website-design')
+})
+
+test('the turning glass and the film wait for the visitor', async ({ page }) => {
+  const frames: string[] = []
+  page.on('request', (request) => {
+    if (/\/glass\/\w+-(day|night)\/\d+\.avif/.test(request.url()))
+      frames.push(request.url())
+  })
+  await page.goto('/services', { waitUntil: 'load' })
+  await page.waitForTimeout(1500)
+  expect(frames).toEqual([])
+
+  const mouse = await page.evaluate(
+    () => matchMedia('(hover: hover) and (pointer: fine)').matches,
+  )
+  const card = page.locator('[data-glass-host]').first()
+  await card.scrollIntoViewIfNeeded()
+  if (mouse) await card.hover()
+  else await page.evaluate(() => window.scrollBy(0, 40))
+  await expect.poll(() => frames.length).toBeGreaterThan(3)
+})

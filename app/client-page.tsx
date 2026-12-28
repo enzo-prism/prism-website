@@ -1,5 +1,6 @@
 import Footer from '@/components/footer'
 import Navbar from '@/components/navbar'
+import HomeAttention from '@/components/home/film/HomeAttention'
 import HomeDirectLine from '@/components/home/HomeDirectLine'
 import HomeFaq from '@/components/home/HomeFaq'
 import HomeFinale from '@/components/home/HomeFinale'
@@ -22,6 +23,7 @@ export default function ClientPage() {
             proof happen in it, and the lights go out at the invitation. */}
         <HomeHero />
         <HomeLogoRail />
+        <HomeAttention />
         <HomeStories />
         <HomeNumbers />
         <HomeServices />

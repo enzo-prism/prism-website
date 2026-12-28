@@ -41,11 +41,22 @@ export const HOMEPAGE_HERO = {
   logosLabel: 'Loved by B2B and consumer brands',
 } as const
 
+/** The film under the logos (HomeAttention): the h1, one scene at a time. */
+export const HOMEPAGE_ATTENTION = {
+  title: 'how attention becomes growth.',
+  scenes: [
+    { line: 'attention is everywhere.', note: 'Most of it scrolls right past.' },
+    { line: 'we make it look at you.', note: 'Work worth stopping for, in front of the right people.' },
+    { line: 'then we put it to work.', note: 'Four services, each doing its part of one job.' },
+    { line: 'and turn it into growth.', note: 'You see what changed, every week.' },
+  ],
+} as const
+
 export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. The portfolio count includes published case studies for current clients.`,
+  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them. The portfolio count includes published case studies for current clients.`,
   stats: [
     {
       value: DR_WONG_SEARCH_METRIC.value,
