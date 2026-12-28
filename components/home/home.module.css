@@ -293,7 +293,7 @@
   margin-top: 1rem;
 }
 
-@media (min-height: 560px) {
+@media (min-height: 500px) {
   .slot {
     position: sticky;
     top: calc(var(--prism-header-height, 64px) + 0.5rem);
@@ -359,7 +359,7 @@
 }
 
 @supports (timeline-scope: --a) {
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
     .tiles {
       timeline-scope: --story-0, --story-1, --story-2, --story-3;
     }
@@ -397,7 +397,7 @@
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 768px) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) and (min-width: 768px) {
     /* Arriving: the site stands up out of the floor. */
     .media {
       animation: site-rise 1ms var(--ease-out) both;
@@ -942,7 +942,7 @@
 @supports (animation-timeline: view()) {
   /* Pinned wherever the whole scene fits one screen. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 768px),
-    (prefers-reduced-motion: no-preference) and (min-height: 700px) {
+    (prefers-reduced-motion: no-preference) and (min-height: 500px) {
     .finale {
       height: 300svh;
       view-timeline: --finale block;
@@ -1018,7 +1018,7 @@
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 700px) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 500px) {
     .finaleStage::before,
     .finaleDay {
       background: #f3f5f8;
@@ -1037,6 +1037,13 @@
     .finaleCopy {
       padding-top: calc(var(--prism-header-height, 64px) + 1.75rem);
     }
+  }
+}
+
+/* The smallest phones: the prism steps down to leave the words room. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .finaleStage :global(.light-still) {
+    transform: translateY(16%);
   }
 }
 

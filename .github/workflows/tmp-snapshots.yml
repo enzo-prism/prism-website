@@ -19,16 +19,15 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: |
-          (pnpm start -p 3399 > /dev/null 2>&1 &)
-          sleep 6
-          HOME=/root node tmp-shots/shoot.cjs > update.log 2>&1 || true
+      - run: PLAYWRIGHT_PORT=3300 pnpm exec playwright test -c playwright.locked.config.ts > check.log 2>&1 || true
+      - run: HOME=/root PLAYWRIGHT_PORT=3320 pnpm exec playwright test -c playwright.animations.config.ts > anim.log 2>&1 || true
+      - run: PLAYWRIGHT_PORT=3330 pnpm exec playwright test -c playwright.mobile-navbar.config.ts > nav.log 2>&1 || true
       - run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          { echo "Refresh the locked snapshots with WebKit"; echo; for f in update; do echo "== $f"; sed 's/\x1b\[[0-9;]*[A-Za-z]//g' $f.log | cut -c1-200 | tail -60; done; } > message.txt
-          git add tmp-shots
+          { echo "Test run"; echo; for f in check anim nav; do echo "== $f"; sed 's/\x1b\[[0-9;]*[A-Za-z]//g' $f.log | cut -c1-200 | tail -8; done; } > message.txt
+          true
           git commit --allow-empty -F message.txt
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

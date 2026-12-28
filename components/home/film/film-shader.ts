@@ -131,7 +131,7 @@ void main() {
   /* ---- 2. the beam and the prism ---- */
   float reachL = uTall > .5 ? .74 : halfW + .1;
   float lPrism = uTall > .5 ? -.28 : -halfW * .06;
-  float side = uTall > .5 ? min(.24, halfW * .5) : .34;
+  float side = uTall > .5 ? min(.24, halfW * .5) * clamp(uHeight / 800., .62, 1.) : .34;
   float band = min(3., floor(a.w * 4.));
   float inBand = fract(a.w * 4.);
   float hue = (band + inBand) / 4.;
@@ -170,7 +170,8 @@ void main() {
   } else {
     float speed = .055 + .05 * a.z;
     float l01 = fract(a.x + t * speed);
-    float l = mix(uTall > .5 ? -.62 : -reachL, reachL, l01);
+    /* On a short phone the beam still starts below the words. */
+    float l = mix(uTall > .5 ? max(-.62, 500. / uHeight - 1.3) : -reachL, reachL, l01);
     float d = l - (lPrism + side * .32);
     float enter = l - (lPrism - side * .42);
     float gauss = (a.y + b.y + b.z - 1.5) * .667;

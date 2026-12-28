@@ -18,9 +18,11 @@ function useHeaderNight() {
         document.querySelectorAll('[data-night]'),
       ).some((section) => {
         const rect = section.getBoundingClientRect()
-        const start = Number.parseFloat(
-          (section as HTMLElement).dataset.nightFrom ?? '0',
-        )
+        // Only a pinned section, taller than the screen, turns dark part way.
+        const start =
+          rect.height > window.innerHeight * 1.5
+            ? Number.parseFloat((section as HTMLElement).dataset.nightFrom ?? '0')
+            : 0
         return rect.top + rect.height * start <= 32 && rect.bottom > 32
       })
       root.toggleAttribute('data-header-night', night)
@@ -40,8 +42,8 @@ function useHeaderNight() {
 }
 
 /**
- * One delegated listener for the whole site: tells the `.caustic` (or `[data-lit]`) under the
- * pointer where the light is (`--cx`, 0 to 1), so the spectrum it throws
+ * One delegated listener for the whole site: tells the `.caustic` (or
+ * `[data-lit]`) under the pointer where the light is (`--cx`, 0 to 1), so the spectrum it throws
  * leans with the mouse. Touch and keyboard get the centred version.
  */
 export function LightField() {
