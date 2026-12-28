@@ -21,15 +21,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: HOME=/root node tmp-shots/shoot.cjs > shoot.log 2>&1 || true
-      - run: PLAYWRIGHT_PORT=3300 pnpm exec playwright test -c playwright.locked.config.ts > check.log 2>&1 || true
-      - run: PLAYWRIGHT_PORT=3310 pnpm exec playwright test -c playwright.locked.config.ts --update-snapshots=changed > update.log 2>&1 || true
-      - run: HOME=/root PLAYWRIGHT_PORT=3320 pnpm exec playwright test -c playwright.animations.config.ts > anim.log 2>&1 || true
-      - run: PLAYWRIGHT_PORT=3330 pnpm exec playwright test -c playwright.mobile-navbar.config.ts > nav.log 2>&1 || true
       - run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          { echo "Test run"; echo; for f in shoot check update anim nav; do echo "== $f"; sed 's/\x1b\[[0-9;]*[A-Za-z]//g' $f.log | grep -v WebServer | cut -c1-200 | tail -14; done; } > message.txt
+          { echo "Test run"; echo; for f in shoot; do echo "== $f"; sed 's/\x1b\[[0-9;]*[A-Za-z]//g' $f.log | grep -v WebServer | cut -c1-200 | tail -14; done; } > message.txt
           git add tmp-shots __tests__/visual
           git commit --allow-empty -F message.txt
           git pull --rebase origin "$GITHUB_REF_NAME"

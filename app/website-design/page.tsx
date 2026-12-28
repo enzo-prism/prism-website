@@ -306,7 +306,8 @@ export default function WebsiteDesignPage() {
         <ServiceHero
           title={
             <>
-              website design that makes choosing you easy.
+              website design that makes choosing{' '}
+              <span className="whitespace-nowrap">you easy.</span>
             </>
           }
           titleClassName="max-w-[19ch]"

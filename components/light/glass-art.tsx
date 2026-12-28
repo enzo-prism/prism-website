@@ -14,7 +14,7 @@ type GlassArtProps = {
   light?: 'page' | 'room'
   /** Turns with the pointer, or with the scroll where there is none. */
   turns?: boolean
-  /** On the first screen: loads with the page, but behind its words. */
+  /** On the first screen: loads with the page instead of waiting for a scroll. */
   first?: boolean
   sizes?: string
   /** Where the picture is held when the box crops it. */
