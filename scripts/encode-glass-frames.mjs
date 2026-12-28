@@ -22,12 +22,12 @@ const OUT = path.resolve(
   '../public/glass',
 )
 const FRAME = {
-  quality: 58,
+  quality: 68,
   effort: 5,
   chromaSubsampling: '4:4:4',
   bitdepth: 10,
 }
-const STILL = { ...FRAME, quality: 66, effort: 6 }
+const STILL = { ...FRAME, quality: 70, effort: 6 }
 
 const from = process.argv[2]
 if (!from) throw new Error('Pass the folder of lossless renders')
