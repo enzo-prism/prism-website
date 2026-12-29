@@ -115,8 +115,9 @@ export type HomepageStory = {
 }
 
 /**
- * The three featured stories (2026-11 overhaul: one dental practice, one
- * retailer, one B2B platform; the rest live on /case-studies). Every line
+ * The four featured stories: two clients that sell to consumers (a dental
+ * practice, a retailer) and two that sell to businesses (an advisory firm, a
+ * software platform). The rest live on /case-studies. Every line
  * paraphrases the published case study in lib/case-study-data.ts; nothing
  * here is a client quote or a number. `slugs` mirrors the stories for the
  * former-client guard.
@@ -124,7 +125,7 @@ export type HomepageStory = {
 export const HOMEPAGE_CASE_STUDIES = {
   eyebrow: 'the work',
   title: 'every business has an impossible.',
-  description: `Three of our ${CURRENT_CASE_STUDIES.length} client stories.`,
+  description: `Four of our ${CURRENT_CASE_STUDIES.length} client stories.`,
   /** The link under the deck to every live site. */
   allWork: {
     label: `See all ${CURRENT_CASE_STUDIES.length} case studies`,
@@ -132,7 +133,12 @@ export const HOMEPAGE_CASE_STUDIES = {
   },
   /** The line above the mid-page waitlist invitation after the deck. */
   nextLine: 'your business could be the next story.',
-  slugs: ['exquisite-dentistry', 'olympic-bootworks', 'mach-1'],
+  slugs: [
+    'exquisite-dentistry',
+    'olympic-bootworks',
+    'practice-transitions-institute',
+    'mach-1',
+  ],
   stories: [
     {
       slug: 'exquisite-dentistry',
@@ -165,6 +171,26 @@ export const HOMEPAGE_CASE_STUDIES = {
       now: 'Skiers can choose a shop. Riders can ask about a specific bike.',
       desktopImage: '/case-studies/scroll/olympic-bootworks-desktop.webp',
       mobileImage: '/case-studies/scroll/olympic-bootworks-mobile.webp',
+    },
+    {
+      slug: 'practice-transitions-institute',
+      company: 'Practice Transitions Institute',
+      sellsTo: 'businesses',
+      industry: 'Dental practice transitions',
+      location: 'San Mateo, CA',
+      host: 'practicetransitionsinstitute.com',
+      impossible: 'Earn a dentist’s trust before they sell their life’s work.',
+      built: [
+        'Site rebuild',
+        'Practice value estimator',
+        'Client story library',
+        'Seminar registration',
+      ],
+      now: 'Dentists can estimate what a practice is worth, compare ways to sell, and read what past clients say before the first call.',
+      desktopImage:
+        '/case-studies/scroll/practice-transitions-institute-desktop.webp',
+      mobileImage:
+        '/case-studies/scroll/practice-transitions-institute-mobile.webp',
     },
     {
       slug: 'mach-1',

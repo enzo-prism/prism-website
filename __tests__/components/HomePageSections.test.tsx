@@ -149,7 +149,7 @@ describe('ClientPage homepage flow', () => {
     expect(document.body).toHaveTextContent(/Search clicks verified December 15, 2026/)
   })
 
-  it('features three client stories, links to the case-study index, shows the logos, and never former clients', () => {
+  it('features four client stories, links to the case-study index, shows the logos, and never former clients', () => {
     render(<ClientPage />)
 
     const work = document.getElementById('work') as HTMLElement
@@ -165,7 +165,11 @@ describe('ClientPage homepage flow', () => {
     expect(work).toHaveTextContent('Sells to businesses')
     expect(work).toHaveTextContent('Sells to consumers')
 
-    expect(HOMEPAGE_CASE_STUDIES.slugs).toHaveLength(3)
+    expect(HOMEPAGE_CASE_STUDIES.slugs).toHaveLength(4)
+    // Two sell to consumers, two to other businesses.
+    expect(
+      HOMEPAGE_CASE_STUDIES.stories.filter((story) => story.sellsTo === 'businesses'),
+    ).toHaveLength(2)
     expect(
       within(work).getByRole('link', { name: /see all \d+ case studies/i }),
     ).toHaveAttribute('href', '/case-studies')

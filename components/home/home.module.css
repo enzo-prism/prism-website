@@ -361,20 +361,22 @@
 @supports (timeline-scope: --a) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
     .tiles {
-      timeline-scope: --story-0, --story-1, --story-2, --story-3;
+      timeline-scope: --story-0, --story-1, --story-2, --story-3, --story-4;
     }
 
     .mark[data-mark='0'] { view-timeline: --story-0 block; }
     .mark[data-mark='1'] { view-timeline: --story-1 block; }
     .mark[data-mark='2'] { view-timeline: --story-2 block; }
     .mark[data-mark='3'] { view-timeline: --story-3 block; }
+    .mark[data-mark='4'] { view-timeline: --story-4 block; }
 
     .slot[data-slot='0'] { --here: --story-0; --next: --story-1; }
     .slot[data-slot='1'] { --here: --story-1; --next: --story-2; }
     .slot[data-slot='2'] { --here: --story-2; --next: --story-3; }
+    .slot[data-slot='3'] { --here: --story-3; --next: --story-4; }
 
     /* Being covered: the tile steps back and its light dims. */
-    .slot:not([data-slot='2']) .tile {
+    .slot:not([data-last]) .tile {
       animation: tile-recede 1ms linear both;
       animation-timeline: var(--next);
       --scroll-play: running;
@@ -391,7 +393,7 @@
       pointer-events: none;
     }
 
-    .slot:not([data-slot='2']) .tileClip::after {
+    .slot:not([data-last]) .tileClip::after {
       animation: tile-dim 1ms linear both;
       animation-timeline: var(--next);
       --scroll-play: running;
@@ -409,7 +411,7 @@
     }
 
     /* The full-page capture reads on while the next tile comes up. */
-    .slot:not([data-slot='2']) .capture {
+    .slot:not([data-last]) .capture {
       animation: site-scroll 1ms linear both;
       animation-timeline: var(--next);
       --scroll-play: running;
