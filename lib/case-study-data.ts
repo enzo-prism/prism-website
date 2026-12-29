@@ -802,9 +802,9 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         situation:
           'PTI had deep credibility in dental practice transitions, but its digital footprint did not look as credible as its track record, and dentists quietly researching transitions for months had little reason to stay and return.',
         approach:
-          'Prism built the site around PTI’s six-stage process (discovery, valuation, deal navigation, transition support, protection, and next moves), with real client testimonials as trust infrastructure, a search-driven content hierarchy, local SEO, and analytics across the inquiry funnel.',
+          'Prism built the site around PTI’s six-stage process (discovery, valuation, deal navigation, transition support, protection, and next moves), with published client experiences, a practice value estimator, a sale checklist, seminar registration, and pages for Dr. Njo’s books.',
         result:
-          'A practice owner can compare sale paths, explore Dr. Njo’s books or events and book a confidential consultation when ready.',
+          'A practice owner can work out an early value, compare sale paths, read past clients’ experiences and book a confidential consultation when ready. The site also carried the November 2026 launch of Dr. Njo’s second-edition handbook, which reached #1 Best Seller in Dentistry on Amazon.',
       },
     },
     explainerVideo: {
