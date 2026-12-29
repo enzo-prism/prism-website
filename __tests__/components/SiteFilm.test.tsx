@@ -80,4 +80,20 @@ describe('SiteFilm on touch screens', () => {
     expect(screen.getByRole('button', { name: 'Play first' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Play second' })).toBeInTheDocument()
   })
+
+  it('returns to a covered film the visitor had started again', () => {
+    render(
+      <>
+        <Film name="first" />
+        <Film name="second" />
+      </>,
+    )
+    see(0, true)
+    act(() => screen.getByRole('button', { name: 'Pause first' }).click())
+    act(() => screen.getByRole('button', { name: 'Play first' }).click())
+    see(1, true)
+    see(1, false)
+
+    expect(screen.getByRole('button', { name: 'Pause first' })).toBeInTheDocument()
+  })
 })

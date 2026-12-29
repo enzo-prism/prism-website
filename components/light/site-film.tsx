@@ -77,7 +77,7 @@ export function SiteFilm({
 
     const start = () => {
       // A film its layout hides at this width stays unrequested.
-      if (choice.current === 'auto' && root.getClientRects().length > 0) {
+      if (choice.current !== 'pause' && root.getClientRects().length > 0) {
         setWanted(true)
       }
     }
