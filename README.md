@@ -53,7 +53,7 @@ The repo assumes pnpm; npm/yarn installs will fall out of sync.
 
 ### Current SMB positioning
 
-Prism’s homepage introduces the small team, then shows three client stories, verified numbers, and the four services. Services, pricing and industry pages connect owner decisions to named work. The header project action opens the three-step waitlist. The diagnostic guide links to a sample site review, with individual requests controlled by available review capacity. See [page ownership](docs/pages-overview.md), [intake behavior](docs/forms.md) and [measurement](docs/analytics.md).
+Prism’s homepage introduces the small team, then shows four client stories, verified numbers, and the four services. Services, pricing and industry pages connect owner decisions to named work. The header project action opens the three-step waitlist. The diagnostic guide links to a sample site review, with individual requests controlled by available review capacity. See [page ownership](docs/pages-overview.md), [intake behavior](docs/forms.md) and [measurement](docs/analytics.md).
 
 ### History (superseded models, newest first)
 

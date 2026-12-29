@@ -5,6 +5,7 @@ import path from 'node:path'
 import Olympic from '@/app/case-studies/olympic-bootworks/page'
 import Cove from '@/app/case-studies/canary-cove/page'
 import Foundation from '@/app/case-studies/canary-foundation/page'
+import Pti from '@/app/case-studies/practice-transitions-institute/page'
 
 jest.mock('@/components/case-study-minimal', () => ({
   __esModule: true,
@@ -18,6 +19,7 @@ describe('case study site walkthroughs', () => {
     ['olympic-bootworks', Olympic, 4],
     ['canary-cove', Cove, 3],
     ['canary-foundation', Foundation, 3],
+    ['practice-transitions-institute', Pti, 4],
   ] as const)(
     'provides matching films, posters and caption cues for %s',
     (slug, Page, count) => {
