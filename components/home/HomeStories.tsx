@@ -28,7 +28,12 @@ const LOOKS: Record<
     film: '/case-studies/olympic-bootworks-desktop.mp4',
     phoneFilm: '/case-studies/olympic-bootworks-mobile.mp4',
   },
-  'practice-transitions-institute': { ground: '#07323d', glow: '#2f8f9c' },
+  'practice-transitions-institute': {
+    ground: '#07323d',
+    glow: '#2f8f9c',
+    film: '/case-studies/practice-transitions-institute-desktop.mp4',
+    phoneFilm: '/case-studies/practice-transitions-institute-mobile.mp4',
+  },
   'mach-1': {
     ground: '#1c1338',
     glow: '#7a5cf0',
