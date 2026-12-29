@@ -25,6 +25,7 @@ export const CONNECTED_CLIENT_TRAFFIC = {
  */
 export const CLIENT_SEARCH_GROWTH = {
   value: '+23%',
+  label: 'Google Search clicks year over year',
   clicks: 4_534,
   previousClicks: 3_686,
   measuredSites: 13,
