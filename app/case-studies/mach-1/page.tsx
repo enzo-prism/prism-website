@@ -26,6 +26,7 @@ export default function Mach1CaseStudyPage() {
     <MinimalCaseStudyPage
       slug="mach-1"
       heroFilm="/case-studies/mach-1/site-film-desktop.mp4"
+      heroFilmPhone="/case-studies/mach-1/site-film-desktop-1088.mp4"
       afterStory={
         <>
           <Mach1Launch trackedLocation={`${LOCATION} launch`} />

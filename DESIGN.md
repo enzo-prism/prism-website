@@ -228,6 +228,14 @@ feels out of reach; the site shows Prism making it temporary: the client's
   on a phone in dark mode and leave the prism pictures light, so the words over
   them disappear. Check a color change with Chrome's "Enable automatic dark
   mode" rendering option on: the day must look the same.
+- Display settings on the visitor's device are part of the design.
+  `globals.css` ends with them: Increase Contrast (`prefers-contrast: more`)
+  puts small print and hairlines at full strength on both papers, Smart Invert
+  (`inverted-colors`) turns our canvases back so the glass keeps its colors,
+  and Windows contrast themes give every button an outline. A new canvas or CSS
+  background picture needs the same Smart Invert rule.
+- A one-color brand mark gets `theme="dark"` on `BrandLogo`: both files ship
+  and the lights pick one. `theme="light"` alone vanishes with the lights off.
 - **The spectrum** is the only brand color, and it is always light: the prism
   scene, the `caustic` a card throws on hover, chart marks, and the four
   service rooms. Never a text fill, a gradient wash or a blurred blob.
@@ -306,7 +314,9 @@ landscape and 40 portrait frames for day and again for night. The matching
 still is in the server HTML and is the finished picture. `LightScene` loads
 the frames when the page is idle and lets the visitor move the sun, with the
 pointer on desktop and by scrolling on phones. It opens with one short sweep
-and never loops, so there is nothing to pause. Reduced motion, Save-Data and
+and never loops, so there is nothing to pause. Only the frames that sweep
+crosses load by themselves, about half; the rest come once the visitor moves
+the sun. Reduced motion, Save-Data and
 no JS keep the still. Frames are published at the pixels a retina screen needs
 (2880 px wide, stills to 3840) and are never enlarged. From 768 to
 1023px the scene stands below the headline, never behind it. The scene is
@@ -395,6 +405,14 @@ The phone has its own compositions, not the desktop stacked in one column
   (`max-[374px]:[&>svg]:hidden`) and a tile may stack, but words
   never touch or cross the edge of the box that holds them. A grid that holds a
   button or truncated text needs `minmax(0, 1fr)`, or it grows past the screen.
+- Safari's Page Zoom at 125 to 175% lays a phone out 230 to 320px wide. Below
+  340px `globals.css` lets long words break, buttons take a second line and
+  grid items shrink. Check a new page at 268px too: nothing may leave the
+  screen. Use `max-[19.9rem]:` for a type size there, since Tailwind cannot
+  order a px width against `max-md`.
+- A phone on its side is about 390px tall with a notch on one end. Text clears
+  the notch through `prism-container` or the same `env(safe-area-inset-*)`
+  padding, and `text-hero` sizes itself from the height.
 - `PhoneRail` (`components/prism/phone-rail.tsx`) turns a set of equal cards
   into one swipe row below `md`, with the next card showing at the edge and a
   spectrum line that follows the scroll. From `md` it is the caller's grid.
@@ -402,6 +420,13 @@ The phone has its own compositions, not the desktop stacked in one column
 - iPhone Safari colors the status bar from the `.status-strip` bars in the
   navbar. A page that opens on its own ground, like a service room, needs its
   own bar there, or a pale strip shows above it. `theme-color` does not do it.
+- The strip behind Safari's bottom bar works the same way. `GroundStrip`
+  (`components/light/ground-strip.tsx`) lays a 6px bar there in the color of
+  the `[data-night]` section at the foot of the screen, and makes a new bar
+  for each color, because Safari looks again only when one appears. A new dark
+  section needs `data-night` and a solid background.
+- Pictures of light never end in a line. A closing scene fades out before the
+  footer (`.night-room`), and on a dark page it also fades in at the top.
 - The portrait prism is as wide as the phone and measured in `vw`. Its prism
   starts about 80vw above the foot of the section, and the section reserves
   84vw (`phone-scene-foot`), so words and buttons never cross it.
@@ -589,7 +614,9 @@ quiet enough that text stays readable.
 - Loops are rare: client rails (`Marquee`), the live dot, and case study tool
   scenes. Everything else plays once or follows the visitor.
 - Loops pause off screen: `LoopVisibility` marks marquees, `[data-loop]`
-  containers and page sections `data-offscreen="true"` outside the viewport
+  containers and page sections that animate `data-offscreen="true"` outside
+  the viewport (a section with nothing to pause is left alone, because marking
+  it restyles everything inside)
   and `globals.css` pauses every animation inside them. The logo rail
   holds its current frame under the pointer and has no button.
   Reduced motion displays the complete static content. `HeroLoopingVideo`

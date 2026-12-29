@@ -1,3 +1,37 @@
+/**
+ * Kept in the kit but on no page today. Their classes stay out of the
+ * stylesheet every visitor downloads; __tests__/design/stylesheet-scan.test.ts
+ * fails when one of them is imported, so delete its line here to use it.
+ */
+const UNUSED_COMPONENTS = [
+  "components/blog-skeleton.tsx",
+  "components/case-studies/CaseStudyCallout.tsx",
+  "components/case-studies/FounderImpactGraph.tsx",
+  "components/ui/alert-dialog.tsx",
+  "components/ui/alert.tsx",
+  "components/ui/chat.tsx",
+  "components/ui/checkbox.tsx",
+  "components/ui/combobox.tsx",
+  "components/ui/dropdown-menu.tsx",
+  "components/ui/empty.tsx",
+  "components/ui/field.tsx",
+  "components/ui/hover-card.tsx",
+  "components/ui/input-group.tsx",
+  "components/ui/menubar.tsx",
+  "components/ui/popover.tsx",
+  "components/ui/progress.tsx",
+  "components/ui/radio-group.tsx",
+  "components/ui/scroll-area.tsx",
+  "components/ui/select.tsx",
+  "components/ui/separator.tsx",
+  "components/ui/sheet.tsx",
+  "components/ui/skeleton.tsx",
+  "components/ui/step-indicator.tsx",
+  "components/ui/switch.tsx",
+  "components/ui/toggle-group.tsx",
+  "components/ui/toggle.tsx",
+]
+
 /** @type {import("tailwindcss").Config} */
 module.exports = {
   darkMode: "class",
@@ -8,6 +42,7 @@ module.exports = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
     "./content/**/*.{md,mdx,ts,tsx}",
+    ...UNUSED_COMPONENTS.map((file) => `!./${file}`),
   ],
   theme: {
     extend: {

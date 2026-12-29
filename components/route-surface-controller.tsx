@@ -9,10 +9,12 @@ export default function RouteSurfaceController() {
   const pathname = usePathname()
 
   useLayoutEffect(() => {
-    const surface = routeSurfaceForPath(pathname)
+    // Only this page has its own surface. Marking <html> and <body> restyles
+    // the whole document, so every other page is left alone.
+    if (routeSurfaceForPath(pathname) !== 'chatgpt-ads') return
 
-    document.documentElement.dataset.routeSurface = surface
-    document.body.dataset.routeSurface = surface
+    document.documentElement.dataset.routeSurface = 'chatgpt-ads'
+    document.body.dataset.routeSurface = 'chatgpt-ads'
 
     return () => {
       delete document.documentElement.dataset.routeSurface

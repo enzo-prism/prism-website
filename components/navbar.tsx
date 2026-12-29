@@ -637,7 +637,7 @@ export default function Navbar() {
                 }}
                 className="-mr-3 inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-foreground transition-[background-color,scale] duration-(--dur-ui) ease-(--ease-out) hover:bg-white/[0.08] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.94] lg:hidden"
               >
-                <span aria-hidden="true" className="relative block h-3 w-5">
+                <span aria-hidden="true" className="relative block h-3 w-5 forced-color-adjust-none text-foreground forced-colors:text-[ButtonText]">
                   <span
                     className={cn(
                       'absolute left-0 h-[1.75px] w-5 rounded-full bg-current motion-safe:transition-transform duration-200',

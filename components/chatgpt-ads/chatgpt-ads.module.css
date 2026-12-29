@@ -188,9 +188,11 @@
   }
 }
 
+/* Never fully clear: browsers skip an invisible headline when they time the
+   first screen, and count it only once the entrance is over. */
 @keyframes cga-rise {
   from {
-    opacity: 0;
+    opacity: 0.001;
     transform: translateY(16px);
   }
   to {

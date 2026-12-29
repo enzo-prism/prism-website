@@ -44,7 +44,7 @@ export default function WaitlistIntakeStrip({
     <ol
       aria-label="Prism intake calendar"
       data-waitlist-intake-strip=""
-      className={cn('grid grid-cols-4 gap-1.5 sm:gap-2', className)}
+      className={cn('grid grid-cols-4 gap-1.5 max-[359px]:grid-cols-2 sm:gap-2', className)}
     >
       {SLOTS.map((slot, index) => {
         const month = intakeMonthAt(now, slot.offset)

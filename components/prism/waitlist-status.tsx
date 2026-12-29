@@ -36,7 +36,7 @@ export function WaitlistStatus({
   )
 
   const classes = cn(
-    'group/status inline-flex max-w-full items-center gap-2.5 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] max-[359px]:gap-1.5 max-[359px]:text-[13px]',
+    'group/status inline-flex max-w-full items-center gap-2.5 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] max-[359px]:gap-1.5 max-[359px]:text-[13px] max-[299px]:flex-wrap max-[299px]:whitespace-normal',
     asLink && 'tap-area rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
     className,
   )

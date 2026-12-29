@@ -113,7 +113,7 @@ export default async function ReplitPage() {
           }}
         >
           <p className="flex items-center gap-2.5 text-[13px] text-subtle">
-            <BrandLogo brand="replit" decorative className="size-4" />
+            <BrandLogo brand="replit" theme="dark" decorative className="size-4" />
             Build. Launch. Grow. All on Replit.
           </p>
         </LandingHero>
@@ -231,7 +231,7 @@ export default async function ReplitPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <BrandLogo brand="replit" decorative className="size-4" />
+                  <BrandLogo brand="replit" theme="dark" decorative className="size-4" />
                   Start with Replit (referral link)
                   <ArrowUpRight aria-hidden="true" />
                 </a>

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { GroundStrip } from '@/components/light/ground-strip'
 import WaitlistIntakeMonth from '@/components/waitlist/WaitlistIntakeMonth'
 import { cn } from '@/lib/utils'
 
@@ -73,7 +74,9 @@ export function MobileActionBar({
     const observed = new WeakSet<Element>()
     const scan = () => {
       document
-        .querySelectorAll('main a[href^="/waitlist"], footer a[href^="/waitlist"], main #walkthrough')
+        .querySelectorAll(
+          'main a[href^="/waitlist"], footer a[href^="/waitlist"], main #walkthrough',
+        )
         .forEach((link) => {
           if (observed.has(link)) return
           observed.add(link)
@@ -103,40 +106,43 @@ export function MobileActionBar({
   const shown = !disabled && !suppressed && scrolledPast && !barObstructsContent
 
   return (
-    <div
-      data-testid="mobile-action-bar"
-      data-shown={shown ? 'true' : 'false'}
-      aria-hidden={shown ? undefined : true}
-      inert={!shown}
-      className={cn(
-        'fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden',
-        'transition-[translate,opacity] duration-(--dur-sheet) ease-(--ease-drawer) motion-reduce:translate-y-0',
-        shown
-          ? 'translate-y-0 opacity-100'
-          : 'pointer-events-none translate-y-[calc(100%+0.5rem)] opacity-0',
-      )}
-    >
-      <div className="nav-blur flex items-center gap-3 rounded-2xl bg-popover/95 p-1.5 pl-4 shadow-[var(--edge-light),0_24px_48px_-16px_var(--shade)] backdrop-blur-xl">
-        <p className="flex min-w-0 flex-col text-[13px] leading-[1.2] text-subtle">
-          <span className="flex items-center gap-1.5">
-            <span className="prism-live-dot" aria-hidden="true" />
-            Next intake
-          </span>
-          <span className="mt-0.5 text-[15px] font-medium text-foreground">
-            <WaitlistIntakeMonth />
-          </span>
-        </p>
-        <Link
-          href={href}
-          onClick={onNavigate}
-          data-testid="mobile-action-bar-cta"
-          className="group/bar ml-auto inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-[background-color,scale] duration-(--dur-press) ease-(--ease-out) hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]"
-        >
-          <span className="py-1 text-center leading-tight">{label}</span>
-          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-        </Link>
+    <>
+      <GroundStrip barShown={shown} />
+      <div
+        data-testid="mobile-action-bar"
+        data-shown={shown ? 'true' : 'false'}
+        aria-hidden={shown ? undefined : true}
+        inert={!shown}
+        className={cn(
+          'fixed inset-x-0 bottom-0 z-40 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden',
+          'transition-[translate,opacity] duration-(--dur-sheet) ease-(--ease-drawer) motion-reduce:translate-y-0',
+          shown
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-[calc(100%+0.5rem)] opacity-0',
+        )}
+      >
+        <div className="nav-blur flex items-center gap-3 rounded-2xl bg-popover/95 p-1.5 pl-4 max-[299px]:pl-1.5 shadow-[var(--edge-light),0_24px_48px_-16px_var(--shade)] backdrop-blur-xl">
+          <p className="flex min-w-0 flex-col max-[299px]:hidden text-[13px] leading-[1.2] text-subtle">
+            <span className="flex items-center gap-1.5">
+              <span className="prism-live-dot" aria-hidden="true" />
+              Next intake
+            </span>
+            <span className="mt-0.5 text-[15px] font-medium text-foreground">
+              <WaitlistIntakeMonth />
+            </span>
+          </p>
+          <Link
+            href={href}
+            onClick={onNavigate}
+            data-testid="mobile-action-bar-cta"
+            className="group/bar ml-auto inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 text-[15px] font-medium text-primary-foreground transition-[background-color,scale] duration-(--dur-press) ease-(--ease-out) hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97]"
+          >
+            <span className="py-1 text-center leading-tight">{label}</span>
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </Link>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 

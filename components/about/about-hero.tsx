@@ -41,6 +41,7 @@ export function AboutHero() {
                 width={800}
                 height={800}
                 priority
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 416px, (min-width: 640px) 416px, 90vw"
                 className="aspect-[4/5] h-auto w-full object-cover"
               />
