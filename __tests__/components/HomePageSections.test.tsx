@@ -4,6 +4,7 @@ import ClientPage from '@/app/client-page'
 import { HOMEPAGE_CASE_STUDIES } from '@/components/home/homepage-content'
 import { CASE_STUDIES } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
+import { CLIENT_SEARCH_GROWTH } from '@/lib/proof-metrics'
 import { getWaitlistIntakeMonth } from '@/lib/waitlist'
 import { trackLinkInteraction } from '@/utils/analytics'
 
@@ -133,23 +134,20 @@ describe('ClientPage homepage flow', () => {
   it('shows only verified numbers with their sources', () => {
     render(<ClientPage />)
 
-    const wong = CASE_STUDIES.find(
-      (study) => study.slug === 'dr-christopher-wong',
-    )
-    const belize = CASE_STUDIES.find(
-      (study) => study.slug === 'belize-kids-foundation',
-    )
-    expect(document.body).toHaveTextContent(
-      wong?.structured?.results?.[0]?.value ?? 'missing',
-    )
-    expect(document.body).toHaveTextContent(
-      belize?.structured?.results?.[0]?.value ?? 'missing',
-    )
+    for (const slug of ['olympic-bootworks', 'practice-transitions-institute']) {
+      const study = CASE_STUDIES.find((item) => item.slug === slug)
+      expect(document.body).toHaveTextContent(
+        study?.structured?.results?.[0]?.value ?? 'missing',
+      )
+    }
+    // The combined figure keeps the sites that fell, and says so.
+    expect(document.body).toHaveTextContent(CLIENT_SEARCH_GROWTH.value)
+    expect(document.body).toHaveTextContent(/including those that fell/)
     expect(document.body).toHaveTextContent(/Google Search Console/)
-    expect(document.body).toHaveTextContent(/Search clicks verified December 15, 2026/)
+    expect(document.body).toHaveTextContent(/Search clicks verified December 28, 2026/)
   })
 
-  it('features three client stories, links to the case-study index, shows the logos, and never former clients', () => {
+  it('features four client stories, links to the case-study index, shows the logos, and never former clients', () => {
     render(<ClientPage />)
 
     const work = document.getElementById('work') as HTMLElement
@@ -165,7 +163,11 @@ describe('ClientPage homepage flow', () => {
     expect(work).toHaveTextContent('Sells to businesses')
     expect(work).toHaveTextContent('Sells to consumers')
 
-    expect(HOMEPAGE_CASE_STUDIES.slugs).toHaveLength(3)
+    expect(HOMEPAGE_CASE_STUDIES.slugs).toHaveLength(4)
+    // Two sell to consumers, two to other businesses.
+    expect(
+      HOMEPAGE_CASE_STUDIES.stories.filter((story) => story.sellsTo === 'businesses'),
+    ).toHaveLength(2)
     expect(
       within(work).getByRole('link', { name: /see all \d+ case studies/i }),
     ).toHaveAttribute('href', '/case-studies')

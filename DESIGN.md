@@ -485,8 +485,9 @@ changes with its background; both files render and CSS shows the right one.
 
 ### Featured stories
 
-The homepage `#work` shows three clients on their own ground colors: Exquisite
-Dentistry across the full width, then Olympic Bootworks and Mach 1. Each tile
+The homepage `#work` shows four clients on their own ground colors, two that
+sell to consumers and two that sell to businesses: Exquisite Dentistry, Olympic
+Bootworks, Practice Transitions Institute and Mach 1. Each full-width tile
 names the client and who they sell to, states the "impossible" (Prism's
 framing, never quote marks), and links once to the case study. Real captures
 fill the tile. `SiteFilm` plays a muted recording on hover or tap where one

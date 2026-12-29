@@ -59,7 +59,7 @@ export const metadata: Metadata = buildRouteMetadata({
 // Console). These are the only published client result metrics; do not
 // invent others.
 const wongClicks = getCaseStudyMetric('dr-christopher-wong')
-const belizeClicks = getCaseStudyMetric('belize-kids-foundation')
+const olympicClicks = getCaseStudyMetric('olympic-bootworks')
 
 const WONG_CLIENT = 'Dr. Christopher Wong'
 const WONG_HREF = '/case-studies/dr-christopher-wong'
@@ -441,12 +441,12 @@ export default function WebsiteDesignPage() {
             </Reveal>
             <Reveal delay={80} className="flex lg:col-span-4">
               <ProofMetricCard
-                value={belizeClicks.value}
-                label={belizeClicks.label}
-                client="Belize Kids"
-                href="/case-studies/belize-kids-foundation"
-                sourceName={belizeClicks.sourceName}
-                dateRange={belizeClicks.dateRange}
+                value={olympicClicks.value}
+                label={olympicClicks.label}
+                client="Olympic Bootworks"
+                href="/case-studies/olympic-bootworks"
+                sourceName={olympicClicks.sourceName}
+                dateRange={olympicClicks.dateRange}
                 className="w-full"
               />
             </Reveal>

@@ -211,7 +211,17 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'exquisite-dentistry',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-19T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
+      results: [
+        {
+          value: '+35%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
+          detail:
+            'Google Search sent 366 clicks to the site, up from 271 on the same dates in 2025.',
+        },
+      ],
       story: {
         situation:
           'Exquisite Dentistry had everything most practices want: years of reputation, elite cosmetic work, deep community trust, and a high-end patient base. But the website undersold all of it, and because search and maps still produced leads, touching the site felt risky.',
@@ -255,7 +265,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
         'https://www.design-prism.com/case-studies/olympic-bootworks-home-desktop.jpg',
       heroVideoId: 'Cgi7CZHMYQ0',
       datePublished: '2025-02-15T00:00:00.000Z',
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       outcomes: [
         'The fitting guide walks through shell checks, custom footbeds and adjustments after the first day on snow.',
         'Olympic Valley and South Lake Tahoe each have a map, weekly hours and a direct number.',
@@ -263,12 +273,12 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       ],
       results: [
         {
-          value: '+9%',
+          value: '+49%',
           label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'Clicks rose from 1,050 to 1,147 despite fewer impressions. The share of search appearances that led to a click rose from 6.0% to 11.5%.',
+            'Google Search sent 1,837 clicks to the site, up from 1,234 on the same dates in 2025. Clicks for December 1 to 27 doubled, from 425 to 867.',
         },
       ],
       story: {
@@ -384,15 +394,15 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'grace-dental-santa-rosa',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-19T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       results: [
         {
-          value: '+93%',
+          value: '+131%',
           label: 'Google Search impressions year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'The site appeared in search results 4,137 times, up from 2,140. Clicks rose from 111 to 122.',
+            'The site appeared in search results 4,184 times, up from 1,813. Clicks rose from 110 to 116.',
         },
       ],
       story: {
@@ -511,15 +521,15 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'wine-country-root-canal',
     segments: ['dental', 'local'],
     structured: {
-      dateModified: '2026-12-19T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       results: [
         {
-          value: '+15%',
+          value: '+34%',
           label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'Google Search sent 242 clicks to the site, up from 210 during the same three months in 2025.',
+            'Google Search sent 238 clicks to the site, up from 178 on the same dates in 2025.',
         },
       ],
       story: {
@@ -658,15 +668,15 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'belize-kids-foundation',
     segments: ['nonprofit'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       results: [
         {
-          value: '+27%',
+          value: '+30%',
           label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'Google Search sent 79 clicks to the site, up from 62 during the same three months in 2025.',
+            'Google Search sent 65 clicks to the site, up from 50 on the same dates in 2025.',
         },
       ],
       story: {
@@ -787,24 +797,24 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     slug: 'practice-transitions-institute',
     segments: ['consulting'],
     structured: {
-      dateModified: '2026-12-15T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       results: [
         {
-          value: '+14%',
+          value: '+55%',
           label: 'Google Search clicks year over year',
           sourceName: 'Google Search Console',
-          dateRange: 'Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'Google Search sent 99 clicks to the site, up from 87 during the same three months in 2025.',
+            'Google Search sent 101 clicks to the site, up from 65 on the same dates in 2025.',
         },
       ],
       story: {
         situation:
           'PTI had deep credibility in dental practice transitions, but its digital footprint did not look as credible as its track record, and dentists quietly researching transitions for months had little reason to stay and return.',
         approach:
-          'Prism built the site around PTI’s six-stage process (discovery, valuation, deal navigation, transition support, protection, and next moves), with real client testimonials as trust infrastructure, a search-driven content hierarchy, local SEO, and analytics across the inquiry funnel.',
+          'Prism built the site around PTI’s six-stage process (discovery, valuation, deal navigation, transition support, protection, and next moves), with published client experiences, a practice value estimator, a sale checklist, seminar registration, and pages for Dr. Njo’s books.',
         result:
-          'A practice owner can compare sale paths, explore Dr. Njo’s books or events and book a confidential consultation when ready.',
+          'A practice owner can work out an early value, compare sale paths, read past clients’ experiences and book a confidential consultation when ready. The site also carried the November 2026 launch of Dr. Njo’s second-edition handbook, which reached #1 Best Seller in Dentistry on Amazon.',
       },
     },
     explainerVideo: {
@@ -948,7 +958,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       heroImage:
         'https://www.design-prism.com/case-studies/waikiki-dental-home-desktop.jpg',
       datePublished: '2026-09-04T00:00:00.000Z',
-      dateModified: '2026-12-19T00:00:00.000Z',
+      dateModified: '2026-12-28T00:00:00.000Z',
       outcomes: [
         'Sedation has its own page for patients researching their first visit.',
         'The team and office photography show the practice before patients arrive.',
@@ -956,12 +966,12 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
       ],
       results: [
         {
-          value: '56%',
-          label: 'engagement rate for organic search visits',
-          sourceName: 'Google Analytics 4',
-          dateRange: 'Sep 1-Nov 30, 2026',
+          value: '+22%',
+          label: 'Google Search clicks year over year',
+          sourceName: 'Google Search Console',
+          dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
           detail:
-            'GA4 counted 77 of 137 organic search sessions as engaged, compared with 29% across all 1,542 sessions on the same site.',
+            'Google Search sent 377 clicks to the site, up from 310 on the same dates in 2025.',
         },
       ],
       story: {

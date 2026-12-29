@@ -212,13 +212,13 @@
     "name": "Practice Transitions Institute",
     "file": "/clients/logos/practice-transitions-institute.svg",
     "format": "svg",
-    "width": 168,
-    "height": 160,
-    "aspect": 1.05,
-    "kind": "lockup",
-    "source": "~/pti-website/public/favicon-512.png (same artwork as https://www.practicetransitionsinstitute.com/lovable-uploads/pti-logo.webp)",
+    "width": 430,
+    "height": 281,
+    "aspect": 1.53,
+    "kind": "mark",
+    "source": "https://practicetransitionsinstitute.com pti-mark-gold-website-blue.svg (read 2026-12-28)",
     "quality": "great",
-    "notes": "Triangle badge with the name inside and EXCELLENCE / INTEGRITY / PURPOSE on the sides, keyed from the white-background favicon-512 artwork (same as the site pti-logo.webp). Vectorized. Name type is small, so display at ~1.6x wordmark height."
+    "notes": "Interlocking diamonds from the October 2026 rebrand, same geometry in one color: gaps where one diamond passes under the other stand in for the blue and gold. The name is set beside it."
   },
   {
     "slug": "leadership-retreat",

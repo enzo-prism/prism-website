@@ -23,19 +23,19 @@ const CAPTURE_SIZES: Record<string, CaptureSize> = {
   '/case-studies/scroll/canary-cove-mobile.webp': { width: 600, height: 8077 },
   '/case-studies/scroll/practice-transitions-institute-desktop.webp': {
     width: 1280,
-    height: 3740,
+    height: 4021,
   },
   '/case-studies/scroll/practice-transitions-institute-mobile.webp': {
     width: 600,
-    height: 7326,
+    height: 7764,
   },
   '/case-studies/scroll/olympic-bootworks-desktop.webp': {
     width: 1280,
-    height: 4178,
+    height: 3990,
   },
   '/case-studies/scroll/olympic-bootworks-mobile.webp': {
     width: 600,
-    height: 8077,
+    height: 7780,
   },
   '/case-studies/scroll/roseville-dental-academy-desktop.webp': {
     width: 1280,

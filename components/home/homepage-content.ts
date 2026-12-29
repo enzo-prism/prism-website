@@ -2,6 +2,7 @@ import { quotesData, isClientQuote } from '@/content/wall-of-love-data'
 import { CASE_STUDIES, getCaseStudyMetric } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
 import {
+  CLIENT_SEARCH_GROWTH,
   CONNECTED_CLIENT_TRAFFIC,
   CASE_STUDY_VERIFIED_AT,
 } from '@/lib/proof-metrics'
@@ -22,8 +23,8 @@ export type HomepageFAQItem = {
   answer: HomepageFAQBlock[]
 }
 
-const BELIZE_SEARCH_METRIC = getCaseStudyMetric('belize-kids-foundation')
-const DR_WONG_SEARCH_METRIC = getCaseStudyMetric('dr-christopher-wong')
+const OLYMPIC_SEARCH_METRIC = getCaseStudyMetric('olympic-bootworks')
+const PTI_SEARCH_METRIC = getCaseStudyMetric('practice-transitions-institute')
 
 const formerClientSlugs = new Set<string>(FORMER_CLIENT_SLUGS)
 const CURRENT_CASE_STUDIES = CASE_STUDIES.filter(
@@ -56,30 +57,30 @@ export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them. The portfolio count includes published case studies for current clients.`,
+  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${CLIENT_SEARCH_GROWTH.dateRange} in ${CLIENT_SEARCH_GROWTH.source}. The combined figure adds up all ${CLIENT_SEARCH_GROWTH.measuredSites} client sites with complete data in both years, including those that fell: ${CLIENT_SEARCH_GROWTH.clicks.toLocaleString('en-US')} clicks, up from ${CLIENT_SEARCH_GROWTH.previousClicks.toLocaleString('en-US')}. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them.`,
   stats: [
     {
-      value: DR_WONG_SEARCH_METRIC.value,
-      label: 'Search clicks · Dr. Wong',
-      source: DR_WONG_SEARCH_METRIC.sourceName ?? 'Google Search Console',
-      href: '/case-studies/dr-christopher-wong',
+      value: OLYMPIC_SEARCH_METRIC.value,
+      label: 'Olympic Bootworks',
+      source: OLYMPIC_SEARCH_METRIC.label,
+      href: '/case-studies/olympic-bootworks',
     },
     {
-      value: BELIZE_SEARCH_METRIC.value,
-      label: 'Search clicks · Belize Kids',
-      source: BELIZE_SEARCH_METRIC.sourceName ?? 'Google Search Console',
-      href: '/case-studies/belize-kids-foundation',
+      value: PTI_SEARCH_METRIC.value,
+      label: 'Practice Transitions Institute',
+      source: PTI_SEARCH_METRIC.label,
+      href: '/case-studies/practice-transitions-institute',
     },
     {
-      value: CONNECTED_CLIENT_TRAFFIC.newUsers.toLocaleString('en-US'),
-      label: `New users · ${CONNECTED_CLIENT_TRAFFIC.month}`,
-      source: CONNECTED_CLIENT_TRAFFIC.source,
+      value: CLIENT_SEARCH_GROWTH.value,
+      label: `${CLIENT_SEARCH_GROWTH.measuredSites} client sites together`,
+      source: CLIENT_SEARCH_GROWTH.label,
       href: '/case-studies',
     },
     {
-      value: `${CURRENT_CASE_STUDIES.length}`,
-      label: 'Client stories',
-      source: 'Prism case studies',
+      value: CONNECTED_CLIENT_TRAFFIC.newUsers.toLocaleString('en-US'),
+      label: `New users in ${CONNECTED_CLIENT_TRAFFIC.month}`,
+      source: `${CONNECTED_CLIENT_TRAFFIC.source}, ${CONNECTED_CLIENT_TRAFFIC.connectedSites} client sites`,
       href: '/case-studies',
     },
   ],
@@ -115,8 +116,9 @@ export type HomepageStory = {
 }
 
 /**
- * The three featured stories (2026-11 overhaul: one dental practice, one
- * retailer, one B2B platform; the rest live on /case-studies). Every line
+ * The four featured stories: two clients that sell to consumers (a dental
+ * practice, a retailer) and two that sell to businesses (an advisory firm, a
+ * software platform). The rest live on /case-studies. Every line
  * paraphrases the published case study in lib/case-study-data.ts; nothing
  * here is a client quote or a number. `slugs` mirrors the stories for the
  * former-client guard.
@@ -124,7 +126,7 @@ export type HomepageStory = {
 export const HOMEPAGE_CASE_STUDIES = {
   eyebrow: 'the work',
   title: 'every business has an impossible.',
-  description: `Three of our ${CURRENT_CASE_STUDIES.length} client stories.`,
+  description: `Four of our ${CURRENT_CASE_STUDIES.length} client stories.`,
   /** The link under the deck to every live site. */
   allWork: {
     label: `See all ${CURRENT_CASE_STUDIES.length} case studies`,
@@ -132,7 +134,12 @@ export const HOMEPAGE_CASE_STUDIES = {
   },
   /** The line above the mid-page waitlist invitation after the deck. */
   nextLine: 'your business could be the next story.',
-  slugs: ['exquisite-dentistry', 'olympic-bootworks', 'mach-1'],
+  slugs: [
+    'exquisite-dentistry',
+    'olympic-bootworks',
+    'practice-transitions-institute',
+    'mach-1',
+  ],
   stories: [
     {
       slug: 'exquisite-dentistry',
@@ -165,6 +172,26 @@ export const HOMEPAGE_CASE_STUDIES = {
       now: 'Skiers can choose a shop. Riders can ask about a specific bike.',
       desktopImage: '/case-studies/scroll/olympic-bootworks-desktop.webp',
       mobileImage: '/case-studies/scroll/olympic-bootworks-mobile.webp',
+    },
+    {
+      slug: 'practice-transitions-institute',
+      company: 'Practice Transitions Institute',
+      sellsTo: 'businesses',
+      industry: 'Dental practice transitions',
+      location: 'San Mateo, CA',
+      host: 'practicetransitionsinstitute.com',
+      impossible: 'Earn a dentist’s trust before they sell their life’s work.',
+      built: [
+        'Site rebuild',
+        'Practice value estimator',
+        'Client story library',
+        'Seminar registration',
+      ],
+      now: 'Dentists can estimate what a practice is worth, compare ways to sell, and read what past clients say before the first call.',
+      desktopImage:
+        '/case-studies/scroll/practice-transitions-institute-desktop.webp',
+      mobileImage:
+        '/case-studies/scroll/practice-transitions-institute-mobile.webp',
     },
     {
       slug: 'mach-1',

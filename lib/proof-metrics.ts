@@ -5,7 +5,7 @@
  * complete snapshot together so homepage, offer, social, and proof pages do
  * not drift apart.
  */
-export const CASE_STUDY_VERIFIED_AT = 'December 15, 2026'
+export const CASE_STUDY_VERIFIED_AT = 'December 28, 2026'
 export const PROOF_METRICS_VERIFIED_AT = 'November 29, 2026'
 export const SOCIAL_PROOF_VERIFIED_AT = 'November 29, 2026'
 
@@ -16,6 +16,23 @@ export const CONNECTED_CLIENT_TRAFFIC = {
   source: 'GA4',
   methodology:
     'October 1-31, 2026 across 19 current case-study sites with production data. Each site uses one GA4 property filtered to its apex and www hostnames. The sum can count the same person on multiple sites. The measured sites differ from September.',
+} as const
+
+/**
+ * Google Search clicks added up across every current client site whose Search
+ * Console history covers all 90 days in both years. Sites that fell are in the
+ * total too, so it is the whole picture and never a pick of the best ones.
+ */
+export const CLIENT_SEARCH_GROWTH = {
+  value: '+23%',
+  label: 'Google Search clicks year over year',
+  clicks: 4_534,
+  previousClicks: 3_686,
+  measuredSites: 13,
+  source: 'Google Search Console',
+  dateRange: 'Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026',
+  methodology:
+    'Final Web Search clicks per domain property, summed over the 13 current client sites with complete data for all 90 days in both years, including the sites whose clicks fell. Olympic Bootworks contributes the largest share. Clicks are not visits, inquiries or sales.',
 } as const
 
 export const SOCIAL_PROOF = {

@@ -28,6 +28,12 @@ const LOOKS: Record<
     film: '/case-studies/olympic-bootworks-desktop.mp4',
     phoneFilm: '/case-studies/olympic-bootworks-mobile.mp4',
   },
+  'practice-transitions-institute': {
+    ground: '#07323d',
+    glow: '#2f8f9c',
+    film: '/case-studies/practice-transitions-institute-desktop.mp4',
+    phoneFilm: '/case-studies/practice-transitions-institute-mobile.mp4',
+  },
   'mach-1': {
     ground: '#1c1338',
     glow: '#7a5cf0',
@@ -179,7 +185,7 @@ function StoryTile({ story }: { story: HomepageStory }) {
 }
 
 /**
- * #work: three client stories as a deck of full-colour tiles. The line on each tile is
+ * #work: the featured client stories as a deck of full-colour tiles. The line on each tile is
  * the thing that felt out of reach; the picture is what is live now.
  */
 export default function HomeStories() {
@@ -220,7 +226,11 @@ export default function HomeStories() {
           {stories.map((story, index) => (
             <Fragment key={story.slug}>
               <span aria-hidden="true" className={styles.mark} data-mark={index} />
-              <div className={styles.slot} data-slot={index}>
+              <div
+                className={styles.slot}
+                data-slot={index}
+                data-last={index === stories.length - 1 ? '' : undefined}
+              >
                 <StoryTile story={story} />
               </div>
             </Fragment>
