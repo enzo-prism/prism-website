@@ -19,11 +19,29 @@ type SiteFilmProps = {
   controlClassName?: string
 }
 
+type OnScreenFilm = { root: HTMLElement; start: () => void; hold: () => void }
+
+/** Touch screens: every film on screen, covered ones included. */
+const onScreen = new Set<OnScreenFilm>()
+
+/**
+ * One film at a time on touch. In the homepage deck a later card slides over
+ * an earlier one, which still counts as on screen, so the last film in the
+ * document is the one in view. The covered film picks up again when it is not.
+ */
+function playTheOneInView() {
+  const [lead, ...covered] = [...onScreen].sort((a, b) =>
+    a.root.compareDocumentPosition(b.root) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1,
+  )
+  covered.forEach((film) => film.hold())
+  lead?.start()
+}
+
 /**
  * A real client site being used. The poster is the finished picture and no
  * video is requested until it is wanted: a mouse over the nearest
  * [data-film-host] plays it and leaving pauses it; on touch it plays while it
- * is on screen. One control always pauses or plays it, and that choice wins.
+ * is on screen, one film at a time. One control always pauses or plays it, and that choice wins.
  * Reduced motion and Save-Data never start it by themselves.
  */
 export function SiteFilm({
@@ -78,12 +96,27 @@ export function SiteFilm({
     }
 
     if (typeof IntersectionObserver === 'undefined') return
+    const film: OnScreenFilm = { root, start, hold: () => setWanted(false) }
+    const leave = () => {
+      if (onScreen.delete(film)) playTheOneInView()
+    }
     const observer = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? start() : setWanted(false)),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          onScreen.add(film)
+          playTheOneInView()
+        } else {
+          film.hold()
+          leave()
+        }
+      },
       { threshold: 0.6 },
     )
     observer.observe(root)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      leave()
+    }
   }, [])
 
   useEffect(() => {
