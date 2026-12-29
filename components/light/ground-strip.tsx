@@ -31,9 +31,6 @@ export function GroundStrip({ barShown }: { barShown: boolean }) {
       ).find((element) => {
         const rect = element.getBoundingClientRect()
         if (rect.top > foot || rect.bottom < foot) return false
-        // A page that opens on a night room keeps Safari's clear glass until
-        // the action bar arrives.
-        if (!barShown && rect.top + window.scrollY < 100) return false
         // Only a pinned scene, taller than the screen, turns dark part way.
         const from = element.dataset.nightFrom
         return (
@@ -42,11 +39,18 @@ export function GroundStrip({ barShown }: { barShown: boolean }) {
           rect.top + rect.height * Number.parseFloat(from) <= 32
         )
       })
-      // Safari keeps the last color it read, so once the strip has been dark
-      // the way back up needs the page's own.
-      setGround((last) =>
-        section ? getComputedStyle(section).backgroundColor : last && PAGE,
-      )
+      const opens =
+        !!section && section.getBoundingClientRect().top + window.scrollY < 100
+      setGround((last) => {
+        // A page that opens on a night room keeps Safari's clear glass until
+        // the action bar arrives.
+        if (!last && !barShown && opens) return null
+        // Safari keeps the last color it read, so once the strip has been dark
+        // the way back up needs the page's own.
+        return section
+          ? getComputedStyle(section).backgroundColor
+          : last && PAGE
+      })
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update)
