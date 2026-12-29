@@ -10,6 +10,8 @@ type LightStillProps = {
   className?: string
   /** The hero still is the first thing on the page. */
   priority?: boolean
+  /** Paint with everything around it: a scene that is about to be uncovered. */
+  sync?: boolean
 }
 
 /** One finished frame of the scene: portrait on phones, landscape above. */
@@ -17,6 +19,7 @@ export function LightStill({
   time,
   className,
   priority = false,
+  sync = priority,
 }: LightStillProps) {
   return (
     <picture>
@@ -43,7 +46,7 @@ export function LightStill({
         alt=""
         width={1920}
         height={1200}
-        decoding={priority ? 'sync' : 'async'}
+        decoding={sync ? 'sync' : 'async'}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         className={cn('light-still absolute inset-0 size-full', className)}

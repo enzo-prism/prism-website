@@ -36,7 +36,7 @@ export function AppHero() {
             <span aria-hidden="true" className="text-subtle">
               ·
             </span>
-            <span>for iPhone</span>
+            <span className="max-[299px]:hidden">for iPhone</span>
             <span className={styles.heroVersion}>
               <span className="sr-only">Version </span>
               {PRISM_APP_VERSION}

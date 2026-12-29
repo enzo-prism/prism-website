@@ -25,6 +25,8 @@ type HeroLoopingVideoProps = {
   aspectClassName?: string
   videoClassName?: string
   videoSrc?: string
+  /** Smaller encode of the same film for phones. */
+  phoneVideoSrc?: string
   posterSrc?: string
   alt?: string
   priority?: boolean
@@ -40,6 +42,7 @@ export default function HeroLoopingVideo({
   aspectClassName,
   videoClassName,
   videoSrc = DEFAULT_VIDEO_SRC,
+  phoneVideoSrc,
   posterSrc = DEFAULT_POSTER_SRC,
   alt = 'Surfer looping background preview',
   priority = true,
@@ -258,6 +261,13 @@ export default function HeroLoopingVideo({
               setIsVideoReady(false)
             }}
           >
+            {phoneVideoSrc ? (
+              <source
+                src={phoneVideoSrc}
+                type="video/mp4"
+                media="(max-width: 767px)"
+              />
+            ) : null}
             <source src={videoSrc} type="video/mp4" />
           </video>
         )}

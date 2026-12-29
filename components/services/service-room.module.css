@@ -11,9 +11,9 @@
   background: var(--ground);
 }
 
-/* The stock dark grays are tuned for black, not for a lit color. On phones the
-   ray crosses the words, so quiet text here is a softened white instead. */
-@media (max-width: 767px) {
+/* The stock dark grays are tuned for black, not for a lit color. On phones and
+   tablets the ray crosses the words, so quiet text here is a softened white. */
+@media (max-width: 1023px) {
   .room {
     --muted-foreground: rgb(255 255 255 / 86%);
     --subtle-foreground: rgb(255 255 255 / 80%);

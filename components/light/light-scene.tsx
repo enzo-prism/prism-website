@@ -22,13 +22,26 @@ type NavigatorWithConnection = Navigator & {
   connection?: { saveData?: boolean }
 }
 
-/** Coarse to fine, so the whole sweep is usable long before it is complete. */
+/** How far the opening sweep swings either side of the still, 0 to 1. */
+const SWEEP = 0.24
+
+/**
+ * Coarse to fine, so a sweep is usable long before it is complete. `opening`
+ * holds the frames the opening sweep crosses; `rest` is only wanted once the
+ * visitor moves the sun, which many never do.
+ */
 function loadOrder(count: number, first: number) {
   const seen = new Set<number>([first])
   for (const step of [12, 6, 3, 1]) {
     for (let index = 0; index < count; index += step) seen.add(index)
   }
-  return [...seen]
+  const reach = Math.ceil(SWEEP * (count - 1))
+  const crossed = (index: number) => Math.abs(index - first) <= reach
+  const order = [...seen]
+  return {
+    opening: order.filter(crossed),
+    rest: order.filter((index) => !crossed(index)),
+  }
 }
 
 /**
@@ -69,6 +82,9 @@ export function LightScene() {
     let previous = 0
     let ready = false
     let sweepStart = 0
+    let moved = false
+    let later: number[] = []
+    let fetchMore: (() => Promise<unknown>) | undefined
 
     // Position along the sequence, 0 to 1.
     let position = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
@@ -222,7 +238,7 @@ export function LightScene() {
         const eased = 1 - Math.pow(1 - t, 3)
         const rest = LIGHT_VIEWS[view].still / (LIGHT_VIEWS[view].count - 1)
         target =
-          rest + Math.sin(eased * Math.PI * 2) * 0.24 * (1 - eased * 0.35)
+          rest + Math.sin(eased * Math.PI * 2) * SWEEP * (1 - eased * 0.35)
         if (t >= 1) {
           sweepStart = 0
           target = rest
@@ -260,12 +276,16 @@ export function LightScene() {
       ready = false
       delete canvas.dataset.ready
       const { count, still } = LIGHT_VIEWS[view]
-      const queue = loadOrder(count, still)
+      const { opening, rest } = loadOrder(count, still)
+      const queue = moved ? [...opening, ...rest] : opening
+      later = moved ? [] : rest
       let opened = false
 
       const worker = async () => {
-        while (queue.length && !disposed && mine === generation) {
-          const index = queue.shift() as number
+        while (!disposed && mine === generation) {
+          if (moved && later.length) queue.push(...later.splice(0))
+          const index = queue.shift()
+          if (index === undefined) return
           try {
             const response = await fetch(
               lightFrameSrc(time, view, width, index),
@@ -275,7 +295,7 @@ export function LightScene() {
             const blob = await response.blob()
             if (disposed || mine !== generation) return
             blobs.set(index, blob)
-            if (!opened && blobs.size >= 16) {
+            if (!opened && blobs.size >= 14) {
               opened = true
               if (window.scrollY < 40) sweepStart = performance.now()
             }
@@ -285,7 +305,15 @@ export function LightScene() {
           }
         }
       }
-      await Promise.all([worker(), worker(), worker(), worker()])
+      fetchMore = () => Promise.all([worker(), worker(), worker(), worker()])
+      await fetchMore()
+    }
+
+    /** The visitor moved the sun: bring in the frames the sweep never needed. */
+    const onMove = () => {
+      if (moved) return
+      moved = true
+      void fetchMore?.()
     }
 
     const syncTime = () => {
@@ -323,12 +351,14 @@ export function LightScene() {
     const onPointer = (event: PointerEvent) => {
       // Some browsers leave the type blank for a mouse.
       if (event.pointerType === 'touch') return
+      onMove()
       sweepStart = 0
       target = restOn(event.clientX / window.innerWidth)
       wake()
     }
     const onScroll = () => {
       if (view !== 'tall') return
+      onMove()
       sweepStart = 0
       const { count, still } = LIGHT_VIEWS[view]
       const progress = Math.min(

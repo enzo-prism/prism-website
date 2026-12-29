@@ -8,10 +8,22 @@ import { useEffect } from 'react'
 const LOOP_SELECTOR = '.prism-marquee, [data-loop], main section'
 
 /**
+ * Marking a section restyles everything inside it, so a section with nothing
+ * to pause is left alone. That keeps the first load and every scroll past a
+ * plain section free of that work.
+ */
+function animates(element: Element) {
+  return (
+    typeof element.getAnimations !== 'function' ||
+    element.getAnimations({ subtree: true }).length > 0
+  )
+}
+
+/**
  * Pauses every infinite loop while it is off screen (DESIGN.md "Motion":
  * never spending GPU or battery where nobody can see it). Marks marquee
- * rails, `[data-loop]` containers and page sections `data-offscreen="true"`
- * outside the viewport; app/globals.css pauses the animations inside, so a
+ * rails, `[data-loop]` containers and page sections that animate
+ * `data-offscreen="true"` outside the viewport; app/globals.css pauses the animations inside, so a
  * one-shot entrance also waits until it is seen. Mounted once in the root
  * layout; renders nothing.
  */
@@ -21,8 +33,16 @@ export function LoopVisibility() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        // Every question first, then every change: asking after a change makes
+        // the browser restyle the page once per section.
+        const pause = entries.filter(
+          (entry) => !entry.isIntersecting && animates(entry.target),
+        )
         for (const entry of entries) {
-          entry.target.setAttribute('data-offscreen', entry.isIntersecting ? 'false' : 'true')
+          if (entry.isIntersecting) entry.target.removeAttribute('data-offscreen')
+        }
+        for (const entry of pause) {
+          entry.target.setAttribute('data-offscreen', 'true')
         }
       },
       { rootMargin: '120px 0px' },

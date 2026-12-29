@@ -45,6 +45,8 @@ type MinimalCaseStudyPageProps = {
   slug: string
   /** Muted looping recording of the live site, played in the hero frame. */
   heroFilm?: string
+  /** Smaller encode of the same film for phones. */
+  heroFilmPhone?: string
   /** Bespoke sections placed after the story (flagship case studies). */
   afterStory?: ReactNode
 }
@@ -70,6 +72,7 @@ const SERVICE_HUB_LINKS: Record<string, { label: string; href: string }> = {
 export default function MinimalCaseStudyPage({
   slug,
   heroFilm,
+  heroFilmPhone,
   afterStory,
 }: MinimalCaseStudyPageProps) {
   const caseStudy = CASE_STUDIES.find((item) => item.slug === slug)
@@ -185,6 +188,7 @@ export default function MinimalCaseStudyPage({
           homeMobileSrc={mobileShot}
           homeMobileAlt={`Mobile view of the ${caseStudy.client} site`}
           homeDesktopFilm={heroFilm}
+          homeDesktopFilmPhone={heroFilmPhone}
         />
 
         <CaseStudySnapshotStats metric={metric} facts={facts} />

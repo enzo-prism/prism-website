@@ -21,9 +21,9 @@ export default function HomeFinale() {
     >
       <div className={styles.finaleStage}>
         <div className={styles.light} aria-hidden="true">
-          <LightStill time="night" />
+          <LightStill time="night" sync />
           <div className={styles.finaleDay}>
-            <LightStill time="day" />
+            <LightStill time="day" sync />
           </div>
         </div>
         <p className={`text-hero ${styles.finaleLine}`} aria-hidden="true">

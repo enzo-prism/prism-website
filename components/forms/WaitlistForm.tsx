@@ -799,7 +799,7 @@ export default function WaitlistForm({
                     </span>
                     <span
                       aria-hidden="true"
-                      className={cn(!isNotSure && 'absolute right-3 top-3', 'grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/20 bg-white/[0.02] text-transparent transition-colors duration-200 group-has-[:checked]/option:border-primary group-has-[:checked]/option:bg-primary group-has-[:checked]/option:text-primary-foreground motion-reduce:transition-none')}
+                      className={cn(!isNotSure && 'absolute right-3 top-3', 'grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/20 bg-white/[0.02] text-transparent forced-colors:[&>svg]:opacity-0 forced-colors:group-has-[:checked]/option:[&>svg]:opacity-100 transition-colors duration-200 group-has-[:checked]/option:border-primary group-has-[:checked]/option:bg-primary group-has-[:checked]/option:text-primary-foreground motion-reduce:transition-none')}
                     >
                       <Check className="size-3.5" strokeWidth={3} />
                     </span>
@@ -1023,7 +1023,7 @@ export default function WaitlistForm({
                 />
                 <span
                   aria-hidden="true"
-                  className="grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/25 bg-white/[0.02] text-transparent transition-colors duration-200 group-hover/nosite:border-white/40 group-has-[:checked]/nosite:border-primary group-has-[:checked]/nosite:bg-primary group-has-[:checked]/nosite:text-primary-foreground motion-reduce:transition-none"
+                  className="grid size-5 shrink-0 place-items-center rounded-[6px] border border-white/25 bg-white/[0.02] text-transparent forced-colors:[&>svg]:opacity-0 forced-colors:group-has-[:checked]/nosite:[&>svg]:opacity-100 transition-colors duration-200 group-hover/nosite:border-white/40 group-has-[:checked]/nosite:border-primary group-has-[:checked]/nosite:bg-primary group-has-[:checked]/nosite:text-primary-foreground motion-reduce:transition-none"
                 >
                   <Check className="size-3.5" strokeWidth={3} />
                 </span>

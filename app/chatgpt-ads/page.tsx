@@ -22,7 +22,8 @@ export const metadata: Metadata = buildRouteMetadata({
   path: '/chatgpt-ads',
 })
 
-const shellClass = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+const shellClass =
+  'mx-auto w-full max-w-6xl pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))]'
 const sectionLabelClass =
   'text-[13px] font-semibold text-muted-foreground'
 const sectionTitleClass =
@@ -147,7 +148,7 @@ export default async function ChatGptAdsPage({
                 <span className="inline-flex items-center gap-2">
                   <BrandLogo
                     brand="openai"
-                    theme="light"
+                    theme="dark"
                     decorative
                     className="h-4 w-4"
                   />
@@ -162,7 +163,7 @@ export default async function ChatGptAdsPage({
             <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.03fr)_minmax(26rem,0.97fr)] lg:items-end lg:gap-14">
               <div>
                 <h1
-                  className={`max-w-[11ch] text-[clamp(3.4rem,8.8vw,7.7rem)] font-medium leading-[0.86] tracking-[-0.067em] text-balance ${styles.rise} ${styles.riseDelay1}`}
+                  className={`max-w-[11ch] text-[clamp(3.4rem,8.8vw,7.7rem)] max-[19.9rem]:text-[2.7rem] font-medium leading-[0.86] tracking-[-0.067em] text-balance ${styles.rise} ${styles.riseDelay1}`}
                 >
                   Ads, inside ChatGPT.
                 </h1>

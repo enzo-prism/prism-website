@@ -345,3 +345,13 @@
     aspect-ratio: 21 / 9;
   }
 }
+
+/* Smart Invert leaves pictures alone but not a CSS background: turn it back. */
+@media (inverted-colors: inverted) {
+  .picture {
+    filter: invert(1);
+  }
+  .picture canvas {
+    filter: none;
+  }
+}

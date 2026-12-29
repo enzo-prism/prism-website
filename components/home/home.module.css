@@ -1110,6 +1110,12 @@
   mask-image: linear-gradient(transparent, #000 18%);
 }
 
+/* With the lights already off the room meets a dark page, so it is the night
+   frame that needs the soft edge. */
+:global(html.dark) .finaleStage :global(.light-still) {
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+
 /* With the lights already off there is no day to leave. */
 :global(html.dark) .finaleStage::before,
 :global(html.dark) .finaleDay {

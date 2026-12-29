@@ -3,7 +3,6 @@
 import {
   useEffect,
   useRef,
-  useState,
   type CSSProperties,
   type ElementType,
   type ReactNode,
@@ -65,7 +64,6 @@ export function Reveal({
   as: Component = 'div',
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null)
-  const [state, setState] = useState<'static' | 'hidden' | 'shown'>('static')
 
   useEffect(() => {
     const node = ref.current
@@ -76,14 +74,18 @@ export function Reveal({
     if (reducedMotion || typeof IntersectionObserver === 'undefined') return
     if (node.getBoundingClientRect().top < window.innerHeight * 0.92) return
 
-    setState('hidden')
-    return observeReveal(node, () => setState('shown'))
+    // Written to the element, not to state: a page holds hundreds of these and
+    // a render for each one held up the first tap.
+    node.dataset.reveal = 'hidden'
+    return observeReveal(node, () => {
+      node.dataset.reveal = 'shown'
+    })
   }, [])
 
   return (
     <Component
       ref={ref}
-      data-reveal={state}
+      data-reveal="static"
       className={className}
       style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
     >

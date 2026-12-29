@@ -35,12 +35,15 @@ function splitSegments(value: string): Segment[] {
   return segments
 }
 
+/** Where the count begins, so a stat waiting to run never reads as zero. */
+const START = 0.6
+
 function easeOut(progress: number) {
   return 1 - Math.pow(1 - progress, 3)
 }
 
 /**
- * Counts every number inside `value` up from zero the first time the stat
+ * Counts every number inside `value` up to its real figure the first time the stat
  * scrolls into view. Falls back to static text for reduced motion, missing
  * IntersectionObserver support, or values without digits. A hidden copy of
  * the final value reserves layout space so cards never shift while counting.
@@ -71,7 +74,7 @@ export default function HomeCountUp({
       return
     }
 
-    // Stats already on screen at hydration stay static; dropping them to zero
+    // Stats already on screen at hydration stay static; dropping them back
     // after they were visible would read as a glitch, not an animation.
     if (node.getBoundingClientRect().top < window.innerHeight * 0.88) {
       return
@@ -79,7 +82,8 @@ export default function HomeCountUp({
 
     let started = false
 
-    const renderProgress = (progress: number) => {
+    const renderProgress = (done: number) => {
+      const progress = START + (1 - START) * done
       setDisplay(
         segments
           .map((segment) =>

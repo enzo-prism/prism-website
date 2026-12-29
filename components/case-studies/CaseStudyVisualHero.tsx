@@ -37,6 +37,8 @@ type CaseStudyVisualHeroProps = {
    * viewport as the still, so the crossfade lands on the same frame.
    */
   homeDesktopFilm?: string
+  /** Smaller encode of the same film for phones. */
+  homeDesktopFilmPhone?: string
 }
 
 /**
@@ -95,6 +97,7 @@ export default function CaseStudyVisualHero({
   homeMobileSrc,
   homeMobileAlt,
   homeDesktopFilm,
+  homeDesktopFilmPhone,
 }: CaseStudyVisualHeroProps) {
   const longTitle = title.length > 23
 
@@ -197,6 +200,7 @@ export default function CaseStudyVisualHero({
                 homeDesktopFilm ? (
                   <HeroLoopingVideo
                     videoSrc={homeDesktopFilm}
+                    phoneVideoSrc={homeDesktopFilmPhone}
                     posterSrc={homeDesktopSrc}
                     alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
                     posterSizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
