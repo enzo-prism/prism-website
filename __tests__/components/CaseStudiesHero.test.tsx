@@ -89,7 +89,7 @@ describe('Work index (/case-studies)', () => {
     expect(hero.getByText('Client stories')).toBeInTheDocument()
     expect(hero.getAllByText(String(currentStudies.length)).length).toBeGreaterThan(0)
 
-    expect(verifiedStudies).toHaveLength(15)
+    expect(verifiedStudies).toHaveLength(16)
     const highlights = verifiedStudies.slice(0, 2)
     expect(highlights.map((study) => study.slug)).toEqual([
       'mach-1',

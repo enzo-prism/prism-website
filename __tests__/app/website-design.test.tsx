@@ -68,7 +68,7 @@ jest.mock('@/utils/analytics', () => ({
 }))
 
 const wong = getCaseStudyMetric('dr-christopher-wong')
-const belize = getCaseStudyMetric('belize-kids-foundation')
+const olympic = getCaseStudyMetric('olympic-bootworks')
 
 function heroScope(container: HTMLElement) {
   return within(container.querySelector('main section') as HTMLElement)
@@ -203,11 +203,11 @@ describe('WebsiteDesignPage sections', () => {
     ).toHaveAttribute('href', '/case-studies/dr-christopher-wong')
     expect(
       within(results).getByRole('link', {
-        name: 'Read the case study for Belize Kids',
+        name: 'Read the case study for Olympic Bootworks',
       }),
-    ).toHaveAttribute('href', '/case-studies/belize-kids-foundation')
+    ).toHaveAttribute('href', '/case-studies/olympic-bootworks')
 
-    for (const metric of [wong, belize]) {
+    for (const metric of [wong, olympic]) {
       expect(within(results).getAllByText(metric.value).length).toBeGreaterThan(
         0,
       )
@@ -215,9 +215,11 @@ describe('WebsiteDesignPage sections', () => {
     expect(
       within(results).getAllByText(/Source: Google Search Console/),
     ).toHaveLength(2)
-    expect(
-      within(results).getAllByText(new RegExp(wong.dateRange as string)),
-    ).toHaveLength(2)
+    for (const metric of [wong, olympic]) {
+      expect(
+        within(results).getAllByText(new RegExp(metric.dateRange as string)),
+      ).toHaveLength(1)
+    }
     expect(within(results).getAllByText('Website Design client')).toHaveLength(2)
   })
 

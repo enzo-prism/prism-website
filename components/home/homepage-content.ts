@@ -2,6 +2,7 @@ import { quotesData, isClientQuote } from '@/content/wall-of-love-data'
 import { CASE_STUDIES, getCaseStudyMetric } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
 import {
+  CLIENT_SEARCH_GROWTH,
   CONNECTED_CLIENT_TRAFFIC,
   CASE_STUDY_VERIFIED_AT,
 } from '@/lib/proof-metrics'
@@ -22,8 +23,8 @@ export type HomepageFAQItem = {
   answer: HomepageFAQBlock[]
 }
 
-const BELIZE_SEARCH_METRIC = getCaseStudyMetric('belize-kids-foundation')
-const DR_WONG_SEARCH_METRIC = getCaseStudyMetric('dr-christopher-wong')
+const OLYMPIC_SEARCH_METRIC = getCaseStudyMetric('olympic-bootworks')
+const PTI_SEARCH_METRIC = getCaseStudyMetric('practice-transitions-institute')
 
 const formerClientSlugs = new Set<string>(FORMER_CLIENT_SLUGS)
 const CURRENT_CASE_STUDIES = CASE_STUDIES.filter(
@@ -56,30 +57,30 @@ export const HOMEPAGE_NUMBERS = {
   eyebrow: 'by the numbers',
   title: 'numbers, not adjectives.',
   description: 'Verified at the source.',
-  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${DR_WONG_SEARCH_METRIC.dateRange} in Google Search Console. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them. The portfolio count includes published case studies for current clients.`,
+  note: `Search clicks verified ${CASE_STUDY_VERIFIED_AT}. We compared ${CLIENT_SEARCH_GROWTH.dateRange} in ${CLIENT_SEARCH_GROWTH.source}. The combined figure adds up all ${CLIENT_SEARCH_GROWTH.measuredSites} client sites with complete data in both years, including those that fell: ${CLIENT_SEARCH_GROWTH.clicks.toLocaleString('en-US')} clicks, up from ${CLIENT_SEARCH_GROWTH.previousClicks.toLocaleString('en-US')}. For ${CONNECTED_CLIENT_TRAFFIC.month}, we summed ${CONNECTED_CLIENT_TRAFFIC.source} new users across ${CONNECTED_CLIENT_TRAFFIC.connectedSites} measured client sites. Someone who visited two sites can count twice. Each dot stands for ten of them.`,
   stats: [
     {
-      value: DR_WONG_SEARCH_METRIC.value,
-      label: 'Search clicks · Dr. Wong',
-      source: DR_WONG_SEARCH_METRIC.sourceName ?? 'Google Search Console',
-      href: '/case-studies/dr-christopher-wong',
+      value: OLYMPIC_SEARCH_METRIC.value,
+      label: 'Search clicks · Olympic Bootworks',
+      source: OLYMPIC_SEARCH_METRIC.sourceName ?? 'Google Search Console',
+      href: '/case-studies/olympic-bootworks',
     },
     {
-      value: BELIZE_SEARCH_METRIC.value,
-      label: 'Search clicks · Belize Kids',
-      source: BELIZE_SEARCH_METRIC.sourceName ?? 'Google Search Console',
-      href: '/case-studies/belize-kids-foundation',
+      value: PTI_SEARCH_METRIC.value,
+      label: 'Search clicks · PTI',
+      source: PTI_SEARCH_METRIC.sourceName ?? 'Google Search Console',
+      href: '/case-studies/practice-transitions-institute',
+    },
+    {
+      value: CLIENT_SEARCH_GROWTH.value,
+      label: `Search clicks · ${CLIENT_SEARCH_GROWTH.measuredSites} client sites together`,
+      source: CLIENT_SEARCH_GROWTH.source,
+      href: '/case-studies',
     },
     {
       value: CONNECTED_CLIENT_TRAFFIC.newUsers.toLocaleString('en-US'),
       label: `New users · ${CONNECTED_CLIENT_TRAFFIC.month}`,
       source: CONNECTED_CLIENT_TRAFFIC.source,
-      href: '/case-studies',
-    },
-    {
-      value: `${CURRENT_CASE_STUDIES.length}`,
-      label: 'Client stories',
-      source: 'Prism case studies',
       href: '/case-studies',
     },
   ],

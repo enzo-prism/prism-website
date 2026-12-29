@@ -244,10 +244,10 @@ const PROOF_POINTS = [
     metric: getCaseStudyMetric('dr-christopher-wong'),
   },
   {
-    client: 'Belize Kids',
-    host: 'belizekids.org',
-    slug: 'belize-kids-foundation',
-    metric: getCaseStudyMetric('belize-kids-foundation'),
+    client: 'Olympic Bootworks',
+    host: 'olympicbootworks.com',
+    slug: 'olympic-bootworks',
+    metric: getCaseStudyMetric('olympic-bootworks'),
   },
 ] as const
 

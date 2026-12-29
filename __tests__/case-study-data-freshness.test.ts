@@ -7,6 +7,7 @@ import { CASE_STUDIES } from '@/lib/case-study-data'
 import { FORMER_CLIENT_SLUGS } from '@/lib/former-clients'
 import { CASE_STUDY_NAV_ITEMS } from '@/lib/case-study-nav-data'
 import { CLIENTS } from '@/lib/clients'
+import { CLIENT_SEARCH_GROWTH } from '@/lib/proof-metrics'
 import { websiteProjects } from '@/lib/website-projects'
 
 const getStudy = (slug: string) => {
@@ -23,10 +24,6 @@ describe('case study data freshness', () => {
   it.each([
     ['dr-christopher-wong', 194, 279],
     ['mach-1', 279, 377],
-    ['olympic-bootworks', 1050, 1147],
-    ['belize-kids-foundation', 62, 79],
-    ['practice-transitions-institute', 87, 99],
-    ['wine-country-root-canal', 210, 242],
   ] as const)(
     'checks fall search clicks for %s against both periods',
     (slug, before, after) => {
@@ -46,6 +43,39 @@ describe('case study data freshness', () => {
       )
     },
   )
+
+  it.each([
+    ['olympic-bootworks', 'clicks', 1234, 1837],
+    ['practice-transitions-institute', 'clicks', 65, 101],
+    ['exquisite-dentistry', 'clicks', 271, 366],
+    ['wine-country-root-canal', 'clicks', 178, 238],
+    ['belize-kids-foundation', 'clicks', 50, 65],
+    ['waikiki-dental', 'clicks', 310, 377],
+    ['grace-dental-santa-rosa', 'impressions', 1813, 4184],
+  ] as const)(
+    'checks the 90 days to December 27 for %s (%s) against both years',
+    (slug, kind, before, after) => {
+      const study = getStudy(slug)
+      const metric = study.structured?.results?.[0]
+      expect(metric).toMatchObject({
+        value: '+' + Math.round(((after - before) * 100) / before) + '%',
+        label: `Google Search ${kind} year over year`,
+        sourceName: 'Google Search Console',
+        dateRange: CLIENT_SEARCH_GROWTH.dateRange,
+      })
+      for (const count of [before, after]) {
+        expect(metric?.detail).toContain(count.toLocaleString('en-US'))
+      }
+      expect(study.structured?.dateModified).toBe('2026-12-28T00:00:00.000Z')
+    },
+  )
+
+  it('derives the combined client growth from its own totals', () => {
+    const { clicks, previousClicks, value } = CLIENT_SEARCH_GROWTH
+    expect(value).toBe(
+      '+' + Math.round(((clicks - previousClicks) * 100) / previousClicks) + '%',
+    )
+  })
 
   it('distinguishes engaged sessions, publishing activity and search visibility', () => {
     expect(getStudy('canary-cove').structured?.results?.[0]).toMatchObject({
@@ -78,9 +108,7 @@ describe('case study data freshness', () => {
   it('uses factual context when a case has no strong numerical proof', () => {
     // No homepage number is attached to a client without a sourced metric.
     for (const stat of HOMEPAGE_NUMBERS.stats) {
-      expect(stat.href).not.toMatch(
-        /olympic-bootworks|roseville-dental-academy/,
-      )
+      expect(stat.href).not.toMatch(/roseville-dental-academy/)
     }
     for (const study of CASE_STUDIES) {
       for (const metric of study.structured?.results ?? []) {
@@ -174,15 +202,10 @@ describe('case study data freshness', () => {
     // in, and the retired invented ramp figures never come back.
     expect(homepageCopy).not.toMatch(/\+25%|\+50%|10-30/)
     expect(HOMEPAGE_NUMBERS.stats.map((stat) => stat.value)).toEqual([
-      getStudy('dr-christopher-wong').structured?.results?.[0]?.value,
-      getStudy('belize-kids-foundation').structured?.results?.[0]?.value,
+      getStudy('olympic-bootworks').structured?.results?.[0]?.value,
+      getStudy('practice-transitions-institute').structured?.results?.[0]?.value,
+      CLIENT_SEARCH_GROWTH.value,
       '8,952',
-      String(
-        CASE_STUDIES.filter(
-          (study) =>
-            !(FORMER_CLIENT_SLUGS as readonly string[]).includes(study.slug),
-        ).length,
-      ),
     ])
   })
 })

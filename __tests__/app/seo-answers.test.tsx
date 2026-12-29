@@ -70,7 +70,8 @@ describe('SEO answers', () => {
     expect(text).toContain('chriswongdds.com')
     expect(text).not.toContain('drchriswong.com')
     expect(text).toContain('+44%')
-    expect(text).toContain('+27%')
+    expect(text).toContain('+30%')
+    expect(text).toContain('+49%')
     expect(text).toContain('Source: Google Search Console')
 
     const finalCta = document.querySelector('#final-cta-heading')

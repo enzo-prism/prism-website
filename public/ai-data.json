@@ -100,6 +100,15 @@
       "combined_audience_methodology": "Sum of channel subscriptions/followers using the API-rounded YouTube subscriber count; not an exact audience count or deduplicated people.",
       "verified_at": "2026-11-29",
       "combined_audience_api_sum": 74691
+    },
+    "client_search_growth": {
+      "result": "+23% Google Search clicks year over year",
+      "clicks": 4534,
+      "previous_clicks": 3686,
+      "measured_sites": 13,
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
+      "source": "Google Search Console",
+      "methodology": "Final Web Search clicks per domain property, summed over the 13 current client sites with complete data for all 90 days in both years, including the sites whose clicks fell. Olympic Bootworks contributes the largest share. Clicks are not visits, inquiries or sales."
     }
   },
   "case_studies": [
@@ -120,11 +129,19 @@
       "url": "https://www.design-prism.com/case-studies/dr-christopher-wong"
     },
     {
-      "client": "Olympic Bootworks",
-      "result": "+9% Google Search clicks year over year",
-      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "client": "Exquisite Dentistry",
+      "result": "+35% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
       "source": "Google Search Console",
-      "detail": "Clicks rose from 1,050 to 1,147 despite fewer impressions. The share of search appearances that led to a click rose from 6.0% to 11.5%.",
+      "detail": "Google Search sent 366 clicks to the site, up from 271 on the same dates in 2025.",
+      "url": "https://www.design-prism.com/case-studies/exquisite-dentistry"
+    },
+    {
+      "client": "Olympic Bootworks",
+      "result": "+49% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
+      "source": "Google Search Console",
+      "detail": "Google Search sent 1,837 clicks to the site, up from 1,234 on the same dates in 2025. Clicks for December 1 to 27 doubled, from 425 to 867.",
       "url": "https://www.design-prism.com/case-studies/olympic-bootworks"
     },
     {
@@ -137,10 +154,10 @@
     },
     {
       "client": "Grace Dental Santa Rosa",
-      "result": "+93% Google Search impressions year over year",
-      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "result": "+131% Google Search impressions year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
       "source": "Google Search Console",
-      "detail": "The site appeared in search results 4,137 times, up from 2,140. Clicks rose from 111 to 122.",
+      "detail": "The site appeared in search results 4,184 times, up from 1,813. Clicks rose from 110 to 116.",
       "url": "https://www.design-prism.com/case-studies/grace-dental-santa-rosa"
     },
     {
@@ -161,10 +178,10 @@
     },
     {
       "client": "Wine Country Root Canal",
-      "result": "+15% Google Search clicks year over year",
-      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "result": "+34% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
       "source": "Google Search Console",
-      "detail": "Google Search sent 242 clicks to the site, up from 210 during the same three months in 2025.",
+      "detail": "Google Search sent 238 clicks to the site, up from 178 on the same dates in 2025.",
       "url": "https://www.design-prism.com/case-studies/wine-country-root-canal"
     },
     {
@@ -177,10 +194,10 @@
     },
     {
       "client": "Belize Kids",
-      "result": "+27% Google Search clicks year over year",
-      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "result": "+30% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
       "source": "Google Search Console",
-      "detail": "Google Search sent 79 clicks to the site, up from 62 during the same three months in 2025.",
+      "detail": "Google Search sent 65 clicks to the site, up from 50 on the same dates in 2025.",
       "url": "https://www.design-prism.com/case-studies/belize-kids-foundation"
     },
     {
@@ -201,18 +218,18 @@
     },
     {
       "client": "Practice Transitions Institute",
-      "result": "+14% Google Search clicks year over year",
-      "period": "Sep 1-Nov 30, 2025 vs Sep 1-Nov 30, 2026",
+      "result": "+55% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
       "source": "Google Search Console",
-      "detail": "Google Search sent 99 clicks to the site, up from 87 during the same three months in 2025.",
+      "detail": "Google Search sent 101 clicks to the site, up from 65 on the same dates in 2025.",
       "url": "https://www.design-prism.com/case-studies/practice-transitions-institute"
     },
     {
       "client": "Waikiki Dental",
-      "result": "56% engagement rate for organic search visits",
-      "period": "Sep 1-Nov 30, 2026",
-      "source": "Google Analytics 4",
-      "detail": "GA4 counted 77 of 137 organic search sessions as engaged, compared with 29% across all 1,542 sessions on the same site.",
+      "result": "+22% Google Search clicks year over year",
+      "period": "Sep 29-Dec 27, 2025 vs Sep 29-Dec 27, 2026",
+      "source": "Google Search Console",
+      "detail": "Google Search sent 377 clicks to the site, up from 310 on the same dates in 2025.",
       "url": "https://www.design-prism.com/case-studies/waikiki-dental"
     },
     {
@@ -351,6 +368,6 @@
     "llms_full_txt": "https://www.design-prism.com/llms-full.txt",
     "markdown_copies": "Every indexable page has a markdown copy at its URL plus .md (homepage: https://www.design-prism.com/index.md; posts: /blog/<slug>.md). Requests that send Accept: text/markdown to the page URL get the same markdown."
   },
-  "updated": "2026-12-15",
+  "updated": "2026-12-28",
   "last_verified": "2026-11-29"
 }

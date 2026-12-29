@@ -544,32 +544,6 @@
   max-width: 22rem;
 }
 
-.stills {
-  display: flex;
-}
-
-.stills img {
-  width: 4.25rem;
-  height: 2.7rem;
-  flex: none;
-  margin-right: -2.35rem;
-  border-radius: 0.3rem;
-  object-fit: cover;
-  object-position: top;
-  box-shadow: 0 0 0 2px var(--background), 0 10px 18px -8px var(--shade);
-  transition: transform var(--dur-sheet) var(--ease-out);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .stat:hover .stills img:nth-child(odd) {
-    transform: translateY(-6px);
-  }
-
-  .stat:hover .stills img:nth-child(even) {
-    transform: translateY(5px);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal='hidden'] .barLight {
     transform: scaleX(0);
@@ -646,27 +620,6 @@
   .statArrow {
     display: none;
   }
-
-  /* Five stills share the card's own width, whatever it is. */
-  .stills {
-    width: 100%;
-    margin-top: 0.625rem;
-  }
-
-  .stills img {
-    width: 2.75rem;
-    height: 1.8rem;
-    margin-right: calc((100% - 2.75rem) / 4 - 2.75rem);
-    box-shadow: 0 0 0 2px var(--card);
-  }
-
-  .stills img:nth-child(5) {
-    margin-right: 0;
-  }
-
-  .stills img:nth-child(n + 6) {
-    display: none;
-  }
 }
 
 @media (min-width: 768px) {
@@ -685,32 +638,10 @@
   }
 }
 
-/* Wide cards (small tablets, phones on their side): the stills stay a fanned
-   stack instead of drifting apart, with air above the words. */
+/* Wide cards (small tablets, phones on their side): air above the words. */
 @media (min-width: 480px) and (max-width: 767px) {
   .statText {
     padding-top: 0.875rem;
-  }
-
-  .stills img {
-    width: 3.25rem;
-    height: 2.125rem;
-    margin-right: min(-0.875rem, calc((100% - 3.25rem) / 4 - 3.25rem));
-  }
-}
-
-/* Tablets: five stills fan out inside their column, clear of the words. */
-@media (min-width: 768px) and (max-width: 1099px) {
-  .stills img {
-    margin-right: min(-2.35rem, calc((100% - 4.25rem) / 4 - 4.25rem));
-  }
-
-  .stills img:nth-child(5) {
-    margin-right: 0;
-  }
-
-  .stills img:nth-child(n + 6) {
-    display: none;
   }
 }
 

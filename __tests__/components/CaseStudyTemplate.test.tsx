@@ -135,7 +135,7 @@ describe('case study template', () => {
   })
 
   it('falls back to delivered-work facts when no verified metric exists', () => {
-    render(<MinimalCaseStudyPage slug="exquisite-dentistry" />)
+    render(<MinimalCaseStudyPage slug="family-first-smile-care" />)
 
     const band = screen.getByRole('region', { name: 'Project snapshot' })
     expect(within(band).queryByText('Verified result')).not.toBeInTheDocument()
