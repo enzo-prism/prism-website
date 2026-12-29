@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 
 /** Read when nothing solid is behind the foot of the screen. */
 const PAGE = 'var(--background)'
@@ -14,8 +13,7 @@ const PAGE = 'var(--background)'
  * under them. app/globals.css draws it on iOS phones only.
  */
 export function GroundStrip({ barShown }: { barShown: boolean }) {
-  const pathname = usePathname()
-  const [night, setNight] = useState<string | null>(null)
+  const [ground, setGround] = useState<string | null>(null)
 
   useEffect(() => {
     if (
@@ -36,14 +34,19 @@ export function GroundStrip({ barShown }: { barShown: boolean }) {
         // A page that opens on a night room keeps Safari's clear glass until
         // the action bar arrives.
         if (!barShown && rect.top + window.scrollY < 100) return false
-        // A pinned scene turns dark part way (see light-field.tsx).
-        const from = Number.parseFloat(element.dataset.nightFrom ?? '0')
+        // Only a pinned scene, taller than the screen, turns dark part way.
+        const from = element.dataset.nightFrom
         return (
+          !from ||
           rect.height <= window.innerHeight * 1.5 ||
-          rect.top + rect.height * from <= 32
+          rect.top + rect.height * Number.parseFloat(from) <= 32
         )
       })
-      setNight(section ? getComputedStyle(section).backgroundColor : null)
+      // Safari keeps the last color it read, so once the strip has been dark
+      // the way back up needs the page's own.
+      setGround((last) =>
+        section ? getComputedStyle(section).backgroundColor : last && PAGE,
+      )
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -56,10 +59,22 @@ export function GroundStrip({ barShown }: { barShown: boolean }) {
       window.removeEventListener('resize', queue)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [pathname, barShown])
+  }, [barShown])
 
-  const color = night ?? (barShown ? PAGE : null)
+  const color = ground ?? (barShown ? PAGE : null)
   if (!color) return null
+
+  // One bar per lights setting too: globals.css shows the one that applies.
+  if (color === PAGE) {
+    return ['ground-strip-day', 'ground-strip-night'].map((name) => (
+      <span
+        key={name}
+        aria-hidden="true"
+        className={`ground-strip ${name}`}
+        style={{ backgroundColor: PAGE }}
+      />
+    ))
+  }
 
   return (
     <span

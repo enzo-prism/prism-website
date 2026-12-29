@@ -111,6 +111,11 @@ html::before {
       height: 6px;
       pointer-events: none;
     }
+
+    html.dark .ground-strip-day,
+    html:not(.dark) .ground-strip-night {
+      display: none;
+    }
   }
 }
 

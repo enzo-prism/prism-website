@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -35,6 +36,7 @@ export function MobileActionBar({
   suppressed,
   onNavigate,
 }: MobileActionBarProps) {
+  const pathname = usePathname()
   const [scrolledPast, setScrolledPast] = useState(false)
   const [barObstructsContent, setBarObstructsContent] = useState(false)
 
@@ -107,7 +109,7 @@ export function MobileActionBar({
 
   return (
     <>
-      <GroundStrip barShown={shown} />
+      <GroundStrip key={pathname} barShown={shown} />
       <div
         data-testid="mobile-action-bar"
         data-shown={shown ? 'true' : 'false'}
