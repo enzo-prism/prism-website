@@ -51,13 +51,15 @@ export default function HomeServices() {
               style={{ '--band': PRISM_SERVICE_BANDS[service.id] } as CSSProperties}
               className={`caustic ${styles.card}`}
             >
-              <GlassArt
-                id={service.id}
-                turns
-                sizes="(min-width: 1280px) 640px, (min-width: 768px) 52vw, 118vw"
-                position="66% 60%"
-                className={styles.art}
-              />
+              <div className={styles.stage}>
+                <GlassArt
+                  id={service.id}
+                  turns
+                  sizes="(min-width: 1280px) 660px, (min-width: 768px) 56vw, (min-width: 450px) 490px, 112vw"
+                  position="73% 49%"
+                  className={styles.art}
+                />
+              </div>
               <div className={styles.copy}>
                 <h3 className={styles.name}>
                   <TrackedLink

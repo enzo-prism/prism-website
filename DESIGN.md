@@ -348,14 +348,26 @@ Each service is an object in its own coloured glass: a site window, a play
 mark, a megaphone, a chat bubble (`GlassArt`, `components/light/glass-art.tsx`).
 The colour on the floor is traced light, not a drop shadow
 (`scripts/glass-scene/`). `light="page"` follows the lights switch;
-`light="room"` is the night picture blended into a dark service room. With
-`turns`, the object follows the pointer across its `[data-glass-host]` card,
-or the scroll on a phone, and rests on whole frames. Use them for the four
-services only, one per card, beside or below the words and never behind them.
-Reduced motion and Save-Data keep the still.
+`light="room"` is the night picture blended into a dark service room. Use
+them for the four services only, one per card, beside or below the words
+and never behind them.
 
-The stills come in four widths; the frames of a turn load on the first hover, or
-when a visitor scrolls to the card on a phone, never with the page. A small
+With `turns`, the pointer moves the camera a little closer and steers the
+glass across its `[data-glass-host]` card. A centre hover or keyboard focus shows the bevel. On
+touch screens the page and the swipe row turn the glass as they scroll.
+Keep the object and the light it casts in the same exposure, including on
+the way back. The middle exposure is always the sharp HTML still. Reduced
+motion and Save-Data keep that still.
+
+The homepage frames the triangle and bubble a little larger to give them
+the same weight as the window and megaphone. On phones reserve the picture
+by card width so longer captions can grow without cropping the glass. Keep
+the full turn clear of the arrow and the screen edge. Lift the night
+exposure so the rim stays visible. The light below each card takes its
+colour from that service's band.
+
+The stills come in four widths. Load only the views along the turn, at most
+three ahead, and release them when the card leaves the screen. A small
 object in the Services menu (`.nav-glass`) blends into its tile.
 
 The homepage closes with `HomeFinale`: "impossible is temporary." loses its

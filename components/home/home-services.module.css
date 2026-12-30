@@ -12,25 +12,47 @@
   isolation: isolate;
   display: flex;
   width: 100%;
-  min-height: 31rem;
+  container-type: inline-size;
   flex-direction: column;
   border-radius: var(--radius-3xl);
   background: var(--card);
   box-shadow: var(--shadow-rest);
 }
 
-/* The light starts below the words and has no top edge. */
+/* Clip the light to the card without clipping its focus ring or cast light. */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* On a phone the height of the picture follows the card width, even at
+   page zoom. Let the caption grow above the same space on every card. */
 .art.art {
-  top: 20%;
-  mask-image: linear-gradient(transparent, #000 14%);
+  top: auto;
+  height: 122cqw;
+  mask-image: linear-gradient(
+    transparent,
+    black 18%,
+    black 80%,
+    rgb(0 0 0 / 65%)
+  );
+  filter: contrast(1.045) saturate(1.1);
+}
+
+:global(.dark) .art.art {
+  filter: brightness(1.32) saturate(1.13);
 }
 
 .copy {
-  padding: 1.5rem 1.375rem;
+  padding: 1.5rem 1.375rem 104cqw;
 }
 
 .name {
-  font-size: 2.1rem;
+  font-size: clamp(1.75rem, 11cqw, 2.1rem);
   font-weight: 640;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -92,7 +114,15 @@
   }
 
   .art.art {
-    top: 17%;
+    top: 22%;
+    left: -10%;
+    height: auto;
+  }
+
+  /* The triangle and bubble have less visual mass than the window. */
+  .card:is([data-service-band='content'], [data-service-band='aeo']) .art {
+    left: -16%;
+    right: -3%;
   }
 
   .copy {
@@ -110,13 +140,20 @@
   }
 }
 
+/* Leave room for the arrow at the widest angle on small tablets. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .card[data-service-band='website'] .art {
+    right: 4%;
+  }
+}
+
 @media (min-width: 1024px) {
   .card {
     aspect-ratio: 640 / 585;
   }
 
   .art.art {
-    top: 12%;
+    top: 19%;
   }
 
   .copy {
@@ -124,7 +161,26 @@
   }
 }
 
-@media (hover: hover) {
+/* The pool below the card picks up the colour of this piece of glass. */
+.card.card::after {
+  left: 10%;
+  right: 36%;
+  background: var(--band);
+  --caustic-strength: 0.55;
+}
+
+.card:has(.link:focus-visible)::after {
+  opacity: var(--caustic-strength);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:has(.link:focus-visible) .go {
+    transform: translateX(4px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover .go {
     transform: translateX(4px);
   }

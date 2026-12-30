@@ -12,7 +12,7 @@ type GlassArtProps = {
   id: PrismServiceId
   /** `room` stays in the dark whatever the page does. */
   light?: 'page' | 'room'
-  /** Turns with the pointer, or with the scroll where there is none. */
+  /** Turns with the pointer, keyboard focus, or the scroll on touch screens. */
   turns?: boolean
   /** On the first screen: loads with the page instead of waiting for a scroll. */
   first?: boolean
@@ -45,7 +45,6 @@ export function GlassArt({
       width={GLASS.width}
       height={GLASS.height}
       loading={first ? 'eager' : 'lazy'}
-      fetchPriority={first ? 'auto' : 'low'}
       decoding="async"
       style={{ objectPosition: position }}
       className={cn('absolute inset-0 size-full object-cover', visibility)}
@@ -61,15 +60,17 @@ export function GlassArt({
         className,
       )}
     >
-      {light === 'room' ? (
-        still('night')
-      ) : (
-        <>
-          {still('day', 'dark:hidden')}
-          {still('night', 'hidden dark:block')}
-        </>
-      )}
-      {turns ? <GlassTurn id={id} light={light} position={position} /> : null}
+      <div className="absolute inset-0">
+        {light === 'room' ? (
+          still('night')
+        ) : (
+          <>
+            {still('day', 'dark:hidden')}
+            {still('night', 'hidden dark:block')}
+          </>
+        )}
+        {turns ? <GlassTurn id={id} light={light} position={position} /> : null}
+      </div>
     </div>
   )
 }

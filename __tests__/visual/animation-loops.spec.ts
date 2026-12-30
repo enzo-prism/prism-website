@@ -142,7 +142,9 @@ test('the arrow on a service card opens the service too', async ({ page }) => {
   expect(hit).toBe('/website-design')
 })
 
-test('the turning glass and the film wait for the visitor', async ({ page }) => {
+test('service glass waits for interaction and shows a traced frame', async ({
+  page,
+}) => {
   const frames: string[] = []
   page.on('request', (request) => {
     if (/\/glass\/\w+-(day|night)\/\d+\.avif/.test(request.url()))
@@ -157,7 +159,111 @@ test('the turning glass and the film wait for the visitor', async ({ page }) => 
   )
   const card = page.locator('[data-glass-host]').first()
   await card.scrollIntoViewIfNeeded()
+  const canvas = card.locator('.glass-turn')
+  await expect(canvas).toBeInViewport()
   if (mouse) await card.hover()
-  else await page.evaluate(() => window.scrollBy(0, 40))
-  await expect.poll(() => frames.length).toBeGreaterThan(3)
+  else
+    await page.evaluate(() =>
+      window.scrollBy({ top: 120, behavior: 'instant' }),
+    )
+  await expect(canvas).toBeVisible()
+  expect(frames.length).toBeGreaterThan(0)
+  expect(frames.every((url) => !url.endsWith('/08.avif'))).toBe(true)
+  if (mouse) {
+    await page.mouse.move(0, 0)
+    await expect(canvas).toBeHidden()
+  }
+})
+
+test('home glass turns on focus, reverses and respects a live motion change', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Pointer and keyboard')
+  const frames: string[] = []
+  page.on('request', (request) => {
+    if (/\/glass\/website-day\/\d+\.avif/.test(request.url()))
+      frames.push(request.url().split('/').pop()!)
+  })
+  await page.goto('/')
+  const card = page.locator('[data-home-service-card]').first()
+  const canvas = card.locator('.glass-turn')
+  await card.scrollIntoViewIfNeeded()
+  await expect(canvas).toBeInViewport()
+  await card.getByRole('link').focus()
+  await expect(canvas).toBeVisible()
+  await expect.poll(() => frames.length).toBe(3)
+  expect(frames.sort()).toEqual(['05.avif', '06.avif', '07.avif'])
+  await card.getByRole('link').blur()
+  await expect(canvas).toBeHidden()
+
+  const box = (await card.boundingBox())!
+  const y = box.y + box.height / 2
+  await page.mouse.move(box.x + box.width - 5, y)
+  await expect(canvas).toBeVisible()
+  await page.mouse.move(box.x + 5, y)
+  await expect.poll(() => frames.includes('00.avif')).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(canvas).toBeHidden()
+  await expect(card.locator('img:visible')).toBeVisible()
+  const count = frames.length
+  await page.mouse.move(box.x + box.width - 5, y, { steps: 10 })
+  expect(frames).toHaveLength(count)
+})
+
+test('Save-Data keeps the glass still and the service link usable', async ({
+  page,
+  isMobile,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      value: { saveData: true },
+    })
+  })
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (/\/glass\/\w+-(day|night)\/\d+\.avif/.test(request.url()))
+      requests.push(request.url())
+  })
+  await page.goto('/')
+  const card = page.locator('[data-home-service-card]').first()
+  await card.scrollIntoViewIfNeeded()
+  const still = card.locator('img:visible')
+  await still.evaluate((img: HTMLImageElement) => img.decode())
+  if (isMobile) {
+    await page.evaluate(() =>
+      window.scrollBy({ top: 80, behavior: 'instant' }),
+    )
+  } else {
+    await card.hover()
+  }
+  await card.getByRole('link').focus()
+  await expect(card.locator('.glass-turn')).toBeHidden()
+  await expect(still).toBeVisible()
+  await card.getByRole('link').click()
+  await expect(page).toHaveURL(/\/website-design$/)
+  expect(requests).toEqual([])
+})
+
+test('a missing glass view is skipped and the sharp still returns', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Keyboard focus')
+  let failures = 0
+  await page.route('**/glass/website-day/07.avif', (route) => {
+    failures++
+    return route.abort()
+  })
+  await page.goto('/')
+  const card = page.locator('[data-home-service-card]').first()
+  const link = card.getByRole('link')
+  await card.scrollIntoViewIfNeeded()
+  await link.focus()
+  await expect(card.locator('.glass-turn')).toBeVisible()
+  await link.blur()
+  await expect(card.locator('.glass-turn')).toBeHidden()
+  await expect(card.locator('img:visible')).toBeVisible()
+  expect(failures).toBe(1)
 })
