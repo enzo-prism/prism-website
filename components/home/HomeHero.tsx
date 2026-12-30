@@ -6,7 +6,7 @@ import { LightScene } from '@/components/light/light-scene'
 import { LightStill } from '@/components/light/light-still'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
 import { WaitlistStatus } from '@/components/prism/waitlist-status'
-import TrackedAnchor from '@/components/tracked-anchor'
+import TrackedLink from '@/components/tracked-link'
 
 /**
  * The promise, in a room with one prism and one sunbeam. The picture is a
@@ -58,7 +58,7 @@ export default function HomeHero() {
               size="xl"
               className="max-md:w-full"
             />
-            <TrackedAnchor
+            <TrackedLink
               href={HOMEPAGE_HERO.secondaryCta.href}
               label="see the work"
               location="homepage hero"
@@ -69,7 +69,7 @@ export default function HomeHero() {
                 name="arrowDown"
                 className="size-5 transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover/work:translate-y-0.5"
               />
-            </TrackedAnchor>
+            </TrackedLink>
           </div>
         </div>
         <label hidden data-light-control="" className={styles.dial}>

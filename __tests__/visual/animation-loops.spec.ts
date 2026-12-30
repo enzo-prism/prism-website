@@ -113,8 +113,11 @@ test('the logo rail moves, holds under the pointer, and the work link lands belo
   await expect(page.locator('#work h2')).toBeInViewport()
 })
 
-test('a service row opens its room', async ({ page }) => {
+test('Back from a service restores the homepage after See the work', async ({ page }) => {
   await page.goto('/')
+  await page.locator('#homepage-hero').getByRole('link', { name: 'See the work' }).click()
+  await expect(page).toHaveURL(/#work$/)
+  await expect(page.locator('#work h2')).toBeInViewport()
   const cards = page.locator('#services [data-home-service-card]')
   await expect(cards).toHaveCount(4)
   const link = cards.last().getByRole('link')
@@ -122,6 +125,23 @@ test('a service row opens its room', async ({ page }) => {
   await link.click()
   await expect(page).toHaveURL(/\/aeo$/)
   await expect(page.locator('#service-hero-title')).toBeVisible()
+  // A plain hash entry can restore the URL without restoring the home route.
+  await page.goBack()
+  await expect(page).toHaveURL(/\/#work$/)
+  await expect(page.locator('#service-hero-title')).toBeHidden()
+  await expect(page.locator('#work h2')).toBeVisible()
+  // History can restore the original scroll offset or the URL fragment.
+  await expect
+    .poll(() =>
+      page.locator('#work h2').or(cards.last()).evaluateAll(
+        (elements) =>
+          elements.some((el) => {
+            const { top, bottom } = el.getBoundingClientRect()
+            return top < innerHeight && bottom > 0
+          }),
+      ),
+    )
+    .toBe(true)
 })
 
 test('a story card comes back lit after scrolling past it', async ({ page }) => {
