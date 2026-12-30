@@ -43,6 +43,24 @@ test.describe('Homepage light', () => {
     await expect.poll(() => paintedFrame(page)).not.toBe(rest)
   })
 
+  test('the light dial follows keyboard input and live motion preferences', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/')
+    const dial = page.getByRole('slider', { name: 'Move the light' })
+    await expect(dial).toBeVisible({ timeout: 15_000 })
+    await dial.press('Home')
+    await expect(dial).toHaveValue('0')
+    await dial.press('ArrowRight')
+    await expect(dial).toHaveValue('1')
+    await dial.press('End')
+    await expect(dial).toHaveValue((await dial.getAttribute('max'))!)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(dial).toBeHidden()
+    await expect(page.locator('#homepage-hero canvas')).not.toHaveAttribute('data-ready', 'true')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await expect(dial).toBeVisible({ timeout: 15_000 })
+  })
+
   test('reduced motion keeps the finished still', async ({ page }) => {
     const frames: string[] = []
     page.on('request', (request) => {
@@ -230,6 +248,10 @@ test('Save-Data keeps the glass still and the service link usable', async ({
   const card = page.locator('[data-home-service-card]').first()
   await card.scrollIntoViewIfNeeded()
   const still = card.locator('img:visible')
+  // Firefox can reject decode() before lazy loading picks a source.
+  await expect.poll(() => still.evaluate((img: HTMLImageElement) =>
+    img.complete && img.naturalWidth > 0,
+  )).toBe(true)
   await still.evaluate((img: HTMLImageElement) => img.decode())
   if (isMobile) {
     await page.evaluate(() =>

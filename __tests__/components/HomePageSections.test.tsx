@@ -55,7 +55,7 @@ describe('ClientPage homepage flow', () => {
     jest.clearAllMocks()
   })
 
-  it('tells the story in order: promise, attention, work, numbers, services, love, how we work, how to get in, close', () => {
+  it('tells the story in order: promise, work, numbers, attention, services, love, how we work, how to get in, close', () => {
     render(<ClientPage />)
 
     expect(
@@ -71,9 +71,9 @@ describe('ClientPage homepage flow', () => {
       .map((heading) => heading.textContent?.trim())
 
     expect(headings).toEqual([
-      'how attention becomes growth.',
       'every business has an impossible.',
       'numbers, not adjectives.',
+      'how attention becomes growth.',
       'four services. one job.',
       'in their words.',
       'a direct line to the people doing the work.',
@@ -127,7 +127,7 @@ describe('ClientPage homepage flow', () => {
     ).toHaveLength(1)
 
     expect(hero).toHaveTextContent(
-      /you built something people love\. we help the right people find it and choose it\./i,
+      /one team for your website, content, ads and visibility in ai search\./i,
     )
   })
 

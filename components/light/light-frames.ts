@@ -13,6 +13,10 @@ export const LIGHT_VIEWS = {
   tall: { count: 40, still: 18, frameWidths: [1284], stillWidths: [1284, 2000] },
 } as const
 
+/** Compact landscape phones have space for the wide camera beside the copy. */
+export const HERO_PORTRAIT =
+  '(max-width: 559px), (max-width: 767px) and (min-height: 501px)'
+
 export type LightView = keyof typeof LIGHT_VIEWS
 export type LightTime = 'day' | 'night'
 

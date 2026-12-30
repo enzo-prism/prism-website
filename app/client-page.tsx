@@ -23,9 +23,9 @@ export default function ClientPage() {
             proof happen in it, and the lights go out at the invitation. */}
         <HomeHero />
         <HomeLogoRail />
-        <HomeAttention />
         <HomeStories />
         <HomeNumbers />
+        <HomeAttention />
         <HomeServices />
         <HomeLove />
         <HomeDirectLine />

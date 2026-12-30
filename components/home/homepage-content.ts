@@ -35,14 +35,14 @@ export const HOMEPAGE_HERO = {
   titleLead: 'turn attention',
   titleAccent: 'into growth.',
   subheading:
-    'You built something people love. We help the right people find it and choose it.',
+    'One team for your website, content, ads and visibility in AI search.',
   primaryCta: { label: 'Tell us about your business', href: '/waitlist' },
   secondaryCta: { label: 'See the work', href: '#work' },
   /** Client logo rail under the refraction scene. */
   logosLabel: 'Loved by B2B and consumer brands',
 } as const
 
-/** The film under the logos (HomeAttention): the h1, one scene at a time. */
+/** The film before services (HomeAttention): the h1, one scene at a time. */
 export const HOMEPAGE_ATTENTION = {
   title: 'how attention becomes growth.',
   scenes: [

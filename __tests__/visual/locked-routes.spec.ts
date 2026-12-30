@@ -126,7 +126,7 @@ const lockedRoutes = [
     path: '/',
     readyHeading: /^turn attention into growth\.$/i,
     mustContain: [
-      /you built something people love\. we help the right people find it and choose it\./i,
+      /one team for your website, content, ads and visibility in ai search\./i,
       /loved by b2b and consumer brands/i,
       /waitlist open for [a-z]+/i,
       /prism is fully booked right now\./i,
@@ -422,9 +422,13 @@ test('home hero layout stays readable across responsive breakpoints', async ({
   )
 
   const breakpoints = [
+    { width: 268, height: 540 },
     { width: 320, height: 568 },
     { width: 390, height: 844 },
     { width: 430, height: 932 },
+    { width: 568, height: 320 },
+    { width: 667, height: 375 },
+    { width: 844, height: 390 },
     { width: 768, height: 1024 },
     { width: 1024, height: 900 },
     { width: 1280, height: 900 },
@@ -459,18 +463,20 @@ test('home hero layout stays readable across responsive breakpoints', async ({
       }
 
       const heroRect = hero.getBoundingClientRect()
-      const primaryCta = hero.querySelector<HTMLAnchorElement>(
-        'a[href="#work"]',
-      )
-      const secondaryCta =
+      const title = hero.querySelector('h1')!.getBoundingClientRect()
+      const copy = hero.querySelector('h1')!.parentElement!.getBoundingClientRect()
+      const primaryCta =
         hero.querySelector<HTMLAnchorElement>('a[href="/waitlist"]:not([class*="group/status"])')
+      const secondaryCta = hero.querySelector<HTMLAnchorElement>('a[href="#work"]')
       const primaryCtaRect = primaryCta?.getBoundingClientRect()
       const secondaryCtaRect = secondaryCta?.getBoundingClientRect()
 
       return {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        primaryCtaAboveFold:
-          !!primaryCtaRect && primaryCtaRect.bottom <= window.innerHeight,
+        titleFits: title.left >= copy.left - 1 && title.right <= copy.right + 1,
+        actionsAboveFold:
+          !!primaryCtaRect && !!secondaryCtaRect &&
+          Math.max(primaryCtaRect.bottom, secondaryCtaRect.bottom) <= window.innerHeight,
         primaryCtaWithinHero:
           !!primaryCtaRect &&
           primaryCtaRect.left >= heroRect.left - 1 &&
@@ -498,8 +504,12 @@ test('home hero layout stays readable across responsive breakpoints', async ({
       `hero created horizontal overflow at ${breakpoint.width}px`,
     ).toBeLessThanOrEqual(1)
     expect(
-      result?.primaryCtaAboveFold,
-      `primary hero CTA fell below the fold at ${breakpoint.width}px`,
+      result?.titleFits,
+      `headline crossed its gutter at ${breakpoint.width}px`,
+    ).toBe(true)
+    expect(
+      result?.actionsAboveFold,
+      `hero actions fell below the fold at ${breakpoint.width}px`,
     ).toBe(true)
     expect(
       result?.primaryCtaWithinHero,

@@ -1,6 +1,7 @@
 import styles from './home.module.css'
 import { HOMEPAGE_HERO } from '@/components/home/homepage-content'
 import { PrismIcon } from '@/components/light/icons'
+import { HERO_PORTRAIT } from '@/components/light/light-frames'
 import { LightScene } from '@/components/light/light-scene'
 import { LightStill } from '@/components/light/light-still'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
@@ -19,15 +20,27 @@ export default function HomeHero() {
       className={styles.hero}
     >
       <div className={styles.light} aria-hidden="true">
-        <LightStill time="day" priority className="dark:hidden" />
-        <LightStill time="night" className="hidden dark:block" />
+        <LightStill
+          portrait={HERO_PORTRAIT}
+          time="day"
+          priority
+          className="dark:hidden"
+        />
+        <LightStill
+          portrait={HERO_PORTRAIT}
+          time="night"
+          className="hidden dark:block"
+        />
         <LightScene />
       </div>
 
       <div className={`prism-container ${styles.heroInner}`}>
         <div className={styles.heroCopy}>
           <WaitlistStatus className="min-h-11" />
-          <h1 id="home-hero-title" className="text-hero mt-2 max-md:text-[14vw] max-[19.9rem]:text-[12.8vw] sm:mt-6">
+          <h1
+            id="home-hero-title"
+            className={`text-hero mt-2 sm:mt-6 ${styles.heroTitle}`}
+          >
             <span className="block whitespace-nowrap">
               {HOMEPAGE_HERO.titleLead}
             </span>{' '}
@@ -35,7 +48,7 @@ export default function HomeHero() {
               {HOMEPAGE_HERO.titleAccent}
             </span>
           </h1>
-          <p className="text-lead mt-4 max-w-[32ch] text-pretty text-muted-foreground sm:mt-6">
+          <p className="text-lead mt-4 max-w-[32ch] text-balance text-muted-foreground sm:mt-6">
             {HOMEPAGE_HERO.subheading}
           </p>
           <div className="mt-5 flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
@@ -59,6 +72,16 @@ export default function HomeHero() {
             </TrackedAnchor>
           </div>
         </div>
+        <label hidden data-light-control="" className={styles.dial}>
+          Move the light
+          <input
+            type="range"
+            min="0"
+            max="100"
+            defaultValue="50"
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          />
+        </label>
       </div>
     </section>
   )

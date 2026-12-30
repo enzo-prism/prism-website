@@ -144,7 +144,7 @@ the beam meets glass it becomes the spectrum, and each service is one ray of
 it. The visitor can turn the lights off, and every page ends in the dark with
 the beam still on.
 
-The brand tagline is **"impossible is temporary."** It is the founder’s motto and closes the footer. The homepage H1 is **"turn attention into growth."** (on phones it is set at 14vw so “turn attention” fits one line). Every business has something that
+The brand tagline is **"impossible is temporary."** It is the founder’s motto and closes the footer. The homepage H1 is **"turn attention into growth."** (on portrait phones it grows up to 14vw within the gutters). Every business has something that
 feels out of reach; the site shows Prism making it temporary: the client's
 "impossible" in each featured story, the founder's motto, and the closing
 "tell us your impossible." Use the tagline as written, never paraphrased.
@@ -313,14 +313,28 @@ and one sunbeam. The picture is a path-traced sequence (`public/light/`): 48
 landscape and 40 portrait frames for day and again for night. The matching
 still is in the server HTML and is the finished picture. `LightScene` loads
 the frames when the page is idle and lets the visitor move the sun, with the
-pointer on desktop and by scrolling on phones. It opens with one short sweep
+pointer on desktop, by scrolling on phones or with “Move the light”. It opens with one short sweep
 and never loops, so there is nothing to pause. Only the frames that sweep
 crosses load by themselves, about half; the rest come once the visitor moves
 the sun. Reduced motion, Save-Data and
 no JS keep the still. Frames are published at the pixels a retina screen needs
 (2880 px wide, stills to 3840) and are never enlarged. From 768 to
-1023px the scene stands below the headline, never behind it. The scene is
-decorative and is not the Prism mark.
+1023px the scene stands below the headline except in short landscape windows.
+The scene is decorative and is separate from the Prism mark.
+
+The longer line measures about 6.35em in Mona Sans. Allow 6.45em across
+the usable phone width to leave a little room at the last glyph. On tablets
+the headline caps at 13.5vw or 7.25rem. In a landscape window 560–1023px
+wide and at most 500px tall, use the wide camera with a top anchor and two
+44px actions. On very wide displays cap the room at 104rem, feather its
+sides and keep the text on the usual 76rem grid.
+
+The light dial has one stop per traced frame and a 44px touch area.
+Show it only after a frame paints and omit it in compact landscape.
+Direct input closes the remaining gap by a factor of exp(−Δt / 80ms)
+each frame. This puts it within 5% after 240ms at steady refresh rates.
+The opening sweep follows more slowly at 150ms. Changing the motion
+preference releases the animation and restores the still immediately.
 
 `LightSwitch` in the header and footer turns the lights off. The change opens
 as a circle from the control (View Transitions) and is remembered in `localStorage`. An
@@ -328,16 +342,19 @@ inline script sets it before first paint. Day is the default.
 
 ### The attention film
 
-`HomeAttention` (`components/home/film/`) shows the promise in the h1 right
-after the logos: a scattered crowd of points becomes an eye, the eye a beam,
+`HomeAttention` (`components/home/film/`) connects the client results to the four services. A scattered crowd of points becomes an eye, the eye a beam,
 the beam goes through the prism and leaves as the four services, and the
 services bend up into growth. It is one WebGL2 draw call whose points have no
 stored state, so any scroll position is a finished frame and it plays both
 ways. Ink on the page by day, light on black at night. It draws only while on
 screen and thins itself when frames run slow. The captions and service links
 are HTML. Reduced motion, no script and no WebGL2 get a plain section over a
-still (`public/film/`). The film is its own chunk: it loads once the page has
-settled, or at once if the visitor gets there first. Every scene must show the idea its caption names.
+still (`public/film/`). The film loads within one viewport of the section. The four
+marks above the caption track its current scene in either direction.
+The section occupies 340svh on desktop and 310svh below 768px. Subtract
+one screen for the stage itself to get 240svh and 210svh of movement.
+Below 620px high or 320px wide, or with Save-Data, use the still layout.
+Every scene must show the idea its caption names.
 
 Every rule that sets `animation-timeline` also sets `--scroll-play: running`,
 so the off-screen pause skips it. A paused scroll animation comes back stuck.
@@ -369,6 +386,11 @@ colour from that service's band.
 The stills come in four widths. Load only the views along the turn, at most
 three ahead, and release them when the card leaves the screen. A small
 object in the Services menu (`.nav-glass`) blends into its tile.
+
+The closing scene takes 240svh when it fits. Pin it from 768px wide
+and 640px tall, or on tall phones at least 740px high with width/height
+at most 0.6. Otherwise let the invitation take its natural height so
+the light stays clear of the text and button.
 
 The homepage closes with `HomeFinale`: "impossible is temporary." loses its
 "im" on scroll, "possible" holds alone, fills with the spectrum and carries
@@ -619,7 +641,8 @@ quiet enough that text stays readable.
   ease-(--ease-out)`. No curve overshoots. `__tests__/design/motion-tokens.test.ts`
   rejects any raw `cubic-bezier(` outside the token block.
 - **Verbs.** Rise (`prism-rise`, `data-reveal`): new information arrives,
-  14px and opacity over `--dur-enter`, never on an h1. Catch the light
+  up to 1.5svh or 14px over `--dur-enter`, never on an h1. Start 48px
+  before entry, finish opacity over `--dur-sheet` and cap stagger at 120ms. Catch the light
   (`caustic`): a card throws a thin spectrum along the edge nearest the
   pointer. Lift (`lift`): 2px and a longer shadow. Redraw (`PrismIcon`): the
   icon's strokes are drawn again by a ray. Press: 0.97 over `--dur-press`.

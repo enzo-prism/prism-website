@@ -2,11 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 
-import { afterPageLoad } from '@/lib/after-page-load'
-
 /**
- * Brings the film (WebGL2) in once the page has settled, or at once if the
- * visitor gets there first, so the first screen never waits for it.
+ * Prepare the film as the visitor approaches the end of the work.
  */
 export function AttentionCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -15,40 +12,54 @@ export function AttentionCanvas() {
     const canvas = canvasRef.current
     const section = canvas?.closest<HTMLElement>('[data-film]')
     if (!canvas || !section) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    if (!('WebGL2RenderingContext' in window)) {
+    const still = window.matchMedia(
+      '(prefers-reduced-motion: reduce), (max-height: 619px), (max-width: 319px)',
+    )
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData
+    if (saveData || !('WebGL2RenderingContext' in window)) {
       section.dataset.film = 'still'
       return
     }
 
     let stop: (() => void) | undefined
-    let started = false
+    let loading = false
     let disposed = false
     const start = () => {
-      if (started) return
-      started = true
-      cancelIdle()
-      observer.disconnect()
+      if (still.matches) {
+        stop?.()
+        stop = undefined
+        return
+      }
+      if (loading || stop || section.dataset.film === 'still') return
+      loading = true
       import('@/components/home/film/attention-film')
         .then(({ runAttentionFilm }) => {
-          if (!disposed) stop = runAttentionFilm(canvas, section)
+          loading = false
+          if (!disposed && !still.matches)
+            stop = runAttentionFilm(canvas, section)
         })
         .catch(() => {
-          section.dataset.film = 'still'
+          if (!disposed) section.dataset.film = 'still'
         })
     }
+    // Don't allocate WebGL on visits that end at the work. Prewarm one
+    // viewport ahead, and re-evaluate preferences only after approaching it.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) start()
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        still.addEventListener('change', start)
+        start()
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: `${window.innerHeight}px 0px` },
     )
     observer.observe(section)
-    const cancelIdle = afterPageLoad(start)
 
     return () => {
       disposed = true
-      cancelIdle()
+      still.removeEventListener('change', start)
       observer.disconnect()
       stop?.()
     }

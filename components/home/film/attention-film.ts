@@ -65,6 +65,7 @@ export function runAttentionFilm(
 
   let program: WebGLProgram | null = null
   let uniforms: Record<string, WebGLUniformLocation | null> = {}
+  let buffer: WebGLBuffer | null = null
   let count = 0
   let drawn = 0
 
@@ -82,6 +83,8 @@ export function runAttentionFilm(
     gl.attachShader(linking, vertex)
     gl.attachShader(linking, fragment)
     gl.linkProgram(linking)
+    gl.deleteShader(vertex)
+    gl.deleteShader(fragment)
     whenCompiled()
   }
   const whenCompiled = () => {
@@ -123,7 +126,8 @@ export function runAttentionFilm(
     }
     count = window.innerWidth < 768 ? POINTS.tall : POINTS.wide
     drawn = count
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
     gl.bufferData(gl.ARRAY_BUFFER, seeds(count), gl.STATIC_DRAW)
     for (const slot of [0, 1]) {
       gl.enableVertexAttribArray(slot)
@@ -185,7 +189,7 @@ export function runAttentionFilm(
     const beat = String(Math.round(scene))
     if (section.dataset.scene !== beat) section.dataset.scene = beat
     // The captions go on while the picture is still being prepared.
-    if (!program) return wake()
+    if (!program) return
 
     const follow = 1 - Math.exp(-elapsed / 90)
     pointer.x += (pointer.tx - pointer.x) * follow
@@ -288,6 +292,11 @@ export function runAttentionFilm(
   return () => {
     visible = false
     if (poll) cancelAnimationFrame(poll)
+    gl.deleteBuffer(buffer)
+    gl.useProgram(null)
+    gl.deleteProgram(linking)
+    gl.deleteProgram(program)
+    delete canvas.dataset.ready
     linking = null
     if (raf) cancelAnimationFrame(raf)
     observer.disconnect()

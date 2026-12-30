@@ -35,7 +35,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding-top: calc(var(--prism-header-height, 64px) + 0.75rem);
+  padding-top: 4.75rem;
   padding-bottom: 1.5rem;
 }
 
@@ -55,11 +55,117 @@
   }
 }
 
+/* The longest line is 6.35em in Mona Sans. Reserve both gutters and
+   a little overhang for the last glyph, even between breakpoints. */
+.heroTitle {
+  font-size: min(14vw, (100vw - var(--gutter-left) - var(--gutter-right)) / 6.45);
+}
+
+@media (min-width: 1024px) {
+  .heroTitle {
+    font-size: min(7.6vw, 7.25rem);
+  }
+}
+
+/* Keep the optical centre over the right column on cinema displays.
+   The same bounds apply to both the HTML exposure and the canvas. */
+@media (min-width: 1600px) {
+  .light {
+    max-width: 104rem;
+    margin-inline: auto;
+    mask-image:
+      linear-gradient(to bottom, #000 82%, transparent),
+      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* A native slider over a scale of engraved ticks. The beam is the readout. */
+.dial:not([hidden]) {
+  position: absolute;
+  right: var(--gutter-right);
+  bottom: clamp(1rem, 4svh, 3rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: dial-in var(--dur-enter) var(--ease-out) both;
+}
+
+@keyframes dial-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dial input {
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  width: 9rem;
+  height: 2.75rem;
+  border-radius: var(--radius-control);
+  color: inherit;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 24px) center / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 42%, transparent) 0 1px, transparent 1px 6px) center / 100% 7px no-repeat;
+}
+
+.dial input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-control);
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--background);
+}
+
+.dial input::-moz-range-thumb {
+  width: 0.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--background);
+}
+
+@media (forced-colors: active) {
+  .dial input {
+    appearance: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .dial:not([hidden]) {
+    bottom: 0;
+    right: 50%;
+    translate: 50% 0;
+    white-space: nowrap;
+    gap: 0.75rem;
+  }
+
+  .dial input {
+    width: min(35vw, 9rem);
+  }
+}
+
 /* Tablets: the headline is as wide as the room, so the scene stands below it
    instead of behind it. */
 @media (min-width: 768px) and (max-width: 1023px) {
+  .hero {
+    min-height: clamp(52rem, 100svh, 68rem);
+  }
+
+  .heroCopy {
+    padding-top: 1rem;
+  }
+
+  .heroTitle {
+    font-size: min(13.5vw, 7.25rem);
+  }
+
   .hero > .light {
-    top: 32%;
+    top: 34%;
     mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 82%, transparent);
   }
 }
@@ -98,6 +204,75 @@
 
   .light :global(.light-still) {
     object-position: 50% 100%;
+  }
+}
+
+/* A landscape phone gets the wide camera and a compact two-column room. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 500px) {
+  .hero {
+    min-height: max(24rem, 100svh);
+  }
+
+  .heroInner {
+    padding-block: 4rem 1rem;
+  }
+
+  .heroCopy {
+    padding-top: 0;
+  }
+
+  .hero .heroTitle {
+    margin-top: 0;
+    font-size: min(8.8vw, 16svh);
+  }
+
+  .heroCopy > p {
+    font-size: 1rem;
+    max-width: min(32ch, 55vw);
+    margin-top: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .heroCopy > div {
+    margin-top: 0.75rem;
+    column-gap: 0.5rem;
+  }
+
+  .heroCopy > div a {
+    width: auto;
+    min-height: 2.75rem;
+    height: 2.75rem;
+    font-size: 0.875rem;
+    padding-inline: 0.75rem;
+  }
+
+  .hero > .light {
+    inset: 0;
+    height: auto;
+    /* Feather the beam underneath the links, and keep the header legible. */
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 23%, #000 82%, transparent),
+      linear-gradient(to right, transparent 33%, #000 68%);
+    mask-composite: intersect;
+  }
+
+  .hero .light :global(.light-still) {
+    object-position: 72% 0%;
+  }
+
+  .heroCopy a[href='#work'] {
+    background: var(--background);
+  }
+
+  .hero .dial:not([hidden]) {
+    display: none;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 350px) {
+  .heroCopy > p,
+  .heroCopy > div {
+    margin-top: 0.5rem;
   }
 }
 
@@ -894,10 +1069,10 @@
 
 @supports (animation-timeline: view()) {
   /* Pinned wherever the whole scene fits one screen. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 768px),
-    (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 640px),
+    (prefers-reduced-motion: no-preference) and (min-height: 740px) and (max-aspect-ratio: 3/5) {
     .finale {
-      height: 300svh;
+      height: 240svh;
       view-timeline: --finale block;
     }
 
@@ -996,7 +1171,7 @@
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 500px) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) and (min-height: 740px) and (max-aspect-ratio: 3/5) {
     .finaleStage::before,
     .finaleDay {
       background: #f3f5f8;

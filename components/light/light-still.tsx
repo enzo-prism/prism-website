@@ -6,6 +6,7 @@ import {
 import { cn } from '@/lib/utils'
 
 type LightStillProps = {
+  portrait?: string
   time: LightTime
   className?: string
   /** The hero still is the first thing on the page. */
@@ -17,6 +18,7 @@ type LightStillProps = {
 /** One finished frame of the scene: portrait on phones, landscape above. */
 export function LightStill({
   time,
+  portrait = '(max-width: 767px)',
   className,
   priority = false,
   sync = priority,
@@ -24,15 +26,12 @@ export function LightStill({
   return (
     <picture>
       <source
-        media="(max-width: 767px)"
+        media={portrait}
         type="image/avif"
         srcSet={lightStillSrcSet(time, 'tall')}
         sizes="100vw"
       />
-      <source
-        media="(max-width: 767px)"
-        srcSet={lightStillFallbackSrc(time, 'tall')}
-      />
+      <source media={portrait} srcSet={lightStillFallbackSrc(time, 'tall')} />
       <source
         type="image/avif"
         srcSet={lightStillSrcSet(time, 'wide')}

@@ -23,8 +23,10 @@ type RevealProps = {
 // Reveals; an observer per instance wastes memory and main-thread time
 // without changing when anything is revealed.)
 const REVEAL_OBSERVER_OPTIONS: IntersectionObserverInit = {
-  rootMargin: '0px 0px -8% 0px',
-  threshold: 0.08,
+  // Start just before entry. A percentage here scales with viewport width
+  // and can hide a full line on a short landscape screen.
+  rootMargin: '0px 0px 48px 0px',
+  threshold: 0,
 }
 
 let sharedObserver: IntersectionObserver | null = null
@@ -72,7 +74,7 @@ export function Reveal({
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion || typeof IntersectionObserver === 'undefined') return
-    if (node.getBoundingClientRect().top < window.innerHeight * 0.92) return
+    if (node.getBoundingClientRect().top < window.innerHeight) return
 
     // Written to the element, not to state: a page holds hundreds of these and
     // a render for each one held up the first tap.

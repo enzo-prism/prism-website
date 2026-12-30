@@ -16,7 +16,7 @@ export default function HomeFinale() {
     <section
       aria-labelledby="home-finale-title"
       data-night=""
-      data-night-from="0.43"
+      data-night-from="0.38"
       className={`dark ${styles.finale}`}
     >
       <div className={styles.finaleStage}>

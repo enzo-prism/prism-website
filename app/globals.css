@@ -246,6 +246,8 @@ video[data-hero-loop='true']::-webkit-media-controls-overlay-play-button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 
@@ -1171,15 +1173,15 @@ select {
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal='hidden'] {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, min(14px, 1.5svh), 0);
   }
 
   [data-reveal='shown'] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition:
-      opacity var(--dur-enter) var(--ease-out) var(--reveal-delay, 0ms),
-      transform var(--dur-enter) var(--ease-out) var(--reveal-delay, 0ms);
+      opacity var(--dur-sheet) var(--ease-out) min(var(--reveal-delay, 0ms), 120ms),
+      transform var(--dur-enter) var(--ease-out) min(var(--reveal-delay, 0ms), 120ms);
   }
 }
 
@@ -1190,7 +1192,7 @@ select {
 @keyframes prism-rise {
   from {
     opacity: 0.001;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, min(14px, 1.5svh), 0);
   }
   to {
     opacity: 1;

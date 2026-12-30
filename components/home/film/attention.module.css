@@ -3,7 +3,7 @@
    words as a normal section. */
 .film {
   position: relative;
-  height: 460svh;
+  height: 340svh;
   /* Room for the first scene to gather before it pins. */
   margin-top: 4rem;
 }
@@ -46,6 +46,33 @@
   pointer-events: none;
 }
 
+/* Four stops, one per caption. No per-frame layout or scroll listener. */
+.meter {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.meter span {
+  width: 1.5rem;
+  height: 3px;
+  border-radius: var(--radius-control);
+  background: currentColor;
+  opacity: 0.22;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+.film[data-scene='0'] .meter span:nth-child(1),
+.film[data-scene='1'] .meter span:nth-child(2),
+.film[data-scene='2'] .meter span:nth-child(3),
+.film[data-scene='3'] .meter span:nth-child(4) {
+  opacity: 1;
+}
+
+.film[data-film='still'] .meter {
+  display: none;
+}
+
 .captions ol {
   display: grid;
 }
@@ -82,7 +109,7 @@
 .film[data-scene='3'] [data-beat='3'] :is(.line, .note) {
   opacity: 1;
   transform: none;
-  transition-delay: 140ms;
+  transition-delay: 80ms;
 }
 
 .film .note {
@@ -145,12 +172,27 @@
   }
 }
 
+@media (min-aspect-ratio: 85 / 100) and (max-width: 900px) {
+  .rays a {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .line {
+    font-size: min(5vw, 6svh);
+  }
+
+  .note {
+    max-width: 23ch;
+  }
+}
+
 @media (min-aspect-ratio: 85 / 100) {
   .rays li {
-    left: 78%;
+    left: min(78%, calc(100% - 12rem));
     /* Each name sits on its ray (film-shader.ts, scene 2). */
     top: calc(
-      60% + (var(--i) - 1.5) * min(9.61vw - 1.7svh, 13.9svh) - 1.375rem
+      60% + (var(--i) - 1.5) * clamp(3rem, 9.61vw - 1.7svh, 13.9svh) - 1.375rem
     );
     transform: translate3d(-2rem, 0, 0);
   }
@@ -188,7 +230,7 @@
 
 @media (max-width: 767px) {
   .film {
-    height: 400svh;
+    height: 310svh;
     margin-top: 1.5rem;
   }
 
@@ -196,8 +238,8 @@
     padding-top: calc(var(--prism-header-height, 64px) + 1.25rem);
   }
 
-  .line {
-    font-size: min(11.8vw, 4.5rem);
+  .captions .line {
+    font-size: min(11.8vw, 6svh, 4.5rem);
   }
 
   .note {
@@ -272,7 +314,11 @@
 }
 
 /* The same, before any script runs. */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 619px), (max-width: 319px) {
+  .meter {
+    display: none;
+  }
+
   .film.film {
     height: auto;
     margin-top: 0;

@@ -36,6 +36,11 @@ export default function HomeAttention() {
           <h2 id="home-attention-title" className="sr-only">
             {HOMEPAGE_ATTENTION.title}
           </h2>
+          <div className={styles.meter} aria-hidden="true">
+            {HOMEPAGE_ATTENTION.scenes.map(({ line }) => (
+              <span key={line} />
+            ))}
+          </div>
           <ol>
             {HOMEPAGE_ATTENTION.scenes.map((scene, index) => (
               <li key={scene.line} data-beat={index}>

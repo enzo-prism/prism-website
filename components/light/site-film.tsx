@@ -31,7 +31,9 @@ const onScreen = new Set<OnScreenFilm>()
  */
 function playTheOneInView() {
   const [lead, ...covered] = [...onScreen].sort((a, b) =>
-    a.root.compareDocumentPosition(b.root) & Node.DOCUMENT_POSITION_FOLLOWING ? 1 : -1,
+    a.root.compareDocumentPosition(b.root) & Node.DOCUMENT_POSITION_FOLLOWING
+      ? 1
+      : -1,
   )
   covered.forEach((film) => film.hold())
   lead?.start()
@@ -68,12 +70,9 @@ export function SiteFilm({
     const saveData = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection?.saveData
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      saveData
-    ) {
-      return
-    }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const hover = window.matchMedia('(hover: hover)')
+    if (saveData) return
 
     const start = () => {
       // A film its layout hides at this width stays unrequested.
@@ -85,37 +84,55 @@ export function SiteFilm({
       if (choice.current !== 'play') setWanted(false)
     }
 
-    if (window.matchMedia('(hover: hover)').matches) {
-      const host = root.closest<HTMLElement>('[data-film-host]') ?? root
-      host.addEventListener('pointerenter', start)
-      host.addEventListener('pointerleave', stop)
+    const observe = () => {
+      if (motion.matches) return
+      if (hover.matches) {
+        const host = root.closest<HTMLElement>('[data-film-host]') ?? root
+        host.addEventListener('pointerenter', start)
+        host.addEventListener('pointerleave', stop)
+        return () => {
+          host.removeEventListener('pointerenter', start)
+          host.removeEventListener('pointerleave', stop)
+        }
+      }
+
+      if (typeof IntersectionObserver === 'undefined') return
+      const film: OnScreenFilm = { root, start, hold: () => setWanted(false) }
+      const leave = () => {
+        if (onScreen.delete(film)) playTheOneInView()
+      }
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          // Crossing the viewport edge fires even below the threshold.
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            onScreen.add(film)
+            playTheOneInView()
+          } else {
+            film.hold()
+            leave()
+          }
+        },
+        { threshold: 0.6 },
+      )
+      observer.observe(root)
       return () => {
-        host.removeEventListener('pointerenter', start)
-        host.removeEventListener('pointerleave', stop)
+        observer.disconnect()
+        leave()
       }
     }
 
-    if (typeof IntersectionObserver === 'undefined') return
-    const film: OnScreenFilm = { root, start, hold: () => setWanted(false) }
-    const leave = () => {
-      if (onScreen.delete(film)) playTheOneInView()
+    let cleanup = observe()
+    const sync = () => {
+      cleanup?.()
+      stop()
+      cleanup = observe()
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onScreen.add(film)
-          playTheOneInView()
-        } else {
-          film.hold()
-          leave()
-        }
-      },
-      { threshold: 0.6 },
-    )
-    observer.observe(root)
+    motion.addEventListener('change', sync)
+    hover.addEventListener('change', sync)
     return () => {
-      observer.disconnect()
-      leave()
+      motion.removeEventListener('change', sync)
+      hover.removeEventListener('change', sync)
+      cleanup?.()
     }
   }, [])
 
