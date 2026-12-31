@@ -438,7 +438,7 @@ test.describe('home hero layout stays readable across responsive breakpoints', (
       )
       await page.setViewportSize(breakpoint)
       await page.goto('/', { waitUntil: 'domcontentloaded' })
-      await page.waitForTimeout(250)
+      await page.evaluate(() => document.fonts.ready.then(() => true))
 
       await expect(
         page.getByRole('heading', {
@@ -471,7 +471,23 @@ test.describe('home hero layout stays readable across responsive breakpoints', (
         const primaryCtaRect = primaryCta?.getBoundingClientRect()
         const secondaryCtaRect = secondaryCta?.getBoundingClientRect()
 
+        // Read layout and hit targets in one frame. A transparent scene
+        // wrapper once intercepted the lower half of both links.
+        const hitPoints = (link: HTMLAnchorElement | null, rect?: DOMRect) =>
+          link && rect
+            ? [0.25, 0.5, 0.75].map((fraction) =>
+                link.contains(
+                  document.elementFromPoint(
+                    rect.left + rect.width / 2,
+                    rect.top + rect.height * fraction,
+                  ),
+                ),
+              )
+            : []
+
         return {
+          primaryHits: hitPoints(primaryCta, primaryCtaRect),
+          secondaryHits: hitPoints(secondaryCta, secondaryCtaRect),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
           titleFits: title.left >= copy.left - 1 && title.right <= copy.right + 1,
           actionsAboveFold:
@@ -488,17 +504,9 @@ test.describe('home hero layout stays readable across responsive breakpoints', (
         }
       })
 
-      // A transparent scene wrapper once intercepted the lower half of both links.
-      for (const label of [/see the work/i, /tell us about your business/i]) {
-        const link = hero.getByRole('link', { name: label })
-        await expect.poll(() => link.evaluate((node) => {
-          const rect = node.getBoundingClientRect()
-          return [0.25, 0.5, 0.75].every((fraction) =>
-            node.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height * fraction)),
-          )
-        })).toBe(true)
-      }
       expect(result).not.toBeNull()
+      expect(result?.primaryHits, 'waitlist hit targets').toEqual([true, true, true])
+      expect(result?.secondaryHits, 'work hit targets').toEqual([true, true, true])
       expect(
         result?.overflow,
         `hero created horizontal overflow at ${breakpoint.width}px`,
