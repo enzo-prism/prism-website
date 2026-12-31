@@ -259,10 +259,10 @@ export default function CaseStudiesPage() {
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <WaitlistButton location="case studies hero" size="xl" />
                   <Button asChild variant="ghost" size="xl" className="px-1">
-                    <a href="#case-studies-list">
+                    <Link href="#case-studies-list">
                       Browse the work
                       <ArrowDown aria-hidden="true" />
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </div>

@@ -410,6 +410,25 @@ test('Work gallery keeps the caption and screen in sync and opens the selected p
   await expect(page.locator('#case-study-title')).toBeVisible()
 })
 
+test('Back restores the Work gallery after Browse the work and a project visit', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/case-studies')
+  await page.getByRole('link', { name: 'Browse the work', exact: true }).click()
+  await expect(page).toHaveURL(/#case-studies-list$/)
+  await expect(page.locator('#case-studies-list')).toBeInViewport()
+  const wheel = page.getByRole('region', { name: 'Explore client websites' })
+  await wheel.getByRole('button', { name: 'Next project' }).click()
+  await wheel.getByRole('link').first().click()
+  await expect(page.locator('#case-study-title')).toBeVisible()
+  await page.goBack()
+  // A fragment can restore the correct URL while leaving the project on screen.
+  await expect(page).toHaveURL('/case-studies#case-studies-list')
+  await expect(page.locator('#case-study-title')).toBeHidden()
+  await expect(wheel).toBeVisible()
+})
+
 test('Work gallery drag advances without following the link under the pointer', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Mouse gesture')
   await page.goto('/case-studies')
