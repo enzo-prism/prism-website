@@ -413,14 +413,9 @@ test('home cards stay contained across responsive breakpoints', async ({
   }
 })
 
-test('home hero layout stays readable across responsive breakpoints', async ({
-  page,
-}, testInfo) => {
-  test.skip(
-    testInfo.project.name !== 'desktop-chromium',
-    'Manual breakpoint loop already covers mobile and tablet sizes.',
-  )
-
+test.describe('home hero layout stays readable across responsive breakpoints', () => {
+  // A new document also boots a fresh WebGL scene. Give each cold load
+  // its own test deadline and report the size if a layout check fails.
   const breakpoints = [
     { width: 268, height: 540 },
     { width: 320, height: 568 },
@@ -436,88 +431,94 @@ test('home hero layout stays readable across responsive breakpoints', async ({
   ]
 
   for (const breakpoint of breakpoints) {
-    await page.setViewportSize(breakpoint)
-    await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.waitForTimeout(250)
+    test(`${breakpoint.width} × ${breakpoint.height}`, async ({ page }, testInfo) => {
+      test.skip(
+        testInfo.project.name !== 'desktop-chromium',
+        'This suite explicitly sets every viewport, including mobile and tablet sizes.',
+      )
+      await page.setViewportSize(breakpoint)
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.waitForTimeout(250)
 
-    await expect(
-      page.getByRole('heading', {
-        level: 1,
-        name: /^turn attention into growth\.$/i,
-      }),
-    ).toBeVisible({ timeout: 20_000 })
+      await expect(
+        page.getByRole('heading', {
+          level: 1,
+          name: /^turn attention into growth\.$/i,
+        }),
+      ).toBeVisible({ timeout: 20_000 })
 
-    const hero = page.locator('#homepage-hero')
-    await expect(hero).toBeVisible({ timeout: 20_000 })
-    await expect(
-      hero.getByRole('link', { name: /tell us about your business/i }),
-    ).toBeVisible({ timeout: 20_000 })
-    await expect(hero.getByRole('link', { name: /see the work/i })).toBeVisible(
-      { timeout: 20_000 },
-    )
+      const hero = page.locator('#homepage-hero')
+      await expect(hero).toBeVisible({ timeout: 20_000 })
+      await expect(
+        hero.getByRole('link', { name: /tell us about your business/i }),
+      ).toBeVisible({ timeout: 20_000 })
+      await expect(hero.getByRole('link', { name: /see the work/i })).toBeVisible(
+        { timeout: 20_000 },
+      )
 
-    const result = await page.evaluate(() => {
-      const hero = document.getElementById('homepage-hero')
-      if (!hero) {
-        return null
+      const result = await page.evaluate(() => {
+        const hero = document.getElementById('homepage-hero')
+        if (!hero) {
+          return null
+        }
+
+        const heroRect = hero.getBoundingClientRect()
+        const title = hero.querySelector('h1')!.getBoundingClientRect()
+        const copy = hero.querySelector('h1')!.parentElement!.getBoundingClientRect()
+        const primaryCta =
+          hero.querySelector<HTMLAnchorElement>('a[href="/waitlist"]:not([class*="group/status"])')
+        const secondaryCta = hero.querySelector<HTMLAnchorElement>('a[href="#work"]')
+        const primaryCtaRect = primaryCta?.getBoundingClientRect()
+        const secondaryCtaRect = secondaryCta?.getBoundingClientRect()
+
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          titleFits: title.left >= copy.left - 1 && title.right <= copy.right + 1,
+          actionsAboveFold:
+            !!primaryCtaRect && !!secondaryCtaRect &&
+            Math.max(primaryCtaRect.bottom, secondaryCtaRect.bottom) <= window.innerHeight,
+          primaryCtaWithinHero:
+            !!primaryCtaRect &&
+            primaryCtaRect.left >= heroRect.left - 1 &&
+            primaryCtaRect.right <= heroRect.right + 1,
+          secondaryCtaWithinHero:
+            !!secondaryCtaRect &&
+            secondaryCtaRect.left >= heroRect.left - 1 &&
+            secondaryCtaRect.right <= heroRect.right + 1,
+        }
+      })
+
+      // A transparent scene wrapper once intercepted the lower half of both links.
+      for (const label of [/see the work/i, /tell us about your business/i]) {
+        const link = hero.getByRole('link', { name: label })
+        await expect.poll(() => link.evaluate((node) => {
+          const rect = node.getBoundingClientRect()
+          return [0.25, 0.5, 0.75].every((fraction) =>
+            node.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height * fraction)),
+          )
+        })).toBe(true)
       }
-
-      const heroRect = hero.getBoundingClientRect()
-      const title = hero.querySelector('h1')!.getBoundingClientRect()
-      const copy = hero.querySelector('h1')!.parentElement!.getBoundingClientRect()
-      const primaryCta =
-        hero.querySelector<HTMLAnchorElement>('a[href="/waitlist"]:not([class*="group/status"])')
-      const secondaryCta = hero.querySelector<HTMLAnchorElement>('a[href="#work"]')
-      const primaryCtaRect = primaryCta?.getBoundingClientRect()
-      const secondaryCtaRect = secondaryCta?.getBoundingClientRect()
-
-      return {
-        overflow: document.documentElement.scrollWidth - window.innerWidth,
-        titleFits: title.left >= copy.left - 1 && title.right <= copy.right + 1,
-        actionsAboveFold:
-          !!primaryCtaRect && !!secondaryCtaRect &&
-          Math.max(primaryCtaRect.bottom, secondaryCtaRect.bottom) <= window.innerHeight,
-        primaryCtaWithinHero:
-          !!primaryCtaRect &&
-          primaryCtaRect.left >= heroRect.left - 1 &&
-          primaryCtaRect.right <= heroRect.right + 1,
-        secondaryCtaWithinHero:
-          !!secondaryCtaRect &&
-          secondaryCtaRect.left >= heroRect.left - 1 &&
-          secondaryCtaRect.right <= heroRect.right + 1,
-      }
+      expect(result).not.toBeNull()
+      expect(
+        result?.overflow,
+        `hero created horizontal overflow at ${breakpoint.width}px`,
+      ).toBeLessThanOrEqual(1)
+      expect(
+        result?.titleFits,
+        `headline crossed its gutter at ${breakpoint.width}px`,
+      ).toBe(true)
+      expect(
+        result?.actionsAboveFold,
+        `hero actions fell below the fold at ${breakpoint.width}px`,
+      ).toBe(true)
+      expect(
+        result?.primaryCtaWithinHero,
+        `primary hero CTA escaped the hero frame at ${breakpoint.width}px`,
+      ).toBe(true)
+      expect(
+        result?.secondaryCtaWithinHero,
+        `secondary hero CTA escaped the hero frame at ${breakpoint.width}px`,
+      ).toBe(true)
     })
-
-    // A transparent scene wrapper once intercepted the lower half of both links.
-    for (const label of [/see the work/i, /tell us about your business/i]) {
-      const link = hero.getByRole('link', { name: label })
-      await expect.poll(() => link.evaluate((node) => {
-        const rect = node.getBoundingClientRect()
-        return [0.25, 0.5, 0.75].every((fraction) =>
-          node.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height * fraction)),
-        )
-      })).toBe(true)
-    }
-    expect(result).not.toBeNull()
-    expect(
-      result?.overflow,
-      `hero created horizontal overflow at ${breakpoint.width}px`,
-    ).toBeLessThanOrEqual(1)
-    expect(
-      result?.titleFits,
-      `headline crossed its gutter at ${breakpoint.width}px`,
-    ).toBe(true)
-    expect(
-      result?.actionsAboveFold,
-      `hero actions fell below the fold at ${breakpoint.width}px`,
-    ).toBe(true)
-    expect(
-      result?.primaryCtaWithinHero,
-      `primary hero CTA escaped the hero frame at ${breakpoint.width}px`,
-    ).toBe(true)
-    expect(
-      result?.secondaryCtaWithinHero,
-      `secondary hero CTA escaped the hero frame at ${breakpoint.width}px`,
-    ).toBe(true)
   }
 })
