@@ -2126,3 +2126,50 @@ html[data-lights-changing]::view-transition-new(root) {
   45% { opacity: .17; }
   100% { background-position: 0 0; opacity: 0; }
 }
+
+/* A single moving edge connects the desktop header links. */
+@media (prefers-reduced-motion: no-preference) {
+  .prism-nav {
+    position: relative;
+    isolation: isolate;
+  }
+  .prism-nav::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: var(--nav-width, 0px);
+    height: 100%;
+    border-radius: var(--radius-control);
+    transform: translateX(var(--nav-left, 0px));
+    opacity: 0;
+    background:
+      linear-gradient(transparent, color-mix(in srgb, var(--card) 65%, transparent)),
+      var(--spectrum) center bottom / 70% 2px no-repeat;
+    box-shadow: var(--edge-light), var(--shadow-rest);
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+  .prism-nav[data-follow]::before {
+    opacity: 1;
+    transition:
+      opacity var(--dur-ui) var(--ease-out),
+      transform var(--dur-sheet) var(--ease-drawer),
+      width var(--dur-sheet) var(--ease-drawer);
+  }
+  .prism-nav[data-follow] > li > :is(a,button):hover {
+    background: transparent;
+  }
+  #mobile-site-nav nav > ul > li {
+    animation: menu-leaf var(--dur-sheet) var(--ease-drawer) both;
+    animation-delay: calc(var(--row, 0) * 32ms);
+  }
+  #mobile-site-nav li:nth-child(2) { --row: 1; }
+  #mobile-site-nav li:nth-child(3) { --row: 2; }
+  #mobile-site-nav li:nth-child(4) { --row: 3; }
+  #mobile-site-nav li:nth-child(5) { --row: 4; }
+}
+@keyframes menu-leaf {
+  from { opacity: .2; transform: perspective(36rem) translateY(1rem) rotateX(-24deg); }
+}

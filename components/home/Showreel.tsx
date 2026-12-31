@@ -114,12 +114,21 @@ function Player({
           const v = Math.min(1, Math.max(0, (t - a) / (b - a)))
           return v * v * (3 - 2 * v)
         }
-        shot.style.setProperty('--pull', String(ramp(0, 0.28)))
+        // One continuous shutter spans the cut. Seeking samples the
+        // same pose as normal playback, including across chapter boundaries.
+        const shutter =
+          index > 0 && t < 0.13
+            ? 1 - ramp(0.02, 0.13)
+            : index < projects.length - 1
+              ? ramp(0.88, 0.99)
+              : 0
+        stage.current?.style.setProperty('--shutter', String(shutter))
+        shot.style.setProperty('--pull', String(ramp(0.025, 0.31)))
         shot.style.setProperty('--read', String(ramp(0.23, 0.94)))
         shot.style.setProperty('--stand', String(ramp(0.38, 0.64)))
         shot.style.setProperty(
           '--cut',
-          String(index === projects.length - 1 ? 0 : ramp(0.92, 1)),
+          String(index === projects.length - 1 ? 0 : ramp(0.88, 1)),
         )
       }
       if (next >= total) setPlaying(false)
@@ -157,7 +166,7 @@ function Player({
   const ended = second === total
   const Action = ended ? RotateCcw : playing ? Pause : Play
   return (
-    <div className={styles.player}>
+    <div className={styles.player} data-playing={playing}>
       <div className={styles.top}>
         <span className="inline-flex items-center gap-2 font-medium">
           <PrismMark /> Prism showreel
@@ -179,6 +188,7 @@ function Player({
             style={{ '--glow': glow } as CSSProperties}
             data-active={index === current}
             data-reverse={index % 2 === 1}
+            data-shot={index}
           >
             {/* Captured at full page length. The camera travels within the
               windows so both sites remain square to their own planes. */}
@@ -204,10 +214,15 @@ function Player({
             </div>
           </div>
         ))}
+        <div className={styles.shutter} aria-hidden="true">
+          {Array.from({ length: 7 }, (_, i) => (
+            <i key={i} style={{ '--delay': i / 25 } as CSSProperties} />
+          ))}
+        </div>
       </div>
       <div className={styles.console}>
         <div className={styles.caption}>
-          <div>
+          <div key={project.slug} className={styles.credit}>
             <p className="text-sm text-muted-foreground">{project.location}</p>
             <p className={styles.name}>{project.company}</p>
           </div>

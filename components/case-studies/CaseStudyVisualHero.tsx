@@ -1,3 +1,4 @@
+import { BandTransition } from '@/components/prism/band-transition'
 import { Fragment, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -99,6 +100,9 @@ export default function CaseStudyVisualHero({
   homeDesktopFilm,
   homeDesktopFilmPhone,
 }: CaseStudyVisualHeroProps) {
+  const project = homeDesktopSrc?.match(
+    /\/([a-z0-9-]+)-home-desktop\.jpg$/,
+  )?.[1]
   const longTitle = title.length > 23
 
   return (
@@ -106,7 +110,6 @@ export default function CaseStudyVisualHero({
       aria-labelledby="case-study-title"
       className="relative isolate overflow-x-clip pb-12 pt-10 sm:pb-16 sm:pt-16"
     >
-
       <div className="prism-container">
         {headline ? (
           // The outcome leads; the client name sits above it inside the same
@@ -187,41 +190,43 @@ export default function CaseStudyVisualHero({
         ) : null}
 
         {homeDesktopSrc ? (
-          <div className="prism-rise relative mt-10 [--rise-delay:240ms] sm:mt-14">
-            <BrowserFrame
-              src={homeDesktopSrc}
-              alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
-              url={websiteHost}
-              priority
-              sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
-              // isolate: the film's layered poster/video stay under the phone.
-              className="isolate rounded-2xl shadow-[0_60px_120px_-50px_var(--shade)]"
-              media={
-                homeDesktopFilm ? (
-                  <HeroLoopingVideo
-                    videoSrc={homeDesktopFilm}
-                    phoneVideoSrc={homeDesktopFilmPhone}
-                    posterSrc={homeDesktopSrc}
-                    alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
-                    posterSizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
-                    className="rounded-none border-0 bg-transparent shadow-none"
-                    aspectClassName="aspect-[16/10] sm:aspect-[16/10]"
-                    skeletonClassName="bg-white/[0.04]"
+          <BandTransition name={'project-' + (project ?? 'detail')}>
+            <div className="relative mt-10 sm:mt-14">
+              <BrowserFrame
+                src={homeDesktopSrc}
+                alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
+                url={websiteHost}
+                priority
+                sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
+                // isolate: the film's layered poster/video stay under the phone.
+                className="isolate rounded-2xl shadow-[0_60px_120px_-50px_var(--shade)]"
+                media={
+                  homeDesktopFilm ? (
+                    <HeroLoopingVideo
+                      videoSrc={homeDesktopFilm}
+                      phoneVideoSrc={homeDesktopFilmPhone}
+                      posterSrc={homeDesktopSrc}
+                      alt={homeDesktopAlt ?? `${title} homepage built by Prism`}
+                      posterSizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
+                      className="rounded-none border-0 bg-transparent shadow-none"
+                      aspectClassName="aspect-[16/10] sm:aspect-[16/10]"
+                      skeletonClassName="bg-white/[0.04]"
+                    />
+                  ) : undefined
+                }
+              />
+              {homeMobileSrc ? (
+                <div className="absolute -bottom-6 right-3 w-[27%] max-w-[248px] sm:-bottom-10 sm:right-8 sm:w-[21%] lg:-right-5 lg:w-[19%]">
+                  <PhoneFrame
+                    src={homeMobileSrc}
+                    alt={homeMobileAlt ?? `Mobile view of the ${title} site`}
+                    priority
+                    sizes="(min-width: 1280px) 248px, 27vw"
                   />
-                ) : undefined
-              }
-            />
-            {homeMobileSrc ? (
-              <div className="absolute -bottom-6 right-3 w-[27%] max-w-[248px] sm:-bottom-10 sm:right-8 sm:w-[21%] lg:-right-5 lg:w-[19%]">
-                <PhoneFrame
-                  src={homeMobileSrc}
-                  alt={homeMobileAlt ?? `Mobile view of the ${title} site`}
-                  priority
-                  sizes="(min-width: 1280px) 248px, 27vw"
-                />
-              </div>
-            ) : null}
-          </div>
+                </div>
+              ) : null}
+            </div>
+          </BandTransition>
         ) : null}
       </div>
     </section>

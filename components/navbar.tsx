@@ -139,6 +139,18 @@ function DesktopLink({
   )
 }
 
+// Carry a single highlight between header entries. Read geometry only
+// when crossing an item, never on every frame or every pointer move.
+function followNav(list: HTMLElement, target: EventTarget) {
+  if (!(target instanceof Element)) return
+  const item = target.closest('li')
+  if (!item || item.parentElement !== list) return
+  const rect = item.getBoundingClientRect()
+  list.style.setProperty('--nav-left', (rect.left - list.getBoundingClientRect().left) + 'px')
+  list.style.setProperty('--nav-width', rect.width + 'px')
+  list.dataset.follow = 'true'
+}
+
 function ServicesMenu({
   pathname,
   waitlistHref,
@@ -572,7 +584,19 @@ export default function Navbar() {
               className="hidden lg:flex"
               delayDuration={80}
             >
-              <NavigationMenuList className="gap-0.5">
+              <NavigationMenuList
+                className="prism-nav gap-0.5"
+                onPointerOver={(event) => followNav(event.currentTarget, event.target)}
+                onFocus={(event) => followNav(event.currentTarget, event.target)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    delete event.currentTarget.dataset.follow
+                  }
+                }}
+                onPointerLeave={(event) => {
+                  delete event.currentTarget.dataset.follow
+                }}
+              >
                 <DesktopLink
                   item={NAV_ITEMS[0]}
                   pathname={pathname}

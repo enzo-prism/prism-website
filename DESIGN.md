@@ -313,8 +313,8 @@ hover or keyboard focus. Both effects respect reduced motion.
 ### Hero
 
 The homepage pairs “turn attention into growth.” with a hovering, bevelled
-optical prism. Its triangular faces, internal reflections and three refractive
-indices are calculated in `components/light/dispersion.ts`. The beam and
+fan of seven triangular glass plates. Their bevels, glints and internal
+reflections are calculated in `components/light/dispersion.ts`. The beam and
 spectrum are art-directed to pass through the same point as the glass turns.
 The objects are decorative and separate from the official Prism mark.
 
@@ -324,6 +324,9 @@ on Node 22.18 or later after changing the shader. These exposures also close
 the homepage and the other core routes. Reduced motion, Save-Data, no script,
 a lost graphics context or no WebGL2 retain the finished picture.
 
+At 1024px wide and 640px tall and above, stack the lead words to balance
+the height of the glass. The final line keeps “into growth.” together, with
+a lighter forward lean on the last word. On smaller displays use two lines.
 The longer line measures about 6.35em in Mona Sans. Allow 6.45em across
 the usable phone width to leave a little room at the last glyph. On tablets
 the headline caps at 13.5vw or 7.25rem. In a landscape window 560–1023px
@@ -333,13 +336,17 @@ sides and keep the text on the usual 76rem grid.
 
 The light dial offers 101 horizontal positions. It appears only after the
 first draw and has a 44px touch area. Short landscape windows omit the dial.
-A single 2.4 second orbit gives way immediately to pointer, dial or scroll.
+The adjacent Fold glass button gathers the plates and shifts the light.
+Unfold glass restores the spread and central beam. Both controls stay
+outside the artwork so the native interactions work by touch and keyboard.
+The 2.4 second opening gives way immediately to pointer, dial or scroll.
 An 85ms exponential response smooths both axes. The renderer reduces the
 moving resolution when frames run slow and spends up to 4.4 megapixels on
 the held exposure. It sleeps when settled, hidden or off screen.
 
 “Play showreel” opens a dark, full-screen dialog on demand. Each client has
-six seconds. The camera pulls back, reads down the real capture and brings
+six seconds. Seven strips of colour cross at each cut and disappear on
+pause. The camera changes angle, reads down the real capture and brings
 in the phone. In portrait, the phone leads. The four chapter buttons, time
 slider, pause, replay and case-study link share a playhead. Reduced motion
 opens paused, with stationary images and cuts between chapters. Keep the
@@ -534,11 +541,20 @@ Bootworks, Practice Transitions Institute and Mach 1. Each full-width tile
 names the client and who they sell to, states the "impossible" (Prism's
 framing, never quote marks), and links once to the case study. Wide layouts alternate the copy and paired screens, with the play control
 on the edge opposite the phone. The location and sequence number form a
-small index. A diagonal reflection in the client's colour crosses the stage
+small index. Seven diagonal reflections in the client's colour cross the stage
 while the device enters. On phones the capture rises on its own. `SiteFilm` plays a muted recording on hover or tap where one
 exists, with a poster first and its own control.
 
 ### Case studies
+
+The Work gallery displays real desktop captures on a shallow arc with
+a level centre and up to three neighbours per side. Use taller phone
+captures below 640px and parallel projection for tall panes and WebKit.
+Keep the centre screen and its caption linked to the same project. Support
+drag, horizontal swipe, arrow keys and 44px or larger arrow buttons.
+Leave vertical scrolling native. The gallery rests until the visitor
+acts and advances without easing under reduced motion. The full list and
+filters remain below it.
 
 A case study H1 states the outcome, not the client: one lowercase line from
 `CASE_STUDY_HEADLINES` (`lib/case-study-headlines.ts`; ends with a period, no

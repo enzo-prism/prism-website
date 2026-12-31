@@ -8,6 +8,7 @@ import type { HomepageStory } from '@/components/home/homepage-content'
 import { getCaptureSize } from '@/components/home/stories/capture-sizes'
 import { PrismIcon } from '@/components/light/icons'
 import { SiteFilm } from '@/components/light/site-film'
+import { BandTransition } from '@/components/prism/band-transition'
 import { SectionHeader } from '@/components/prism/section'
 import TrackedLink from '@/components/tracked-link'
 import { cn } from '@/lib/utils'
@@ -47,31 +48,33 @@ function StoryMedia({ story }: { story: HomepageStory }) {
   const sizes = '(min-width: 1280px) 860px, (min-width: 768px) 66vw, 92vw'
   return (
     <div className={styles.media}>
-      <Frame host={story.host}>
-        {film ? (
-          <SiteFilm
-            src={film}
-            poster={`/case-studies/${story.slug}-home-desktop.jpg`}
-            alt={`${story.company} website built by Prism`}
-            label={`${story.company} site film`}
-            width={1280}
-            height={800}
-            sizes={sizes}
-          />
-        ) : (
-          // No film: the full-page capture scrolls as the next story comes up.
-          <div className={styles.scroller}>
-            <Image
-              src={story.desktopImage}
+      <BandTransition name={'project-' + story.slug}>
+        <Frame host={story.host}>
+          {film ? (
+            <SiteFilm
+              src={film}
+              poster={`/case-studies/${story.slug}-home-desktop.jpg`}
               alt={`${story.company} website built by Prism`}
-              width={getCaptureSize(story.desktopImage, 'desktop').width}
-              height={getCaptureSize(story.desktopImage, 'desktop').height}
+              label={`${story.company} site film`}
+              width={1280}
+              height={800}
               sizes={sizes}
-              className={styles.capture}
             />
-          </div>
-        )}
-      </Frame>
+          ) : (
+            // No film: the full-page capture scrolls as the next story comes up.
+            <div className={styles.scroller}>
+              <Image
+                src={story.desktopImage}
+                alt={`${story.company} website built by Prism`}
+                width={getCaptureSize(story.desktopImage, 'desktop').width}
+                height={getCaptureSize(story.desktopImage, 'desktop').height}
+                sizes={sizes}
+                className={styles.capture}
+              />
+            </div>
+          )}
+        </Frame>
+      </BandTransition>
       <div className={styles.phone} aria-hidden="true">
         <Image
           src={`/case-studies/${story.slug}-home-mobile.jpg`}
@@ -124,7 +127,11 @@ function StoryTile({ story, index }: { story: HomepageStory; index: number }) {
       className={cn('dark caustic group/story', styles.tile)}
     >
       <div className={styles.tileClip}>
-        <div className={styles.reflection} aria-hidden="true" />
+        <div className={styles.reflection} aria-hidden="true">
+          {Array.from({ length: 7 }, (_, i) => (
+            <i key={i} style={{ '--blade': i } as CSSProperties} />
+          ))}
+        </div>
         <div className={styles.tileCopy}>
           <div aria-hidden="true" className={styles.folio}>
             <span>0{index + 1}</span>

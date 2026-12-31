@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, BadgeCheck } from 'lucide-react'
 
 import CaseStudiesList from '@/components/case-studies/CaseStudiesList'
 import CaseStudyIndex from '@/components/case-studies/CaseStudyIndex'
-import { PhoneFrame } from '@/components/case-studies/PhoneFrame'
+import WorkWheel from '@/components/case-studies/WorkWheel'
 import { WorkCard } from '@/components/case-studies/WorkCard'
 import {
   CURRENT_CASE_STUDIES,
@@ -23,7 +23,6 @@ import { PrismIcon } from '@/components/light/icons'
 import Navbar from '@/components/navbar'
 import { ClientLogoRail } from '@/components/prism/client-logo-rail'
 import { FinalCta } from '@/components/prism/final-cta'
-import { Marquee } from '@/components/prism/marquee'
 import { Reveal } from '@/components/prism/reveal'
 import { Section, SectionHeader } from '@/components/prism/section'
 import { WaitlistButton } from '@/components/prism/waitlist-button'
@@ -93,10 +92,27 @@ const filters = WORK_GROUPS.map((group) => ({
   context: WORK_GROUP_CONTEXT[group.key],
 }))
 
-const railStudies = CURRENT_CASE_STUDIES.flatMap((study) => {
-  const src = getMobileShot(study.slug)
-  return src ? [{ slug: study.slug, client: study.client, src }] : []
-})
+// Frame the first site with a mix of industries. The client list still
+// determines eligibility, so a retired site can't enter through this order.
+const opening = ['mach-1', 'olympic-bootworks', 'exquisite-dentistry']
+const closing = ['practice-transitions-institute', 'canary-cove']
+const railStudies = [...CURRENT_CASE_STUDIES]
+  .sort((a, b) => {
+    const rank = (slug: string) =>
+      opening.includes(slug)
+        ? opening.indexOf(slug)
+        : closing.includes(slug)
+          ? opening.length + 1 + closing.indexOf(slug)
+          : opening.length
+    return rank(a.slug) - rank(b.slug)
+  })
+  .flatMap((study) => {
+    const mobile = getMobileShot(study.slug)
+    const src = getDesktopShot(study.slug)
+    return src && mobile
+      ? [{ slug: study.slug, client: study.client, src, mobile }]
+      : []
+  })
 
 function LedgerCell({
   label,
@@ -133,9 +149,13 @@ function LedgerCell({
               className="size-4 shrink-0 text-subtle max-[374px]:size-3.5 transition-[transform,color] duration-300 group-hover/ledger:translate-x-0.5 group-hover/ledger:text-foreground"
             />
           </Link>
-        ) : count}
+        ) : (
+          count
+        )}
       </dd>
-      <dd className="mt-1.5 text-[15px] leading-snug text-muted-foreground">{note}</dd>
+      <dd className="mt-1.5 text-[15px] leading-snug text-muted-foreground">
+        {note}
+      </dd>
     </div>
   )
 }
@@ -175,15 +195,14 @@ export default function CaseStudiesPage() {
     (study, index) => !isFeatured(study, index),
   )
   const rowSpanners = new Set(
-    [
-      regularStudies,
-      ...new Set(regularStudies.map(getWorkGroup)),
-    ].map((tab) => {
-      const studies = Array.isArray(tab)
-        ? tab
-        : regularStudies.filter((study) => getWorkGroup(study) === tab)
-      return studies.length % 2 === 1 ? studies[studies.length - 1].slug : ''
-    }),
+    [regularStudies, ...new Set(regularStudies.map(getWorkGroup))].map(
+      (tab) => {
+        const studies = Array.isArray(tab)
+          ? tab
+          : regularStudies.filter((study) => getWorkGroup(study) === tab)
+        return studies.length % 2 === 1 ? studies[studies.length - 1].slug : ''
+      },
+    ),
   )
   const galleryItems = galleryStudies.map((study, index) => {
     const metric = getVerifiedMetric(study)
@@ -219,30 +238,27 @@ export default function CaseStudiesPage() {
         <section
           id="case-studies-hero"
           aria-labelledby="work-hero-title"
-          className="relative isolate overflow-x-clip pt-6 sm:pt-20"
+          className="relative isolate overflow-x-clip pt-6 sm:pt-10"
         >
-
           <div className="prism-container">
-            <div className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-              <div className="lg:col-span-7">
-                <div className="prism-rise">
-                  <WaitlistStatus />
-                </div>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <WaitlistStatus />
                 <h1
                   id="work-hero-title"
-                  className="prism-rise text-display mt-5 max-w-[12ch] sm:mt-8 text-balance pb-2 [--rise-delay:80ms]"
+                  className="text-display mt-3 text-balance text-[min(11.8vw,4.68rem)] lg:text-[min(5.28vw,4.68rem)] leading-[.94]"
                 >
-                  real businesses.{' '}
-                  <span className="">
-                    live sites.
-                  </span>
+                  real businesses. <span className="block">live sites.</span>
                 </h1>
-                <p className="prism-rise text-lead mt-5 max-w-[40ch] text-pretty text-muted-foreground [--rise-delay:160ms]">
-                  Follow a booking, a product inquiry or a practice handoff from the first click.
+              </div>
+              <div className="max-w-[31rem] lg:w-[48%]">
+                <p className="text-lead max-w-[40ch] text-pretty text-muted-foreground">
+                  Follow a booking, a product inquiry or a practice handoff from
+                  the first click.
                 </p>
-                <div className="prism-rise mt-6 flex sm:mt-9 flex-col gap-3 sm:flex-row [--rise-delay:240ms]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <WaitlistButton location="case studies hero" size="xl" />
-                  <Button asChild variant="outline" size="xl">
+                  <Button asChild variant="ghost" size="xl" className="px-1">
                     <a href="#case-studies-list">
                       Browse the work
                       <ArrowDown aria-hidden="true" />
@@ -250,57 +266,43 @@ export default function CaseStudiesPage() {
                   </Button>
                 </div>
               </div>
-
-              <div className="prism-rise lg:col-span-5 [--rise-delay:320ms]">
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:gap-8">
-                  <LedgerCell
-                    label="Client stories"
-                    value={String(ledger.stories)}
-                    note="Published work for current clients."
-                  />
-                  <LedgerCell
-                    label="Locations"
-                    value={String(ledger.locations)}
-                    note={`Across ${ledger.countries} countries.`}
-                  />
-                  {highlights.map(({ study, metric }) => (
-                    <LedgerCell
-                      key={study.slug}
-                      label={study.client}
-                      value={metric.value}
-                      note={metric.label}
-                      href={`/case-studies/${study.slug}`}
-                    />
-                  ))}
-                </dl>
-                {metricSources.length > 0 ? (
-                  <p className="mt-3 flex items-start gap-2 text-[13px] leading-5 text-subtle">
-                    <BadgeCheck aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-                    <span>
-                      {metricSources.join(' · ')}
-                    </span>
-                  </p>
-                ) : null}
-              </div>
             </div>
           </div>
-
-          {railStudies.length > 0 ? (
-            <div aria-hidden="true" className="relative mt-10 sm:mt-24">
-              <Marquee duration={90} gap="1.25rem" pauseOnHover={false}>
-                {railStudies.map((study) => (
-                  <div key={study.slug} className="w-[164px] shrink-0 sm:w-[232px]">
-                    <PhoneFrame
-                      src={study.src}
-                      alt=""
-                      sizes="(min-width: 640px) 232px, 164px"
-                    />
-                  </div>
+          {railStudies.length > 0 ? <WorkWheel sites={railStudies} /> : null}
+          <div className="prism-container">
+            <div className="relative">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 sm:gap-8">
+                <LedgerCell
+                  label="Client stories"
+                  value={String(ledger.stories)}
+                  note="Published work for current clients."
+                />
+                <LedgerCell
+                  label="Locations"
+                  value={String(ledger.locations)}
+                  note={`Across ${ledger.countries} countries.`}
+                />
+                {highlights.map(({ study, metric }) => (
+                  <LedgerCell
+                    key={study.slug}
+                    label={study.client}
+                    value={metric.value}
+                    note={metric.label}
+                    href={`/case-studies/${study.slug}`}
+                  />
                 ))}
-              </Marquee>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background via-background/60 to-transparent" />
+              </dl>
+              {metricSources.length > 0 ? (
+                <p className="mt-3 flex items-start gap-2 text-[13px] leading-5 text-subtle">
+                  <BadgeCheck
+                    aria-hidden="true"
+                    className="mt-0.5 size-3.5 shrink-0"
+                  />
+                  <span>{metricSources.join(' · ')}</span>
+                </p>
+              ) : null}
             </div>
-          ) : null}
+          </div>
 
           <ClientLogoRail
             label="Loved by B2B and consumer brands"
@@ -327,7 +329,6 @@ export default function CaseStudiesPage() {
               closingTile={<GalleryClosingTile />}
             />
           </div>
-
         </Section>
 
         <CaseStudyIndex />
@@ -336,9 +337,15 @@ export default function CaseStudiesPage() {
           eyebrow="Featured flows"
           title="explore three live customer journeys."
           links={[
-            { label: "Plan a boot fitting", href: "/case-studies/olympic-bootworks#walkthrough" },
-            { label: "Inquire about a stay", href: "/case-studies/canary-cove#walkthrough" },
-            { label: "Evaluate a B2B product", href: "/case-studies/mach-1" },
+            {
+              label: 'Plan a boot fitting',
+              href: '/case-studies/olympic-bootworks#walkthrough',
+            },
+            {
+              label: 'Inquire about a stay',
+              href: '/case-studies/canary-cove#walkthrough',
+            },
+            { label: 'Evaluate a B2B product', href: '/case-studies/mach-1' },
           ]}
         />
         <FinalCta

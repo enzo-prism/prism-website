@@ -15,9 +15,11 @@ import TrackedLink from '@/components/tracked-link'
 
 /**
  * The promise, in a room with one prism and one sunbeam. The picture is a
- * finished still in the server HTML; LightScene lets the visitor move the sun.
+ * finished still in the server HTML; LightScene lets the visitor move the light and fold the seven plates.
  */
 export default function HomeHero() {
+  const [first, ...lead] = HOMEPAGE_HERO.titleLead.split(' ')
+  const [into, ...accent] = HOMEPAGE_HERO.titleAccent.split(' ')
   return (
     <section
       id="homepage-hero"
@@ -46,11 +48,11 @@ export default function HomeHero() {
             id="home-hero-title"
             className={`text-hero mt-2 sm:mt-6 ${styles.heroTitle}`}
           >
-            <span className="block whitespace-nowrap">
-              {HOMEPAGE_HERO.titleLead}
+            <span className={styles.headlineRow}>
+              <span>{first}</span> <span>{lead.join(' ')}</span>
             </span>{' '}
-            <span className="block whitespace-nowrap">
-              {HOMEPAGE_HERO.titleAccent}
+            <span className={styles.headlineRow}>
+              {into} <em>{accent.join(' ')}</em>
             </span>
           </h1>
           <p className="text-lead mt-4 max-w-[32ch] text-balance text-muted-foreground sm:mt-6">
@@ -89,16 +91,28 @@ export default function HomeHero() {
             </TrackedLink>
           </div>
         </div>
-        <label hidden data-light-control="" className={styles.dial}>
-          Move the light
-          <input
-            type="range"
-            min="0"
-            max="100"
-            defaultValue="50"
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          />
-        </label>
+        <div hidden data-light-control="" className={styles.dial}>
+          <button type="button" data-fold-glass="" className={styles.fold}>
+            <span aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span data-fold-label="">Fold glass</span>
+          </button>
+          <label>
+            Move the light
+            <input
+              type="range"
+              min="0"
+              max="100"
+              defaultValue="50"
+              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            />
+          </label>
+        </div>
       </div>
     </section>
   )

@@ -59,7 +59,9 @@ function startScene(
   const host = canvas.closest('section')
   const label = host?.querySelector<HTMLElement>('[data-light-control]')
   const dial = label?.querySelector('input')
-  if (!host || !dial || !label) return
+  const fold = label?.querySelector<HTMLButtonElement>('[data-fold-glass]')
+  const caption = fold?.querySelector<HTMLElement>('[data-fold-label]')
+  if (!host || !dial || !label || !fold || !caption) return
   const gl = canvas.getContext('webgl2', {
     antialias: false,
     alpha: false,
@@ -90,6 +92,10 @@ function startScene(
     y = 0,
     targetX = 0,
     targetY = 0
+  let folded = false
+  let aperture = 0
+  let scrollDepth = 0
+  let burst = 0
   let opening = !window.scrollY
   let start = 0,
     last = 0,
@@ -116,26 +122,40 @@ function startScene(
         return wake()
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
       gl.useProgram(program)
-      for (const name of ['size', 'night', 'tall', 'aim'])
+      for (const name of ['size', 'night', 'tall', 'aim', 'split', 'pulse'])
         locations.set(name, gl.getUniformLocation(program, name))
       linked = true
     }
-    // One orbit into the resting pose. Every input can take over mid-turn.
+    // Wind the glass closed once, then let the plates fan out. The
+    // playhead advances from elapsed time, even on slower devices.
+    let split = folded ? -0.6 : Math.sin(scrollDepth * Math.PI) * 0.39
+    let pulse = 0
     if (opening) {
       start ||= now
       const t = Math.min(1, (now - start) / 2400)
       const arc = Math.sin(Math.PI * t) ** 2
-      targetX = -0.78 * arc * Math.sin(2 * Math.PI * t + 0.8)
-      targetY = -0.68 * arc * Math.cos(2 * Math.PI * t + 0.8)
+      targetX = -0.94 * arc * Math.sin(2 * Math.PI * t)
+      targetY = 0.84 * arc * Math.cos(2 * Math.PI * t)
+      split = arc * (t < 0.48 ? -0.65 : 0.46)
+      pulse = t
       if (t === 1) opening = false
+    }
+    if (burst) {
+      pulse = Math.min(1, Math.max(0, (now - burst) / 930))
+      if (pulse === 1) burst = 0
     }
     const dt = last ? now - last : 16
     if (last && dt > 39) pixelBudget = Math.max(475000, pixelBudget * 0.84)
     const follow = 1 - Math.exp(-Math.min(64, dt) / 85)
     x += (targetX - x) * follow
     y += (targetY - y) * follow
-    const moving = opening || Math.hypot(targetX - x, targetY - y) > 0.001
+    aperture += (split - aperture) * (1 - Math.exp(-Math.min(64, dt) / 124))
+    const moving =
+      opening ||
+      burst > 0 ||
+      Math.hypot(targetX - x, targetY - y, split - aperture) > 0.001
     if (!moving) {
+      aperture = split
       x = targetX
       y = targetY
     }
@@ -161,6 +181,8 @@ function startScene(
     }
     gl.uniform2f(locations.get('size')!, width, height)
     gl.uniform2f(locations.get('aim')!, x, y)
+    gl.uniform1f(locations.get('split')!, aperture)
+    gl.uniform1f(locations.get('pulse')!, pulse)
     gl.uniform1f(locations.get('tall')!, Number(tall))
     gl.uniform1f(
       locations.get('night')!,
@@ -182,11 +204,22 @@ function startScene(
     targetY = clamp(vertical)
     wake()
   }
+  const toggleGlass = () => {
+    folded = !folded
+    fold.dataset.folded = String(folded)
+    caption.textContent = folded ? 'Unfold glass' : 'Fold glass'
+    burst = performance.now()
+    aim(folded ? -0.48 : 0, folded ? -0.54 : 0)
+  }
   const onInput = () => aim(dial.valueAsNumber / 50 - 1, 0)
+  // Keyboard focus can scroll the button into view after the click.
+  // Let the explicit control keep its aim through that browser scroll.
+  const steering = () =>
+    document.activeElement === dial || fold.matches(':focus-visible')
   const onPointer = (event: PointerEvent) => {
     if (
       label.contains(event.target as Node) ||
-      document.activeElement === dial ||
+      steering() ||
       (event.target as Element).closest('dialog')
     )
       return
@@ -202,12 +235,15 @@ function startScene(
     )
   }
   const scroll = () => {
-    if (!active || document.activeElement === dial) return
+    if (!active || label.contains(document.activeElement)) return
     const t = Math.min(1, window.scrollY / host.offsetHeight)
+    scrollDepth = t
     aim(Math.sin(t * Math.PI) * 0.94, -t)
   }
   const hide = () => {
     label.hidden = true
+    caption.textContent = 'Fold glass'
+    delete fold.dataset.folded
     delete canvas.dataset.ready
   }
   const lost = (event: Event) => {
@@ -226,6 +262,7 @@ function startScene(
   const sizes = new ResizeObserver(wake)
   sizes.observe(canvas)
   canvas.addEventListener('webglcontextlost', lost)
+  fold.addEventListener('click', toggleGlass)
   dial.addEventListener('input', onInput)
   host.addEventListener('pointermove', onPointer, { passive: true })
   window.addEventListener('scroll', scroll, { passive: true })
@@ -238,6 +275,7 @@ function startScene(
     observer.disconnect()
     sizes.disconnect()
     canvas.removeEventListener('webglcontextlost', lost)
+    fold.removeEventListener('click', toggleGlass)
     dial.removeEventListener('input', onInput)
     host.removeEventListener('pointermove', onPointer)
     window.removeEventListener('scroll', scroll)

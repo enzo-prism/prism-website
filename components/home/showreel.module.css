@@ -189,6 +189,8 @@
     );
 }
 .handset {
+  z-index: 1;
+  background: var(--background);
   width: min(17cqw, 41cqh);
   aspect-ratio: 6/13;
   border-radius: 14% / 6.46%;
@@ -272,9 +274,14 @@
   }
 }
 @container (aspect-ratio < 1/1) {
+  /* Flatten the backdrop so its tilted surface can't cross the phone. */
+  .shot {
+    perspective: none;
+  }
   .monitor {
     width: 140cqw;
-    opacity: 0.4;
+    opacity: 0.26;
+    filter: blur(3px);
   }
   .handset {
     width: min(74cqw, 43cqh);
@@ -349,4 +356,115 @@
   .controls {
     gap: 0.5rem;
   }
+}
+
+/* Seven parallel shutters cover the change of site. On pause the image
+   stays completely clear, including when a chapter is selected by hand. */
+.shutter {
+  position: absolute;
+  inset: -25% -10%;
+  transform: skewX(-14deg);
+  display: flex;
+  pointer-events: none;
+  z-index: 3;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theater[open] {
+    animation: theater-open var(--dur-sheet) var(--ease-drawer) both;
+  }
+  .credit {
+    animation: credit-up var(--dur-enter) var(--ease-out) both;
+  }
+  .player[data-playing='true'] .shutter {
+    visibility: visible;
+  }
+  .shutter i {
+    flex: 1;
+    margin-right: -2px;
+    background: linear-gradient(
+      100deg,
+      var(--background) 35%,
+      var(--popover) 95%,
+      color-mix(in srgb, var(--popover), var(--color) 14%)
+    );
+    box-shadow: inset -1px 0 0 rgb(255 255 255 / 22%);
+    transform-origin: left;
+    transform: scaleX(
+      clamp(0, calc(var(--shutter, 0) * 1.25 - var(--delay)), 1)
+    );
+  }
+  .shutter i::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 3px;
+    background: linear-gradient(transparent 18%, var(--color), transparent 78%);
+    filter: blur(0.7px);
+  }
+  .shutter i:nth-child(1) {
+    --color: var(--spectrum-red);
+  }
+  .shutter i:nth-child(2) {
+    --color: var(--spectrum-orange);
+  }
+  .shutter i:nth-child(3) {
+    --color: var(--spectrum-yellow);
+  }
+  .shutter i:nth-child(4) {
+    --color: var(--spectrum-green);
+  }
+  .shutter i:nth-child(5) {
+    --color: var(--spectrum-blue);
+  }
+  .shutter i:nth-child(6) {
+    --color: var(--spectrum-violet);
+  }
+  .shutter i:nth-child(7) {
+    --color: var(--foreground);
+  }
+  .shot[data-shot='1'] .monitor {
+    transform: translate3d(
+        calc(14% - var(--pull) * 16% + var(--stand) * 9%),
+        0,
+        0
+      )
+      rotateY(calc(-32deg + var(--pull) * 44deg))
+      rotateZ(calc(-7deg + var(--pull) * 7deg))
+      scale(calc(1.65 - 0.75 * var(--pull) + 0.23 * var(--cut)));
+  }
+  .shot[data-shot='2'] .monitor {
+    transform: translate3d(
+        calc(-7% * var(--stand)),
+        calc(-12% + var(--pull) * 12%),
+        0
+      )
+      rotateX(calc(33deg - var(--pull) * 30deg))
+      rotateY(calc(-14deg * var(--stand)))
+      scale(calc(1.5 - 0.62 * var(--pull) + 0.22 * var(--cut)));
+  }
+  .shot[data-shot='3'] .monitor {
+    transform: translate3d(calc(7% * var(--stand)), 0, 0)
+      rotateY(calc(-24deg + var(--pull) * 35deg))
+      rotateX(calc(-8deg + var(--pull) * 9deg))
+      scale(calc(0.68 + 0.34 * var(--pull) - 0.13 * var(--stand)));
+  }
+}
+@keyframes theater-open {
+  from {
+    clip-path: inset(46% 38% round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+@keyframes credit-up {
+  from {
+    opacity: 0;
+    translate: 0 0.8rem;
+  }
+}
+
+.player[data-playing='false'] .shot {
+  opacity: 1;
 }
