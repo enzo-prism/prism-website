@@ -502,7 +502,8 @@
   }
 }
 
-/* The deck. Each tile pins under the header and the next slides over it. */
+/* Pin only where the film controls clear the fixed phone action bar.
+   Short screens need to scroll the whole card past both bars. */
 .mark {
   display: block;
   height: 1px;
@@ -517,7 +518,7 @@
   margin-top: 1rem;
 }
 
-@media (min-height: 500px) {
+@media (min-height: 46rem), (min-width: 768px) and (min-height: 38rem) {
   .slot {
     position: sticky;
     top: calc(var(--prism-header-height, 64px) + 0.5rem);
@@ -598,7 +599,10 @@
     .slot[data-slot='1'] { --here: --story-1; --next: --story-2; }
     .slot[data-slot='2'] { --here: --story-2; --next: --story-3; }
     .slot[data-slot='3'] { --here: --story-3; --next: --story-4; }
+  }
 
+  @media (prefers-reduced-motion: no-preference) and (min-height: 46rem),
+    (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 38rem) {
     /* Being covered: the tile steps back and its light dims. */
     .slot:not([data-last]) .tile {
       animation: tile-recede 1ms linear both;

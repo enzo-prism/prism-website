@@ -341,3 +341,32 @@ test('reduced motion opens a paused gallery and keeps chapter selection availabl
   await player.getByRole('button', { name: 'Close showreel' }).click()
   await expect(player).toBeHidden()
 })
+
+test('film controls can scroll clear of both bars on short phones', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone action bar only')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 664 }]) {
+    await page.setViewportSize(viewport)
+    const buttons = page.locator('#work [data-slot] button:visible')
+    await expect(buttons).toHaveCount(3)
+    for (const button of await buttons.all()) {
+      await button.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      )
+      await expect.poll(() => button.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return [0.1, 0.5, 0.9].every((fraction) =>
+          element.contains(document.elementFromPoint(
+            rect.left + rect.width / 2,
+            rect.top + rect.height * fraction,
+          )),
+        )
+      })).toBe(true)
+      await button.tap()
+      await expect(button).toHaveAccessibleName(/^Pause /)
+      await button.tap()
+      await expect(button).toHaveAccessibleName(/^Play /)
+    }
+  }
+})
