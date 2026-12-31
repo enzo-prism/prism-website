@@ -2080,3 +2080,49 @@ html[data-lights-changing]::view-transition-new(root) {
     border: 1px solid ButtonText;
   }
 }
+
+/* A reading line at the actual bottom of the header, breadcrumb included.
+   The browser drives it, so a jump or a Back navigation restores its place. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-site-header]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      pointer-events: none;
+      transform-origin: left;
+      animation: prism-reading 1ms linear both;
+      animation-timeline: scroll(root block);
+      --scroll-play: running;
+      background: var(--spectrum);
+    }
+  }
+}
+
+@keyframes prism-reading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* A single reflection sweeps across the primary action on intent. */
+@media (prefers-reduced-motion: no-preference) {
+  .prism-btn.caustic.bg-primary::before,
+  [data-testid='navbar-cta']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 38%, currentColor 50%, transparent 62%) 100% 0 / 320% 100% no-repeat;
+    opacity: 0;
+  }
+  :is(.prism-btn.caustic.bg-primary, [data-testid='navbar-cta']):is(:hover,:focus-visible)::before {
+    animation: prism-polish var(--dur-count) var(--ease-out);
+  }
+}
+@keyframes prism-polish {
+  0% { background-position: 100% 0; opacity: 0; }
+  45% { opacity: .17; }
+  100% { background-position: 0 0; opacity: 0; }
+}

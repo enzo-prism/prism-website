@@ -1,5 +1,10 @@
 import styles from './home.module.css'
-import { HOMEPAGE_HERO } from '@/components/home/homepage-content'
+import { LOOKS } from './stories/looks'
+import Showreel from './Showreel'
+import {
+  HOMEPAGE_HERO,
+  HOMEPAGE_CASE_STUDIES,
+} from '@/components/home/homepage-content'
 import { PrismIcon } from '@/components/light/icons'
 import { HERO_PORTRAIT } from '@/components/light/light-frames'
 import { LightScene } from '@/components/light/light-scene'
@@ -51,18 +56,30 @@ export default function HomeHero() {
           <p className="text-lead mt-4 max-w-[32ch] text-balance text-muted-foreground sm:mt-6">
             {HOMEPAGE_HERO.subheading}
           </p>
-          <div className="mt-5 flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:mt-8">
+          <div className={styles.actions}>
             <WaitlistButton
               label={HOMEPAGE_HERO.primaryCta.label}
               location="homepage hero"
               size="xl"
               className="max-md:w-full"
             />
+            <Showreel
+              projects={HOMEPAGE_CASE_STUDIES.stories.map(
+                ({ slug, company, location, desktopImage, mobileImage }) => ({
+                  slug,
+                  company,
+                  location,
+                  desktopImage,
+                  mobileImage,
+                  glow: LOOKS[slug].glow,
+                }),
+              )}
+            />
             <TrackedLink
               href={HOMEPAGE_HERO.secondaryCta.href}
               label="see the work"
               location="homepage hero"
-              className="group/work inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-4 text-base max-md:w-full max-md:justify-center font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="group/work inline-flex min-h-13 items-center gap-2 rounded-[var(--radius-control)] px-2 text-base max-md:text-sm max-md:justify-center font-medium text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {HOMEPAGE_HERO.secondaryCta.label}
               <PrismIcon

@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import Image from 'next/image'
 
 import styles from './home.module.css'
+import { LOOKS } from './stories/looks'
 import { HOMEPAGE_CASE_STUDIES } from '@/components/home/homepage-content'
 import type { HomepageStory } from '@/components/home/homepage-content'
 import { getCaptureSize } from '@/components/home/stories/capture-sizes'
@@ -14,32 +15,6 @@ import { cn } from '@/lib/utils'
 const SELLS_TO_LABEL: Record<HomepageStory['sellsTo'], string> = {
   consumers: 'Sells to consumers',
   businesses: 'Sells to businesses',
-}
-
-/** Each tile stands on a ground taken from the client's own site. */
-const LOOKS: Record<
-  string,
-  { ground: string; glow: string; film?: string; phoneFilm?: string }
-> = {
-  'exquisite-dentistry': { ground: '#2a2318', glow: '#b8935a' },
-  'olympic-bootworks': {
-    ground: '#0f2747',
-    glow: '#3f7fd0',
-    film: '/case-studies/olympic-bootworks-desktop.mp4',
-    phoneFilm: '/case-studies/olympic-bootworks-mobile.mp4',
-  },
-  'practice-transitions-institute': {
-    ground: '#07323d',
-    glow: '#2f8f9c',
-    film: '/case-studies/practice-transitions-institute-desktop.mp4',
-    phoneFilm: '/case-studies/practice-transitions-institute-mobile.mp4',
-  },
-  'mach-1': {
-    ground: '#1c1338',
-    glow: '#7a5cf0',
-    film: '/case-studies/mach-1/site-film-desktop.mp4',
-    phoneFilm: '/case-studies/mach-1/site-film-mobile.mp4',
-  },
 }
 
 /** "chair-side" never breaks at its hyphen in a headline. */
@@ -59,6 +34,7 @@ function Frame({ host, children }: { host: string; children: ReactNode }) {
   return (
     <div className={styles.frame}>
       <div className={styles.frameBar} aria-hidden="true">
+        <span className={styles.lamps} />
         <span>{host}</span>
       </div>
       {children}
@@ -97,14 +73,14 @@ function StoryMedia({ story }: { story: HomepageStory }) {
         )}
       </Frame>
       <div className={styles.phone} aria-hidden="true">
-          <Image
-            src={`/case-studies/${story.slug}-home-mobile.jpg`}
-            alt=""
-            width={600}
-            height={1300}
-            sizes="220px"
-          />
-        </div>
+        <Image
+          src={`/case-studies/${story.slug}-home-mobile.jpg`}
+          alt=""
+          width={600}
+          height={1300}
+          sizes="220px"
+        />
+      </div>
     </div>
   )
 }
@@ -136,30 +112,48 @@ function StoryPocket({ story }: { story: HomepageStory }) {
   )
 }
 
-function StoryTile({ story }: { story: HomepageStory }) {
+function StoryTile({ story, index }: { story: HomepageStory; index: number }) {
   const look = LOOKS[story.slug]
   return (
     <article
       data-film-host=""
       data-icon-host=""
-      style={{ '--ground': look?.ground, '--glow': look?.glow } as CSSProperties}
+      style={
+        { '--ground': look?.ground, '--glow': look?.glow } as CSSProperties
+      }
       className={cn('dark caustic group/story', styles.tile)}
     >
       <div className={styles.tileClip}>
+        <div className={styles.reflection} aria-hidden="true" />
         <div className={styles.tileCopy}>
+          <div aria-hidden="true" className={styles.folio}>
+            <span>0{index + 1}</span>
+            <span className={styles.folioLine} />
+            {story.location}
+          </div>
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 sm:gap-x-6 gap-y-1">
               <h3 className="text-[17px] font-semibold tracking-[-0.02em]">
                 {story.company}
               </h3>
-              <p className="text-[14px] text-muted-foreground sm:text-[15px]">
+              <p className="text-[14px] text-foreground/75 sm:text-[15px]">
                 {SELLS_TO_LABEL[story.sellsTo]}
               </p>
             </div>
-            <p className={styles.impossible} data-long={story.impossible.length > 64}>{keepCompounds(story.impossible)}</p>
+            <p
+              className={styles.impossible}
+              data-long={story.impossible.length > 64}
+            >
+              {keepCompounds(story.impossible)}
+            </p>
           </div>
           <div className={styles.tileFoot}>
-            <p className={cn(styles.now, 'max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80')}>
+            <p
+              className={cn(
+                styles.now,
+                'max-w-[46ch] text-pretty text-[15px] leading-relaxed text-foreground/80',
+              )}
+            >
               {story.now}
             </p>
             <TrackedLink
@@ -225,17 +219,25 @@ export default function HomeStories() {
         <div className={styles.tiles}>
           {stories.map((story, index) => (
             <Fragment key={story.slug}>
-              <span aria-hidden="true" className={styles.mark} data-mark={index} />
+              <span
+                aria-hidden="true"
+                className={styles.mark}
+                data-mark={index}
+              />
               <div
                 className={styles.slot}
                 data-slot={index}
                 data-last={index === stories.length - 1 ? '' : undefined}
               >
-                <StoryTile story={story} />
+                <StoryTile story={story} index={index} />
               </div>
             </Fragment>
           ))}
-          <span aria-hidden="true" className={styles.mark} data-mark={stories.length} />
+          <span
+            aria-hidden="true"
+            className={styles.mark}
+            data-mark={stories.length}
+          />
         </div>
       </div>
     </section>

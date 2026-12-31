@@ -306,21 +306,23 @@ header or any ancestor of the Services menu. Safari applies a one-axis
 `overflow: clip` to both axes once the panel is composited, so the open menu
 shows as a thin strip under the bar.
 
+The header's lower edge measures page progress with a thin spectrum driven
+by a root scroll timeline. Primary actions reflect one passing highlight on
+hover or keyboard focus. Both effects respect reduced motion.
+
 ### Hero
 
-The homepage is one picture: “turn attention into growth.” in a room with a glass prism
-and one sunbeam. The picture is a path-traced sequence (`public/light/`): 48
-landscape and 40 portrait frames for day and again for night. The matching
-still is in the server HTML and is the finished picture. `LightScene` loads
-the frames when the page is idle and lets the visitor move the sun, with the
-pointer on desktop, by scrolling on phones or with “Move the light”. It opens with one short sweep
-and never loops, so there is nothing to pause. Only the frames that sweep
-crosses load by themselves, about half; the rest come once the visitor moves
-the sun. Reduced motion, Save-Data and
-no JS keep the still. Frames are published at the pixels a retina screen needs
-(2880 px wide, stills to 3840) and are never enlarged. From 768 to
-1023px the scene stands below the headline except in short landscape windows.
-The scene is decorative and is separate from the Prism mark.
+The homepage pairs “turn attention into growth.” with a hovering, bevelled
+optical prism. Its triangular faces, internal reflections and three refractive
+indices are calculated in `components/light/dispersion.ts`. The beam and
+spectrum are art-directed to pass through the same point as the glass turns.
+The objects are decorative and separate from the official Prism mark.
+
+The HTML picture and interactive canvas have the same framing. Generate
+the day and night pictures with `pnpm exec node scripts/render-dispersion.mjs`
+on Node 22.18 or later after changing the shader. These exposures also close
+the homepage and the other core routes. Reduced motion, Save-Data, no script,
+a lost graphics context or no WebGL2 retain the finished picture.
 
 The longer line measures about 6.35em in Mona Sans. Allow 6.45em across
 the usable phone width to leave a little room at the last glyph. On tablets
@@ -329,12 +331,19 @@ wide and at most 500px tall, use the wide camera with a top anchor and two
 44px actions. On very wide displays cap the room at 104rem, feather its
 sides and keep the text on the usual 76rem grid.
 
-The light dial has one stop per traced frame and a 44px touch area.
-Show it only after a frame paints and omit it in compact landscape.
-Direct input closes the remaining gap by a factor of exp(−Δt / 80ms)
-each frame. This puts it within 5% after 240ms at steady refresh rates.
-The opening sweep follows more slowly at 150ms. Changing the motion
-preference releases the animation and restores the still immediately.
+The light dial offers 101 horizontal positions. It appears only after the
+first draw and has a 44px touch area. Short landscape windows omit the dial.
+A single 2.4 second orbit gives way immediately to pointer, dial or scroll.
+An 85ms exponential response smooths both axes. The renderer reduces the
+moving resolution when frames run slow and spends up to 4.4 megapixels on
+the held exposure. It sleeps when settled, hidden or off screen.
+
+“Play showreel” opens a dark, full-screen dialog on demand. Each client has
+six seconds. The camera pulls back, reads down the real capture and brings
+in the phone. In portrait, the phone leads. The four chapter buttons, time
+slider, pause, replay and case-study link share a playhead. Reduced motion
+opens paused, with stationary images and cuts between chapters. Keep the
+direct “See the work” route available independently of playback.
 
 `LightSwitch` in the header and footer turns the lights off. The change opens
 as a circle from the control (View Transitions) and is remembered in `localStorage`. An
@@ -523,8 +532,10 @@ The homepage `#work` shows four clients on their own ground colors, two that
 sell to consumers and two that sell to businesses: Exquisite Dentistry, Olympic
 Bootworks, Practice Transitions Institute and Mach 1. Each full-width tile
 names the client and who they sell to, states the "impossible" (Prism's
-framing, never quote marks), and links once to the case study. Real captures
-fill the tile. `SiteFilm` plays a muted recording on hover or tap where one
+framing, never quote marks), and links once to the case study. Wide layouts alternate the copy and paired screens, with the play control
+on the edge opposite the phone. The location and sequence number form a
+small index. A diagonal reflection in the client's colour crosses the stage
+while the device enters. On phones the capture rises on its own. `SiteFilm` plays a muted recording on hover or tap where one
 exists, with a poster first and its own control.
 
 ### Case studies

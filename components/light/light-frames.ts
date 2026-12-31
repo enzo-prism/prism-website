@@ -1,12 +1,8 @@
 /**
- * The traced light (public/light/). One glass prism and one sunbeam, ray
- * traced by wavelength in Blender; every frame moves the sun a little. Each
- * camera has a daylight and a lights-off sequence of the same scene, so any
- * frame can cross-fade into its twin.
- *
- * Every picture is encoded once, straight from the lossless render, at the
- * sizes below. Never enlarge or re-encode a published file: render again and
- * run scripts/encode-light-frames.mjs.
+ * The responsive still widths are shared with the original Blender sequence.
+ * Only the crystal stills are served by LightStill. Render them from the
+ * WebGL scene with scripts/render-dispersion.mjs. Keep the legacy sequence
+ * paths and width selection for archive checks.
  */
 export const LIGHT_VIEWS = {
   wide: { count: 48, still: 26, frameWidths: [1920, 2880], stillWidths: [1920, 2880, 3840] },
@@ -35,7 +31,7 @@ export const lightFrameSrc = (
 ) => `/light/${time}-${view}-${width}/${String(index).padStart(2, '0')}.avif`
 
 export const lightStillSrc = (time: LightTime, view: LightView, width: number) =>
-  `/light/${time}-${view}-${width}.avif`
+  `/light/crystal-${time}-${view}-${width}.avif`
 
 export const lightStillSrcSet = (time: LightTime, view: LightView) =>
   LIGHT_VIEWS[view].stillWidths
@@ -44,4 +40,4 @@ export const lightStillSrcSet = (time: LightTime, view: LightView) =>
 
 /** For browsers without AVIF. */
 export const lightStillFallbackSrc = (time: LightTime, view: LightView) =>
-  `/light/${time}-${view}-${LIGHT_VIEWS[view].stillWidths[0]}.webp`
+  `/light/crystal-${time}-${view}.webp`

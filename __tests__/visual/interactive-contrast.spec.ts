@@ -78,6 +78,16 @@ async function readContrast(locator: Locator) {
         return { channels, rawChannels, alpha }
       }
 
+      // Chromium serializes color-mix(in srgb, …) as normalized channels.
+      const srgb = parseFunctionalColor(/^color\(srgb\s+(.+)\)$/)
+      if (srgb) {
+        const [r, g, b] = srgb.channels.map((value, i) => {
+          const unit = srgb.rawChannels[i].endsWith('%') ? value / 100 : value
+          return Math.min(1, Math.max(0, unit)) * 255
+        })
+        return { r, g, b, a: srgb.alpha }
+      }
+
       const linearToSrgb = (channel: number) => {
         const clamped = Math.min(Math.max(channel, 0), 1)
         return clamped <= 0.0031308
@@ -237,7 +247,10 @@ async function readContrast(locator: Locator) {
     }
 
     const preferredTextTarget =
-      el.querySelector('span, strong, em, p, label') ?? el
+      Array.from(el.querySelectorAll('span, strong, em, p, label')).find(
+        (node) =>
+          !node.closest('[aria-hidden="true"]') && node.textContent?.trim(),
+      ) ?? el
     const textStyles = getComputedStyle(preferredTextTarget)
     const bg = effectiveBackground(el)
     const fg = parseCssColor(textStyles.color)
@@ -319,6 +332,12 @@ test.describe('interactive contrast', () => {
       page
         .locator('#homepage-hero')
         .getByRole('link', { name: /see the work/i }),
+      4.5,
+      interactiveStates,
+    )
+
+    await expectReadableStates(
+      page.getByRole('button', { name: /play showreel/i }),
       4.5,
       interactiveStates,
     )
