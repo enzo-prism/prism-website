@@ -18,6 +18,11 @@ describe('analytics host gate', () => {
     }
   })
 
+  it.each(['127.0.0.2', '[::1]', 'prism-main.vercel.app'])(
+    'excludes deployment aliases and loopback hosts (%s)',
+    (host) => expect(isAnalyticsReportingHost(host)).toBe(false),
+  )
+
   it('never reports from LAN addresses used for on-device testing', () => {
     for (const host of ['192.168.1.24', '10.0.0.7', '172.16.4.2', '172.31.255.1']) {
       expect(isAnalyticsReportingHost(host)).toBe(false)

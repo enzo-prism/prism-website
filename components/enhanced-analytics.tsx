@@ -1,14 +1,12 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { trackCTAClick, trackEvent, trackPageView } from '@/utils/analytics'
 
 interface EnhancedAnalyticsProps {
   title: string
 }
-
-const PAGE_VIEW_METADATA_SETTLE_DELAY_MS = 50
 
 function getCurrentPageTitle(fallbackTitle: string, pathname: string) {
   if (typeof document === 'undefined') return fallbackTitle || pathname
@@ -20,74 +18,61 @@ function getCurrentPageLocation() {
   return window.location.href
 }
 
+// Only query tracking needs to wait for the router's search params on
+// static pages. Suspending the page view too lets form impressions win.
+function QueryAnalytics({ pathname }: { pathname: string }) {
+  const searchParams = useSearchParams()
+  const last = useRef<{ path: string; query: string } | null>(null)
+
+  useEffect(() => {
+    const query = searchParams.toString()
+    const previous = last.current
+    last.current = { path: pathname, query }
+    if (previous?.path !== pathname || previous.query === query) return
+
+    trackEvent('search_params_change', {
+      page_path: pathname,
+      utm_source: searchParams.get('utm_source') ?? undefined,
+      utm_medium: searchParams.get('utm_medium') ?? undefined,
+      utm_campaign: searchParams.get('utm_campaign') ?? undefined,
+      utm_content: searchParams.get('utm_content') ?? undefined,
+      utm_term: searchParams.get('utm_term') ?? undefined,
+    })
+  }, [pathname, searchParams])
+  return null
+}
+
 export default function EnhancedAnalytics({ title }: EnhancedAnalyticsProps) {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const previousPathname = useRef<string | null>(null)
-  const previousUrl = useRef<string | null>(null)
-  const previousSearchParams = useRef<string | null>(null)
+  const lastVisit = useRef<{ path: string; url: string } | null>(null)
   const titleRef = useRef(title)
-  useEffect(() => {
+
+  // Publish the committed route before passive effects in the page report
+  // impressions. A timer can lose a fast visit or put form views first.
+  useLayoutEffect(() => {
     titleRef.current = title
-  }, [title])
+    const previous = lastVisit.current
+    if (previous?.path === pathname) return
 
-  useEffect(() => {
-    const previous = previousPathname.current
-    if (previous !== pathname) {
-      const previousTrackedUrl = previousUrl.current
+    const url = window.location.href
+    lastVisit.current = { path: pathname, url }
+    const currentTitle = getCurrentPageTitle(title, pathname)
+    trackPageView(pathname, currentTitle, {
+      previousPath: previous?.path ?? null,
+      previousUrl: previous?.url ?? null,
+    })
 
-      const timeoutId = window.setTimeout(() => {
-        const currentUrl = getCurrentPageLocation() ?? null
-        const currentTitle = getCurrentPageTitle(title, pathname)
-
-        trackPageView(pathname, currentTitle, {
-          previousPath: previous,
-          previousUrl: previousTrackedUrl,
-        })
-
-        if (previous) {
-          trackEvent('navigation', {
-            from_path: previous,
-            to_path: pathname,
-            navigation_type: 'client_side',
-            page_location: currentUrl,
-            page_path: pathname,
-            page_title: currentTitle,
-          })
-        }
-
-        previousPathname.current = pathname
-        previousUrl.current = currentUrl
-      }, PAGE_VIEW_METADATA_SETTLE_DELAY_MS)
-
-      return () => {
-        window.clearTimeout(timeoutId)
-      }
-    }
-  }, [pathname, title])
-
-  // Track when search params change
-  useEffect(() => {
-    const currentSearchParams = searchParams.toString()
-    const previous = previousSearchParams.current
-
-    if (previous !== null && previous !== currentSearchParams) {
-      const safeSearchParams = {
-        utm_source: searchParams.get('utm_source') ?? undefined,
-        utm_medium: searchParams.get('utm_medium') ?? undefined,
-        utm_campaign: searchParams.get('utm_campaign') ?? undefined,
-        utm_content: searchParams.get('utm_content') ?? undefined,
-        utm_term: searchParams.get('utm_term') ?? undefined,
-      }
-
-      trackEvent('search_params_change', {
+    if (previous) {
+      trackEvent('navigation', {
+        from_path: previous.path,
+        to_path: pathname,
+        navigation_type: 'client_side',
+        page_location: url,
         page_path: pathname,
-        ...safeSearchParams,
+        page_title: currentTitle,
       })
     }
-
-    previousSearchParams.current = currentSearchParams
-  }, [searchParams, pathname])
+  }, [pathname, title])
 
   // Track page engagement metrics
   useEffect(() => {
@@ -219,5 +204,9 @@ export default function EnhancedAnalytics({ title }: EnhancedAnalyticsProps) {
     }
   }, [pathname])
 
-  return null // This component doesn't render anything
+  return (
+    <Suspense fallback={null}>
+      <QueryAnalytics pathname={pathname} />
+    </Suspense>
+  )
 }

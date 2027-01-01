@@ -5,7 +5,7 @@ const FALLBACK_GA_MEASUREMENT_ID = 'G-P9VY77PRC0'
 const envMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()
 
 export const GA_MEASUREMENT_ID =
-  envMeasurementId && envMeasurementId.length > 0
+  envMeasurementId && /^G-[A-Z0-9]+$/.test(envMeasurementId)
     ? envMeasurementId
     : FALLBACK_GA_MEASUREMENT_ID
 
@@ -42,6 +42,7 @@ const NON_REPORTING_HOSTNAMES = new Set([
   '127.0.0.1',
   '0.0.0.0',
   '::1',
+  '[::1]',
 ])
 
 export function isAnalyticsReportingHost(hostname?: string): boolean {
@@ -54,8 +55,8 @@ export function isAnalyticsReportingHost(hostname?: string): boolean {
   if (!host) return false
   if (NON_REPORTING_HOSTNAMES.has(host)) return false
   // Private LAN addresses used for device testing (phones hitting the dev box).
-  if (/^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host)) return false
-  if (host.endsWith('.local')) return false
+  if (/^(127|10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host)) return false
+  if (host.endsWith('.local') || host.endsWith('.vercel.app')) return false
   return true
 }
 export const GOOGLE_ADS_ID = 'AW-11373090310'

@@ -11,6 +11,7 @@ import { ArrowRight, Pause, Play, RotateCcw, X } from 'lucide-react'
 import Image from 'next/image'
 
 import { PrismMark } from '@/components/prism/prism-logo'
+import { trackEvent } from '@/utils/analytics'
 import TrackedLink from '@/components/tracked-link'
 import styles from './showreel.module.css'
 
@@ -43,6 +44,7 @@ export default function Showreel({
         onClick={() => {
           dialog.current?.showModal()
           setOpen(true)
+          trackEvent('showreel_open', { cta_location: 'homepage hero' })
         }}
       >
         <span className={styles.strip} aria-hidden="true">
@@ -92,6 +94,7 @@ function Player({
   const stage = useRef<HTMLDivElement>(null)
   const scrub = useRef<HTMLInputElement>(null)
   const time = useRef(0)
+  const started = useRef(false)
   const [playing, setPlaying] = useState(
     () => !matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -155,9 +158,14 @@ function Player({
     let frame = 0,
       previous = performance.now()
     const tick = (now: number) => {
+      if (!started.current) {
+        started.current = true
+        trackEvent('showreel_play')
+      }
       seek(time.current + Math.max(0, now - previous) / 1000)
       previous = now
       if (time.current < total) frame = requestAnimationFrame(tick)
+      else trackEvent('showreel_complete')
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
@@ -246,7 +254,10 @@ function Player({
                   : 'Play showreel'
             }
             onClick={() => {
-              if (ended) seek(0)
+              if (ended) {
+                started.current = false
+                seek(0)
+              }
               setPlaying(!playing)
             }}
           >
@@ -263,6 +274,10 @@ function Player({
               const { key } = event
               if (key === 'ArrowLeft' || key === 'ArrowRight') {
                 event.preventDefault()
+                if (!started.current) {
+                  started.current = true
+                  trackEvent('showreel_play')
+                }
                 seek(time.current + (key === 'ArrowLeft' ? -1 : 1))
               }
             }}
@@ -279,7 +294,13 @@ function Player({
               key={slug}
               aria-current={index === current ? 'step' : undefined}
               aria-label={'Jump to ' + company}
-              onClick={() => seek(index * SECONDS)}
+              onClick={() => {
+                seek(index * SECONDS)
+                trackEvent('showreel_chapter', {
+                  cta_location: 'homepage showreel',
+                  cta_text: company,
+                })
+              }}
             >
               0{index + 1} <span>{company}</span>
             </button>

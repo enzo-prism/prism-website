@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
+import { trackEvent } from '@/utils/analytics'
 import TrackedLink from '@/components/tracked-link'
 import { BandTransition } from '@/components/prism/band-transition'
 import styles from './work-wheel.module.css'
@@ -80,7 +81,18 @@ export default function WorkWheel({ sites }: { sites: Site[] }) {
     current.current = v
     setPosition(v)
   }
-  const go = (to: number) => {
+  const go = (
+    to: number,
+    method: 'keyboard' | 'preview' | 'swipe' | 'drag' | 'button',
+  ) => {
+    const next = wrap(to, count)
+    if (next !== wrap(goal.current, count)) {
+      trackEvent('work_project_select', {
+        cta_location: 'case studies gallery',
+        cta_text: sites[next].client,
+        select_method: method,
+      })
+    }
     cancelAnimationFrame(frame.current)
     goal.current = to
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -141,9 +153,12 @@ export default function WorkWheel({ sites }: { sites: Site[] }) {
       e.type === 'pointercancel'
         ? 0
         : Math.max(-1, Math.min(1, d.speed * 130))
-    go(Math.round(current.current + momentum))
+    go(
+      Math.round(current.current + momentum),
+      e.pointerType === 'touch' ? 'swipe' : 'drag',
+    )
   }
-  const step = (by: number) => go(goal.current + by)
+  const step = (by: number) => go(goal.current + by, 'button')
   return (
     <div
       className={styles.wheel}
@@ -156,7 +171,7 @@ export default function WorkWheel({ sites }: { sites: Site[] }) {
           if ((e.target as HTMLElement).classList.contains(styles.hit)) {
             forward.current?.focus({ preventScroll: true })
           }
-          step(e.key === 'ArrowLeft' ? -1 : 1)
+          go(goal.current + (e.key === 'ArrowLeft' ? -1 : 1), 'keyboard')
         }
       }}
     >
@@ -193,7 +208,7 @@ export default function WorkWheel({ sites }: { sites: Site[] }) {
                   type="button"
                   tabIndex={-1}
                   aria-label={'Show ' + item.client}
-                  onClick={() => go(focus + offset)}
+                  onClick={() => go(focus + offset, 'preview')}
                   className={styles.hit}
                 />
               )}

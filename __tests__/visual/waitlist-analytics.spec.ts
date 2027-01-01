@@ -121,9 +121,7 @@ test('priority titles and contextual links are rendered in HTML', async ({
     .getByRole('link', { name: /Google Ads destination fix/i })
     .locator('..')
     .screenshot({ path: testInfo.outputPath('ads-contextual-link.png') })
-  await page
-    .getByRole('link', { name: /Google Ads destination fix/i })
-    .click()
+  await page.getByRole('link', { name: /Google Ads destination fix/i }).click()
   await expect(page).toHaveTitle('Google Ads: destination not working | Prism')
   await page.goto('/services')
   await page
@@ -139,4 +137,91 @@ test('priority titles and contextual links are rendered in HTML', async ({
   await expect(page).toHaveTitle(
     "Small business growth: Prism's approach | Prism",
   )
+})
+
+test('queues a clean page view before impressions on a direct waitlist visit', async ({
+  page,
+}) => {
+  await page.goto(
+    '/waitlist?focus=ads&utm_source=campaign&private_key=hidden',
+    {
+      referer: 'https://referrer.example/start?private_key=hidden',
+    },
+  )
+  const commands = () =>
+    page.evaluate(() =>
+      (window.dataLayer ?? []).map((entry) =>
+        Array.from(entry as ArrayLike<unknown>),
+      ),
+    )
+  await expect
+    .poll(async () => (await commands()).map((c) => c[1]))
+    .toContain('waitlist_form_view')
+  const layer = await commands()
+  const configs = layer.filter(([kind]) => kind === 'config')
+  expect(configs).toEqual([
+    ['config', expect.stringMatching(/^G-/), { send_page_view: false }],
+    ['config', expect.stringMatching(/^AW-/)],
+  ])
+  expect(layer.slice(0, 4).map(([kind]) => kind)).toEqual([
+    'consent', 'js', 'set', 'config',
+  ])
+  const events = layer.filter(([kind]) => kind === 'event')
+  expect(events[0][1]).toBe('page_view')
+  expect(events.filter(([, name]) => name === 'page_view')).toHaveLength(1)
+  expect(layer).toContainEqual([
+    'set',
+    {
+      page_location: new URL('/waitlist?utm_source=campaign', page.url()).href,
+      page_referrer: 'https://referrer.example/start',
+    },
+  ])
+  expect(JSON.stringify(layer)).not.toContain('private_key')
+})
+
+test('measures intentional portfolio actions without counting passive renders or scrubs', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const names = () =>
+    page.evaluate(() =>
+      (window.dataLayer ?? [])
+        .map((entry) => Array.from(entry as ArrayLike<unknown>))
+        .filter(
+          ([kind, name]) =>
+            kind === 'event' &&
+            /^(showreel_|work_project_select|generate_lead)/.test(String(name)),
+        )
+        .map(([, name]) => name),
+    )
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Play showreel' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog
+    .getByRole('button', { name: /^Jump to / })
+    .nth(1)
+    .click()
+  await dialog.getByRole('slider').press('End')
+  expect(await names()).toEqual(['showreel_open', 'showreel_chapter'])
+  await dialog.getByRole('button', { name: 'Replay showreel' }).click()
+  await expect
+    .poll(names)
+    .toEqual(['showreel_open', 'showreel_chapter', 'showreel_play'])
+  await dialog.getByRole('button', { name: 'Close showreel' }).click()
+  await page.goto('/case-studies')
+  const next = page.getByRole('button', { name: 'Next project' })
+  await next.click()
+  await next.press('ArrowLeft')
+  expect(await names()).toEqual(['work_project_select', 'work_project_select'])
+})
+
+test('internal traffic stays excluded across reloads and can opt back in', async ({
+  page,
+}) => {
+  await page.goto('/waitlist?internal=1')
+  await page.goto('/waitlist')
+  await expect(page.locator('#ga-loader')).toHaveCount(0)
+  expect(await page.evaluate(() => window.dataLayer)).toBeUndefined()
+  await page.goto('/waitlist?internal=0')
+  await expect(page.locator('#ga-loader')).toHaveCount(1)
 })

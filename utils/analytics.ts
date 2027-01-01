@@ -3,6 +3,8 @@
 import { track as trackVercel } from '@vercel/analytics'
 
 import {
+  GA_MEASUREMENT_ID,
+  GOOGLE_ADS_ID,
   GOOGLE_ADS_LEAD_CONVERSION_SEND_TO,
   GOOGLE_ADS_PURCHASE_CONVERSION_SEND_TO,
   IS_ANALYTICS_ENABLED,
@@ -168,7 +170,7 @@ const OPAQUE_ID_PARAM_KEYS = new Set(['transaction_id', 'item_id'])
 const OPAQUE_ID_PATTERN = /^[A-Za-z0-9_-]{1,160}$/
 
 function getGtag() {
-  if (typeof window === 'undefined') return null
+  if (typeof window === 'undefined' || !IS_ANALYTICS_ENABLED) return null
 
   // Single chokepoint for every hit this module sends. A local production
   // build (`pnpm build && pnpm start`) satisfies the build-time env gate, so
@@ -178,14 +180,37 @@ function getGtag() {
   // The team's own browsers opt out with ?internal=1 (lib/internal-traffic).
   if (isInternalTraffic()) return null
 
-  window.dataLayer = window.dataLayer || []
-  if (typeof window.gtag !== 'function') {
-    window.gtag = (...args: any[]) => {
-      window.dataLayer?.push(args)
-    }
-  }
+  if (typeof window.gtag === 'function') return window.gtag
 
-  return window.gtag
+  // Use the Google tag command queue format, including when the script is
+  // slow or blocked. Queue safe defaults before either destination can read
+  // the browser URL for automatic measurement.
+  window.dataLayer = window.dataLayer || []
+  const gtag: NonNullable<Window['gtag']> = function () {
+    window.dataLayer?.push(arguments)
+  }
+  window.gtag = gtag
+  // Existing global Consent Mode defaults. See docs/analytics.md step 8.
+  gtag('consent', 'default', {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'granted',
+  })
+  gtag('js', new Date())
+  gtag('set', {
+    page_location: getSafePageLocation(),
+    page_referrer: getSafeAnalyticsUrl(document.referrer) ?? '',
+  })
+  gtag('config', GA_MEASUREMENT_ID, { send_page_view: false })
+  gtag('config', GOOGLE_ADS_ID)
+
+  const loader = document.createElement('script')
+  loader.id = 'ga-loader'
+  loader.async = true
+  loader.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
+  document.head.appendChild(loader)
+  return gtag
 }
 
 function compactAnalyticsParams(params: Record<string, any>) {
@@ -234,17 +259,15 @@ function getSafeSearchParams(searchParams: URLSearchParams) {
 function getSafeAnalyticsUrl(url: string, base?: string) {
   try {
     const parsed = new URL(url, base)
+    if (!['http:', 'https:'].includes(parsed.protocol)) return undefined
+    if (!isSafeMarketingValue(parsed.pathname)) parsed.pathname = '/'
     parsed.username = ''
     parsed.password = ''
     parsed.search = getSafeSearchParams(parsed.searchParams).toString()
     parsed.hash = ''
     return parsed.toString()
   } catch {
-    const [pathWithoutHash] = url.split('#')
-    const [basePath, rawSearch = ''] = pathWithoutHash.split('?')
-    const safeParams = getSafeSearchParams(new URLSearchParams(rawSearch))
-    const safeSearch = safeParams.toString()
-    return safeSearch ? `${basePath}?${safeSearch}` : basePath
+    return undefined
   }
 }
 
@@ -313,16 +336,21 @@ function sanitizeAnalyticsParamValue(key: string, value: unknown) {
     return OPAQUE_ID_PATTERN.test(trimmed) ? trimmed : undefined
   }
 
+  if (SAFE_URL_PARAM_KEYS.has(lowerKey)) {
+    return getSafeAnalyticsUrl(trimmed)
+  }
+
+  if (
+    (lowerKey.endsWith('_path') || lowerKey === 'destination') &&
+    trimmed.startsWith('/') &&
+    !isSafeMarketingValue(trimmed.split(/[?#]/, 1)[0])
+  ) return undefined
   if (looksLikeEmail(trimmed) || looksLikePhone(trimmed)) return undefined
   if (
     (lowerKey.startsWith('utm_') || lowerKey.startsWith('first_touch_')) &&
     !isSafeMarketingValue(trimmed)
   )
     return undefined
-
-  if (SAFE_URL_PARAM_KEYS.has(lowerKey)) {
-    return getSafeAnalyticsUrl(trimmed)
-  }
 
   if (lowerKey === 'page_path' || lowerKey === 'destination') {
     return sanitizeDestinationValue(trimmed)
@@ -409,6 +437,11 @@ function hasBookingIntent(value: string) {
 // Custom event types
 export type EventType =
   | 'page_view'
+  | 'showreel_open'
+  | 'showreel_play'
+  | 'showreel_chapter'
+  | 'showreel_complete'
+  | 'work_project_select'
   | 'form_submit_success'
   | 'apply_form_view'
   | 'apply_form_start'
@@ -989,7 +1022,7 @@ export function trackEvent(
 
   // Add attribution and page context to all events without adding unique,
   // high-cardinality values that make GA reports harder to use.
-  const enhancedParams = {
+  const enhancedParams: Record<string, unknown> = {
     ...sanitizeAnalyticsParams({
       ...getAnalyticsAttributionContext(),
       page_location: pageLocation,
@@ -1032,7 +1065,16 @@ export function trackEvent(
   }
 
   try {
-    getGtag()?.('event', eventName, enhancedParams)
+    const gtag = getGtag()
+    // Google's own form and scroll events inherit these defaults. Sanitizing
+    // only the explicit page_view leaves the original query in those hits.
+    if (eventName === 'page_view' && gtag) {
+      gtag('set', {
+        page_location: pageLocation,
+        page_referrer: enhancedParams.page_referrer ?? '',
+      })
+    }
+    gtag?.('event', eventName, enhancedParams)
   } catch (error) {
     console.error('[Analytics] Error tracking event:', error)
   }

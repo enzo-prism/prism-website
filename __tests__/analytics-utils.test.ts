@@ -120,6 +120,20 @@ describe('analytics utilities', () => {
     },
   )
 
+  it('sets sanitized defaults before automatic form and scroll measurement', () => {
+    window.history.replaceState({}, '', '/apply?website=hidden&utm_source=mail#private')
+    trackPageView('/apply', 'Apply', {
+      previousUrl: 'https://example.org/start?email=private@example.org',
+    })
+    const calls = (window.gtag as jest.Mock).mock.calls
+    expect(calls[0]).toEqual(['set', {
+      page_location: 'https://www.design-prism.com/apply?utm_source=mail',
+      page_referrer: 'https://example.org/start',
+    }])
+    expect(calls[1][1]).toBe('page_view')
+    expect(JSON.stringify(calls)).not.toMatch(/private|hidden/)
+  })
+
   it('rejects encoded personal data in standalone campaign parameters', () => {
     trackEvent('search_params_change', {
       utm_source: 'person%40example.com',

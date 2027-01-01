@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { Suspense, useEffect } from "react"
+import { useEffect } from "react"
 
 import { usePathname } from "next/navigation"
 import { syncFormAttributionFields } from "@/lib/marketing-attribution"
@@ -51,9 +51,7 @@ export default function AnalyticsProvider({ children }: AnalyticsProviderProps) 
 
   return (
     <>
-      <Suspense fallback={null}>
-        <EnhancedAnalytics title={getPageTitle()} />
-      </Suspense>
+      <EnhancedAnalytics title={getPageTitle()} />
       {children}
     </>
   )

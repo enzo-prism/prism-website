@@ -22,12 +22,6 @@ jest.mock('@/utils/analytics', () => ({
   trackPageView: (...args: Array<unknown>) => mockTrackPageView(...args),
 }))
 
-function flushAnalyticsDelay() {
-  act(() => {
-    jest.advanceTimersByTime(50)
-  })
-}
-
 describe('EnhancedAnalytics', () => {
   beforeEach(() => {
     jest.useFakeTimers()
@@ -44,12 +38,28 @@ describe('EnhancedAnalytics', () => {
     jest.useRealTimers()
   })
 
+  it('records quick visits immediately without reporting a query change across routes', () => {
+    mockNavigationState.searchParams = new URLSearchParams('utm_source=test')
+    const { rerender } = render(<EnhancedAnalytics title="Home" />)
+    expect(mockTrackPageView).toHaveBeenCalledTimes(1)
+    for (const path of ['/work', '/waitlist', '/waitlist', '/']) {
+      window.history.pushState({}, '', path)
+      mockNavigationState.pathname = path
+      mockNavigationState.searchParams = new URLSearchParams()
+      rerender(<EnhancedAnalytics title={path} />)
+    }
+    expect(mockTrackPageView.mock.calls.map(([path]) => path)).toEqual([
+      '/', '/work', '/waitlist', '/',
+    ])
+    expect(mockTrackEvent.mock.calls.map(([name]) => name)).toEqual([
+      'navigation', 'navigation', 'navigation',
+    ])
+  })
+
   it('uses the settled document title for client-side route pageviews', () => {
     const { rerender } = render(
       <EnhancedAnalytics title="Dental practice growth system | Prism" />,
     )
-
-    flushAnalyticsDelay()
 
     expect(mockTrackPageView).toHaveBeenCalledWith(
       '/',
@@ -71,8 +81,6 @@ describe('EnhancedAnalytics', () => {
     rerender(
       <EnhancedAnalytics title="Dental practice growth system | Prism" />,
     )
-
-    flushAnalyticsDelay()
 
     expect(mockTrackPageView).toHaveBeenCalledWith(
       '/case-studies',
@@ -109,7 +117,6 @@ describe('EnhancedAnalytics', () => {
       <EnhancedAnalytics title="Dental practice growth system | Prism" />,
     )
 
-    flushAnalyticsDelay()
     mockTrackEvent.mockClear()
 
     act(() => {
@@ -146,7 +153,6 @@ describe('EnhancedAnalytics', () => {
     document.title = 'Contact | Prism'
 
     render(<EnhancedAnalytics title="Contact | Prism" />)
-    flushAnalyticsDelay()
 
     expect(mockTrackPageView).toHaveBeenCalledWith(
       '/contact',
@@ -169,7 +175,6 @@ describe('EnhancedAnalytics', () => {
       <EnhancedAnalytics title="Dental practice growth system | Prism" />,
     )
 
-    flushAnalyticsDelay()
     mockTrackEvent.mockClear()
 
     mockNavigationState.searchParams = new URLSearchParams(

@@ -13,7 +13,7 @@ When diagnostic intake is open, `site_review_start` records first interaction, `
 
 | Surface               | What it is                                                          | Where it is wired                        |
 | --------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| GA4                   | Property `G-P9VY77PRC0` (override: `NEXT_PUBLIC_GA_MEASUREMENT_ID`) | `app/layout.tsx` head scripts            |
+| GA4                   | Property `G-P9VY77PRC0` (override: `NEXT_PUBLIC_GA_MEASUREMENT_ID`) | `utils/analytics.ts` at route commit            |
 | Google Ads            | Account `AW-11373090310`, lead conversion action (purchase is legacy/inert) | `lib/constants.ts`, `utils/analytics.ts` |
 | Vercel Web Analytics  | Pageviews + custom events                                           | `components/vercel-analytics.tsx`        |
 | Vercel Speed Insights | Core Web Vitals                                                     | `app/layout.tsx`                         |
@@ -46,7 +46,7 @@ The GA4 Search Console link uses the Prism Website stream `12280177779`.
 Open any page once with `?internal=1` and that browser stops reporting to GA4,
 Google Ads, Vercel Web Analytics, and Hotjar. `?internal=0` turns reporting
 back on. The flag is `localStorage.prism_internal` (`lib/internal-traffic.ts`,
-used by Hotjar and mirrored in the inline Google tag setup in `app/layout.tsx`). Nothing is sent, so it
+used by Hotjar and the Google tag setup in `utils/analytics.ts`). Nothing is sent, so it
 does not depend on the GA4 internal-traffic filter being Active, and it follows
 laptops, phones, and agent browsers in a way IP rules cannot. Do this on every
 browser the team or an agent uses on production. To debug real hits in GA4
@@ -67,6 +67,28 @@ attribution context that GA4's automatic page_view does not carry.
 **This means GA4's Enhanced Measurement "page changes based on browser history
 events" MUST stay off.** With it on, every client-side navigation is counted
 twice. Run `pnpm audit:ga4` to check.
+
+Page views run on route commit before form impressions. The Google tag also
+receives the cleaned page location and referrer as defaults for automatic
+events such as scroll. Query-only changes emit `search_params_change` and
+keep the same page view. The first tracked visit queues sanitized
+defaults before loading the tag asynchronously. Internal visits and Vercel
+deployment hosts skip the loader.
+
+## Portfolio engagement
+
+- `showreel_open` counts dialog launches. `showreel_play` counts the first
+  playback frame and each explicit replay. Pausing and resuming do not add
+  starts. Reduced-motion visitors start paused.
+- `showreel_chapter` records a chapter button click. `showreel_complete`
+  records playback reaching the end, including after a seek. Dragging the
+  playhead to the end while paused does not count.
+- `work_project_select` records a change of gallery target with `select_method`
+  (button, keyboard, preview, swipe or drag). Chapter and gallery selections
+  carry the public client label in `cta_text` and surface in `cta_location`.
+
+These are engagement events. Only confirmed waitlist acceptance counts as
+`generate_lead` for this funnel. Leave starts and app store clicks unstarred.
 
 ## Events
 
@@ -290,7 +312,7 @@ code never fired it on page view, and `/contact` itself now redirects to `/waitl
 
 ### 8. Open question — Consent Mode defaults for EEA visitors
 
-`app/layout.tsx` grants all four consent signals by default, with no
+`utils/analytics.ts` grants all four consent signals by default, with no
 region scoping. That is defensible for genuinely US-only traffic, but Consent
 Mode v2 has been required for EEA/UK traffic since March 2024, so the defaults require a consent-management review for traffic from those regions. The fix is a
 region-scoped denied default ahead of the global granted one:
@@ -302,13 +324,8 @@ gtag('consent', 'default', {
 })
 ```
 
-This is left as a decision rather than applied, because denying by default
-without a consent banner to grant it means EEA data is simply lost — a legal
-and business call, not a code cleanup. Note also that the current comment in
-`app/layout.tsx` claiming the granted defaults "emit the v2 signals Google Ads
-needs for EEA modeling" is **not accurate**: conversion modeling requires
-observing a denied→granted transition from a real CMP, which the site does not
-have.
+Changing the defaults requires a consent decision and a way for visitors
+to express their choice. The site currently has no consent banner.
 
 ## Verifying a change
 

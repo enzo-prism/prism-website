@@ -88,7 +88,7 @@ function parseDestinations(source) {
  * recording design-prism.com pageviews. Walk the graph so a second hop can
  * never hide again.
  *
- * Two roots, not one. `app/layout.tsx` runs `gtag('config', ...)` for BOTH the
+ * Two roots, not one. `utils/analytics.ts` runs `gtag('config', ...)` for BOTH the
  * GA4 measurement id and the Google Ads id, so the browser loads two tags and
  * either can fan out. Auditing only the GA4 tag missed a second, independent
  * route to that same client property hanging off the Ads tag — the GA4 side

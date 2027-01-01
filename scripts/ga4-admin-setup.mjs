@@ -3,8 +3,8 @@
  * GA4 Admin API setup — idempotent.
  *
  * Performs the two GA4-UI-only tasks programmatically:
- *   1. Marks `generate_lead`, `waitlist_form_start`, and `app_store_click`
- *      as Key Events.
+ *   1. Marks accepted inquiries (`generate_lead`) as a key event.
+ *      Leave form starts, clicks, and existing downstream goals alone.
  *   2. Registers event-scoped custom dimensions for the params the site
  *      already sends (see CUSTOM_DIMENSIONS below).
  *
@@ -39,10 +39,8 @@ const SCOPE = 'https://www.googleapis.com/auth/analytics.edit'
 const ADMIN_V1BETA = 'https://analyticsadmin.googleapis.com/v1beta'
 const ADMIN_V1ALPHA = 'https://analyticsadmin.googleapis.com/v1alpha'
 
-// generate_lead is the conversion. The other two are outcomes that happen
-// often enough to steer by on a low-traffic site; keep them out of Ads
-// bidding (do not import them as primary conversion actions).
-const KEY_EVENT_NAMES = ['generate_lead', 'waitlist_form_start', 'app_store_click']
+// Only confirmed leads belong to this setup. Starts and clicks measure engagement.
+const KEY_EVENT_NAMES = ['generate_lead']
 const CUSTOM_DIMENSIONS = [
   { parameterName: 'lead_type', displayName: 'Lead Type' },
   { parameterName: 'lead_source', displayName: 'Lead Source' },

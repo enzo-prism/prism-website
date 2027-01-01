@@ -8,9 +8,6 @@
  * browser stops reporting to GA4, Google Ads, Vercel Web Analytics, and
  * Hotjar until `?internal=0` clears it. Nothing is sent, so it works whether
  * or not the GA4 internal-traffic filter is active.
- *
- * Keep the key and the query checks in sync with the inline scripts in
- * app/layout.tsx, which run before this module loads.
  */
 export const INTERNAL_TRAFFIC_STORAGE_KEY = 'prism_internal'
 export const INTERNAL_TRAFFIC_PARAM = 'internal'
