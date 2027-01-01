@@ -68,7 +68,10 @@ attribution context that GA4's automatic page_view does not carry.
 events" MUST stay off.** With it on, every client-side navigation is counted
 twice. Run `pnpm audit:ga4` to check.
 
-Page views run on route commit before form impressions. The Google tag also
+Page views queue on route commit before form impressions. When Next streams
+a title after navigation, the Google tag receives that visit's events in order
+once the title appears. A new route, page exit, or 600 ms timeout flushes the
+queue with the path-based fallback. The Google tag also
 receives the cleaned page location and referrer as defaults for automatic
 events such as scroll. Query-only changes emit `search_params_change` and
 keep the same page view. The first tracked visit queues sanitized

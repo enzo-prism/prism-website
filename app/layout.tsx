@@ -14,6 +14,7 @@ import {
   LIGHT_SCRIPT,
   TOUCH_SCRIPT,
 } from "@/lib/light"
+import { INTERNAL_TRAFFIC_SCRIPT } from "@/lib/internal-traffic"
 import { LightField } from "@/components/light/light-field"
 import { LoopVisibility } from "@/components/prism/loop-visibility"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -110,7 +111,7 @@ export default function RootLayout({
           first frame, so neither state ever flashes the other. */}
         <style>{`html{background-color:#e4e7ec;color-scheme:light only}@media(max-width:767px){html:not(.dark){background-color:#f3f5f8}}html.dark{background-color:#050607;color-scheme:dark only}`}</style>
         <script
-          dangerouslySetInnerHTML={{ __html: `${LIGHT_SCRIPT};${TOUCH_SCRIPT}` }}
+          dangerouslySetInnerHTML={{ __html: `${LIGHT_SCRIPT};${TOUCH_SCRIPT};${INTERNAL_TRAFFIC_SCRIPT}` }}
         />
         {/* viewport is defined via metadata.viewport to avoid duplicates */}
         {/* Add mobile-specific meta tags for better scrolling */}

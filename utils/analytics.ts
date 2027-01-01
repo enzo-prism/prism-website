@@ -1003,6 +1003,58 @@ export async function setEnhancedConversionUserData(
   }
 }
 
+// Next can commit a route with an empty <title> while its head streams in.
+// Hold only that route's GA commands, in order, until the title arrives.
+// Capture payloads now so quick visits never inherit the next route's URL.
+type GoogleHit = { name: EventType; params: Record<string, unknown> }
+let pendingTitle: {
+  path: string
+  hits: GoogleHit[]
+  flush: () => void
+} | null = null
+
+function sendGoogleHit(gtag: NonNullable<Window['gtag']>, hit: GoogleHit) {
+  const path = window.location.pathname
+  if (hit.name === 'page_view') {
+    pendingTitle?.flush()
+    // Automatic form and scroll hits inherit the same clean defaults.
+    gtag('set', {
+      page_location: hit.params.page_location,
+      page_referrer: hit.params.page_referrer ?? '',
+    })
+
+    if (!document.title) {
+      const hits = [hit]
+      const flush = () => {
+        observer.disconnect()
+        window.clearTimeout(timeout)
+        window.removeEventListener('pagehide', flush)
+        pendingTitle = null
+        if (isInternalTraffic()) return
+        const title = window.location.pathname === path && document.title
+        const safeTitle = sanitizeAnalyticsParamValue('page_title', title || hit.params.page_title)
+        for (const { name, params } of hits) {
+          gtag('event', name, { ...params, page_title: safeTitle })
+        }
+      }
+      const observer = new MutationObserver(() => {
+        if (document.title) flush()
+      })
+      observer.observe(document.head, { childList: true, subtree: true, characterData: true })
+      const timeout = window.setTimeout(flush, 600)
+      window.addEventListener('pagehide', flush)
+      pendingTitle = { path, hits, flush }
+      return
+    }
+  }
+
+  if (pendingTitle && pendingTitle.path === hit.params.page_path) {
+    pendingTitle.hits.push(hit)
+    return
+  }
+  gtag('event', hit.name, hit.params)
+}
+
 /**
  * Track a custom event in Google Analytics
  * @param eventName The name of the event
@@ -1066,15 +1118,7 @@ export function trackEvent(
 
   try {
     const gtag = getGtag()
-    // Google's own form and scroll events inherit these defaults. Sanitizing
-    // only the explicit page_view leaves the original query in those hits.
-    if (eventName === 'page_view' && gtag) {
-      gtag('set', {
-        page_location: pageLocation,
-        page_referrer: enhancedParams.page_referrer ?? '',
-      })
-    }
-    gtag?.('event', eventName, enhancedParams)
+    if (gtag) sendGoogleHit(gtag, { name: eventName, params: enhancedParams })
   } catch (error) {
     console.error('[Analytics] Error tracking event:', error)
   }

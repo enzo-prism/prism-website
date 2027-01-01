@@ -120,6 +120,49 @@ describe('analytics utilities', () => {
     },
   )
 
+  it('keeps the page view first when route metadata streams after an impression', async () => {
+    document.title = ''
+    trackPageView('/apply', 'Apply')
+    trackEvent('waitlist_form_view')
+    const events = () => (window.gtag as jest.Mock).mock.calls.filter(
+      ([command]) => command === 'event',
+    )
+    expect(events()).toHaveLength(0)
+    document.title = 'New application | Prism'
+    await Promise.resolve()
+    expect(events().map(([, name, fields]) => [name, fields.page_title])).toEqual([
+      ['page_view', 'New application | Prism'],
+      ['waitlist_form_view', 'New application | Prism'],
+    ])
+  })
+
+  it('flushes an untitled visit with its own URL and fallback on fast navigation', () => {
+    document.title = ''
+    trackPageView('/apply', 'Apply')
+    window.history.pushState({}, '', '/work')
+    document.title = 'Work'
+    trackPageView('/work', 'Work')
+    const views = (window.gtag as jest.Mock).mock.calls.filter(
+      ([, name]) => name === 'page_view',
+    )
+    expect(views.map(([, , fields]) => [fields.page_title, fields.page_location])).toEqual([
+      ['Apply', 'https://www.design-prism.com/apply?utm_source=google'],
+      ['Work', 'https://www.design-prism.com/work'],
+    ])
+  })
+
+  it('flushes pending metadata on pagehide only once', () => {
+    document.title = ''
+    trackPageView('/apply', 'Apply')
+    window.dispatchEvent(new Event('pagehide'))
+    window.dispatchEvent(new Event('pagehide'))
+    const views = (window.gtag as jest.Mock).mock.calls.filter(
+      ([, name]) => name === 'page_view',
+    )
+    expect(views).toHaveLength(1)
+    expect(views[0][2].page_title).toBe('Apply')
+  })
+
   it('sets sanitized defaults before automatic form and scroll measurement', () => {
     window.history.replaceState({}, '', '/apply?website=hidden&utm_source=mail#private')
     trackPageView('/apply', 'Apply', {

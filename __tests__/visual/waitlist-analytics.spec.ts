@@ -218,7 +218,11 @@ test('measures intentional portfolio actions without counting passive renders or
 test('internal traffic stays excluded across reloads and can opt back in', async ({
   page,
 }) => {
+  // Reload before the app can hydrate. The opt-out must already be durable.
+  await page.route('**/_next/static/**/*.js*', (route) => route.abort())
   await page.goto('/waitlist?internal=1')
+  expect(await page.evaluate(() => localStorage.getItem('prism_internal'))).toBe('1')
+  await page.unroute('**/_next/static/**/*.js*')
   await page.goto('/waitlist')
   await expect(page.locator('#ga-loader')).toHaveCount(0)
   expect(await page.evaluate(() => window.dataLayer)).toBeUndefined()

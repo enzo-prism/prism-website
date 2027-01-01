@@ -26,15 +26,7 @@ export default function AnalyticsProvider({ children }: AnalyticsProviderProps) 
     }
   }, [])
 
-  // Get page title from document or pathname
-  const getPageTitle = () => {
-    if (typeof document !== "undefined") {
-      return document.title || formatPathToTitle(pathname)
-    }
-    return formatPathToTitle(pathname)
-  }
-
-  // Format pathname to a readable title
+  // Never use the outgoing document title as the fallback for a new route.
   const formatPathToTitle = (path: string) => {
     // Remove leading slash and split by remaining slashes
     const parts = path.replace(/^\//, "").split("/")
@@ -51,7 +43,7 @@ export default function AnalyticsProvider({ children }: AnalyticsProviderProps) 
 
   return (
     <>
-      <EnhancedAnalytics title={getPageTitle()} />
+      <EnhancedAnalytics title={formatPathToTitle(pathname)} />
       {children}
     </>
   )

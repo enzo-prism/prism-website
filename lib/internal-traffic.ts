@@ -12,6 +12,16 @@
 export const INTERNAL_TRAFFIC_STORAGE_KEY = 'prism_internal'
 export const INTERNAL_TRAFFIC_PARAM = 'internal'
 
+// Persist the team preference before hydration, even on an immediate reload.
+// Never load a vendor or initialize an analytics queue from this script.
+export const INTERNAL_TRAFFIC_SCRIPT = `(function(){
+  try {
+    var flag = new URLSearchParams(location.search).get('${INTERNAL_TRAFFIC_PARAM}');
+    if (flag === '1') localStorage.setItem('${INTERNAL_TRAFFIC_STORAGE_KEY}', '1');
+    if (flag === '0') localStorage.removeItem('${INTERNAL_TRAFFIC_STORAGE_KEY}');
+  } catch (e) {}
+})()`
+
 function readParam(search: string): '1' | '0' | null {
   try {
     const value = new URLSearchParams(search).get(INTERNAL_TRAFFIC_PARAM)
